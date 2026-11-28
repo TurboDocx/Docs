@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:turbodocx.com:mcp:turbodocx",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.turbodocx.com/.well-known/mcp/server-card.json"
+    }
+  ]
+}

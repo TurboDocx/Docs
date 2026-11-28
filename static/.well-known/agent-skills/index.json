@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "turbodocx-sdk",
+      "type": "skill-md",
+      "description": "Install TurboDocx SDK and generate integration code for TurboSign (digital signatures), Deliverable (template-based document generation), TurboPartner (partner management), TurboWebhooks (signature event subscriptions), and/or TurboQuote (sales quotes and proposals). Use when the user wants to add e-signatures, document signing, generate documents from templates with variable substitution, partner organization management, signature webhooks, build quotes/proposals/CPQ with products and price books, or any TurboDocx/TurboSign/TurboPartner/Deliverable/TurboWebhooks/TurboQuote functionality to their project. Supports JavaScript, TypeScript, Python, Go, PHP, Java, and Ruby.",
+      "url": "https://raw.githubusercontent.com/TurboDocx/quickstart/63f13cb55c28b2c1d505a5f5291bff944f8d923d/skills/turbodocx-sdk/SKILL.md",
+      "digest": "sha256:4049cdcca814cb9d6fff41b7bbf2b3ab7d65848fbd36a081648c14b983d3f52c"
+    },
+    {
+      "name": "turbodocx-html-to-docx",
+      "type": "skill-md",
+      "description": "Set up @turbodocx/html-to-docx to convert HTML to Microsoft Word (.docx) documents in a Node.js project. Use this skill when the user wants to generate DOCX files from HTML, add document generation to their app, convert HTML templates to Word documents, or integrate TurboDocx html-to-docx into their project. Also trigger for mentions of HTML-to-Word, HTML-to-DOCX, document generation, report generation from HTML, or any request involving the @turbodocx/html-to-docx package.",
+      "url": "https://raw.githubusercontent.com/TurboDocx/quickstart/63f13cb55c28b2c1d505a5f5291bff944f8d923d/skills/turbodocx-html-to-docx/SKILL.md",
+      "digest": "sha256:ad3ac51ff661399e95ec6f5b7ae1cae33d8f14fd02ff06a9830628457e8ade53"
+    },
+    {
+      "name": "guidewright-capture",
+      "type": "skill-md",
+      "description": "Generate or refresh user documentation for any web app by driving its live UI with Chrome DevTools or Playwright MCP, capturing screenshots, and drawing accurate red boxes around the exact element each step tells the user to click. Use whenever the user wants to document a feature, write a \"how to\" / step-by-step guide, refresh stale screenshots after a UI change, turn a PR or code diff into docs, or add annotated click-target screenshots to a docs site. Trigger even when the user just says \"document this feature\", \"make a guide for X\", \"update the screenshots for the settings page\", or \"the UI changed, fix the docs\" without naming this skill.",
+      "url": "https://raw.githubusercontent.com/TurboDocx/guidewright/4e2cdf9a8a46f763f42161920371c7860d03258c/skills/guidewright-capture/SKILL.md",
+      "digest": "sha256:efd49b4382f5a7f25773ca5e92c991e388b3bce2889ced5ce03bc5304b272f61"
+    },
+    {
+      "name": "guidewright-review",
+      "type": "skill-md",
+      "description": "Review a documentation page or guide for user-experience quality by reading it, walking the path it describes in the live product with Chrome DevTools or Playwright MCP, and returning prioritized, specific, expert feedback on how to make it clearer and more usable. Use whenever the user wants a docs review, a UX review of a guide, a \"is this doc any good / how do I improve it\" check, wants to find where docs drifted from the actual UI, or wants their documentation held to the standard of the best technical-writing and docs-UX experts. Trigger even when the user just says \"review this doc\", \"critique this guide\", \"does this how-to make sense\", \"audit our docs\", or \"the docs feel off\" without naming this skill.",
+      "url": "https://raw.githubusercontent.com/TurboDocx/guidewright/4e2cdf9a8a46f763f42161920371c7860d03258c/skills/guidewright-review/SKILL.md",
+      "digest": "sha256:f32e8bd86aee7bfcf0a2bff9cd742055557fd160e4f194ecb867b24d24889062"
+    }
+  ]
+}

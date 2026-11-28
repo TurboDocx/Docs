@@ -1,0 +1,1 @@
+{"version": 1, "include": ["/", "/docs", "/docs/*"], "exclude": ["/docs/*.md", "/.well-known/*"]}

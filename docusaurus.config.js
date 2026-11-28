@@ -112,6 +112,11 @@ const config = {
         // the frontmatter and rel=alternate links and rebuilds llms-full.txt.
         // See AGENTS.md "Every doc page ships a markdown twin".
         generateLLMsTxt: true,
+        // Agent entry points (Docs #291); keep in step with www's llms.txt "Agents and MCP" block.
+        rootContent: [
+          'Agents: the TurboDocx MCP server is at https://mcp.turbodocx.com/mcp (streamable HTTP, API key as a Bearer token), see [Connect TurboDocx to Claude and n8n with MCP](https://docs.turbodocx.com/docs/Integrations/Claude-MCP.md). Agent skills: [Agent skills](https://docs.turbodocx.com/docs/SDKs/agent-skills.md) (`npx skills add TurboDocx/quickstart`).',
+          'Machine-readable: OpenAPI spec https://docs.turbodocx.com/openapi.json, API catalog (RFC 9727) https://docs.turbodocx.com/.well-known/api-catalog, MCP server card https://docs.turbodocx.com/.well-known/mcp/server-card.json, agent skills index https://docs.turbodocx.com/.well-known/agent-skills/index.json. Any page is also served as markdown at its URL plus .md, or with Accept: text/markdown.',
+        ].join('\n\n'),
         generateLLMsFullTxt: false,
         generateMarkdownFiles: true,
         docsDir: 'docs',

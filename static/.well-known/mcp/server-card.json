@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.turbodocx/mcp-server",
+  "version": "0.1.0",
+  "description": "Generate documents from templates, send them for e-signature and build quotes with TurboDocx.",
+  "title": "TurboDocx",
+  "websiteUrl": "https://docs.turbodocx.com/docs/Integrations/Claude-MCP",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.turbodocx.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "TurboDocx API key, sent as a Bearer token",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {token}",
+          "variables": { "token": { "description": "TurboDocx API key", "isRequired": true, "isSecret": true } }
+        }
+      ]
+    }
+  ],
+  "serverInfo": { "name": "turbodocx-mcp-server", "version": "0.1.0" },
+  "transport": { "type": "streamable-http" },
+  "url": "https://mcp.turbodocx.com/mcp",
+  "capabilities": { "tools": true, "prompts": true }
+}
