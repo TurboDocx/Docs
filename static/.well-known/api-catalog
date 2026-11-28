@@ -1,0 +1,9 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.turbodocx.com/",
+      "service-desc": [{ "href": "https://docs.turbodocx.com/openapi.json", "type": "application/vnd.oai.openapi+json" }],
+      "service-doc": [{ "href": "https://docs.turbodocx.com/docs", "type": "text/html" }]
+    }
+  ]
+}
