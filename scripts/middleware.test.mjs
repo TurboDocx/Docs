@@ -33,6 +33,8 @@ test('wantsMarkdown respects q-values', () => {
   assert.equal(wantsMarkdown('text/html, text/markdown;q=0.5'), false);
   assert.equal(wantsMarkdown('text/markdown;q=0'), false);
   assert.equal(wantsMarkdown('text/html,application/xhtml+xml,*/*;q=0.8'), false);
+  assert.equal(wantsMarkdown('text/markdown;q=0.5, */*'), false);
+  assert.equal(wantsMarkdown('text/markdown, */*;q=0.1'), true);
 });
 
 test('twinPath maps doc routes to twins', () => {

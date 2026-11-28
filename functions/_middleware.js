@@ -13,7 +13,7 @@ const MD_TYPE = 'text/markdown; charset=utf-8';
 const LINKS = [
   '</llms.txt>; rel="describedby"',
   '</.well-known/api-catalog>; rel="api-catalog"',
-  '</.well-known/mcp/server-card.json>; rel="service-desc"',
+  '</openapi.json>; rel="service-desc"', // the API description (RFC 8631)
 ];
 
 // q-value of a media type in an Accept header; -1 when absent.
@@ -29,10 +29,12 @@ const quality = (accept, type) => {
   return q ? Number(q.slice(2)) || 0 : 1;
 };
 
-// Markdown only when asked for explicitly and ranked at least as high as HTML.
+// Markdown only when asked for explicitly and ranked at least as high as HTML,
+// where HTML falls back to text/* or */* when it is not listed (RFC 9110).
 export const wantsMarkdown = (accept) => {
   const md = quality(accept, 'text/markdown');
-  return md > 0 && md >= quality(accept, 'text/html');
+  const html = [quality(accept, 'text/html'), quality(accept, 'text/*'), quality(accept, '*/*')].find((q) => q >= 0) ?? -1;
+  return md > 0 && md >= html;
 };
 
 // Pathnames stay percent-encoded, which is how the twin files are named.

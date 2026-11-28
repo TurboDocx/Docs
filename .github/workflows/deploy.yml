@@ -48,6 +48,21 @@ jobs:
           grep -o '<link rel="alternate" type="text/markdown"[^>]*>' build/docs.html build/docs/API/delete-webhook.html
           head -12 build/llms.txt
 
+      # The /.well-known files are copies of www's (DotCom public/.well-known is the source of
+      # truth). Block the deploy if they drift; skipped per file while www does not serve it yet.
+      - name: Discovery files match www
+        run: |
+          fails=0
+          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
+            if curl -sf --retry 3 "https://www.turbodocx.com/.well-known/$f" -o www.json; then
+              cmp -s "build/.well-known/$f" www.json || { echo "::error::static/.well-known/$f differs from www.turbodocx.com; copy it from the DotCom repo"; fails=$((fails+1)); }
+            else
+              echo "www.turbodocx.com does not serve /.well-known/$f yet; skipped"
+            fi
+          done
+          rm -f www.json
+          [ "$fails" -eq 0 ]
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         uses: cloudflare/wrangler-action@v4
@@ -93,13 +108,8 @@ jobs:
           curl -sI --retry 3 "$BASE_URL/.well-known/api-catalog" | grep -qi '^content-type: application/linkset+json' || err "api-catalog content type"
           curl -sf --retry 3 "$BASE_URL/openapi.json" | node -e 'const s=JSON.parse(require("fs").readFileSync(0)); if(!s.openapi) process.exit(1)' || err "openapi.json"
           curl -s --retry 3 "$BASE_URL/robots.txt" | grep -q '^Content-Signal:' || err "robots.txt has no Content-Signal"
-          # The /.well-known files are copies of www's; fail if they drift (skipped while www lacks the file).
           for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
-            curl -sf --retry 3 "$BASE_URL/.well-known/$f" -o "docs-$$.json" || { err "/.well-known/$f"; continue; }
-            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "docs-$$.json" || err "/.well-known/$f is not JSON"
-            if curl -sf "https://www.turbodocx.com/.well-known/$f" -o "www-$$.json"; then
-              cmp -s "docs-$$.json" "www-$$.json" || err "/.well-known/$f differs from www.turbodocx.com; copy it from the DotCom repo"
-            fi
+            curl -sf --retry 3 "$BASE_URL/.well-known/$f" | node -e 'JSON.parse(require("fs").readFileSync(0))' || err "/.well-known/$f"
           done
           echo "$fails failing"
           [ "$fails" -eq 0 ]
