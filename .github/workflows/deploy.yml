@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Unit tests (middleware, API twins, OpenAPI spec, code samples)
+        run: npm test
+
       # postbuild (scripts/agent-markdown.mjs build) fails the build if any doc
       # page has no markdown twin, a twin lacks frontmatter or rel=alternate, or
       # llms.txt links something other than an existing twin. This is the PR gate.
@@ -44,6 +47,21 @@ jobs:
           head -8 build/docs.md build/docs/API/delete-webhook.md build/docs/SDKs/deliverable.md
           grep -o '<link rel="alternate" type="text/markdown"[^>]*>' build/docs.html build/docs/API/delete-webhook.html
           head -12 build/llms.txt
+
+      # The /.well-known files are copies of www's (DotCom public/.well-known is the source of
+      # truth). Block the deploy if they drift; skipped per file while www does not serve it yet.
+      - name: Discovery files match www
+        run: |
+          fails=0
+          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
+            if curl -sf --retry 3 "https://www.turbodocx.com/.well-known/$f" -o www.json; then
+              cmp -s "build/.well-known/$f" www.json || { echo "::error::static/.well-known/$f differs from www.turbodocx.com; copy it from the DotCom repo"; fails=$((fails+1)); }
+            else
+              echo "www.turbodocx.com does not serve /.well-known/$f yet; skipped"
+            fi
+          done
+          rm -f www.json
+          [ "$fails" -eq 0 ]
 
       - name: Deploy to Cloudflare Pages
         id: deploy
@@ -71,6 +89,29 @@ jobs:
             esac
           done
           echo "$total URLs checked on $BASE_URL, $fails failing"
+          [ "$fails" -eq 0 ]
+
+      # Agent discovery (Docs #291, AGENTS.md "Agent discovery files"): Accept negotiation
+      # via functions/_middleware.js, the Link header, /.well-known files, openapi.json, robots.
+      - name: Verify agent discovery
+        env:
+          BASE_URL: ${{ github.ref == 'refs/heads/main' && 'https://docs.turbodocx.com' || steps.deploy.outputs.deployment-url }}
+        run: |
+          fails=0
+          err() { echo "::error::$1"; fails=$((fails+1)); }
+          for p in /docs /docs/ /docs/API/Deliverable-API; do
+            h=$(curl -sIL --retry 3 -H 'Accept: text/markdown' "$BASE_URL$p")
+            echo "$h" | grep -qi '^content-type: text/markdown' && echo "$h" | grep -qi '^vary:.*accept' || err "$p with Accept: text/markdown did not return markdown + Vary: Accept"
+          done
+          curl -sI --retry 3 "$BASE_URL/docs/API/Deliverable-API" | grep -qi '^content-type: text/html' || err "browsers no longer get HTML"
+          curl -sI --retry 3 "$BASE_URL/docs" | grep -qi '^link:.*rel="api-catalog"' || err "/docs is missing the api-catalog Link header"
+          curl -sI --retry 3 "$BASE_URL/.well-known/api-catalog" | grep -qi '^content-type: application/linkset+json' || err "api-catalog content type"
+          curl -sf --retry 3 "$BASE_URL/openapi.json" | node -e 'const s=JSON.parse(require("fs").readFileSync(0)); if(!s.openapi) process.exit(1)' || err "openapi.json"
+          curl -s --retry 3 "$BASE_URL/robots.txt" | grep -q '^Content-Signal:' || err "robots.txt has no Content-Signal"
+          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
+            curl -sf --retry 3 "$BASE_URL/.well-known/$f" | node -e 'JSON.parse(require("fs").readFileSync(0))' || err "/.well-known/$f"
+          done
+          echo "$fails failing"
           [ "$fails" -eq 0 ]
 
       - name: Submit URLs to IndexNow
