@@ -888,6 +888,11 @@ User-Agent: TurboDocx API Client
         "effectiveStatus": "completed",
         "signedOn": "2024-01-16T14:02:00.000Z",
         "signingOrder": 1,
+        "emailDelivery": {
+          "status": "delivered",
+          "at": "2024-01-15T10:35:04.000Z",
+          "reason": null
+        },
         "delivery": {
           "firstSentOn": "2024-01-15T10:35:00.000Z",
           "lastSentOn": "2024-01-15T10:35:00.000Z",
@@ -950,6 +955,21 @@ User-Agent: TurboDocx API Client
 | signedOn        | String \| null | When this recipient signed; `null` while pending or viewed         |
 | signingOrder    | Number         | Position in the signing sequence                                   |
 | delivery        | Object         | This recipient's email history (see below)                         |
+| emailDelivery   | Object         | What happened to their last signing email (see below)              |
+
+#### `recipients[].emailDelivery`
+
+What happened to the signer's last signing email, as reported by the mail provider. Raw provider text is never returned.
+
+| Field  | Type           | Description |
+| ------ | -------------- | ----------- |
+| status | String \| null | `null` until an outcome comes back, then `sent`, `delivered`, `delayed`, `bounced`, `blocked`, `complained` or `failed`. `sent` only means TurboDocx handed the email over; it is not proof it arrived |
+| at     | String \| null | When that outcome happened (ISO 8601) |
+| reason | String \| null | A reason key: `address_not_found`, `mailbox_unavailable`, `previously_bounced`, `spam_report`, `temporary` or `send_failed` |
+
+:::tip A signer whose email bounced
+When `status` is `bounced` or `blocked`, the signer never got the email, and a [resend](#endpoint-6-resend-email) or a [reminder](#endpoint-7-send-reminder) to the same address fails again. Correct the address with [Fix Signer Email](#endpoint-11-fix-signer-email). To be told as it happens, subscribe to the `signature.recipient.email_bounced` [webhook](/docs/TurboSign/Webhooks).
+:::
 
 #### `recipients[].delivery`
 
@@ -1192,6 +1212,7 @@ A recipient who was **not** emailed is reported rather than silently dropped, so
 | `skipped_disabled`    | Scheduled path only: reminders are off for this document        |
 | `skipped_claim_lost`  | A concurrent request won the send; no duplicate was sent        |
 | `skipped_requires_single_use_url` | They sign only through a single-use link (ID verification or an override), so a reminder email can't work |
+| `skipped_undeliverable` | Their signing email bounced or was blocked, so a reminder would never arrive. Use [Fix Signer Email](#endpoint-11-fix-signer-email) |
 
 ### Error Responses
 
@@ -1513,6 +1534,82 @@ The API rejects contradictory combinations with `400` and `error: "InvalidSignat
 | `ReminderIntervalExceedsExpiry` | Follow-up reminders must fit inside the window |
 
 The canonical mistake these prevent: *"remind every 4 days"* with *"expire in 2 days"* — the document would die before the first nudge was ever due, and you'd believe reminders were on while no email ever sent.
+
+---
+
+## Endpoint 11: Fix Signer Email {#endpoint-11-fix-signer-email}
+
+Correct a signer's email address on a document that is out for signing, usually because their signing email bounced or was blocked (`emailDelivery.status` on [Get Recipients](#endpoint-5-get-recipients), or the `signature.recipient.email_bounced` webhook).
+
+The signer's old signing link stops working, the change is recorded in the audit trail, and the signer gets a fresh signing request at the new address when it is their turn. Only a signer who has not signed yet can be changed.
+
+### Endpoint
+
+```http
+PATCH https://api.turbodocx.com/turbosign/documents/{documentId}/recipients/{recipientId}/email
+```
+
+### Headers
+
+```http
+Content-Type: application/json
+Authorization: Bearer YOUR_API_TOKEN
+x-rapiddocx-org-id: YOUR_ORGANIZATION_ID
+User-Agent: TurboDocx API Client
+```
+
+### Path Parameters
+
+| Parameter   | Type          | Required | Description                       |
+| ----------- | ------------- | -------- | --------------------------------- |
+| documentId  | String (UUID) | Yes      | The document                      |
+| recipientId | String (UUID) | Yes      | The signer whose address is wrong |
+
+### Request Body (JSON)
+
+| Field | Type   | Required | Description                         |
+| ----- | ------ | -------- | ----------------------------------- |
+| email | String | **Yes**  | The corrected address (max 320 characters) |
+
+```json
+{
+  "email": "dana@example.com"
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "recipientId": "5f673f37-9912-4e72-85aa-8f3649760f6b",
+    "email": "dana@example.com",
+    "resent": true,
+    "notResentReason": null
+  }
+}
+```
+
+### Response Fields
+
+| Field                | Type           | Description |
+| -------------------- | -------------- | ----------- |
+| data.recipientId     | String         | The signer |
+| data.email           | String         | The address now on the signer (trimmed and lower case) |
+| data.resent          | Boolean        | `true` when a new signing request went to the new address |
+| data.notResentReason | String \| null | Why nothing was sent yet: `not_their_turn` (it goes out when the signers before them finish), `single_use_link` (they sign through a single-use link; mint a new one with the embedded signing endpoints) or `send_failed`. `null` when it was resent |
+
+### Error Responses
+
+| Status | `error`                   | Cause |
+| ------ | ------------------------- | ----- |
+| 400    | `InvalidRecipientEmail`   | The address is not a valid email |
+| 400    | `RecipientEmailUnchanged` | It is already this signer's address |
+| 400    | `DuplicateRecipientEmail` | Another signer on this document already uses that address |
+| 404    | `DocumentNotFound`        | The document doesn't exist or belongs to another organization |
+| 404    | `RecipientNotFound`       | The signer is not on this document |
+| 409    | `DocumentNotActionable`   | The document is not out for signing, or its signing deadline has passed |
+| 409    | `RecipientAlreadySigned`  | This signer already signed |
 
 ---
 
