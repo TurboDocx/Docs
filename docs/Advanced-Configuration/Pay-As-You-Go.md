@@ -77,7 +77,7 @@ The spend cap is the most pay-as-you-go can cost your organization in a billing 
 
 When the next paid document would take the period's pay-as-you-go charges past the cap, the API refuses it with `SpendCapReached` until the next billing period, or until an admin raises the cap. Documents still included in your plan are not affected.
 
-Admins and the billing contact get an email when pay-as-you-go is turned on, at the first paid document of each product, and when the period's charges reach 50%, 80% and 100% of the cap.
+Admins and the billing contact get an email when pay-as-you-go is turned on, at the first paid document of each product, when the period's charges reach 50%, 80% and 100% of the cap, and when a failed payment pauses pay-as-you-go.
 
 ## How you are charged
 
