@@ -6702,6 +6702,17 @@ end
 </TabItem>
 </Tabs>
 
+### Plan limits and pay-as-you-go {#plan-limits}
+
+`sendQuote()` uses one quote from the plan. When the month's quotes are used up, the send is refused. A paid quote is billed only once the customer accepts it. With [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) turned on, quotes sent with a live API key keep going past the plan's limit, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class, so every SDK raises it as its base error: `TurboDocxError` (JavaScript, Python, Go, Ruby as `TurboDocxSdk::TurboDocxError`) or `TurboDocxException` (Java, PHP), with `statusCode` 402 and the `code` below. Branch on the code, and don't retry these: they last until the billing period ends or an admin changes the plan, pay-as-you-go or the spend cap.
+
+| Code | HTTP Status | Raised as | When |
+| :--- | :--- | :--- | :--- |
+| `InsufficientnumQuotesSent` | 400 | Validation error | The plan's quotes for the month are used up and pay-as-you-go is off or paused. |
+| `QuoteLimitExceeded` | 402 | Base error | The API key's monthly allowance of quotes is used up (`limitType: "api_key"`) and pay-as-you-go is off or paused. |
+| `SpendCapReached` | 402 | Base error | Pay-as-you-go is on, and this quote would take the billing period's charges past the spend cap. |
+
+
 <a id="runnable-end-to-end-examples"></a>
 
 ## Runnable Examples / Runnable End-to-End Examples {#runnable-examples}

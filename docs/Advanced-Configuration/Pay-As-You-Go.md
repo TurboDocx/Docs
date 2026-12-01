@@ -21,7 +21,7 @@ Pay-as-you-go only applies to API documents. The TurboDocx app itself still stop
 
 ## What is billed
 
-A document is billed when it is sent with a live API key, through the REST API or one of the [SDKs](../SDKs/index.md), after your plan's monthly limit for that kind of document is used up.
+A document is billed when it is sent with a live API key after your plan's monthly limit for that kind of document is used up. That covers the REST API, the [SDKs](../SDKs/index.md), the n8n node, the [MCP server](../Integrations/Claude-MCP.md) and integrations that connect with an API key, such as TurboSign for Salesforce.
 
 | Product | Counts as one document | Billed when |
 | :------ | :--------------------- | :---------- |
@@ -29,7 +29,7 @@ A document is billed when it is sent with a live API key, through the REST API o
 | Quotes | A quote sent to a customer | The customer accepts it. Never billed if it is declined or voided. A quote's own signature is not billed as well. |
 | Generated documents | A document generated from a template | It is generated. |
 
-Documents included in your plan are never billed and don't count toward the price tiers. Bulk sends keep your plan's limit.
+Documents included in your plan are never billed and don't count toward the price tiers. Bulk sends, and quotes sent through the MCP server, keep your plan's limit.
 
 ## Prices
 
@@ -98,7 +98,7 @@ Click **Change card** in the **Plan** section and update your card. TurboDocx pa
 
 ## What your integration receives
 
-A document that pay-as-you-go lets through returns the same success response as any other: nothing changes in your code. A refused document returns one of these errors. Branch on `type`, the machine-readable reason (the `402` responses repeat it as `code`), rather than on the message.
+A document that pay-as-you-go lets through returns the same success response as any other: nothing changes in your code. A refused document returns one of these errors. Every refusal carries the machine-readable reason in `type`, and some also repeat it as `code`, so branch on `type` (or on the SDKs' `code`) rather than on the message.
 
 | Status | `type` | When | What to do |
 | :----- | :----- | :--- | :--------- |
@@ -108,7 +108,7 @@ A document that pay-as-you-go lets through returns the same success response as 
 | `400` | `InsufficientnumQuotesSent` | The plan's quotes are used up and pay-as-you-go is off or paused. | As above. |
 | `400` | `InsufficientnumGeneratedDeliverables` | The plan's generated documents are used up and pay-as-you-go is off or paused. | As above. |
 
-A `SpendCapReached` response:
+A `SpendCapReached` response from a TurboSign send:
 
 ```json
 {

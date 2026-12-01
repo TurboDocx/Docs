@@ -4066,7 +4066,10 @@ paths:
         '400':
           description: >-
             The request is invalid, `strict` is on and the placeholders do not match, the template
-            is a PDF signature template, or your plan's deliverable or storage limit is reached.
+            is a PDF signature template, or your plan's deliverable or storage limit is reached
+            (`InsufficientnumGeneratedDeliverables`, `InsufficientstorageUsed`). With
+            [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) on, a live API key goes past the
+            deliverable limit instead, billed per document.
           content:
             application/json:
               examples:
@@ -4101,7 +4104,7 @@ paths:
                 planLimit:
                   summary: Plan limit reached
                   value:
-                    message: You have approached the limit of deliverables for your plan.
+                    message: You have approached the limit of Deliverables for your plan.
                     type: InsufficientnumGeneratedDeliverables
                     data:
                       explanation: Please upgrade your subscription to add additional Deliverables.
@@ -4147,6 +4150,40 @@ paths:
           description: >-
             Missing or invalid API key, or the organization ID header is missing or is not an
             organization the key belongs to. The response has no body.
+        '402':
+          description: >-
+            Pay-as-you-go is on, and this document would take the billing period's pay-as-you-go
+            charges past the organization's monthly spend cap (`SpendCapReached`). It goes through
+            again in the next billing period, or once an admin raises the cap in Billing and usage.
+          content:
+            application/json:
+              examples:
+                spendCap:
+                  summary: Pay-as-you-go reached the spend cap
+                  value:
+                    message: >-
+                      This organization reached its monthly spend cap for pay-as-you-go documents. An
+                      admin can raise it in Billing and usage.
+                    type: SpendCapReached
+                    data:
+                      capCents: 10000
+                      projectedCents: 10030
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  type:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      capCents:
+                        type: integer
+                        description: The monthly spend cap, in US cents.
+                      projectedCents:
+                        type: integer
+                        description: The period's charges with this document, in US cents.
         '403':
           description: >-
             The key's role cannot generate documents (viewers cannot), or your organization's usage
@@ -6142,9 +6179,13 @@ paths:
             organization the key belongs to. The response has no body.
         '402':
           description: >-
-            Your organization has used all of its signature credits (`SignatureLimitExceeded`), or
-            the plan does not include the requested verification (`OtpNotEntitled`,
-            `SmsOtpLimitExceeded`).
+            Your organization has used all of its signature credits (`SignatureLimitExceeded`; with
+            `limitType: api_key`, the API key's monthly allowance), pay-as-you-go reached the
+            organization's monthly spend cap (`SpendCapReached`), or the plan does not include the
+            requested verification (`OtpNotEntitled`, `SmsOtpLimitExceeded`). With
+            [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) on, a live API key's send past
+            the plan's limit goes through and is billed per document instead. Read `type`: a plan-limit
+            refusal can carry only `message` and `type`.
           content:
             application/json:
               examples:
@@ -6155,6 +6196,36 @@ paths:
                       You have reached your signature limit. Please upgrade your plan for more
                       signatures.
                     type: SignatureLimitExceeded
+                apiKeyLimit:
+                  summary: The API key's monthly allowance is used up
+                  value:
+                    message: >-
+                      This API key has reached its monthly limit of 60 signatures. An admin can turn
+                      on pay-as-you-go in Billing and usage to keep sending, or send from the app.
+                    type: SignatureLimitExceeded
+                    error: >-
+                      This API key has reached its monthly limit of 60 signatures. An admin can turn
+                      on pay-as-you-go in Billing and usage to keep sending, or send from the app.
+                    code: SignatureLimitExceeded
+                    data:
+                      limitType: api_key
+                      cap: 60
+                      used: 60
+                    limitType: api_key
+                spendCap:
+                  summary: Pay-as-you-go reached the spend cap
+                  value:
+                    message: >-
+                      This organization reached its monthly spend cap for pay-as-you-go documents. An
+                      admin can raise it in Billing and usage.
+                    type: SpendCapReached
+                    error: >-
+                      This organization reached its monthly spend cap for pay-as-you-go documents. An
+                      admin can raise it in Billing and usage.
+                    code: SpendCapReached
+                    data:
+                      capCents: 10000
+                      projectedCents: 10030
                 verification:
                   summary: Verification not on the plan
                   value:
@@ -6165,6 +6236,14 @@ paths:
               schema:
                 type: object
                 properties:
+                  data:
+                    type: object
+                    description: >-
+                      Details of a limit refusal. `SpendCapReached`: `capCents` and `projectedCents`
+                      (US cents). An API key's monthly allowance: `limitType`, `cap` and `used`.
+                  limitType:
+                    type: string
+                    description: '`api_key` when the API key''s monthly allowance was reached, not the plan''s limit.'
                   error:
                     type: string
                     description: What went wrong. TurboSign errors send it; request validation errors send `message` instead.
@@ -7299,9 +7378,13 @@ paths:
             organization the key belongs to. The response has no body.
         '402':
           description: >-
-            Your organization has used all of its signature credits (`SignatureLimitExceeded`), or
-            the plan does not include the requested verification (`OtpNotEntitled`,
-            `SmsOtpLimitExceeded`).
+            Your organization has used all of its signature credits (`SignatureLimitExceeded`; with
+            `limitType: api_key`, the API key's monthly allowance), pay-as-you-go reached the
+            organization's monthly spend cap (`SpendCapReached`), or the plan does not include the
+            requested verification (`OtpNotEntitled`, `SmsOtpLimitExceeded`). With
+            [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) on, a live API key's send past
+            the plan's limit goes through and is billed per document instead. Read `type`: a plan-limit
+            refusal can carry only `message` and `type`.
           content:
             application/json:
               examples:
@@ -7312,6 +7395,36 @@ paths:
                       You have reached your signature limit. Please upgrade your plan for more
                       signatures.
                     type: SignatureLimitExceeded
+                apiKeyLimit:
+                  summary: The API key's monthly allowance is used up
+                  value:
+                    message: >-
+                      This API key has reached its monthly limit of 60 signatures. An admin can turn
+                      on pay-as-you-go in Billing and usage to keep sending, or send from the app.
+                    type: SignatureLimitExceeded
+                    error: >-
+                      This API key has reached its monthly limit of 60 signatures. An admin can turn
+                      on pay-as-you-go in Billing and usage to keep sending, or send from the app.
+                    code: SignatureLimitExceeded
+                    data:
+                      limitType: api_key
+                      cap: 60
+                      used: 60
+                    limitType: api_key
+                spendCap:
+                  summary: Pay-as-you-go reached the spend cap
+                  value:
+                    message: >-
+                      This organization reached its monthly spend cap for pay-as-you-go documents. An
+                      admin can raise it in Billing and usage.
+                    type: SpendCapReached
+                    error: >-
+                      This organization reached its monthly spend cap for pay-as-you-go documents. An
+                      admin can raise it in Billing and usage.
+                    code: SpendCapReached
+                    data:
+                      capCents: 10000
+                      projectedCents: 10030
                 verification:
                   summary: Verification not on the plan
                   value:
@@ -7322,6 +7435,14 @@ paths:
               schema:
                 type: object
                 properties:
+                  data:
+                    type: object
+                    description: >-
+                      Details of a limit refusal. `SpendCapReached`: `capCents` and `projectedCents`
+                      (US cents). An API key's monthly allowance: `limitType`, `cap` and `used`.
+                  limitType:
+                    type: string
+                    description: '`api_key` when the API key''s monthly allowance was reached, not the plan''s limit.'
                   error:
                     type: string
                     description: What went wrong. TurboSign errors send it; request validation errors send `message` instead.

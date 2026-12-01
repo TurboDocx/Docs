@@ -2476,6 +2476,16 @@ File.binwrite("report.pdf", pdf_bytes)
 
 A `templateId` that points to a [PDF signature template](/docs/TurboDocx-Templating/API-Templates#pdf-signature-templates) can't generate a document. The API answers `400` with the code `SignatureOnlyTemplate` and the message `PDF templates can only be used to collect signatures, not to generate documents.`, which the SDK raises as its validation error (`ValidationError` or `ValidationException`). Send a PDF template for signature with [TurboSign](/docs/SDKs/turbosign) instead.
 
+### Plan limits and pay-as-you-go {#plan-limits}
+
+`generateDeliverable()` uses one generated document from the plan. When the month's documents are used up, generation is refused. With [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) turned on, generated documents sent with a live API key keep going past the plan's limit, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class, so every SDK raises it as its base error: `TurboDocxError` (JavaScript, Python, Go, Ruby as `TurboDocxSdk::TurboDocxError`) or `TurboDocxException` (Java, PHP), with `statusCode` 402 and the `code` below. Branch on the code, and don't retry these: they last until the billing period ends or an admin changes the plan, pay-as-you-go or the spend cap.
+
+| Code | HTTP Status | Raised as | When |
+| :--- | :--- | :--- | :--- |
+| `InsufficientnumGeneratedDeliverables` | 400 | Validation error | The plan's generated documents for the month are used up and pay-as-you-go is off or paused. |
+| `SpendCapReached` | 402 | Base error | Pay-as-you-go is on, and this document would take the billing period's charges past the spend cap. |
+
+
 ### Handling Errors {#handling-errors}
 
 <Tabs groupId="language" queryString>
