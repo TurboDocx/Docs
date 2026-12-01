@@ -2179,6 +2179,7 @@ formData.Add(new StringContent(recipients), "recipients");
 | ------ | ------ | ------- |
 | `400` | Any `code` not listed below, for example `OtpPhoneRequired`, `OtpPhoneInvalid`, `IdentityConfigInvalid`, `DuplicateExternalId` | The request is invalid. Fix the input and retry. |
 | `402` | `OtpNotEntitled`, `SmsOtpLimitExceeded` | The plan does not include this verification, or the SMS allowance is used up. |
+| `402` | `SignatureLimitExceeded`, `SpendCapReached` | The plan's signatures are used up (or, with `limitType: "api_key"`, the API key's monthly allowance), or [pay-as-you-go](../Advanced-Configuration/Pay-As-You-Go.md) reached the organization's monthly spend cap. The plan-limit refusal can carry only `message` and `type`, so read `type`. |
 | `403` | `ExternalIdvNotAllowed`, `IdentityOverrideNotAllowed`, `OtpOverrideNotAllowed`, `EmbeddedSigningNotEnabled`, `SmsOtpNotEnabled` | The organization has not turned on the feature or mode the request uses, or has locked the passcode method. |
 | `404` | `DocumentNotFound`, `RecipientNotFound` | The document or recipient does not exist, was deleted, or belongs to another organization. On `update-with-recipients`, a document ID that does not exist returns `404` with only `{ "error": "Document not found" }`. |
 | `409` | `DocumentNotSignable`, `RecipientAlreadySigned`, `RecipientNotInTurn`, `SmsProviderNotConfigured`, `RecipientRequiresSingleUseUrl` | The document or recipient is not in a state that allows the request, or the organization has no SMS provider saved. |
