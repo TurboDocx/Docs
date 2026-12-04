@@ -204,6 +204,8 @@ Creates a signature request and returns a preview URL. No emails are sent to rec
 POST https://api.turbodocx.com/turbosign/single/prepare-for-review
 ```
 
+API reference: [Prepare Document for Review](/docs/API/prepare-document-for-review)
+
 ### Headers
 
 ```http
@@ -550,6 +552,8 @@ Creates a signature request and immediately sends emails to recipients. Use this
 POST https://api.turbodocx.com/turbosign/single/prepare-for-signing
 ```
 
+API reference: [Send Document for Signature](/docs/API/send-document-for-signature)
+
 ### Headers
 
 ```http
@@ -622,6 +626,8 @@ After a document has been signed by all recipients (status: `COMPLETED`), you ca
 GET https://api.turbodocx.com/turbosign/documents/{documentId}/download
 ```
 
+API reference: [Download Signed Document](/docs/API/download-signed-document)
+
 ### Headers
 
 ```http
@@ -671,6 +677,8 @@ Retrieve the complete audit trail for a document, including all events and times
 ```http
 GET https://api.turbodocx.com/turbosign/documents/{documentId}/audit-trail
 ```
+
+API reference: [Get Audit Trail](/docs/API/get-audit-trail)
 
 ### Headers
 
@@ -837,6 +845,8 @@ Retrieve every recipient on a document with their signing status, their email hi
 ```http
 GET https://api.turbodocx.com/turbosign/documents/{documentId}/recipients
 ```
+
+API reference: [Get Document Recipients](/docs/API/get-document-recipients)
 
 ### Headers
 
@@ -1011,6 +1021,8 @@ This applies to documents that have already been **sent for signing** — there 
 POST https://api.turbodocx.com/turbosign/documents/{documentId}/resend-email
 ```
 
+API reference: [Resend Signing Email](/docs/API/resend-signing-email)
+
 ### Headers
 
 ```http
@@ -1102,6 +1114,8 @@ Distinct from [Resend Email](#endpoint-6-resend-email): **resend** re-sends the 
 ```http
 POST https://api.turbodocx.com/turbosign/documents/{documentId}/send-reminder
 ```
+
+API reference: [Send Signing Reminder](/docs/API/send-signing-reminder)
 
 ### Headers
 
@@ -1216,6 +1230,8 @@ List the signer roles saved on a template, so you know which `role` keys to pass
 ```http
 GET https://api.turbodocx.com/turbosign/templates/{templateId}/signature-setup
 ```
+
+API reference: [Get Template Signature Setup](/docs/API/get-template-signature-setup)
 
 ### Headers
 
