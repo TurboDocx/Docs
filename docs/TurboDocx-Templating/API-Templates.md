@@ -297,6 +297,8 @@ List all available templates and folders in your organization.
 GET https://api.turbodocx.com/template-item
 ```
 
+API reference: [Get Templates and Folders](/docs/API/get-templates-and-folders)
+
 #### Headers
 
 ```http
@@ -397,6 +399,8 @@ Load specific template information including variables and metadata.
 GET https://api.turbodocx.com/template/{templateId}
 ```
 
+API reference: [Get Template by ID](/docs/API/get-template-by-id)
+
 #### Response
 
 ```json
@@ -484,6 +488,8 @@ Both paths converge here - time to fill those variables and create your masterpi
 ```http
 POST https://api.turbodocx.com/v1/deliverable
 ```
+
+API reference: [Generate Deliverable](/docs/API/generate-deliverable)
 
 ### Headers
 
@@ -693,6 +699,8 @@ After generating a deliverable, you'll need to download the actual file.
 ```http
 GET https://api.turbodocx.com/v1/deliverable/file/{deliverableId}
 ```
+
+API reference: [Download Deliverable Source File](/docs/API/download-deliverable-source-file)
 
 #### Headers
 

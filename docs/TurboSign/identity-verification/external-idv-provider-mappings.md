@@ -215,7 +215,7 @@ const { url } = await TurboSign.createSigningUrl(customer.documentId, {
 
 - **Approval age:** the approval must be newer than the recipient's `maxAgeMinutes` (5 to 10080 minutes, default 1440, so 24 hours) and no more than two minutes in the future. If a reviewer approved days ago, set a longer `maxAgeMinutes` on the recipient or re-confirm the customer.
 - **Keep the approval record.** The audit trail points to your `provider` and `verificationId`, so retain that record for as long as you keep the signed documents.
-- **Low-code:** from an automation tool, call `POST /turbosign/documents/{documentId}/signing-url` in an HTTP step on the server side, with an **Administrator** or **Contributor** API key. Never call it from the browser.
+- **Low-code:** from an automation tool, call [`POST /turbosign/documents/{documentId}/signing-url`](/docs/API/create-embedded-signing-url) in an HTTP step on the server side, with an **Administrator** or **Contributor** API key. Never call it from the browser.
 
 ## Next
 

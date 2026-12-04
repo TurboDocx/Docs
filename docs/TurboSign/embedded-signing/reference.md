@@ -98,7 +98,7 @@ The `auth` shorthand only produces passcodes, and its recipients take no `extern
 
 Returns a signing URL for one signer of an existing document. Request it at the moment the signer clicks, and never store it.
 
-REST: `POST /turbosign/documents/{documentId}/signing-url`
+REST: [`POST /turbosign/documents/{documentId}/signing-url`](/docs/API/create-embedded-signing-url)
 
 ### Request
 
@@ -255,7 +255,7 @@ url = link["url"]
 
 Reads what your organization allows, so your integration can check before it sends or requests a URL. It is read-only: an admin changes these in [Set up your organization](./set-up-your-organization.md), where changes are recorded in the settings audit trail.
 
-REST: `GET /turbosign/embedded-signing-settings`
+REST: [`GET /turbosign/embedded-signing-settings`](/docs/API/get-embedded-signing-settings)
 
 ### Request
 
@@ -494,7 +494,7 @@ Explicit sender actions still send. **Resend Email** and a manual **Remind now**
 | Wrong entries per code | Five, then the signer must request a new code |
 | Wrong entries in total | **20**, across resends, then the signer is locked |
 
-When a signer is locked, the signing page shows the lock, and both sending and verifying a code return HTTP `423` until the sender resends the signing request. Only the sender can lift the lock, with **Resend Email** in the app or `POST /turbosign/documents/{documentId}/resend-email`. That resend emails the signer, even on a document sent with `sendEmail: false`.
+When a signer is locked, the signing page shows the lock, and both sending and verifying a code return HTTP `423` until the sender resends the signing request. Only the sender can lift the lock, with **Resend Email** in the app or [`POST /turbosign/documents/{documentId}/resend-email`](/docs/API/resend-signing-email). That resend emails the signer, even on a document sent with `sendEmail: false`.
 
 The document's sender gets an email alert twice per signer:
 
