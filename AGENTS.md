@@ -48,7 +48,7 @@ Every public doc page `/<path>` also serves `/<path>.md` as `text/markdown`, the
 - `docusaurus-plugin-llms` (`generateMarkdownFiles: true` in `docusaurus.config.js`) writes one cleaned `.md` per doc, at the path of the page's real URL (it honors `id` and `slug`), and writes `llms.txt` pointing at the twins.
 - `npm run build` then runs `scripts/agent-markdown.mjs build` as `postbuild`. It adds YAML frontmatter (`title`, `description`, `url`) from the page's H1, meta description and canonical URL, rewrites doc links (relative `./Other.md` and `/docs/...`) to absolute twin URLs using the build's `.docusaurus` doc metadata, makes images absolute, unlinks links to pages that are not built, injects the `rel="alternate"` link, and rebuilds `llms-full.txt` from the twins in `llms.txt` order.
 - Excluded on purpose: `draft: true` pages (not built) and `unlisted: true` pages (noindex). The config reads `unlisted` from frontmatter, so a hidden page never gets a twin or an `llms.txt` entry. Partials (`_*.mdx`) are inlined into the pages that import them.
-- OpenAPI reference pages (`docs/API/*.api.mdx`) get twins too. Their prose, curl and JSON examples carry over; the generated endpoint, header and body tables (`<DisplayEndpoint>`, `<HeadersTable>`, `<BodyTable>`, `<QueryTable>`) do not, so put the method, path and key parameters in the prose.
+- OpenAPI reference pages (`docs/API/*.api.mdx`) get twins too. They are generated from `tdocxcollection.yml` (see `dev-docs-openapi.js`); the plugin keeps the theme's `<MethodEndpoint>`, `<ParamsDetails>`, `<RequestSchema>` and `<StatusCodes>` blocks (`preserveComponents`), and `scripts/api-twin.mjs` turns them into the method and URL with a curl request, parameter and body lists, and responses with their JSON examples. The postbuild check fails if a raw block is left. Hand-written prose for an endpoint lives in `api-guides/<page-id>.md`.
 
 **What authors must do**
 - Keep `title` and `description` filled in every doc's frontmatter. They become the twin's frontmatter, its H1 and summary, and the `llms.txt` entry.
@@ -57,7 +57,20 @@ Every public doc page `/<path>` also serves `/<path>.md` as `text/markdown`, the
 
 **Checks**
 - `postbuild` fails `npm run build` if any indexable doc page has no twin, a twin has no frontmatter or H1, a page is missing its `rel="alternate"` link, a twin does not match any page URL, a noindex page has a twin, or any `docs.turbodocx.com` link in `llms.txt` is not an existing `.md`. `npm run check:md` re-runs the same checks on an existing `build/` without changing it.
-- CI: `.github/workflows/deploy.yml` builds every PR (that build is the gate), prints a few twins, and after each deploy (PR preview and production) requests every `.md` plus `llms.txt` and `llms-full.txt` and fails unless each returns 200 with `text/markdown` (or `text/plain` for the `.txt` files).
+- CI: `.github/workflows/deploy.yml` builds every PR (that build is the gate), prints a few twins, and after each deploy (PR preview and production) requests every `.md` plus `llms.txt` and `llms-full.txt` and fails unless each returns 200 with `text/markdown` (or `text/plain` for the `.txt` files). A second step checks `Accept: text/markdown` negotiation and the agent discovery files (see "Agent discovery files").
+
+## Agent discovery files (keep them current)
+
+Agents and agent-readiness scanners (isitagentready.com, checked per host) discover the API, MCP server and skills from these. Background: Docs #291, TurboDocx/DotCom#575.
+
+- **Markdown negotiation**: `functions/_middleware.js` serves a page's twin when the request sends `Accept: text/markdown` ranked at least as high as `text/html` (`/` and `/docs` get `/docs.md`), with `Vary: Accept` and the discovery `Link` rels; browsers keep HTML. `static/_routes.json` limits the Function to `/`, `/docs` and `/docs/*` (twins and `/.well-known/*` excluded; static requests are free, Function requests count against the Cloudflare allowance, so do not widen `include` without a reason). Same logic as www's middleware: change both. Tests: `node --test scripts/middleware.test.mjs` (part of `npm test`).
+- **`/openapi.json`**: written by `postbuild` from `tdocxcollection.yml`; never commit a copy. www's API catalog points at it, so do not move or rename it.
+- **`static/.well-known/`** (`api-catalog`, `ai-catalog.json`, `mcp/server-card.json`, `agent-skills/index.json`): byte-identical copies of the files in the DotCom repo (`public/.well-known/`), which is the source of truth and documents when each changes (skill shipped: run `node scripts/agent-skills-index.mjs` there; MCP server version or auth changed: edit the card there). Copy them here in the same change; the deploy fails when they drift from www. Never put a real key in the server card.
+- **`static/robots.txt`**: every `User-agent` group carries `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; keep it identical in meaning to www's.
+- **`static/_headers`**: the `Link` rules for `/` and `/docs/*` must match `LINKS` in the middleware.
+- **`llms.txt`**: the `rootContent` block in `docusaurus.config.js` (and the `llms-full.txt` header in `scripts/agent-markdown.mjs`) points at the MCP server, skills and these files; update it when any of them moves.
+
+After changing any of these, scan `https://docs.turbodocx.com` at isitagentready.com (target: level 4) and note the result in the PR.
 
 ## Change Management (SOC 2)
 

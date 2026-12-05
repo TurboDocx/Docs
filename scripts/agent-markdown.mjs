@@ -5,10 +5,12 @@
 // the job after `docusaurus build`. Spec: AGENTS.md "Every doc page ships a
 // markdown twin".
 //
-//   node scripts/agent-markdown.mjs build [outDir]   postbuild: frontmatter, rel=alternate, llms-full.txt, then check
+//   node scripts/agent-markdown.mjs build [outDir]   postbuild: frontmatter, rel=alternate, llms-full.txt, openapi.json, then check
 //   node scripts/agent-markdown.mjs check [outDir]   verify a finished build without changing it
 import fs from 'node:fs';
 import path from 'node:path';
+import yaml from 'js-yaml';
+import { apiJsxToMarkdown } from './api-twin.mjs';
 
 const SITE = 'https://docs.turbodocx.com';
 const errors = [];
@@ -155,6 +157,19 @@ function llmsLinks(out) {
   return [...txt.matchAll(/\]\((https:\/\/docs\.turbodocx\.com[^)\s]*)\)/g)].map((m) => m[1]);
 }
 
+// Public OpenAPI spec for agents (Docs #291): /openapi.json, built from tdocxcollection.yml.
+// www.turbodocx.com/.well-known/api-catalog points its service-desc here.
+function openapi(out, write) {
+  const file = path.join(out, 'openapi.json');
+  if (write) {
+    const spec = yaml.load(fs.readFileSync(new URL('../tdocxcollection.yml', import.meta.url), 'utf8'));
+    fs.writeFileSync(file, `${JSON.stringify(spec)}\n`);
+  }
+  if (!fs.existsSync(file)) return fail(file, 'missing; postbuild did not write the OpenAPI spec');
+  const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (!spec.openapi || !Object.keys(spec.paths ?? {}).length) fail(file, 'not an OpenAPI document with paths');
+}
+
 function run(out, write) {
   const pages = docPages(out);
   const byMd = new Map(pages.map((p) => [p.md, p]));
@@ -181,7 +196,8 @@ function run(out, write) {
     twins++;
 
     if (write) {
-      const body = rewriteBody(stripFrontmatter(fs.readFileSync(p.md, 'utf8')).trim(), p, ctx);
+      const raw = apiJsxToMarkdown(stripFrontmatter(fs.readFileSync(p.md, 'utf8')).trim());
+      const body = rewriteBody(raw, p, ctx);
       fs.writeFileSync(p.md, `---\n${frontmatter(p, body)}\n---\n\n${body}\n`);
       if (!p.html.includes('type="text/markdown"')) {
         p.html = p.html.replace('</head>', `<link rel="alternate" type="text/markdown" href="${p.mdUrl}"></head>`);
@@ -192,6 +208,7 @@ function run(out, write) {
     const md = fs.readFileSync(p.md, 'utf8');
     if (!/^---\ntitle: .+\n(description: .+\n)?url: .+\n---\n/.test(md)) fail(p.md, 'missing title/description/url frontmatter');
     if (!/^# \S/m.test(md)) fail(p.md, 'has no "# H1" heading');
+    if (/^<(MethodEndpoint|ParamsDetails|RequestSchema|StatusCodes)\b/m.test(md)) fail(p.md, 'raw API reference JSX left in the twin');
     if (!p.html.includes(`<link rel="alternate" type="text/markdown" href="${p.mdUrl}">`)) {
       fail(p.file, `missing <link rel="alternate" type="text/markdown" href="${p.mdUrl}">`);
     }
@@ -225,7 +242,9 @@ function run(out, write) {
       .map((f) => fs.readFileSync(f, 'utf8').trim());
     const head =
       '# TurboDocx Documentation\n\n> Turbocharging your Document Workflows\n\n' +
-      `Every page on ${SITE}, as markdown. Index: ${SITE}/llms.txt`;
+      `Every page on ${SITE}, as markdown. Index: ${SITE}/llms.txt\n\n` +
+      `Agents: MCP server https://mcp.turbodocx.com/mcp, OpenAPI spec ${SITE}/openapi.json, ` +
+      `API catalog ${SITE}/.well-known/api-catalog, agent skills ${SITE}/.well-known/agent-skills/index.json`;
     fs.writeFileSync(path.join(out, 'llms-full.txt'), `${[head, ...bodies].join('\n\n---\n\n')}\n`);
   }
 
@@ -246,6 +265,7 @@ if (!fs.existsSync(out)) {
   process.exit(2);
 }
 run(out, cmd === 'build');
+openapi(out, cmd === 'build');
 
 if (errors.length) {
   for (const e of errors) console.log(`::error file=${path.relative(process.cwd(), e.file) || e.file}::${e.msg}`);

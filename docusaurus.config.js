@@ -1,9 +1,8 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const { themes } = require('prism-react-renderer');
-const lightCodeTheme = themes.github;
-const darkCodeTheme = themes.dracula;
+// One Light / One Dark for every code block, readable at 4.5:1 (see code-themes.js).
+const { lightCodeTheme, darkCodeTheme } = require('./code-themes');
 
 // [item, [[], [], []]]
 const apiConfig = require('./dev-docs-openapi.js');
@@ -40,7 +39,6 @@ const config = {
     {
       href: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css',
     },
-    'src/css/custom.css',
     {
       href: 'https://cdn.tailwindcss.com/3.4.3'
     },
@@ -51,6 +49,7 @@ const config = {
   baseUrl: '/',
   trailingSlash: false,
   onBrokenLinks: 'ignore',
+  clientModules: [require.resolve('./src/clientModules/openApiAnchor.js')],
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'warn',
@@ -113,12 +112,20 @@ const config = {
         // the frontmatter and rel=alternate links and rebuilds llms-full.txt.
         // See AGENTS.md "Every doc page ships a markdown twin".
         generateLLMsTxt: true,
+        // Agent entry points (Docs #291); keep in step with www's llms.txt "Agents and MCP" block.
+        rootContent: [
+          'Agents: the TurboDocx MCP server is at https://mcp.turbodocx.com/mcp (streamable HTTP, API key as a Bearer token), see [Connect TurboDocx to Claude and n8n with MCP](https://docs.turbodocx.com/docs/Integrations/Claude-MCP.md). Agent skills: [Agent skills](https://docs.turbodocx.com/docs/SDKs/agent-skills.md) (`npx skills add TurboDocx/quickstart`).',
+          'Machine-readable: OpenAPI spec https://docs.turbodocx.com/openapi.json, API catalog (RFC 9727) https://docs.turbodocx.com/.well-known/api-catalog, MCP server card https://docs.turbodocx.com/.well-known/mcp/server-card.json, agent skills index https://docs.turbodocx.com/.well-known/agent-skills/index.json. Any page is also served as markdown at its URL plus .md, or with Accept: text/markdown.',
+        ].join('\n\n'),
         generateLLMsFullTxt: false,
         generateMarkdownFiles: true,
         docsDir: 'docs',
         includeBlog: false,
         excludeImports: true,
         removeDuplicateHeadings: true,
+        // API reference pages: keep these theme components intact so scripts/api-twin.mjs (postbuild)
+        // can turn their JSON props into markdown (method + URL + curl, params, body, responses).
+        preserveComponents: ['MethodEndpoint', 'ParamsDetails', 'RequestSchema', 'StatusCodes'],
         // Unlisted pages are noindex and hidden from the sidebar; a twin or an
         // llms.txt entry would expose them. Drafts are skipped by the plugin.
         ignoreFiles: unlistedDocs,
@@ -240,6 +247,18 @@ const config = {
           'bash'
         ],
       },
+      // API reference right column: request sample tabs, in display order.
+      // Try it: keep the reader's API key and org ID in memory only (the theme defaults to sessionStorage).
+      api: { authPersistence: false },
+      languageTabs: [
+        { highlight: 'bash', language: 'curl', logoClass: 'bash' },
+        { highlight: 'javascript', language: 'nodejs', logoClass: 'nodejs', variant: 'axios' },
+        { highlight: 'python', language: 'python', logoClass: 'python', variant: 'requests' },
+        { highlight: 'php', language: 'php', logoClass: 'php', variant: 'guzzle' },
+        { highlight: 'ruby', language: 'ruby', logoClass: 'ruby' },
+        { highlight: 'go', language: 'go', logoClass: 'go' },
+        { highlight: 'csharp', language: 'csharp', logoClass: 'csharp', variant: 'httpclient' },
+      ],
     }),
 };
 

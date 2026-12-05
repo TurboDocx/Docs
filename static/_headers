@@ -1,0 +1,24 @@
+# Cloudflare Pages custom headers: https://developers.cloudflare.com/pages/configuration/headers/
+# Agent discovery (Docs #291, DotCom #575). functions/_middleware.js adds the same Link
+# rels to page responses it builds; keep LINKS there in sync with the rules below.
+
+/
+  Link: </llms.txt>; rel="describedby", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"
+
+/docs/*
+  Link: </llms.txt>; rel="describedby", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"
+
+# RFC 9727: the catalog has no extension, so Pages needs the linkset type spelled out.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+
+# MCP Server Card media type (SEP-2127), matching ai-catalog.json.
+/.well-known/mcp/server-card.json
+  Content-Type: application/mcp-server-card+json
+
+# Discovery files and the OpenAPI spec are public metadata; let browser-based agents read them.
+/.well-known/*
+  Access-Control-Allow-Origin: *
+
+/openapi.json
+  Access-Control-Allow-Origin: *
