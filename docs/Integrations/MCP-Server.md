@@ -262,7 +262,7 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbosign_list_documents` | Read-only. Lists signature documents, with filters and pagination. |
 | `turbosign_get_status` | Read-only. Shows a document's status and who has signed. |
 | `turbosign_get_audit_trail` | Read-only. Returns the document's audit trail. |
-| `turbosign_download_document` | Read-only. Returns a time-limited download link for the signed PDF of a completed document. |
+| `turbosign_download_document` | Read-only. Returns a TurboDocx download link for the signed PDF of a completed document, valid for 24 hours. |
 | `turbosign_create_review_link` | Prepares a document for review without emailing anyone. Uses a signature credit. |
 | `turbosign_send_prepared_document` | Destructive. Sends a document you already prepared for review, exactly as prepared. |
 | `turbosign_send_signature` | Sends a document to recipients for signature. Emails them. |
@@ -277,9 +277,9 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbodocx_list_templates` | Read-only. Lists your organization's active templates. |
 | `turbodocx_get_template_schema` | Read-only. Lists the variables (placeholders) a template expects. |
 | `turbodocx_usual_values` | Read-only. Shows what your organization usually puts in each field of a template. |
-| `turbodocx_generate_deliverable` | Generates a new document from a template and variable values. |
+| `turbodocx_generate_deliverable` | Generates a new document from a template and variable values, and returns a TurboDocx download link valid for 24 hours. |
 | `turbodocx_list_deliverables` | Read-only. Lists documents generated earlier. |
-| `turbodocx_get_deliverable` | Read-only. Returns a document's details, with an optional download link. |
+| `turbodocx_get_deliverable` | Read-only. Returns a document's details, with an optional TurboDocx download link valid for 24 hours. |
 | `turbodocx_update_deliverable` | Changes a document's name, description, folder or tags. |
 
 ### Your own files and templates
@@ -317,7 +317,7 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | --- | --- |
 | `turboquote_list_quotes` | Read-only. Lists quotes, with filters on status, company, contact and currency. |
 | `turboquote_get_quote` | Read-only. Returns a quote with its line items, company and contact. |
-| `turboquote_get_quote_pdf` | Read-only. Renders the quote as a PDF and returns a one-hour download link. |
+| `turboquote_get_quote_pdf` | Read-only. Renders the quote as a PDF and returns a TurboDocx download link, valid for 24 hours. |
 | `turboquote_create_quote_with_items` | Creates a quote with its line items in one call. |
 | `turboquote_create_quote` | Creates a quote header without line items. |
 | `turboquote_update_quote` | Changes a draft quote's header (customer, price book, name, tax and so on). |
