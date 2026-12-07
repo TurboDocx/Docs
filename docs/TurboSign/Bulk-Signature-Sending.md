@@ -188,6 +188,19 @@ For any variable designated as a signature field, you'll configure:
 
 <br/>
 
+#### Use the template's saved signature setup
+
+If the template already has a saved signature setup (see [How to Save a Signature Setup on a Template](./Signature-Setups-on-Templates.md)), you don't have to designate a signature field here. The wizard reads the setup and shows a note such as **TurboSign fields come from the template's saved signature setup: 2 signers, 1 placed and 3 anchored fields, in signing order.**
+
+- **Signers:** the wizard asks for as many recipients as the saved setup has signers, in signing order. A signer that the setup marks as optional can be left blank in a row.
+- **Fields:** every document gets the setup's fields. Fields tied to a template tag move with the text, and fields placed by hand on a Word or PowerPoint template stay where you placed them.
+- **Variables that are TurboSign fields** are already resolved, so you don't map them to a column.
+- **To use your own fields instead,** designate a variable as a signature field here. Your choice replaces the saved setup for this batch only.
+
+If the wizard can't read the saved setup, it shows **We couldn't read the template's saved signature setup** with a **Retry** button. Retry, or designate a signature field yourself.
+
+<br/>
+
 ### 3c. Add Recipients
 
 Define who signs each document by mapping spreadsheet columns to recipient slots.
@@ -231,7 +244,7 @@ The wizard validates your configuration before allowing you to proceed. If there
 
 | Requirement | What It Means |
 |-------------|---------------|
-| At least one signature field | You need at least one variable designated as a signature field |
+| At least one signature field | You need at least one variable designated as a signature field, unless the template has a saved signature setup with fields |
 | All variables resolved | Every template variable must either map to a column, be a signature field, or explicitly set to empty |
 | Recipient email & name mapped | Each recipient slot needs both an email and name column |
 | Valid email addresses | All emails in mapped email columns must be valid |
