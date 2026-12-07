@@ -168,6 +168,20 @@ Example prompts:
 - "Send the ACME Corp services agreement to jane@example.com for signature."
 - "Build a quote for ACME Corp with 10 licenses of our Standard package and show it to me before you send anything."
 
+## How do download links from the assistant work?
+
+When the assistant gives you a file (a signed PDF, a generated document or a quote PDF), it returns a TurboDocx link in `download_url` instead of a direct storage link:
+
+- **The link is a TurboDocx address** that looks like `https://api.turbodocx.com/turbosign/download/<id>`. It never exposes where the file is stored.
+- **It works for 24 hours.** The result's `expires_in_seconds` is `86400`. Ask the assistant for a fresh link after that.
+- **Anyone with the link can download the file until it expires,** so share it only as widely as you would share the document itself.
+- **Voiding or deleting the document stops its link right away.**
+- **In the TurboDocx app's assistant,** the preview and quote panes download the file themselves, so the result carries `download_url_omitted: true` and no link.
+
+:::note If you upgraded from an earlier version
+Links you saved from an earlier version of the connector are direct storage links with a shorter life. Ask the assistant for a new link instead of reusing them. The `list_templates` tool also returns fewer fields for each template now (the id, name, description and file type instead of the whole stored record), so read those four fields in any prompt or workflow that depended on the others.
+:::
+
 ## How do I keep my API key safe?
 
 - Treat your API key like a password. Do not paste it into chats, shared documents or source control.
