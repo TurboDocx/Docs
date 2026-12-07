@@ -22,3 +22,13 @@
 
 /openapi.json
   Access-Control-Allow-Origin: *
+
+# Markdown twins are copies of their HTML page, so they name that page as canonical
+# (RFC 6596 Link header; search engines honour it for non-HTML files). Without it Google
+# can index a twin in place of its page. The /docs/* rule above also matches twins, so
+# they keep the discovery links. Tests: node --test scripts/headers.test.mjs
+/docs/*.md
+  Link: <https://docs.turbodocx.com/docs/:splat>; rel="canonical"
+
+/docs.md
+  Link: </llms.txt>; rel="describedby", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", <https://docs.turbodocx.com/docs>; rel="canonical"

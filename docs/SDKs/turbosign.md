@@ -3243,7 +3243,7 @@ The resolved deadline is **frozen onto the document at send time** and is then r
 <TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
 
 Send a standalone reminder to whoever's turn it is to sign
-(`POST /turbosign/documents/{documentId}/send-reminder`). It is independent of the automatic
+([`POST /turbosign/documents/{documentId}/send-reminder`](/docs/API/send-signing-reminder)). It is independent of the automatic
 cadence: it works even when reminders are disabled or the per-signer cap is already spent, does
 **not** consume that cap, and only emails signers at the *current* signing order. Pass `null` (or
 omit the argument) to remind everyone eligible; do not pass an empty array, which the API rejects.
@@ -4340,7 +4340,7 @@ setup["roles"].each do |role|
 end
 ```
 
-Calls `GET /turbosign/templates/:templateId/signature-setup`. A template with no saved signature setup returns a 404 (`SignatureSetupNotFound`).
+Calls [`GET /turbosign/templates/:templateId/signature-setup`](/docs/API/get-template-signature-setup). A template with no saved signature setup returns a 404 (`SignatureSetupNotFound`).
 
 </TabItem>
 </Tabs>
