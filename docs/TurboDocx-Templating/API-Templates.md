@@ -420,6 +420,19 @@ GET https://api.turbodocx.com/template/{templateId}
           "subvariables": []
         },
         {
+          "id": "var-789",
+          "name": "Terms",
+          "placeholder": "{Terms}",
+          "mimeType": "text",
+          "allowRichTextInjection": false,
+          "needsOwnLine": true,
+          "order": 3,
+          "variableStack": {
+            "0": { "mimeType": "text", "text": "Net 30" }
+          },
+          "subvariables": []
+        },
+        {
           "id": "var-456",
           "name": "Department",
           "placeholder": "{Department}",
@@ -446,6 +459,8 @@ GET https://api.turbodocx.com/template/{templateId}
   }
 }
 ```
+
+`needsOwnLine` appears, with the value `true`, only on a variable stack (or a select with an image or rich text option) whose placeholder shares its line with other text. It is read-only: you can send a variable back with the field and it is ignored. See [Placeholders That Share a Line With Text](#placeholders-that-share-a-line-with-text).
 
 ### Step 3: Get PDF Preview (Optional)
 
@@ -664,6 +679,28 @@ Understanding the variable structure is key to successful document generation:
 }
 ```
 
+#### Placeholders That Share a Line With Text
+
+Variable stacks, images and HTML or markdown values print as paragraphs, so in a Word template the placeholder must sit alone on its own line. If you send one of these values for a placeholder inside a sentence, such as `Terms: {Terms}`, the document still generates and the value prints as plain text:
+
+- A stack prints its entries as plain lines, one per line.
+- An image is left out.
+- HTML and markdown print their words without formatting.
+
+The generate response lists those placeholders in `placeholderReport.renderedAsText`, an array of placeholder names. The field is additive and is an empty array when every value printed as intended. A placeholder that is alone on its line renders exactly as before.
+
+Two requests are refused with `400` and `"error": "StackNeedsOwnLine"`: saving a variable stack (or a select with an image or rich text option) on a placeholder that shares its line, through the update variable endpoint or when you create a template with a stack in the `variables` field. Nothing is saved. The message names the placeholder, for example `{Terms}`:
+
+```json
+{
+  "message": "A variable stack must be alone on its own line. Move {Terms} onto a line of its own in the template, then make it a stack.",
+  "error": "StackNeedsOwnLine",
+  "data": { "placeholder": "{Terms}", "reason": "stack" }
+}
+```
+
+Move the placeholder onto its own line in the template file and retry. This applies to Word (.docx) templates only.
+
 ### Request Fields
 
 | Field                                | Type    | Required | Description                                    |
@@ -774,7 +811,7 @@ Content-Length: 287456
 | Status Code | Description           | Solution                                      |
 | ----------- | --------------------- | --------------------------------------------- |
 | `200`       | Success               | Request completed successfully                |
-| `400`       | Bad Request           | Check request body format and required fields |
+| `400`       | Bad Request           | Check request body format and required fields. `StackNeedsOwnLine` means a stack's placeholder shares its line with text |
 | `401`       | Unauthorized          | Verify API token and headers                  |
 | `403`       | Forbidden             | Check organization ID and permissions         |
 | `404`       | Not Found             | Verify template ID and endpoint URLs          |
