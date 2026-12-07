@@ -216,7 +216,7 @@ Choose SMS in your own app's configuration. Do not copy it from `defaultChannel`
 
 ## Check the organization default from your code
 
-Your integration can read the result with `GET /turbosign/embedded-signing-settings`:
+Your integration can read the result with [`GET /turbosign/embedded-signing-settings`](/docs/API/get-embedded-signing-settings):
 
 - `defaultChannel` is `none`, `email`, or `sms`.
 - `allowChannelOverride` tells it whether a different channel is accepted.

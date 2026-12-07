@@ -161,6 +161,8 @@ Retrieve a paginated list of deliverables in your organization, with optional fi
 GET https://api.turbodocx.com/v1/deliverable
 ```
 
+API reference: [List Deliverables](/docs/API/list-deliverables)
+
 ### Query Parameters
 
 | Parameter  | Type    | Required | Default | Description                              |
@@ -257,6 +259,8 @@ Generate a new deliverable document by injecting variables into a template. This
 ```http
 POST https://api.turbodocx.com/v1/deliverable
 ```
+
+API reference: [Generate Deliverable](/docs/API/generate-deliverable)
 
 :::important Authorization Required
 This endpoint requires one of these roles: **administrator**, **contributor**, or **user**. It also checks your organization's deliverable and storage limits.
@@ -417,6 +421,8 @@ Retrieve a single deliverable by ID, including its variables and optionally tags
 GET https://api.turbodocx.com/v1/deliverable/:id
 ```
 
+API reference: [Get Deliverable](/docs/API/get-deliverable)
+
 ### Path Parameters
 
 | Parameter | Type          | Required | Description                              |
@@ -520,6 +526,8 @@ Update an existing deliverable's metadata or tags. All fields are optional — o
 PATCH https://api.turbodocx.com/v1/deliverable/:id
 ```
 
+API reference: [Update Deliverable](/docs/API/update-deliverable)
+
 :::important Authorization Required
 This endpoint requires one of these roles: **administrator**, **contributor**, or **user**.
 :::
@@ -585,6 +593,8 @@ Soft-delete a deliverable. The deliverable is marked as inactive and will no lon
 DELETE https://api.turbodocx.com/v1/deliverable/:id
 ```
 
+API reference: [Delete Deliverable](/docs/API/delete-deliverable)
+
 :::important Authorization Required
 This endpoint requires one of these roles: **administrator**, **contributor**, or **user**.
 :::
@@ -632,6 +642,8 @@ Download the original generated document file in its source format (DOCX or PPTX
 ```http
 GET https://api.turbodocx.com/v1/deliverable/file/:deliverableId
 ```
+
+API reference: [Download Deliverable Source File](/docs/API/download-deliverable-source-file)
 
 :::important Feature & Authorization Required
 This endpoint requires:
@@ -681,6 +693,8 @@ Download the PDF version of a generated deliverable.
 ```http
 GET https://api.turbodocx.com/v1/deliverable/file/pdf/:deliverableId
 ```
+
+API reference: [Download Deliverable PDF](/docs/API/download-deliverable-pdf)
 
 :::important Authorization Required
 This endpoint requires one of these roles: **administrator**, **contributor**, or **user**.
