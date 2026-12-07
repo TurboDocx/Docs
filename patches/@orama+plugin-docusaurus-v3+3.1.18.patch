@@ -1,8 +1,21 @@
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-index 4a1b45a..e3ffbef 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-@@ -133,7 +133,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -114,6 +114,13 @@
+     writeFileSync(indexPath(context.generatedFilesDir, version), gzippedOrama);
+     console.debug('Orama: Gzipped index file created.');
+ }
++// TurboDocx: one docs instance holds guides, API and SDKs, so the stock
++// category (the instance id, "default") made a single facet. Bucket by the
++// top-level docs folder instead; anything else is a user guide.
++const DOCS_BUCKETS = { API: 'API reference', SDKs: 'SDKs', TurboSign: 'TurboSign', TurboQuote: 'TurboQuote', Integrations: 'Integrations' };
++export function docsBucket(path) {
++    return DOCS_BUCKETS[(path || '').split(/[/#]/)[2]] || 'Guides';
++}
+ async function fetchOramaDocs(searchDataConfig, context) {
+     let versions = [];
+     const docsInstances = [];
+@@ -133,7 +140,7 @@
                          const currentVersion = loadedVersions.find((v) => v.versionName === version);
                          if (!currentVersion)
                              return;
@@ -11,7 +24,7 @@ index 4a1b45a..e3ffbef 100644
                              siteDir: context.siteDir,
                              version,
                              category: docsInstance,
-@@ -166,7 +166,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -166,7 +173,7 @@
                      const loadedInstance = value[instance];
                      if (!loadedInstance)
                          return;
@@ -20,3 +33,49 @@ index 4a1b45a..e3ffbef 100644
                          siteDir: context.siteDir,
                          version: 'current',
                          category: 'pages',
+@@ -184,7 +191,7 @@
+                 section: curr.originalTitle,
+                 version: curr.version,
+                 path: curr.path,
+-                category: curr.category
++                category: curr.category === 'blogs' || curr.category === 'pages' ? curr.category : docsBucket(curr.path)
+             });
+         }
+         return acc;
+diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
+--- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
++++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
+@@ -11,6 +11,13 @@
+ const OramaSearchBox = lazy(() => import('@orama/react-components').then((module) => ({
+     default: module.OramaSearchBox
+ })));
++// TurboDocx: most readers are end users, so on the All tab rank guides above
++// API/SDK hits. Developers still get those hits lower down and on their own tabs.
++// ponytail: flat weight, tuned on 6 queries; revisit if guides over-rank.
++const DEV_BUCKETS = ['API reference', 'SDKs'];
++const DEV_WEIGHT = 0.5;
++const weighted = ([, score, doc]) => score * (DEV_BUCKETS.includes(doc === null || doc === void 0 ? void 0 : doc.category) ? DEV_WEIGHT : 1);
++export const guidesFirst = (a, b) => weighted(b) - weighted(a);
+ // Add `where` when collectionManager is provided
+ // Handles different query APIs
+ function formatSearchParams(versionName, collectionManager) {
+@@ -33,7 +40,8 @@
+     return (React.createElement(React.Fragment, null,
+         React.createElement(OramaSearchButton, { colorScheme: colorMode, className: "DocSearch-Button", ...searchBtnConfig }, searchBtnConfig === null || searchBtnConfig === void 0 ? void 0 : searchBtnConfig.text),
+         React.createElement(OramaSearchBox, { ...(collectionManager ? {} : searchBoxConfig.basic), ...searchBoxConfig.custom, oramaCoreClientInstance: collectionManager, colorScheme: colorMode, searchParams: {
+-                where: formatSearchParams('current', collectionManager)
++                where: formatSearchParams('current', collectionManager),
++                ...(collectionManager ? {} : { sortBy: guidesFirst })
+             } })));
+ }
+ function getVersionName(version) {
+@@ -62,7 +70,8 @@
+     return (React.createElement(React.Fragment, null,
+         React.createElement(OramaSearchButton, { colorScheme: colorMode, className: "DocSearch-Button", ...searchBtnConfig }, (searchBtnConfig === null || searchBtnConfig === void 0 ? void 0 : searchBtnConfig.text) || 'Search'),
+         React.createElement(OramaSearchBox, { ...(collectionManager ? {} : searchBoxConfig.basic), ...searchBoxConfig.custom, oramaCoreClientInstance: collectionManager, colorScheme: colorMode, searchParams: {
+-                where: searchParams
++                where: searchParams,
++                ...(collectionManager ? {} : { sortBy: guidesFirst })
+             } })));
+ }
+ export default function OramaSearchWrapper() {
