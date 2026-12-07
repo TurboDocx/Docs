@@ -5,7 +5,7 @@
 //
 // --live is the sitemap that was live before this deploy (a saved file, or a URL fetched before
 // the deploy). A URL is submitted when it is new or its <lastmod> changed. lastmod is each page's
-// last commit date (sitemap lastmod: 'date' in docusaurus.config.js), so unchanged pages are
+// last commit time (sitemap lastmod: 'datetime' in docusaurus.config.js), so unchanged pages are
 // never re-sent. KEY must match the key file served at https://docs.turbodocx.com/<key>.txt
 // (static/<key>.txt); IndexNow keys are public by design, the served file proves ownership.
 // Same logic as www.turbodocx.com's scripts/indexnow.mjs; keep the two in step.
@@ -89,7 +89,7 @@ async function main() {
       console.log(`  ${u}`);
     }
   } else {
-    console.warn(`IndexNow: ${sent} URL(s) not submitted (${result.status ? `HTTP ${result.status}` : 'no response'}): ${result.error}`);
+    console.warn(`::warning::IndexNow: ${sent} URL(s) not submitted (${result.status ? `HTTP ${result.status}` : 'no response'}): ${result.error}`);
   }
 }
 
