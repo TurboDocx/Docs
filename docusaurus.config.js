@@ -191,6 +191,13 @@ const config = {
           customCss: require.resolve('./src/css/custom.scss'),
         },
         sitemap: {
+          // <lastmod> is each page's last commit time (deploy.yml checks out full history);
+          // Google and Bing use it when it is accurate, and scripts/indexnow.mjs sends only
+          // pages whose lastmod changed. Both engines ignore changefreq and priority.
+          // Tests: node --test scripts/sitemap-config.test.mjs
+          lastmod: 'datetime',
+          changefreq: null,
+          priority: null,
           // '/' is a client-side redirect to '/docs' (the real hub) and
           // carries a noindex meta tag; exclude it from the sitemap too so
           // the two signals don't conflict.

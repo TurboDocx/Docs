@@ -63,6 +63,13 @@ jobs:
           rm -f www.json
           [ "$fails" -eq 0 ]
 
+      # IndexNow sends only pages that are new or whose <lastmod> changed, so keep the sitemap
+      # that is live before this deploy to compare against (scripts/indexnow.mjs).
+      - name: Save the live sitemap for IndexNow
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: curl -sf --retry 3 -A 'TurboDocx-deploy-indexnow' -o live-sitemap.xml https://docs.turbodocx.com/sitemap.xml || true
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         uses: cloudflare/wrangler-action@v4
@@ -114,9 +121,11 @@ jobs:
           echo "$fails failing"
           [ "$fails" -eq 0 ]
 
-      - name: Submit URLs to IndexNow
-        if: github.ref == 'refs/heads/main'
-        uses: bojieyang/indexnow-action@v2
-        with:
-          sitemap-location: https://docs.turbodocx.com/sitemap.xml
-          key: ${{ secrets.INDEXNOW_KEY }}
+      # Changed pages only (scripts/indexnow.mjs). The old action needed <lastmod> in the
+      # sitemap and found none, so it submitted nothing on every deploy.
+      # Runs even when a live check above fails: the site is already published, and the next
+      # deploy would compare against this sitemap and never send these URLs.
+      - name: Submit changed URLs to IndexNow
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deploy.outcome == 'success' }}
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --live live-sitemap.xml --next build/sitemap.xml
