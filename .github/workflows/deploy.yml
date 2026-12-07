@@ -123,7 +123,9 @@ jobs:
 
       # Changed pages only (scripts/indexnow.mjs). The old action needed <lastmod> in the
       # sitemap and found none, so it submitted nothing on every deploy.
+      # Runs even when a live check above fails: the site is already published, and the next
+      # deploy would compare against this sitemap and never send these URLs.
       - name: Submit changed URLs to IndexNow
-        if: github.ref == 'refs/heads/main'
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deploy.outcome == 'success' }}
         continue-on-error: true
         run: node scripts/indexnow.mjs --live live-sitemap.xml --next build/sitemap.xml
