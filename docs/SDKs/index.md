@@ -759,15 +759,15 @@ generic codes above; prefer them when handling a specific failure.
 
 ### Plan limit and pay-as-you-go codes
 
-When a plan's monthly limit is reached, the API refuses the next document with one of these codes. With [pay-as-you-go](../Advanced-Configuration/Pay-As-You-Go.md) turned on, documents sent with an API key keep going instead, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class: it is raised as the base `TurboDocxError` (`TurboDocxException` in Java and PHP), with `statusCode` 402 and the `code` below.
+When your API keys' monthly allowance is reached (it is separate from the app's), the API refuses the next document with one of these codes. With [pay-as-you-go](../Advanced-Configuration/Pay-As-You-Go.md) turned on, documents sent with an API key keep going instead, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class: it is raised as the base `TurboDocxError` (`TurboDocxException` in Java and PHP), with `statusCode` 402 and the `code` below.
 
 | Code                                   | HTTP Status | Meaning                                                                                                                      |
 | :------------------------------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------- |
 | `SpendCapReached`                      | 402         | Pay-as-you-go is on, and this document would take the period's charges past the spend cap. An admin can raise the cap.       |
-| `SignatureLimitExceeded`               | 402         | The plan's signatures are used up and pay-as-you-go is off or paused, or the API key's monthly allowance is used up.          |
+| `SignatureLimitExceeded`               | 402         | Your API keys' signatures for the month are used up and pay-as-you-go is off or paused, or the API key's monthly allowance is used up.          |
 | `QuoteLimitExceeded`                   | 402         | The API key's monthly allowance of quotes is used up and pay-as-you-go is off or paused.                                     |
-| `InsufficientnumQuotesSent`            | 400         | The plan's quotes are used up and pay-as-you-go is off or paused. Raised as the validation error class.                      |
-| `InsufficientnumGeneratedDeliverables` | 400         | The plan's generated documents are used up and pay-as-you-go is off or paused. Raised as the validation error class.         |
+| `InsufficientnumQuotesSent`            | 400         | Your API keys' quotes for the month are used up and pay-as-you-go is off or paused. Raised as the validation error class.                      |
+| `InsufficientnumGeneratedDeliverables` | 400         | Your API keys' generated documents for the month are used up and pay-as-you-go is off or paused. Raised as the validation error class.         |
 
 ### Error messages carry the actionable reason
 
