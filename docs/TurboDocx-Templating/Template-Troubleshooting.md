@@ -86,7 +86,15 @@ All variables must be **one word only** - no spaces allowed inside the `{bracket
 
 ### 2. Variables Must Be On Their Own Line
 
-**Critical Rule:** When inserting sections, images, or rich text, the variable needs to be on its own line. Don't squeeze it into a sentence.
+**Critical Rule:** When inserting sections, images, rich text, or a variable stack, the variable needs to be on its own line. Don't squeeze it into a sentence.
+
+If a variable that needs its own line sits inside a sentence, TurboDocx still generates the document and prints the value as plain text instead:
+
+- A variable stack prints its entries as plain lines, one per line, without paragraph formatting.
+- An image is left out.
+- Rich text or HTML prints its words without formatting.
+
+When you open a template that has a stack inside a sentence, the template details page and the Generate page show a notice, for example `{Terms} is inside a sentence`. Move the placeholder onto its own line in the template and upload the file again, and the stack prints as paragraphs. You cannot turn a placeholder into a stack while it shares its line with other text, and a select that offers an image or rich text option has the same rule.
 
 #### Examples: How to Format Variables Correctly
 
