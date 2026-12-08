@@ -539,9 +539,9 @@ These return `400` with a body of the form `{ "message": "...", "type": "...", "
 
 #### Document and field errors {#document-and-field-errors}
 
-These also return `400` with a body of the form `{ "message": "...", "type": "..." }` (the signature setup endpoints return `{ "error": "...", "code": "..." }` instead):
+These also return `400`, with the same body: `{ "message": "...", "type": "...", "error": "...", "code": "..." }`.
 
-| `type`                                | Example `message`                                                                                   | Cause                                                                                              |
+| `code`                                | Example `message`                                                                                   | Cause                                                                                              |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `FieldsRequired`                      | `fields is required. Leave it out only when sending a templateId whose recipients name a role (recipients[].role).` | `fields` was omitted or empty and no recipient names a role |
 | `FieldPageOutOfRange`                 | `A field is placed on page 5, but the document has 3 pages.`                                        | A coordinate-based field has a `page` the document doesn't have                                    |
@@ -1516,7 +1516,7 @@ curl -X PATCH https://api.turbodocx.com/turbosign/templates/TEMPLATE_ID/signatur
 
 Errors return `{ "message": "...", "type": "...", "error": "...", "code": "..." }`, where `type` and `code` hold the same value.
 
-| Status | `type`                   | Cause                                                                                   |
+| Status | `code`                   | Cause                                                                                   |
 | ------ | ------------------------ | --------------------------------------------------------------------------------------- |
 | 400    |                          | No setting was sent (`Send at least one of ccEmails, documentDescription, scheduleOverrides, documentName`), an unknown key was sent, or a value is invalid |
 | 400    | `CcMatchesSigner`        | A CC address is also a saved signer on the template                                     |
@@ -1575,6 +1575,157 @@ User-Agent: TurboDocx API Client
 - Requires the administrator or contributor role.
 - Deleting a template that has no saved setup also returns `200`.
 - To change only the settings and keep the roles and fields, use [Update Template Signature Settings](#endpoint-9-update-template-signature-settings) instead.
+
+## Send a template set up in TurboDocx {#send-a-template-set-up-in-turbodocx}
+
+When the signers and fields are already set up on a template in TurboDocx, an integration only needs to say who fills each role.
+
+1. In TurboDocx, upload the PDF as a template, add a role for each signer (for example "Client" and "Countersigner"), drag each role's fields onto the page and save the signature setup. Give a role a saved signer if the same person always signs it.
+2. Look up the role keys with [Get Template Signature Setup](#endpoint-8-get-template-signature-setup), or copy them from **Use via API** on the template page (shown with **Dev Mode** on).
+3. Send with [Prepare for Signing](#endpoint-2-prepare-for-signing) (or [Prepare for Review](#endpoint-1-prepare-for-review)), passing `templateId` and one recipient per role you want to fill. Leave out `fields` and `signingOrder`:
+
+```bash
+curl -X POST https://api.turbodocx.com/turbosign/single/prepare-for-signing \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "x-rapiddocx-org-id: YOUR_ORGANIZATION_ID" \
+  -F "templateId=TEMPLATE_ID" \
+  -F "senderEmail=you@company.com" \
+  -F 'recipients=[{"role":"client","name":"Jane Doe","email":"jane@client.com"}]'
+```
+
+Here `client` is filled by Jane Doe and `countersigner`, left out, goes to the signer saved on the template. See [Sending with signer roles](#sending-with-signer-roles) for the full rules and errors. The SDKs support the same flow; see [Send a template set up in TurboDocx](/docs/SDKs/turbosign#send-a-template-set-up-in-turbodocx) in the TurboSign SDK guide.
+
+---
+
+## Reminders & Expiration
+
+Two independent, opt-in features you can configure organization-wide in **E-Signature Settings → Reminders & Expiration**, or per-document via the [schedule fields](#endpoint-1-prepare-for-review) on either send endpoint.
+
+**Both ship off by default.** A document sent without any schedule fields behaves exactly as it always has: no reminders, no expiry.
+
+### The schedule
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `remindersEnabled` | `false` | Send reminder emails at all |
+| `reminderDelay` | 3 days | Time to the **first** reminder, measured from that signer's invitation |
+| `reminderInterval` | 3 days | Gap between **subsequent** reminders |
+| `maxReminders` | 5 | Cap per signer, max `50`. `-1` unlimited, `0` none. **Never caps expiry warnings** |
+| `expirationEnabled` | `false` | Expire the document at all |
+| `expireAfter` | 120 days | How long the document stays signable, counted from **sending** |
+| `expirationWarning` | 3 days | How far **before** expiry warnings start. `0` = never warn |
+| `expirationWarningInterval` | 1 day | Gap between warnings once they start |
+
+`reminderDelay` and `reminderInterval` are separate because a single interval can't express "first at 3 days, then every 5". `expirationWarning` / `expirationWarningInterval` mirror that split exactly.
+
+### Two independent tracks
+
+Reminders and expiry warnings run as **two separate clocks**, so a signer gets the full escalating stream — reminders keep coming even after the warning window opens. The two are coordinated so they never collide: on any given tick a due warning takes priority and restarts the reminder clock, so a signer never receives a reminder and a warning at the same moment.
+
+Expiry warnings also still fire when reminders are **off** or **capped** — the deadline notice belongs to expiration, not to reminders.
+
+### Expiry
+
+When `expirationEnabled` is on, the document carries an absolute deadline:
+
+- `expiresAt` — an ISO timestamp on the document, absent when it has no deadline.
+- Once that instant passes, every signing link returns **HTTP 410** with `code: "DocumentExpired"`, and the document moves to the terminal status `expired`.
+- Expiry is enforced **in real time** on every signing request, so a link stops working exactly on time regardless of background processing.
+
+A document that was already **completed** keeps working — the deadline exists to stop signing, and signing is already finished.
+
+### Validation
+
+The API rejects contradictory combinations with `400` and `error: "InvalidSignatureSchedule"`, plus a machine-readable `data.code` and the conflicting `data.fields`:
+
+| Code | Rule |
+| --- | --- |
+| `ExpiryWindowTooShort` | `expireAfter` must be at least one hour |
+| `WarningExceedsExpiry` | `expirationWarning` must be **less than** `expireAfter` |
+| `WarningIntervalTooShort` | `expirationWarningInterval` must be at least one hour when warnings are on |
+| `ReminderDelayExceedsExpiry` | The first reminder must fall inside the expiry window, or it would never send |
+| `ReminderIntervalExceedsExpiry` | Follow-up reminders must fit inside the window |
+
+The canonical mistake these prevent: *"remind every 4 days"* with *"expire in 2 days"* — the document would die before the first nudge was ever due, and you'd believe reminders were on while no email ever sent.
+
+---
+
+## Endpoint 11: Fix Signer Email {#endpoint-11-fix-signer-email}
+
+Correct a signer's email address on a document that is out for signing, usually because their signing email bounced or was blocked (`emailDelivery.status` on [Get Recipients](#endpoint-5-get-recipients), or the `signature.recipient.email_bounced` webhook).
+
+The signer's old signing link stops working, the change is recorded in the audit trail, and the signer gets a fresh signing request at the new address when it is their turn. Only a signer who has not signed yet can be changed.
+
+### Endpoint
+
+```http
+PATCH https://api.turbodocx.com/turbosign/documents/{documentId}/recipients/{recipientId}/email
+```
+
+### Headers
+
+```http
+Content-Type: application/json
+Authorization: Bearer YOUR_API_TOKEN
+x-rapiddocx-org-id: YOUR_ORGANIZATION_ID
+User-Agent: TurboDocx API Client
+```
+
+### Path Parameters
+
+| Parameter   | Type          | Required | Description                       |
+| ----------- | ------------- | -------- | --------------------------------- |
+| documentId  | String (UUID) | Yes      | The document                      |
+| recipientId | String (UUID) | Yes      | The signer whose address is wrong |
+
+### Request Body (JSON)
+
+| Field | Type   | Required | Description                         |
+| ----- | ------ | -------- | ----------------------------------- |
+| email | String | **Yes**  | The corrected address (max 320 characters) |
+
+```json
+{
+  "email": "dana@example.com"
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "recipientId": "5f673f37-9912-4e72-85aa-8f3649760f6b",
+    "email": "dana@example.com",
+    "resent": true,
+    "notResentReason": null
+  }
+}
+```
+
+### Response Fields
+
+| Field                | Type           | Description |
+| -------------------- | -------------- | ----------- |
+| data.recipientId     | String         | The signer |
+| data.email           | String         | The address now on the signer (trimmed and lower case) |
+| data.resent          | Boolean        | `true` when a new signing request went to the new address |
+| data.notResentReason | String \| null | Why nothing was sent yet: `not_their_turn` (it goes out when the signers before them finish), `single_use_link` (they sign through a single-use link; mint a new one with the embedded signing endpoints) or `send_failed`. `null` when it was resent |
+
+### Error Responses
+
+| Status | `code`                    | Cause |
+| ------ | ------------------------- | ----- |
+| 400    | `InvalidRecipientEmail`   | The address is not a valid email |
+| 400    | `RecipientEmailUnchanged` | It is already this signer's address |
+| 400    | `DuplicateRecipientEmail` | Another signer on this document already uses that address |
+| 404    | `DocumentNotFound`        | The document doesn't exist or belongs to another organization |
+| 404    | `RecipientNotFound`       | The signer is not on this document |
+| 409    | `DocumentNotSignable`     | The document is not out for signing (for example it is completed, voided or still a draft) |
+| 409    | `DocumentNotActionable`   | The document's signing deadline has passed |
+| 409    | `RecipientAlreadySigned`  | This signer already signed |
+
+---
 
 ## Endpoint 12: Add an anchored field {#endpoint-12-add-an-anchored-field}
 
@@ -1854,155 +2005,6 @@ Errors return `{ "message": "...", "type": "...", "error": "...", "code": "..." 
 - Requires the administrator or contributor role.
 - The signers after the removed one move up one place in the signing order. A signer with a key of its own keeps it. A signer without one is sent under the role name of its new place (`signer_2` instead of `signer_3`), listed in `movedRoles`; update any integration that sends this template by role.
 - A signer named after its place follows it: `Signer 3` that moves up to 2nd becomes `Signer 2` (any case and spacing, listed with `fromLabel` in `movedRoles`). A name of its own, such as `Client`, is kept.
-
-## Send a template set up in TurboDocx {#send-a-template-set-up-in-turbodocx}
-
-When the signers and fields are already set up on a template in TurboDocx, an integration only needs to say who fills each role.
-
-1. In TurboDocx, upload the PDF as a template, add a role for each signer (for example "Client" and "Countersigner"), drag each role's fields onto the page and save the signature setup. Give a role a saved signer if the same person always signs it.
-2. Look up the role keys with [Get Template Signature Setup](#endpoint-8-get-template-signature-setup), or copy them from **Use via API** on the template page (shown with **Dev Mode** on).
-3. Send with [Prepare for Signing](#endpoint-2-prepare-for-signing) (or [Prepare for Review](#endpoint-1-prepare-for-review)), passing `templateId` and one recipient per role you want to fill. Leave out `fields` and `signingOrder`:
-
-```bash
-curl -X POST https://api.turbodocx.com/turbosign/single/prepare-for-signing \
-  -H "Authorization: Bearer YOUR_API_TOKEN" \
-  -H "x-rapiddocx-org-id: YOUR_ORGANIZATION_ID" \
-  -F "templateId=TEMPLATE_ID" \
-  -F "senderEmail=you@company.com" \
-  -F 'recipients=[{"role":"client","name":"Jane Doe","email":"jane@client.com"}]'
-```
-
-Here `client` is filled by Jane Doe and `countersigner`, left out, goes to the signer saved on the template. See [Sending with signer roles](#sending-with-signer-roles) for the full rules and errors. The SDKs support the same flow; see [Send a template set up in TurboDocx](/docs/SDKs/turbosign#send-a-template-set-up-in-turbodocx) in the TurboSign SDK guide.
-
----
-
-## Reminders & Expiration
-
-Two independent, opt-in features you can configure organization-wide in **E-Signature Settings → Reminders & Expiration**, or per-document via the [schedule fields](#endpoint-1-prepare-for-review) on either send endpoint.
-
-**Both ship off by default.** A document sent without any schedule fields behaves exactly as it always has: no reminders, no expiry.
-
-### The schedule
-
-| Field | Default | Meaning |
-| --- | --- | --- |
-| `remindersEnabled` | `false` | Send reminder emails at all |
-| `reminderDelay` | 3 days | Time to the **first** reminder, measured from that signer's invitation |
-| `reminderInterval` | 3 days | Gap between **subsequent** reminders |
-| `maxReminders` | 5 | Cap per signer, max `50`. `-1` unlimited, `0` none. **Never caps expiry warnings** |
-| `expirationEnabled` | `false` | Expire the document at all |
-| `expireAfter` | 120 days | How long the document stays signable, counted from **sending** |
-| `expirationWarning` | 3 days | How far **before** expiry warnings start. `0` = never warn |
-| `expirationWarningInterval` | 1 day | Gap between warnings once they start |
-
-`reminderDelay` and `reminderInterval` are separate because a single interval can't express "first at 3 days, then every 5". `expirationWarning` / `expirationWarningInterval` mirror that split exactly.
-
-### Two independent tracks
-
-Reminders and expiry warnings run as **two separate clocks**, so a signer gets the full escalating stream — reminders keep coming even after the warning window opens. The two are coordinated so they never collide: on any given tick a due warning takes priority and restarts the reminder clock, so a signer never receives a reminder and a warning at the same moment.
-
-Expiry warnings also still fire when reminders are **off** or **capped** — the deadline notice belongs to expiration, not to reminders.
-
-### Expiry
-
-When `expirationEnabled` is on, the document carries an absolute deadline:
-
-- `expiresAt` — an ISO timestamp on the document, absent when it has no deadline.
-- Once that instant passes, every signing link returns **HTTP 410** with `code: "DocumentExpired"`, and the document moves to the terminal status `expired`.
-- Expiry is enforced **in real time** on every signing request, so a link stops working exactly on time regardless of background processing.
-
-A document that was already **completed** keeps working — the deadline exists to stop signing, and signing is already finished.
-
-### Validation
-
-The API rejects contradictory combinations with `400` and `error: "InvalidSignatureSchedule"`, plus a machine-readable `data.code` and the conflicting `data.fields`:
-
-| Code | Rule |
-| --- | --- |
-| `ExpiryWindowTooShort` | `expireAfter` must be at least one hour |
-| `WarningExceedsExpiry` | `expirationWarning` must be **less than** `expireAfter` |
-| `WarningIntervalTooShort` | `expirationWarningInterval` must be at least one hour when warnings are on |
-| `ReminderDelayExceedsExpiry` | The first reminder must fall inside the expiry window, or it would never send |
-| `ReminderIntervalExceedsExpiry` | Follow-up reminders must fit inside the window |
-
-The canonical mistake these prevent: *"remind every 4 days"* with *"expire in 2 days"* — the document would die before the first nudge was ever due, and you'd believe reminders were on while no email ever sent.
-
----
-
-## Endpoint 11: Fix Signer Email {#endpoint-11-fix-signer-email}
-
-Correct a signer's email address on a document that is out for signing, usually because their signing email bounced or was blocked (`emailDelivery.status` on [Get Recipients](#endpoint-5-get-recipients), or the `signature.recipient.email_bounced` webhook).
-
-The signer's old signing link stops working, the change is recorded in the audit trail, and the signer gets a fresh signing request at the new address when it is their turn. Only a signer who has not signed yet can be changed.
-
-### Endpoint
-
-```http
-PATCH https://api.turbodocx.com/turbosign/documents/{documentId}/recipients/{recipientId}/email
-```
-
-### Headers
-
-```http
-Content-Type: application/json
-Authorization: Bearer YOUR_API_TOKEN
-x-rapiddocx-org-id: YOUR_ORGANIZATION_ID
-User-Agent: TurboDocx API Client
-```
-
-### Path Parameters
-
-| Parameter   | Type          | Required | Description                       |
-| ----------- | ------------- | -------- | --------------------------------- |
-| documentId  | String (UUID) | Yes      | The document                      |
-| recipientId | String (UUID) | Yes      | The signer whose address is wrong |
-
-### Request Body (JSON)
-
-| Field | Type   | Required | Description                         |
-| ----- | ------ | -------- | ----------------------------------- |
-| email | String | **Yes**  | The corrected address (max 320 characters) |
-
-```json
-{
-  "email": "dana@example.com"
-}
-```
-
-### Response
-
-```json
-{
-  "data": {
-    "recipientId": "5f673f37-9912-4e72-85aa-8f3649760f6b",
-    "email": "dana@example.com",
-    "resent": true,
-    "notResentReason": null
-  }
-}
-```
-
-### Response Fields
-
-| Field                | Type           | Description |
-| -------------------- | -------------- | ----------- |
-| data.recipientId     | String         | The signer |
-| data.email           | String         | The address now on the signer (trimmed and lower case) |
-| data.resent          | Boolean        | `true` when a new signing request went to the new address |
-| data.notResentReason | String \| null | Why nothing was sent yet: `not_their_turn` (it goes out when the signers before them finish), `single_use_link` (they sign through a single-use link; mint a new one with the embedded signing endpoints) or `send_failed`. `null` when it was resent |
-
-### Error Responses
-
-| Status | `code`                    | Cause |
-| ------ | ------------------------- | ----- |
-| 400    | `InvalidRecipientEmail`   | The address is not a valid email |
-| 400    | `RecipientEmailUnchanged` | It is already this signer's address |
-| 400    | `DuplicateRecipientEmail` | Another signer on this document already uses that address |
-| 404    | `DocumentNotFound`        | The document doesn't exist or belongs to another organization |
-| 404    | `RecipientNotFound`       | The signer is not on this document |
-| 409    | `DocumentNotSignable`     | The document is not out for signing (for example it is completed, voided or still a draft) |
-| 409    | `DocumentNotActionable`   | The document's signing deadline has passed |
-| 409    | `RecipientAlreadySigned`  | This signer already signed |
 
 ---
 
