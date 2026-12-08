@@ -3190,6 +3190,7 @@ The call takes no body. It fails with a typed error when it cannot proceed:
 | :--- | :--- | :--- |
 | `409` | `QUOTE_ALREADY_ACCEPTED` | The quote is already accepted. There is nothing to do. |
 | `400` | `QUOTE_NOT_SIGNED` | The quote has no completed signature yet (it is unsigned, still being sealed, or under review). |
+| `400` | `CANNOT_ACCEPT_QUOTE` | The quote is not in a state that can be accepted (for example, it is not Sent). |
 
 The returned quote carries `status: "accepted"`, `acceptedAt` (the signing time), `acceptedAfterExpiry` (`true` when the customer signed after `validUntil`) and `acceptedBy` (the user who marked it accepted).
 
@@ -3305,7 +3306,7 @@ These changes apply to every SDK version. No request you send today changes shap
 
 - **A signed quote always settles to accepted**, even after `validUntil` (when signature expiration is off). Before, such a quote stayed Sent and showed as expired.
 - **New quote fields:** `signatureStatus` (list and detail), `signatureExpiresAt` and `signatureCompletedAt` (detail only), and `acceptedAt`, `acceptedAfterExpiry` and `acceptedBy`. Read them as optional; older responses simply lack them.
-- **`statusInfo.canAccept` changed meaning.** It is `true` only for a Sent quote whose signature is completed. It used to be true for any Sent quote. `statusInfo.isTerminal` is also `true` for a Sent quote whose signature is already captured. If your code branches on `canAccept`, call `acceptQuote` only when it is `true`.
+- **`statusInfo.canAccept` changed meaning.** It is `true` only for a Sent quote whose signature is completed. It used to be true for any Sent quote. `statusInfo.canVoid` and `statusInfo.canDecline` are `false` for a Sent quote whose signature is already captured, and `statusInfo.isTerminal` is `false` for an accepted quote that can still be voided (one signed after `validUntil`). If your code branches on `canAccept`, call `acceptQuote` only when it is `true`.
 - **Void, decline, renew and delete now return `400`** for a signed Sent quote (one whose signature is completed, still being sealed, or failed to seal). Call `acceptQuote` first. Voiding an accepted quote is allowed only when it was signed after `validUntil` (`acceptedAfterExpiry` is `true`), and it needs a `reason`.
 - **The `expired` list filter no longer includes signed quotes**, so a quote the customer signed is never counted as expired or as waiting to sign.
 - **New organizations default to quote-only signature expiration.** Quotes sent through the API from a new organization expire at `validUntil` unless you pass `expirationEnabled: false`. Existing organizations keep their current setting.
