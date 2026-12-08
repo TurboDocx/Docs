@@ -4388,6 +4388,8 @@ await TurboSign.removeTemplateSignatureAnchor("your-template-id", fieldId);
 <TabItem value="typescript" label="TypeScript">
 
 ```typescript
+import { TurboSign } from "@turbodocx/sdk";
+
 const { fieldId, tagBecameSignatureField } = await TurboSign.addTemplateSignatureAnchor({
   templateId: "your-template-id",
   roleKey: "signer_1", // on a template with no signer yet, signer_1 creates the first one
@@ -4578,6 +4580,8 @@ await TurboSign.sendSignature({
 <TabItem value="typescript" label="TypeScript">
 
 ```typescript
+import { TurboSign } from "@turbodocx/sdk";
+
 await TurboSign.sendSignature({
   file: "./contract.pdf",
   recipients: [{ name: "Jane Doe", email: "jane@client.com", signingOrder: 1 }],
