@@ -11,6 +11,9 @@ keywords:
   - digital signatures
   - document generation
   - verify your email
+  - sign in
+  - forgot password
+  - create an account
 ---
 
 
@@ -26,7 +29,35 @@ This page is a map of the documentation. Pick the path that matches what you're 
 
 - A TurboDocx account and access to your organization's [Dashboard](./Dashboard.md).
 - For API or SDK work: an API key and organization ID, generated from your organization settings in the app.
-- For enterprise setup (SSO, SCIM, SharePoint): admin access to your TurboDocx organization and to your identity provider.
+- For SSO, SCIM or SharePoint setup: admin access to your TurboDocx organization and to your identity provider.
+
+## Sign in or create an account
+
+TurboDocx uses one sign-in page for everyone. It opens whenever you visit the app signed out.
+
+**Sign in**
+
+1. Go to the TurboDocx app. The **Sign in to TurboDocx** page asks you to enter your work email.
+2. Enter your email and continue.
+3. What happens next depends on your account:
+   - If your company has set up [single sign-on](./Advanced-Configuration/Single-Sign-On.md#how-sign-in-finds-your-companys-sso), you go straight to your company's own sign-in. No TurboDocx password is needed.
+   - If you use a TurboDocx password, enter it on the **Enter your password** page.
+   - If you use Google, choose the Google sign-in option and pick your account.
+4. You land on your home page.
+
+**Create an account**
+
+1. On the **Sign in to TurboDocx** page, click **Create an account**.
+2. Fill in the **Create your account** form, or use the Google sign-in option.
+3. Verify your email address if asked. Look for the message we send and follow the link in it.
+
+**Forgot your password**
+
+1. Enter your email on the sign-in page, then click **Forgot password?** on the **Enter your password** page.
+2. Follow the instructions in the email we send you to choose a new password. If nothing arrives, check your spam folder.
+3. Sign in with the new password.
+
+If your company uses single sign-on, there is no TurboDocx password to reset. Reset it with your company's identity provider or ask your IT admin.
 
 ## Start from your home page
 
@@ -87,10 +118,32 @@ You may see a **Please verify your email** screen the first time you sign in wit
 
 To continue:
 
-1. Open the verification link in the email we sent you. If you can't find it, click **Resend verification email**, then check your inbox and spam folder.
+1. Open the verification link in the email we sent you. If you can't find it, click **Resend verification email**, then check your inbox and spam folder. The screen confirms with **Verification email sent. Check your inbox.**
 2. Click **Sign in again** and sign in the same way as before.
 
-If you clicked resend a moment ago, the screen asks you to wait a minute before sending another email.
+You can request a new email once a minute. If you click resend again too soon, the screen says **A verification email was sent recently. Check your inbox (and spam), or try again in a minute.** Wait a minute, then try again.
+
+If the screen says **We couldn't send the email right now. Please try again later.**, the email service is temporarily unavailable. Try again in a few minutes.
+
+### "We couldn't load your account" after you sign in {#we-couldnt-load-your-account}
+
+If you sign in successfully but TurboDocx can't connect you to your account, you see **We couldn't load your account** with one of these messages.
+
+**"An account with your email address already signs in a different way."**
+Your email address belongs to an account that is linked to another sign-in method, for example Google, Microsoft, or your company's single sign-on. Click **Sign out**, then sign in the way you usually do. If that doesn't work, contact TurboDocx support.
+
+**"An account with a similar email address already exists. Contact support."**
+Your address differs from an existing one only by an accent, for example `jose@example.com` and `josé@example.com`. TurboDocx can't tell which one you mean, so signing in again won't fix it. Contact support with both spellings and we will sort out which account is yours.
+
+**"Sign in with your existing password or SSO, or contact support."**
+Your email matches an account that was created before the new sign-in page. For security, a brand new sign-in can't be attached to it automatically. Click **Sign out**, then sign in with the password you have always used, or through your company's single sign-on. If you no longer know your password, use **Forgot password?** on the sign-in page. If that doesn't work, contact support.
+
+**"The sign-in service is temporarily unavailable. Please try again in a moment."**
+We couldn't reach the sign-in service. Click **Retry**. You don't need to sign in again.
+
+### "Sign-in unavailable" {#sign-in-unavailable}
+
+If the sign-in page can't open, you see **Sign-in unavailable** with the message **We couldn't reach the sign-in service. Check your connection and try again.** Check that you are online, then click **Retry**. If it keeps happening, contact TurboDocx support.
 
 ## Frequently asked questions
 
@@ -104,4 +157,4 @@ DOCX and PPTX from templates, and PDF from TurboSign and document conversion.
 In your organization settings inside the TurboDocx app. See "How to Get Your Credentials" in the [SDKs Overview](./SDKs/index.md) for the exact steps.
 
 **Is TurboDocx multi-tenant?**
-Yes. Access is organized by TurboDocx organization, and enterprise features like SSO and SCIM are configured per organization.
+Yes. Access is organized by TurboDocx organization, and features like SSO and SCIM are configured per organization.
