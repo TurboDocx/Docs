@@ -181,6 +181,10 @@ The request opens with the saved signers, fields, CC recipients, message and rem
 For a PDF template, the document is named with the saved document name (or the template's name if
 none was saved).
 
+:::note Boxes you drew by hand on a Word or PowerPoint template
+Signature boxes you drew by hand on a Word or PowerPoint template now carry over when you send. Boxes tied to a signature tag move with the text; hand-drawn ones stay where you drew them, so check them in the review step if your document's text grows.
+:::
+
 ## See the setup on the template's page
 
 The template's own page shows its saved setup without changing it. To open it, click **⋮ → Edit
