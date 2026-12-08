@@ -76,8 +76,8 @@ curl https://api.turbodocx.com/mcp/.well-known/oauth-protected-resource
 
 A client that signs in this way sends the resulting access token as `Authorization: Bearer <access token>`. Unlike an API key, a signed-in user token doesn't pick an organization by itself: the request must also carry `x-rapiddocx-org-id: <YOUR_ORGANIZATION_ID>`, and the user must be an active member of that organization. You can copy your organization ID from **Settings**, then **Features and integrations**.
 
-:::caution Clients that can only sign in
-Some apps (for example, web-based connectors in ChatGPT or claude.ai) can sign in with OAuth but can't add a custom header. Without `x-rapiddocx-org-id`, the server rejects their requests with `401`. For now, use an API key in a client that lets you set headers, such as the ones below.
+:::tip Apps that sign in on their own
+Apps that register themselves and sign in (for example, custom connectors in claude.ai or ChatGPT) don't send `x-rapiddocx-org-id`. Their first request answers with a link to approve the app instead of acting. Open it, check the app's name and the address it signs in from, pick the organization and click **Approve**; from then on the app works as you in that organization, and you can revoke it under **Connected apps** in your profile menu. See [Connect TurboDocx to Claude and n8n with MCP](./Claude-MCP.md#how-do-i-connect-by-signing-in-instead-of-using-an-api-key).
 :::
 
 ## Connect your AI app
@@ -399,7 +399,7 @@ The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resou
 - The `Authorization` header is present and reads `Bearer <key>` with a single space.
 - The key is copied in full and is still active (it hasn't been deleted or regenerated in **Settings**, then **API keys**).
 - The key's user is still an active member of the organization.
-- If you sign in with OAuth instead of an API key, the request also carries `x-rapiddocx-org-id` with an organization you belong to.
+- If you sign in with OAuth instead of an API key, either the request carries `x-rapiddocx-org-id` with an organization you belong to, or (for an app that signed in on its own) you approved the app for an organization under **Connected apps**. A tool answer with an approve link means the approval is missing or was revoked.
 
 ### Working in the wrong organization
 
