@@ -1601,14 +1601,15 @@ User-Agent: TurboDocx API Client
 
 ### Error Responses
 
-| Status | `error`                   | Cause |
+| Status | `code`                    | Cause |
 | ------ | ------------------------- | ----- |
 | 400    | `InvalidRecipientEmail`   | The address is not a valid email |
 | 400    | `RecipientEmailUnchanged` | It is already this signer's address |
 | 400    | `DuplicateRecipientEmail` | Another signer on this document already uses that address |
 | 404    | `DocumentNotFound`        | The document doesn't exist or belongs to another organization |
 | 404    | `RecipientNotFound`       | The signer is not on this document |
-| 409    | `DocumentNotActionable`   | The document is not out for signing, or its signing deadline has passed |
+| 409    | `DocumentNotSignable`     | The document is not out for signing (for example it is completed, voided or still a draft) |
+| 409    | `DocumentNotActionable`   | The document's signing deadline has passed |
 | 409    | `RecipientAlreadySigned`  | This signer already signed |
 
 ---
