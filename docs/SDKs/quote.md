@@ -1707,6 +1707,19 @@ puts prepared["email"]  # may be nil for an API-created quote — render a place
 
 <a id="update_quote"></a>
 
+**Signature and acceptance fields.** `getQuote` and `listQuotes` also return these fields. All are optional and may be `null`.
+
+| Field | Returned by | Meaning |
+| :--- | :--- | :--- |
+| `signatureStatus` | list, detail | Status of the quote's signature request (`completed`, `finalizing`, `expired`, ...), or `null` when there is none. |
+| `signatureExpiresAt` | detail | When the signing link stops working (ISO date). `null` when it never expires. |
+| `signatureCompletedAt` | detail | When the last signer signed. `null` until the signature is completed. |
+| `acceptedAt` | list, detail | When the quote was accepted. For a signature this is the signing time. |
+| `acceptedAfterExpiry` | list, detail | `true` when the customer signed after `validUntil`. |
+| `acceptedBy` | list, detail | The user who marked the quote accepted with `acceptQuote`. `null` when the signature accepted it. |
+
+`statusInfo.canAccept` is `true` only for a Sent quote whose signature is completed (see `acceptQuote`).
+
 #### `updateQuote` / `update_quote` / UpdateQuote {#updatequote}
 
 <Tabs groupId="language" queryString>
@@ -3164,6 +3177,140 @@ closed_out = TurboDocxSdk::TurboQuote.decline_quote("draft-quote-uuid", {})
 
 </TabItem>
 </Tabs>
+
+<a id="accept_quote"></a>
+
+#### `acceptQuote` / `accept_quote` / AcceptQuote {#acceptquote}
+
+Mark a quote that the customer has signed, but that still shows as **Sent**, as **accepted**. Normally a completed signature accepts the quote on its own, even when the customer signs after the quote's `validUntil` date. Use this method to fix a quote that is signed but still Sent, for example one signed before this behavior shipped.
+
+The call takes no body. It fails with a typed error when it cannot proceed:
+
+| Status | Code | Meaning |
+| :--- | :--- | :--- |
+| `409` | `QUOTE_ALREADY_ACCEPTED` | The quote is already accepted. There is nothing to do. |
+| `400` | `QUOTE_NOT_SIGNED` | The quote has no completed signature yet (it is unsigned, still being sealed, or under review). |
+| `400` | `CANNOT_ACCEPT_QUOTE` | The quote is not in a state that can be accepted (for example, it is not Sent). |
+
+The returned quote carries `status: "accepted"`, `acceptedAt` (the signing time), `acceptedAfterExpiry` (`true` when the customer signed after `validUntil`) and `acceptedBy` (the user who marked it accepted).
+
+<Tabs groupId="language" queryString>
+<TabItem value="js" label="JavaScript / TypeScript" attributes={{className: 'tab-lang tab-lang--js'}}>
+
+```typescript
+import { TurboQuote, QuoteAlreadyAcceptedError, QuoteNotSignedError } from '@turbodocx/sdk';
+
+try {
+  const quote = await TurboQuote.acceptQuote('quote-uuid');
+  console.log(quote.status, quote.acceptedAfterExpiry);
+} catch (err) {
+  if (err instanceof QuoteAlreadyAcceptedError) {
+    // already accepted: nothing to do
+  } else if (err instanceof QuoteNotSignedError) {
+    // the signature is not complete yet
+  } else {
+    throw err;
+  }
+}
+```
+
+</TabItem>
+<TabItem value="python" label="Python" attributes={{className: 'tab-lang tab-lang--python'}}>
+
+```python
+from turbodocx_sdk import TurboQuote, QuoteAlreadyAcceptedError, QuoteNotSignedError
+
+try:
+    quote = await TurboQuote.accept_quote("quote-uuid")
+    print(quote["status"], quote.get("acceptedAfterExpiry"))
+except QuoteAlreadyAcceptedError:
+    pass  # already accepted: nothing to do
+except QuoteNotSignedError:
+    pass  # the signature is not complete yet
+```
+
+</TabItem>
+<TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
+
+```php
+use TurboDocx\Exceptions\QuoteAlreadyAcceptedException;
+use TurboDocx\Exceptions\QuoteNotSignedException;
+
+try {
+    $quote = TurboQuote::acceptQuote('quote-uuid');
+    echo $quote->status;
+} catch (QuoteAlreadyAcceptedException $e) {
+    // already accepted: nothing to do
+} catch (QuoteNotSignedException $e) {
+    // the signature is not complete yet
+}
+```
+
+</TabItem>
+<TabItem value="go" label="Go" attributes={{className: 'tab-lang tab-lang--go'}}>
+
+```go
+quote, err := qc.AcceptQuote(ctx, "quote-uuid")
+
+var already *turbodocx.QuoteAlreadyAcceptedError
+var notSigned *turbodocx.QuoteNotSignedError
+switch {
+case errors.As(err, &already):
+    // already accepted: nothing to do
+case errors.As(err, &notSigned):
+    // the signature is not complete yet
+case err != nil:
+    return err
+default:
+    fmt.Println(quote.Status)
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java" attributes={{className: 'tab-lang tab-lang--java'}}>
+
+```java
+Quote acceptQuote(String id)
+```
+
+```java
+try {
+    Quote quote = tq.acceptQuote(quoteId);
+    System.out.println(quote.getStatus() + " " + quote.getAcceptedAfterExpiry());
+} catch (TurboDocxException.QuoteAlreadyAcceptedException e) {
+    // already accepted: nothing to do
+} catch (TurboDocxException.QuoteNotSignedException e) {
+    // the signature is not complete yet
+}
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby" attributes={{className: 'tab-lang tab-lang--ruby'}}>
+
+```ruby
+begin
+  quote = TurboDocxSdk::TurboQuote.accept_quote("quote-uuid")
+  puts quote["status"], quote["acceptedAfterExpiry"]
+rescue TurboDocxSdk::QuoteAlreadyAcceptedError
+  # already accepted: nothing to do
+rescue TurboDocxSdk::QuoteNotSignedError
+  # the signature is not complete yet
+end
+```
+
+</TabItem>
+</Tabs>
+
+:::info Migrating existing integrations
+These changes apply to every SDK version. No request you send today changes shape; some responses and refusals do.
+
+- **A signed quote always settles to accepted**, even after `validUntil` (when signature expiration is off). Before, such a quote stayed Sent and showed as expired.
+- **New quote fields:** `signatureStatus` (list and detail), `signatureExpiresAt` and `signatureCompletedAt` (detail only), and `acceptedAt`, `acceptedAfterExpiry` and `acceptedBy`. Read them as optional; older responses simply lack them.
+- **`statusInfo.canAccept` changed meaning.** It is `true` only for a Sent quote whose signature is completed. It used to be true for any Sent quote. `statusInfo.canVoid` and `statusInfo.canDecline` are `false` for a Sent quote whose signature is already captured, and `statusInfo.isTerminal` is `false` for an accepted quote that can still be voided (one signed after `validUntil`). If your code branches on `canAccept`, call `acceptQuote` only when it is `true`.
+- **Void, decline, renew and delete now return `400`** for a signed Sent quote (one whose signature is completed, still being sealed, or failed to seal). Call `acceptQuote` first. Voiding an accepted quote is allowed only when it was signed after `validUntil` (`acceptedAfterExpiry` is `true`), and it needs a `reason`.
+- **The `expired` list filter no longer includes signed quotes**, so a quote the customer signed is never counted as expired or as waiting to sign.
+- **New organizations default to quote-only signature expiration.** Quotes sent through the API from a new organization expire at `validUntil` unless you pass `expirationEnabled: false`. Existing organizations keep their current setting.
+:::
 
 <a id="void_quote"></a>
 
