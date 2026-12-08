@@ -84,6 +84,11 @@ Sometimes you will need more than one entry for a given variable and others you 
   If you need multiple variable entries or images for a section of your Deliverable, click Create Variable Stack under more options. <br/>
   You'll return to the original page with a "+" button under the variable. Add stacks by clicking "+", to remove them click "-".
 
+
+  :::note A stack needs its own line in the template
+  Like an image, a variable stack must sit alone on its own line (its own paragraph) in the template. A stack placed inside a sentence, such as `Terms: {Terms}`, cannot print as paragraphs, so the document prints its entries as plain lines instead: images are left out and formatting is lost. When a template has a stack in a sentence, the template details page and the Generate page show a notice, `{Terms} is inside a sentence`. Put the placeholder on its own line in the template to print the entries as paragraphs. A stack that is already alone on its line is not affected.
+  :::
+
   ![rich text](/img/how_to_create_a_deliverable/step_vs.PNG)
 
 <br/><br/>
