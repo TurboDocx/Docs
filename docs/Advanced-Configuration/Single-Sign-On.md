@@ -13,11 +13,11 @@ keywords:
 
 # Single Sign-On (SSO) Configuration
 
-TurboDocx supports enterprise single sign-on over SAML 2.0 and OpenID Connect (OIDC), so your organization's members authenticate through your own identity provider instead of a separate TurboDocx password. SSO is an Enterprise-plan feature that the TurboDocx team enables per organization.
+TurboDocx supports single sign-on over SAML 2.0 and OpenID Connect (OIDC), so your organization's members authenticate through your own identity provider instead of a separate TurboDocx password. SSO is available on all paid plans, and the TurboDocx team enables it per organization.
 
 ## Prerequisites
 
-- A TurboDocx Enterprise plan.
+- A paid TurboDocx plan.
 - An identity provider that speaks SAML 2.0 or OIDC. TurboDocx's SSO has been used in production with Microsoft Entra ID (Azure AD); other SAML 2.0 or OIDC-compliant providers can also be connected.
 - Admin access to that identity provider, to create and configure a TurboDocx application or connection.
 - Ownership of the email domain(s) your users sign in with. TurboDocx verifies your domain before trusting sign-ins from your identity provider, so an unverified domain can't be used to claim an existing account.
@@ -64,7 +64,7 @@ SAML 2.0 and OpenID Connect (OIDC).
 Once SSO is configured and your domain is verified, members whose email is on that domain sign in through your identity provider instead of entering a TurboDocx password. The password page is skipped for them.
 
 **Is SSO included in my plan?**
-SSO is included with the TurboDocx Enterprise plan.
+Yes. SSO is included with all paid TurboDocx plans.
 
 **Can I combine SSO with automated user provisioning?**
-Yes. Pair SSO with [SCIM Provisioning](./SCIM-Provisioning.md) so accounts are created, updated, and deactivated automatically as your identity provider changes, on top of SSO handling how those users sign in.
+Yes. Pair SSO with [SCIM Provisioning](./SCIM-Provisioning.md) so accounts are created, updated, and deactivated automatically as your identity provider changes, on top of SSO handling how those users sign in. SCIM provisioning is available on the Enterprise plan.
