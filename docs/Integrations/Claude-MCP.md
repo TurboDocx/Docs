@@ -1,12 +1,15 @@
 ---
 title: Connect TurboDocx to Claude and n8n with MCP
 sidebar_label: MCP server (Claude, n8n)
-description: Connect TurboDocx to Claude.ai, Claude Code and n8n AI agents through the TurboDocx MCP server with an API key, then draft documents, send for signature and build quotes.
+description: Connect TurboDocx to Claude.ai, ChatGPT, Claude Code and n8n AI agents through the TurboDocx MCP server, by signing in with your TurboDocx account or with an API key, then draft documents, send for signature and build quotes.
 keywords:
   - turbodocx mcp
   - turbodocx mcp server
   - claude connector
   - claude custom connector
+  - mcp oauth
+  - turbodocx connected apps
+  - chatgpt connector
   - claude code mcp
   - model context protocol
   - turbodocx claude
@@ -20,21 +23,23 @@ keywords:
 
 The TurboDocx MCP server lets an AI assistant work with your TurboDocx organization. Once connected, you can ask it to draft documents from your templates, send documents for signature with TurboSign, and build quotes with TurboQuote.
 
-This page covers Claude.ai (web and desktop), Claude Code and n8n.
+This page covers Claude.ai (web and desktop), ChatGPT, Claude Code and n8n.
 
-Every client connects the same way: it sends your API key in an `Authorization` header with the value `Bearer YOUR_API_KEY`.
+There are two ways to connect:
+
+- **Sign in with your TurboDocx account.** The assistant acts as you, in the organization you approve, and everything it does is marked "via Claude" (or the app's name) in TurboDocx. No API key to copy or keep safe. See [How do I connect by signing in instead of using an API key?](#how-do-i-connect-by-signing-in-instead-of-using-an-api-key)
+- **An API key.** The client sends your key in an `Authorization` header with the value `Bearer YOUR_API_KEY`. Use this for Claude Code, n8n and other clients that cannot sign in.
 
 ## What do I need before I start?
 
 - **The MCP server URL:** `https://mcp.turbodocx.com/mcp` (streamable HTTP).
-- **A TurboDocx API key.** Follow [How to get your credentials](../SDKs/index.md#how-to-get-your-credentials) to create one in **Settings** under **Developers** > **API keys**. Only administrators can create API keys; if you are not an administrator, ask one in your organization to create a key for you.
+- **To sign in:** a TurboDocx account in the organization the assistant should work in. Nothing else.
+- **For an API key instead:** a TurboDocx API key. Follow [How to get your credentials](../SDKs/index.md#how-to-get-your-credentials) to create one in **Settings** under **Developers** > **API keys**. Only administrators can create API keys; if you are not an administrator, ask one in your organization to create a key for you.
 - **For Claude.ai:** a Claude plan that allows custom connectors.
 
-The connector signs in with your API key only. OAuth sign-in is not available yet, so always choose **No sign-in** and send the key as a request header, as shown below.
+## How do I connect TurboDocx to Claude.ai with an API key?
 
-## How do I connect TurboDocx to Claude.ai?
-
-These steps work in Claude on the web and in the Claude desktop app.
+These steps work in Claude on the web and in the Claude desktop app. To sign in with your TurboDocx account instead, see [How do I connect by signing in instead of using an API key?](#how-do-i-connect-by-signing-in-instead-of-using-an-api-key)
 
 1. In Claude's left sidebar, click **Plugins**.
 
@@ -62,7 +67,7 @@ These steps work in Claude on the web and in the Claude desktop app.
 
 7. Under **Authentication**, select **No sign-in**.
 
-   Claude shows a notice that the server asked for sign-in and that the connector may fail without it. That is expected: you sign in with your API key in the next step instead.
+   Claude may show a notice that the server offers sign-in and that the connector may fail without it. That is expected: you send your API key in the next step instead.
 
    ![No sign-in selected under Authentication](/img/mcp_connectors/claude_06_no_sign_in.png)
 
@@ -90,6 +95,39 @@ TurboDocx now appears in your plugins list. Start a new chat and ask Claude some
 :::note
 Claude stores header values securely and does not show them again. To change the key later, remove the connector and add it again with the new key.
 :::
+
+## How do I connect by signing in instead of using an API key?
+
+Signing in connects the assistant as you. It can do what you can do in the organization you pick, and nothing in any other organization. These steps use Claude.ai; other apps that support sign-in for MCP servers work the same way.
+
+1. In Claude, add a custom connector as in steps 1 to 6 above: name `TurboDocx`, MCP server URL `https://mcp.turbodocx.com/mcp`.
+2. Under **Authentication**, keep the sign-in option (OAuth). Do not add a request header.
+3. Click **Add**, then **Connect**. Claude opens the TurboDocx sign-in page. Sign in with your TurboDocx account as you normally do.
+4. Start a chat and ask something like "What TurboDocx templates do I have?". The first time, TurboDocx answers with a link to approve the app instead of acting. Open the link.
+5. On the approve page, check two things before you continue:
+   - **The app's name**, for example "Allow Claude to act as you?".
+   - **Where it signs in from**, shown in bold, for example **claude.ai**.
+
+   If either is not what you expect, or you did not just start this from that app, click **Cancel**.
+
+   ![The approve page asking Allow Claude to act as you, with the organization picker and the Approve and Cancel buttons](/img/mcp_connectors/oauth_approve_page.png)
+
+6. Under **Organization**, pick the organization the assistant should work in, then click **Approve**.
+7. Go back to Claude and ask again. The assistant now works as you in that organization.
+
+:::tip
+Approve another organization later the same way. The assistant works in the organization you approved most recently.
+:::
+
+### How do I see which apps are connected, or disconnect one?
+
+Open your profile menu and click **Connected apps**. The page lists every app you approved, the organization it works in, and when it was last used. Click **Revoke** to disconnect an app: its next request gets the approve link again instead of your data.
+
+Apps that use an API key do not appear on this page. To stop one of those, revoke the key in **Settings** under **Developers** > **API keys**.
+
+### How do I tell what an assistant did?
+
+Everything an assistant does carries a small label next to who did it: **via Claude** (or the app's name) for an app you signed in to, **via MCP** for an app using an API key, **via API** for your own API calls, and **via Assistant** for the assistant inside TurboDocx. Look for it in a document's preview, a template's version history, a quote's edit history and a signature request's audit trail. Work you do yourself in TurboDocx has no label.
 
 ## How do I connect TurboDocx to Claude Code?
 
@@ -149,7 +187,7 @@ An agent can send emails, documents and quotes through these tools. Use **Tools 
 
 ## Can I connect TurboDocx to ChatGPT?
 
-Not yet. ChatGPT connectors require OAuth sign-in, which the TurboDocx MCP server does not offer yet.
+Yes, by signing in. Add TurboDocx as a connector in ChatGPT with the MCP server URL `https://mcp.turbodocx.com/mcp`, sign in with your TurboDocx account, then approve the app and pick your organization as in [How do I connect by signing in instead of using an API key?](#how-do-i-connect-by-signing-in-instead-of-using-an-api-key). The approve page names ChatGPT and the address it signs in from, for example **chatgpt.com**.
 
 ## What can an assistant do with TurboDocx?
 
@@ -182,7 +220,13 @@ When the assistant gives you a file (a signed PDF, a generated document or a quo
 Links you saved from an earlier version of the connector are direct storage links with a shorter life. Ask the assistant for a new link instead of reusing them. The `list_templates` tool also returns fewer fields for each template now (the id, name, description and file type instead of the whole stored record), so read those four fields in any prompt or workflow that depended on the others.
 :::
 
-## How do I keep my API key safe?
+## How do I keep my connection safe?
+
+- Approve an app only right after you added it yourself, and only when the approve page names that app and the address you expect.
+- Review **Connected apps** now and then, and revoke anything you no longer use.
+- Changing your password ends every app's sign-in. Sign in again from the app to keep using it.
+
+### How do I keep my API key safe?
 
 - Treat your API key like a password. Do not paste it into chats, shared documents or source control.
 - Anyone who can use the connector acts as the user who owns the key, with that user's access to templates, documents and signatures.
