@@ -29,7 +29,7 @@ This page is a map of the documentation. Pick the path that matches what you're 
 
 - A TurboDocx account and access to your organization's [Dashboard](./Dashboard.md).
 - For API or SDK work: an API key and organization ID, generated from your organization settings in the app.
-- For enterprise setup (SSO, SCIM, SharePoint): admin access to your TurboDocx organization and to your identity provider.
+- For SSO, SCIM or SharePoint setup: admin access to your TurboDocx organization and to your identity provider.
 
 ## Sign in or create an account
 
@@ -157,4 +157,4 @@ DOCX and PPTX from templates, and PDF from TurboSign and document conversion.
 In your organization settings inside the TurboDocx app. See "How to Get Your Credentials" in the [SDKs Overview](./SDKs/index.md) for the exact steps.
 
 **Is TurboDocx multi-tenant?**
-Yes. Access is organized by TurboDocx organization, and enterprise features like SSO and SCIM are configured per organization.
+Yes. Access is organized by TurboDocx organization, and features like SSO and SCIM are configured per organization.
