@@ -57,7 +57,7 @@ In version 1.1.0, if Salesforce can't save the send's record after TurboDocx acc
 
 ## "You have approached the limit of Deliverables for your plan"
 
-Each preview creates a short-lived document that counts toward your TurboDocx plan's deliverable limit while it renders. TurboSign removes it right after. Sending also creates a document. Once the limit is reached, TurboDocx refuses both previews and sends.
+Each preview creates a short-lived document that counts toward your API keys' monthly allowance of generated documents, since TurboSign for Salesforce connects with an API key. TurboSign removes it right after, but the document still counts for the month. Sending also creates a document. Once that allowance is used up, TurboDocx refuses both previews and sends, unless an admin turned on pay-as-you-go.
 
 **Fix:** Wait for your next billing period, or upgrade your TurboDocx plan. Then open the **Document** tab or click **Send** again.
 

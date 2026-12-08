@@ -160,7 +160,7 @@ Once connected, Claude or your n8n agent can:
 - Build quotes with TurboQuote.
 - Read your templates and fill in their variables.
 
-Everything the assistant sends counts toward your plan's monthly limits, like any other API key. If an admin turned on [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go), signatures and generated documents past the limit keep going, billed per document up to the spend cap. Quotes sent through the assistant stop at the plan's limit.
+Everything the assistant sends with your API key counts toward your API keys' own monthly allowance, like any other API key, never the app's. If an admin turned on [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go), signatures, quotes and generated documents past it keep going, billed per document up to the spend cap.
 
 The assistant sends, voids or spends only when you ask for it in plain words. There is no approval card to confirm these actions, so say exactly what to send and to whom.
 

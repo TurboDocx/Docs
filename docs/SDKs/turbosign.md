@@ -4716,11 +4716,11 @@ All exceptions extend `TurboDocxException` and include:
 
 ### Plan limits and pay-as-you-go {#plan-limits}
 
-`sendSignature()`, `createSignatureReviewLink()`, `createEmbeddedSignature()` and the other sends each use one signature from the plan. When the month's signatures are used up, the send is refused. With [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) turned on, documents sent with a live API key keep going past the plan's limit, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class, so every SDK raises it as its base error: `TurboDocxError` (JavaScript, Python, Go, Ruby as `TurboDocxSdk::TurboDocxError`) or `TurboDocxException` (Java, PHP), with `statusCode` 402 and the `code` below. Branch on the code, and don't retry these: they last until the billing period ends or an admin changes the plan, pay-as-you-go or the spend cap.
+`sendSignature()`, `createSignatureReviewLink()`, `createEmbeddedSignature()` and the other sends each use one signature from your API keys' monthly allowance, which is separate from the app's. When the month's signatures are used up, the send is refused. With [pay-as-you-go](/docs/Advanced-Configuration/Pay-As-You-Go) turned on, documents sent with a live API key keep going past it, billed per document, until the organization's monthly spend cap. A `402` has no dedicated error class, so every SDK raises it as its base error: `TurboDocxError` (JavaScript, Python, Go, Ruby as `TurboDocxSdk::TurboDocxError`) or `TurboDocxException` (Java, PHP), with `statusCode` 402 and the `code` below. Branch on the code, and don't retry these: they last until the billing period ends or an admin changes the plan, pay-as-you-go or the spend cap.
 
 | Code | HTTP Status | Raised as | When |
 | :--- | :--- | :--- | :--- |
-| `SignatureLimitExceeded` | 402 | Base error | The plan's signatures for the month are used up and pay-as-you-go is off or paused. With `limitType: "api_key"` in the body, the API key's monthly allowance is used up. |
+| `SignatureLimitExceeded` | 402 | Base error | Your API keys' signatures for the month are used up and pay-as-you-go is off or paused. With `limitType: "api_key"` in the body, the API key's monthly allowance is used up. |
 | `SpendCapReached` | 402 | Base error | Pay-as-you-go is on, and this document would take the billing period's charges past the spend cap. |
 
 
