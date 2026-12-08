@@ -54,3 +54,11 @@ test('a failed submit is reported, never thrown (the site is already deployed)',
     assert.deepEqual(await submitUrls({ urls: [A], key: KEY, fetchImpl: async () => ({ status }) }), { ok: true, status });
   }
 });
+
+// Bing answers 403 UserForbiddedToAccessSite to IndexNow for a host that is not a verified site
+// in Bing Webmaster Tools (8 Dec 2026: www, under the verified turbodocx.com property, got 200; docs got 403).
+// docs.turbodocx.com is verified with Bing's file method: static/BingSiteAuth.xml, served at the root.
+test('the Bing site verification file is served from static/', () => {
+  const xml = fs.readFileSync(new URL('../static/BingSiteAuth.xml', import.meta.url), 'utf8');
+  assert.match(xml, /^<\?xml version="1\.0"\?>\s*<users>\s*<user>[0-9A-F]{32}<\/user>\s*<\/users>\s*$/);
+});
