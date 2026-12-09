@@ -146,7 +146,7 @@ Everything directly inside the parent counts as an engagement, whether it is a s
 
 So a stray task shows up in the deck even when the summary stays clean. Keep only engagements directly under the parent.
 
-To avoid silently missing engagements, add every status your engagements can have to one of the tables. See [Slide Automation Patterns](./slide-automation-patterns.md#how-do-i-design-statuses-so-the-tables-split-cleanly).
+To avoid silently missing engagements, add every status your engagements can have to one of the tables. See [Step 10 of the how-to](./slide-automation.md#step-10-pick-the-statuses).
 
 ### What does the deck do with each type of Wrike value?
 

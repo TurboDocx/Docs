@@ -61,7 +61,12 @@ Do this in PowerPoint before you upload the file. It takes a few minutes, and mo
 2. **Style the last row as a sample row.** Put a placeholder in each cell of the table's **last row**, such as `{project_name}` and `{client}`. TurboDocx copies that row once for each project, so its borders, fonts and fills carry over.
 3. **Give each table a heading in its own text box.** Put a short text box, such as "Delivered", directly above each table. The heading travels with its table when the table continues on another slide.
 4. **Make the slide title a title placeholder from the layout.** Do not draw the title as a loose text box. A loose text box above the first table is taken for that table's heading.
-5. **Upload the file.** You map its placeholders to Wrike fields in [Step 2a](#step-2a-map-placeholders-to-wrike-fields).
+5. **Leave empty space under tables and lists.** Keep empty space under the last table, and do not stack a note directly against its bottom, because the table can grow or continue on another slide. A cell or text box that holds a list grows one line for each item, so give it a wide column and height for the longest list you expect. Expect fewer rows per page when cells hold long lists. A single-line value is written as it is.
+6. **Put the slides in the order a reader should see them.** The deck keeps your order and only grows at the looping slides. Ordinary slides such as the agenda and the closing slide stay as drawn, so use them for text that does not change. Keep **one** summary slide, and put it before the looping slides when readers want the rollup first. Common orders:
+   - **Portfolio review:** Title, Agenda, Summary, looping slides, Closing. Fits [Pattern A](./slide-automation-patterns.md#pattern-a).
+   - **Status pack:** Title, Summary, looping slides. Fits [Pattern B](./slide-automation-patterns.md#pattern-b).
+   - **Client pack:** Title, Agenda, looping slides, Summary, Next steps. Fits [Pattern C](./slide-automation-patterns.md#pattern-c).
+7. **Upload the file.** You map its placeholders to Wrike fields in [Step 2a](#step-2a-map-placeholders-to-wrike-fields).
 
 For banners, status badges and other shapes you want to color or hide, name the shape or give it alt-text in braces, such as `{status}`. See Part 5.
 
@@ -125,6 +130,8 @@ A short menu opens with the roles you can give a slide.
 
 - **Summary slide**: the slide holding the tables you want filled with one row per project. Only one slide can be the summary slide.
 - **Looping slide**: a slide that is repeated once for every project. You can mark **several** slides as looping. Looping slides that sit next to each other repeat together as a block.
+
+When slides sit next to each other, they repeat together. Marking slides 3 and 4 gives A3, A4, B3, B4 for engagements A and B. Marking slides 3 and 5, with slide 4 between them, gives A3, B3, then slide 4, then A5, B5. Use next-door slides when an engagement needs an overview page and a detail page. Use separate slides only when something else belongs between them. The [block diagram](./slide-automation-how-it-works.md#what-happens-to-several-looping-slides-in-a-row) shows this.
 - **No role**: the slide stays as it is, and is filled once from the parent project.
 
 Click the role you want. Your choice saves straight away, and the slide's preview shows a label so you can see at a glance what is marked.
@@ -151,6 +158,19 @@ What this setting does:
 
 1. The Wrike field **Client** (Globex) is mapped to `{client}`, so the slide prints Globex.
 2. The Wrike field **Owner** (Sam Sample) is mapped to `{owner}`, so the slide prints Sam Sample.
+
+Two habits keep mapping simple:
+
+- Use the same placeholder name for the same fact everywhere, such as `{client}`.
+- Map once on the template. Every automation that uses the template then shares the mapping.
+
+**Descriptions as lists.** Write the Wrike description with real bullets or numbers, not dashes or spaces. Put the description placeholder **alone in its cell or text box** in PowerPoint. TurboDocx then writes one line for each item and keeps the bullets, the nesting and the numbering. Leave empty space below that text box. See [where the description lands on the slide](./slide-automation-how-it-works.md#engagement-overview-looping-slide-1).
+
+![The Website Redesign card. The description is a list with bullets, nested bullets and numbers.](/img/wrike_slide_automation/wrike_07_list_description.png)
+
+In this example, Client and Owner are text custom fields on each engagement. They fill the Client and Owner cells in the summary and on the looping slide.
+
+![The Client, Owner and Next steps custom field columns.](/img/wrike_slide_automation/wrike_04_custom_fields.png)
 
 For more detail on field mapping, see [Static Field Mapping](./field-mapping.md).
 
@@ -197,7 +217,7 @@ What this setting does:
 1. When you move the parent to **Create Status Deck**, it matches the automation's Trigger Status, and the whole deck is built.
 2. The folder that holds the parent. Its link goes into **Wrike Folder Permalink**, so only parents in that folder start a deck.
 
-See [Slide Automation Patterns](./slide-automation-patterns.md#what-is-the-safest-trigger-setup) for why this is the safest setup.
+This is the safest setup: the dedicated status means the deck is not rebuilt each time someone moves a parent through a status people use every day, and Folder Level scope stops any other project in the account from starting a deck. Move only **parent projects** into the trigger status. The deck is built from the direct children of the item you move, so an engagement gives a deck of its milestones. Once an automation exists, the app locks the trigger status and the folder, with the message "To change trigger status, delete and recreate this webhook". The word webhook means the automation, so to use another status, delete the automation and create it again.
 
 In **What to do**, choose **Generate Document**. In **Configure action**, click **Use Current Template** to use the template you opened. To use another one, click **Browse**. The **Slide Automation** panel shows up once a template is chosen.
 
@@ -223,6 +243,8 @@ What this setting does:
 
 With it on, the rows that do not fit continue on new slides. Each new slide is a copy of the summary slide that carries the next rows. It keeps the table's header, columns and widths. The heading above a table, such as "Delivered", is printed once, where that table starts.
 
+To design for long tables, keep headings in their own text box directly above the table and make the slide title a title placeholder (see [Part 0](#part-0-prepare-your-powerpoint)). Pagination is skipped on a slide that uses certain legacy layout features, or when a table sits inside a group. Then the rows that fit are kept and the rest are left out, so ungroup the table if a long table does not continue.
+
 With it off, each table shows only the rows that fit on its own slide, and the rest are left out of the deck.
 
 :::tip
@@ -235,7 +257,7 @@ By default, **every direct child** of the triggering project goes into the deck.
 
 ![The Project Inclusion Field picker highlighted, with no field selected](/img/wrike_slide_automation/06_project_inclusion_field.png)
 
-**This field is optional.** Leave it blank to include everything, which is what most teams want to start with.
+**This field is optional.** Leave it blank to include everything, which is what most teams want to start with. To leave an engagement out, clear its box. Do not change its status to hide it: status is for routing, so hiding by status drops the engagement from the summary but not from the looping slides.
 
 In Wrike, a **Checkbox field** is a custom field that holds a tick box, ticked or not. You add it as a column on your projects. Here the example field is "Include in report".
 
@@ -294,6 +316,23 @@ What this setting does:
 :::note
 A status can belong to **only one** table, so a project never lands in two tables. If a project's status is in no table, it gets **no summary row**, and no comment is posted about it. It still gets its looping slides, because looping does not look at status. Give every status a table.
 :::
+
+A good split for professional services is three tables:
+
+| Table on the slide | Statuses you route into it |
+| --- | --- |
+| **Delivered** | Completed, Accepted, Closed |
+| **In flight** | In Progress, Build, Review |
+| **Pipeline** | Planned, Proposed, On Hold |
+
+Follow these rules when you design the statuses:
+
+- **Give every routing status a table.** An engagement whose status is in no table gets no summary row, and no comment tells you.
+- **Use each status in one table only.** Otherwise an engagement could appear twice, and TurboDocx refuses to run.
+- **Use the same names across workflows.** Matching is by status **name**, ignoring capital letters. "In Progress" in two workflows is the same rule.
+- **Keep statuses to a small, named set**, and do not invent a status for each engagement. Review the list when a workflow changes, because a new status needs a home.
+
+The trigger status on the parent needs no table. See [which status does what](./slide-automation-how-it-works.md#which-status-does-what).
 
 Click **Save**. Once a table has statuses, its row on the **Details** page shows them.
 
@@ -365,6 +404,8 @@ What this setting does:
 ![Three panels. In Wrike, the Completed status of Website Redesign. In TurboDocx, the shape set to change color with Completed green. On the slide, a green Completed badge.](/img/wrike_slide_automation/strip_shape_colour.png)
 
 1. The shape `{status}` is set to **Changes colour** from the Status field. Completed is green, so Website Redesign's badge is green.
+
+A **banner** is usually two shapes: a colored plate with a text box on top. Tag the **text box**. TurboDocx colors or hides the plate under it as well.
 
 Only the settings for your choice are shown.
 
