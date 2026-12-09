@@ -220,27 +220,35 @@ A cell with a list grows taller, one line for each item. A table with long lists
 
 In a looping slide, a text box that holds a list needs room below it. Leave empty space under it and do not place a shape directly beneath.
 
-### How do I colour cells and show or hide shapes?
+### How do I color cells and show or hide shapes?
 
 There are two separate tools, with different rules.
 
 | Tool | What it does | Where it works |
 | --- | --- | --- |
-| **Cell colour** on a table | Colours **one column** from a Wrike field's value. Example: a Status cell turns green when the status is "Completed". | Summary tables, and looping tables that read sub-projects. |
-| **Colours & Visibility** on a shape | Colours a shape from a value, or drops the shape from an engagement's slide unless a value says it should show. | **Looping slides only.** |
+| **Cell colour** on a table | Colors **one column** from a Wrike field's value. Example: a Status cell turns green when the status is "Completed". | Summary tables, and looping tables that read sub-projects. |
+| **Colours & Visibility** on a shape | Colors a shape from a value, or drops the shape from an engagement's slide unless a value says it should show. | **Looping slides only.** |
 
-![The settings dialog for a summary table, with its statuses and a cell colour rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
+![The settings dialog for a summary table, with its statuses and a cell color rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
 
 Rules to remember:
 
 - A shape rule must be on a **looping slide**. Mark the slide as a looping slide, then save the rule.
-- A **banner** is usually two shapes: a coloured plate with a text box on top. Tag the **text box**. TurboDocx colours or hides the plate under it as well.
+- A **banner** is usually two shapes: a colored plate with a text box on top. Tag the **text box**. TurboDocx colors or hides the plate under it as well.
 - Write the tag as a name in braces, such as `{status}`, or as the shape's alt-text.
-- A rule with **no values** is the catch-all. It sets the default colour.
+- A rule with **no values** is the catch-all. It sets the default color.
 - A shape you do not configure appears on every slide, as drawn.
-- Cell colour needs two fields: the field that **decides** the colour, and the **column to paint**. They are often different.
+- Cell color needs two fields: the field that **decides** the color, and the **column to paint**. They are often different.
 
 For limits and for fixes to common mistakes, see the [Slide Automation Reference](./slide-automation-reference.md).
+
+:::tip Need help?
+
+TurboDocx can set up slide automation and your template with you: [Contact us](https://www.turbodocx.com/contact).
+
+Wrike's own services team can help you shape your Wrike spaces, workflows and custom fields. See [Wrike professional services](https://www.wrike.com/professional-services/).
+
+:::
 
 ## Related pages
 

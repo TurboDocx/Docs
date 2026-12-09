@@ -37,7 +37,7 @@ You work in three places. Most of the work happens once, when you set up the tem
 | Part | Where | Who usually does it | What you do | Steps |
 | --- | --- | --- | --- | --- |
 | **1. PowerPoint** | Your .pptx file, on your computer | The person who designs the deck | Tag each summary table, style a sample row, give each table a heading. | [Part 0](#part-0-prepare-your-powerpoint) |
-| **2. TurboDocx** | The template's **Details** page and its Wrike automation | A TurboDocx admin | Mark which slide is the summary and which slides loop, map placeholders to Wrike fields, create the automation, choose which status goes to which table, and set optional colours. | [Parts 1 to 5](#part-1-tell-turbodocx-which-slides-do-what) |
+| **2. TurboDocx** | The template's **Details** page and its Wrike automation | A TurboDocx admin | Mark which slide is the summary and which slides loop, map placeholders to Wrike fields, create the automation, choose which status goes to which table, and set optional colors. | [Parts 1 to 5](#part-1-tell-turbodocx-which-slides-do-what) |
 | **3. Wrike** | Your parent project | The project manager, each reporting cycle | Move the parent project into the trigger status. The deck is attached to it. | [Test it](#test-it) |
 
 ## Prerequisites
@@ -63,7 +63,7 @@ Do this in PowerPoint before you upload the file. It takes a few minutes, and mo
 4. **Make the slide title a title placeholder from the layout.** Do not draw the title as a loose text box. A loose text box above the first table is taken for that table's heading.
 5. **Upload the file.** You map its placeholders to Wrike fields in [Step 2a](#step-2a-map-placeholders-to-wrike-fields).
 
-For banners, status badges and other shapes you want to colour or hide, name the shape or give it alt-text in braces, such as `{status}`. See Part 5.
+For banners, status badges and other shapes you want to color or hide, name the shape or give it alt-text in braces, such as `{status}`. See Part 5.
 
 ### What the four template slides look like
 
@@ -88,7 +88,7 @@ These renders show the example template before any data is added. The numbers ma
 ![The template engagement slide with its placeholders outlined.](/img/wrike_slide_automation/tmpl_looping.png)
 
 1. `{project_name}`, `{client}`, `{owner}` and `{due_date}` are filled per engagement.
-2. The `{status}` shape can change colour.
+2. The `{status}` shape can change color.
 3. `{description}` keeps its bullets.
 
 **Looping slide 2.**
@@ -264,7 +264,7 @@ Creating the automation saves it straight away. You do not need to click **Save 
 The summary slide can hold several tables, for example one for delivered work and one for work in flight. Each table collects projects by their Wrike status. You set this on the template's **Details** page.
 
 :::note
-Status and colour settings are saved against an automation. If the template has none yet, the dialog tells you to create one first, and its fields stay switched off.
+Status and color settings are saved against an automation. If the template has none yet, the dialog tells you to create one first, and its fields stay switched off.
 
 ![The settings dialog showing that the template has no active Wrike automation yet](/img/wrike_slide_automation/13_create_automation_first.png)
 :::
@@ -299,38 +299,38 @@ Click **Save**. Once a table has statuses, its row on the **Details** page shows
 
 <br/>
 
-## Part 4: Colour table cells by value (optional)
+## Part 4: Color table cells by value (optional)
 
-You can colour the cells of one column based on what a Wrike field says. For example, turn the **Status** cell green when a project is Completed.
+You can color the cells of one column based on what a Wrike field says. For example, turn the **Status** cell green when a project is Completed.
 
-### Step 11: Add a colour rule
+### Step 11: Add a color rule
 
 In the same dialog, under **Cell colour**, click **Add A Colour Rule**.
 
 ![The Add A Colour Rule button highlighted](/img/wrike_slide_automation/09_color_setup_button.png)
 
-### Step 12: Say what decides the colour, and what gets painted
+### Step 12: Say what decides the color, and what gets painted
 
 A rule asks two questions, because they are usually different:
 
-- **Decide by**: the Wrike field whose value chooses the colour.
+- **Decide by**: the Wrike field whose value chooses the color.
 - **Paint this column**: the column that changes. The list comes from the table in your deck, so you pick a real column.
 
-![The Decide by and Paint this column pickers highlighted in a colour rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
+![The Decide by and Paint this column pickers highlighted in a color rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
 
 What this setting does:
 
-![Three panels. In Wrike, the Status pills. In TurboDocx, a colour rule that decides by Status and paints the status column. On the slide, the Status cells are coloured.](/img/wrike_slide_automation/strip_colour_rule.png)
+![Three panels. In Wrike, the Status pills. In TurboDocx, a color rule that decides by Status and paints the status column. On the slide, the Status cells are colored.](/img/wrike_slide_automation/strip_colour_rule.png)
 
 1. **Decide by Status**: the rule reads each engagement's Wrike status.
 2. **Paint this column**: only the Status cells change, not the whole row.
-3. The colour you picked for the value fills the cell. In Progress is light blue here.
+3. The color you picked for the value fills the cell. In Progress is light blue here.
 
-Then add a colour for each value:
+Then add a color for each value:
 
 1. Click **Add A Value** and pick a value. It offers the statuses you routed into this table.
-2. Click the **colour square** to set the cell's background, or type a hex code such as `#007016`.
-3. Optionally click the **A** button to set a text colour, so the writing stays readable on a dark fill.
+2. Click the **color square** to set the cell's background, or type a hex code such as `#007016`.
+3. Optionally click the **A** button to set a text color, so the writing stays readable on a dark fill.
 
 Click **Save** when you are done.
 
@@ -340,7 +340,7 @@ Only one cell changes, not the whole row. The column you paint does not have to 
 
 <br/>
 
-## Part 5: Colour and hide shapes on the slide (optional)
+## Part 5: Color and hide shapes on the slide (optional)
 
 Parts 3 and 4 cover tables. A slide often has other marked-up pieces too, such as the status badge in the corner of a project slide. These are set up from the **Details** page as well, and they work on **looping slides only**.
 
@@ -354,7 +354,7 @@ Click **Colours & Visibility** on the shape's row.
 
 Under **What this shape does**, pick one:
 
-- **Changes colour**: the shape stays on every slide and takes its colour from a Wrike field. For example, a banner that turns red when a project is at risk.
+- **Changes colour**: the shape stays on every slide and takes its color from a Wrike field. For example, a banner that turns red when a project is at risk.
 - **Appears and disappears**: the shape is dropped from a project's slide unless the field says to show it. For example, a warning note that only shows on projects that have something to warn about.
 - **Both**: a shape that does each, keyed on its own field.
 
@@ -362,13 +362,13 @@ Under **What this shape does**, pick one:
 
 What this setting does:
 
-![Three panels. In Wrike, the Completed status of Website Redesign. In TurboDocx, the shape set to change colour with Completed green. On the slide, a green Completed badge.](/img/wrike_slide_automation/strip_shape_colour.png)
+![Three panels. In Wrike, the Completed status of Website Redesign. In TurboDocx, the shape set to change color with Completed green. On the slide, a green Completed badge.](/img/wrike_slide_automation/strip_shape_colour.png)
 
 1. The shape `{status}` is set to **Changes colour** from the Status field. Completed is green, so Website Redesign's badge is green.
 
 Only the settings for your choice are shown.
 
-- For **Changes colour**, pick the field, then add a colour for each value. **A rule with no values covers everything the others miss**, which is how you set a default colour.
+- For **Changes colour**, pick the field, then add a color for each value. **A rule with no values covers everything the others miss**, which is how you set a default color.
 - For **Appears and disappears**, pick the field, then either list the values that show the shape, or switch on **Whenever the field has any value**.
 
 A shape you leave unconfigured simply appears on every slide, as drawn in the template.
@@ -417,3 +417,11 @@ The table's tag does not match the table on the slide. Check the table's alt-tex
 Check the slide is still marked as a **Looping slide** (Step 2), and that **Slide Automation** is switched on (Step 5).
 
 For every other symptom and every message Wrike can show, see [Symptoms and fixes](./slide-automation-reference.md#symptoms-and-fixes) in the Slide Automation Reference. For anything else, see [Wrike Integration Troubleshooting & FAQ](./troubleshooting.md).
+
+:::tip Need help?
+
+TurboDocx can set up slide automation and your template with you: [Contact us](https://www.turbodocx.com/contact).
+
+Wrike's own services team can help you shape your Wrike spaces, workflows and custom fields. See [Wrike professional services](https://www.wrike.com/professional-services/).
+
+:::
