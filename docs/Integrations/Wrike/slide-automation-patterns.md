@@ -45,7 +45,18 @@ Make one parent project that holds one sub-project for each engagement, then mov
 
 ![The Wrike table view of the Q4 Client Portfolio parent project with its five engagements and, under four of them, the milestones Kick-off, Design sign-off and Go live.](/img/wrike_slide_automation/wrike_00_tree.png)
 
-![The deck for Pattern A: a title, an agenda, one summary slide, two looping slides for each of four engagements and a closing slide.](/img/wrike_slide_automation/pattern_A_deck.png)
+![Four slides from the Pattern A deck: the Q4 Client Portfolio title slide, the Portfolio summary with one row per engagement grouped as Delivered, In flight and Pipeline, and the two looping slides for Website Redesign, an engagement overview and its milestones table. The looping pair repeats for four engagements.](/img/wrike_slide_automation/pattern_A_deck.png)
+
+The deck, slide by slide:
+
+| # | Slide | Role | Filled from |
+| --- | --- | --- | --- |
+| 1 | Title | Ordinary | The parent: Q4 Client Portfolio and its Report date |
+| 2 | Agenda | Ordinary | Typed in PowerPoint |
+| 3 | Portfolio summary | Summary | One row per engagement, grouped by status |
+| 4-11 | Engagement overview + Milestones | Looping, repeats as a pair | Each engagement: Website Redesign, ERP Rollout, Data Migration, Mobile App Launch |
+| 12 | Next steps | Ordinary | Typed in PowerPoint |
+
 
 - **You move:** the parent project, Q4 Client Portfolio, into the trigger status, for example Create Status Deck.
 - **Rows are:** the engagements, one summary row each, such as Website Redesign and ERP Rollout. Each row goes to the table that lists its status. Security Audit has its "Include in report" box cleared, so it has no row.
@@ -72,7 +83,18 @@ Make the project the parent and each phase a sub-project, then move the parent i
 
 ![Pattern B: one project, Customer Portal (phases), with Discovery, Build and Handover as sub-projects.](/img/wrike_slide_automation/wrike_05_pattern_b_phases.png)
 
-![The deck for Pattern B: a title, an agenda, one summary slide, two looping slides for each of three phases and a closing slide.](/img/wrike_slide_automation/pattern_B_deck.png)
+![Four slides from the Pattern B deck: the Customer Portal (phases) title slide, the summary with one row per phase grouped as Delivered, In flight and Pipeline, and the two looping slides for the Discovery phase, a phase overview and its milestones table. The looping pair repeats for three phases.](/img/wrike_slide_automation/pattern_B_deck.png)
+
+The deck, slide by slide:
+
+| # | Slide | Role | Filled from |
+| --- | --- | --- | --- |
+| 1 | Title | Ordinary | The parent: Customer Portal (phases) and its Report date |
+| 2 | Agenda | Ordinary | Typed in PowerPoint |
+| 3 | Phase summary | Summary | One row per phase, grouped by status |
+| 4-9 | Phase overview + Milestones | Looping, repeats as a pair | Each phase: Discovery, Build, Handover |
+| 10 | Next steps | Ordinary | Typed in PowerPoint |
+
 
 - **You move:** the parent project, Customer Portal (phases), into the trigger status.
 - **Rows are:** the phases, one summary row each. Discovery (Completed) goes to Delivered, Build (In Progress) to In flight and Handover (Planned) to Pipeline.
@@ -98,7 +120,18 @@ Make one parent project for each client, with that client's engagements as its s
 
 ![Pattern C: a folder named Client decks with a parent per client, Initech and Globex, each holding its engagements.](/img/wrike_slide_automation/wrike_06_pattern_c_clients.png)
 
-![The deck for Pattern C: a title for the client Globex, an agenda, one summary slide, two looping slides for each of two engagements and a closing slide.](/img/wrike_slide_automation/pattern_C_deck.png)
+![Four slides from the Pattern C deck: the Globex title slide, the summary with one row per engagement of that client, and the two looping slides for Website Redesign, an engagement overview and its milestones table. The looping pair repeats for two engagements.](/img/wrike_slide_automation/pattern_C_deck.png)
+
+The deck, slide by slide:
+
+| # | Slide | Role | Filled from |
+| --- | --- | --- | --- |
+| 1 | Title | Ordinary | The parent: Globex and its Report date |
+| 2 | Agenda | Ordinary | Typed in PowerPoint |
+| 3 | Engagement summary | Summary | One row per engagement of this client, grouped by status |
+| 4-7 | Engagement overview + Milestones | Looping, repeats as a pair | Each engagement: Website Redesign, Support Retainer |
+| 8 | Next steps | Ordinary | Typed in PowerPoint |
+
 
 - **You move:** the client's parent project, for example Globex, into the trigger status. Keep the client parents in one folder, such as Client decks.
 - **Rows are:** that client's engagements only, here Website Redesign (Completed) and Support Retainer (In Progress).
