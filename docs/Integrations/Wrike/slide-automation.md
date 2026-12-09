@@ -16,18 +16,24 @@ keywords:
 
 **Slide automation** turns a single PowerPoint template into a full status deck. When the Wrike automation runs, TurboDocx does two things:
 
-- It fills a **summary slide** — one table row for each of your Wrike projects, grouped into tables you define.
-- It repeats a **looping slide** — one copy for each project, filled with that project's own details.
+- It fills a **summary slide** with one table row for each of your Wrike projects, grouped into tables you define.
+- It repeats a **looping slide** with one copy for each project, filled with that project's own details.
 
 So a two-slide template can produce a fifteen-slide deck, without anyone copying and pasting a slide per project.
 
-This page covers the PowerPoint-specific setup. For the basics of connecting Wrike and creating an automation, start with [Setting Up a Wrike Automation](./setting-up-automation.md).
+This page covers the setup steps. Two other pages go with it:
+
+- [How Slide Automation Builds a Deck](./slide-automation-how-it-works.md) explains the ideas behind the summary, looping and ordinary slides.
+- [Slide Automation Patterns](./slide-automation-patterns.md) shows how to structure your Wrike projects and your PowerPoint.
+- [Slide Automation Reference](./slide-automation-reference.md) lists every Wrike comment, limit and fix.
+
+For the basics of connecting Wrike and creating an automation, see [Setting Up a Wrike Automation](./setting-up-automation.md).
 
 ## Prerequisites
 
 - A **PowerPoint (.pptx)** template uploaded to TurboDocx
 - A connected Wrike account (see [Setting Up a Wrike Automation](./setting-up-automation.md))
-- A Wrike folder that contains the projects you want in the deck
+- A Wrike parent project that contains the projects you want in the deck
 - Variables on your template mapped to Wrike fields (see [Static Field Mapping](./field-mapping.md))
 
 :::note
@@ -38,36 +44,37 @@ Slide automation only applies to PowerPoint templates. Word templates use [docum
 
 ## Part 1: Tell TurboDocx which slides do what
 
-TurboDocx needs to know which slide is your summary and which slide repeats. You mark this on the template itself, so it is remembered for every run.
+TurboDocx needs to know which slide is your summary and which slides repeat. You mark this on the template itself, so it is remembered for every run.
 
 ### Step 1: Open the slide preview
 
-Go to your template's **Details** page. On the right you'll see a page-by-page preview of your PowerPoint file. Each page here is one slide — page 3 in the preview is slide 3 in your deck.
+Go to your template's **Details** page. On the right you will see a page-by-page preview of your PowerPoint file. Each page here is one slide. Hidden slides are not shown, and the numbers count only the slides you can see.
 
-Hover over the slide you want to mark, and click the small **tag button** in its top-right corner.
+Hover over the slide you want to mark, and click the round **+** button in its top-right corner.
 
 ![Template details page with the mark slide button on a slide preview highlighted](/img/wrike_slide_automation/01_mark_slide_button.png)
 
 ### Step 2: Choose the slide's role
 
-A short menu opens with the two roles you can give a slide.
+A short menu opens with the roles you can give a slide.
 
-![The slide role menu open, showing the Summary slide and Looping slide options](/img/wrike_slide_automation/02_slide_role_picker.png)
+![The slide role menu open, showing Summary slide, Looping slide and No role](/img/wrike_slide_automation/02_slide_role_picker.png)
 
-- **Summary slide** — the slide holding the tables you want filled with one row per project. Only one slide can be the summary slide, so if another slide already has this role the menu tells you which one.
-- **Looping slide** — a slide that gets repeated once for every project. You can mark **several** slides as looping, and each one repeats in place.
+- **Summary slide**: the slide holding the tables you want filled with one row per project. Only one slide can be the summary slide.
+- **Looping slide**: a slide that is repeated once for every project. You can mark **several** slides as looping. Looping slides that sit next to each other repeat together as a block.
+- **No role**: the slide stays as it is, and is filled once from the parent project.
 
 Click the role you want. Your choice saves straight away, and the slide's preview shows a label so you can see at a glance what is marked.
 
 :::tip
-Mark your looping slide **before** you configure the automation. That way you can check the whole deck's shape in the preview first.
+Mark your looping slides **before** you configure the automation. That way you can check the whole deck's shape in the preview first.
 :::
 
 <br/>
 
-## Part 2: Turn on slide automation
+## Part 2: Create the automation and turn on slide automation
 
-With the slides marked, switch on slide automation in the Wrike automation itself.
+The table settings in Part 3 are saved on an automation, so create the automation first.
 
 ### Step 3: Open your Wrike configuration
 
@@ -75,115 +82,194 @@ On the same **Details** page, click the **"..."** button next to **Edit**, then 
 
 ![The template actions menu with the Configure Wrike option highlighted](/img/wrike_slide_automation/03_configure_wrike.png)
 
-### Step 4: Edit the automation
+### Step 4: Create or edit the automation
 
-Your configured automations are listed here. Find the one that should build the deck, click its **"..."** button, and choose **Edit**.
+Your configured automations are listed here. To start a new one, click **Create Automation**. To change an existing one, click its **"..."** button and choose **Edit**.
 
-![The Wrike Automations dialog showing a configured automation](/img/wrike_slide_automation/04_automation_card.png)
+![The Wrike Automations dialog with the Create Automation button highlighted](/img/wrike_slide_automation/04_automation_card.png)
 
-Click **Next** until you reach the **Configure action** step.
+The wizard has four steps: **When to trigger**, **What to do**, **Configure action** and **Review & activate**.
+
+In **When to trigger**, choose the **Trigger Status** that starts the automation, and the **Automation Scope**. We recommend a status used only for this deck, and **Folder Level** scope. See [Slide Automation Patterns](./slide-automation-patterns.md#what-is-the-safest-trigger-setup).
+
+![The When to trigger step with the Trigger Status picker highlighted and Folder Level chosen as the scope](/img/wrike_slide_automation/04b_trigger_and_scope.png)
+
+In **What to do**, choose **Generate Document**. In **Configure action**, choose your PowerPoint template.
 
 ### Step 5: Switch on slide automation
 
-Find the **Slide Automation** panel and turn its switch on.
+In **Configure action**, scroll to the **Slide Automation** panel and turn its switch on.
 
 ![The Configure action step with the Slide Automation toggle highlighted](/img/wrike_slide_automation/05_enable_slide_automation.png)
 
-Turning this on reveals the settings in the rest of this guide. Leave it off and the automation generates a normal document, ignoring any slide roles you marked.
+Turning this on reveals the settings in the rest of this part. Leave it off and the automation generates a normal document, ignoring any slide roles you marked.
 
-<br/>
+### Step 6: Decide what happens when a table outgrows its slide
 
-## Part 3: Choose which projects appear
+A summary table can have more rows than fit on one slide, when you have more projects than the table was drawn for. **Continue long tables on extra slides** decides what happens then. It is **on by default**.
 
-### Step 6: (Optional) Filter projects with a checkbox field
+![The Continue long tables on extra slides switch highlighted and switched on](/img/wrike_slide_automation/11_continue_long_tables.png)
 
-By default, **every project** inside the triggering folder goes into the deck. If you'd rather choose them, pick a Wrike **Checkbox** custom field here — then only projects with that box ticked are included.
+With it on, the rows that do not fit continue on new slides. Each new slide is a copy of the summary slide that carries the next rows. It keeps the table's header, columns and widths. The heading above a table, such as "Delivered", is printed once, where that table starts.
+
+With it off, each table shows only the rows that fit on its own slide, and the rest are left out of the deck.
+
+:::tip
+The deck grows only as much as it needs to. If every project fits, no extra slides are added.
+:::
+
+### Step 7: (Optional) Filter projects with a checkbox field
+
+By default, **every direct child** of the triggering project goes into the deck. If you would rather choose them, pick a Wrike **Checkbox** custom field here. Then only projects with that box ticked are included, in the summary and in the looping slides.
 
 ![The Project Inclusion Field picker highlighted, with no field selected](/img/wrike_slide_automation/06_project_inclusion_field.png)
 
 **This field is optional.** Leave it blank to include everything, which is what most teams want to start with.
 
 :::caution
-If you *do* pick a field, it must be a **Checkbox** field. Picking another type — or picking a field that is later deleted in Wrike — stops the deck being generated, and TurboDocx posts a comment on the Wrike task explaining why.
+If you do pick a field, it must be a **Checkbox** field. Picking another type, or picking a field that is later deleted in Wrike, stops the deck from being built, and TurboDocx posts a comment on the Wrike task that explains why.
 :::
+
+### Step 8: Review and save the automation
+
+Click **Next** to reach **Review & activate**. Give the automation a name, then save it. The automation is live from this point.
 
 <br/>
 
-## Part 4: Set up the summary tables
+## Part 3: Choose which projects go in each summary table
 
-The summary slide can hold several tables — for example one for delivered work and one for work in flight. Each table collects projects by their Wrike status.
-
-### Step 7: Tag a table and choose its statuses
-
-Each row here is one table on your summary slide:
-
-- **Table tag** — the table's name on the slide. Set this as the table's alt-text (or its shape name) in PowerPoint, so TurboDocx knows which table to fill.
-- **Statuses** — the Wrike statuses that route a project into this table.
-
-![A summary table row showing the Table tag and Statuses fields](/img/wrike_slide_automation/07_summary_table_row.png)
-
-Click **Add table** for each additional table on the slide.
-
-### Step 8: Pick the statuses
-
-Click the **Statuses** box to open the list. Statuses are grouped by their Wrike workflow, so you can tell similarly-named ones apart.
-
-![The status dropdown open, with statuses grouped by workflow](/img/wrike_slide_automation/08_status_dropdown.png)
-
-The list **stays open** as you pick, so you can select several statuses in one go. Click anywhere outside it when you're finished.
+The summary slide can hold several tables, for example one for delivered work and one for work in flight. Each table collects projects by their Wrike status. You set this on the template's **Details** page.
 
 :::note
-A status can belong to **only one** table — otherwise a project could land in two tables at once. If a project's status isn't in any table, it is left out of the summary, and TurboDocx tells you how many were skipped in its Wrike comment.
+Status and colour settings are saved against an automation. If the template has none yet, the dialog tells you to create one first, and its fields stay switched off.
+
+![The settings dialog showing that the template has no active Wrike automation yet](/img/wrike_slide_automation/13_create_automation_first.png)
+:::
+
+### Step 9: Open a table's settings
+
+On the **Details** page, find the **Summary slide** group. Each tagged table is one row. Click **Choose Statuses** on the table's row. Once statuses are saved, the button shows them, for example **Statuses: Completed**.
+
+The **table tag** is the table's name on the slide. You set it in PowerPoint, as the table's alt-text or its shape name, so TurboDocx knows which table to fill.
+
+![The Choose Statuses button on a summary table row highlighted](/img/wrike_slide_automation/07_summary_table_row.png)
+
+### Step 10: Pick the statuses
+
+In **Which projects appear**, click **Pick the Wrike statuses** and choose the statuses that send a project into this table. You can choose several.
+
+![The Which projects appear field highlighted in the table settings dialog](/img/wrike_slide_automation/08_status_picker.png)
+
+:::note
+A status can belong to **only one** table, so a project never lands in two tables. If a project's status is in no table, it is **left out of the summary**, and no comment is posted about it. Give every status a table.
+:::
+
+Click **Save**. Once a table has statuses, its row on the **Details** page shows them.
+
+<br/>
+
+## Part 4: Colour table cells by value (optional)
+
+You can colour the cells of one column based on what a Wrike field says. For example, turn the **Status** cell green when a project is Completed.
+
+### Step 11: Add a colour rule
+
+In the same dialog, under **Cell colour**, click **Add A Colour Rule**.
+
+![The Add A Colour Rule button highlighted](/img/wrike_slide_automation/09_color_setup_button.png)
+
+### Step 12: Say what decides the colour, and what gets painted
+
+A rule asks two questions, because they are usually different:
+
+- **Decide by**: the Wrike field whose value chooses the colour.
+- **Paint this column**: the column that changes. The list comes from the table in your deck, so you pick a real column.
+
+![The Decide by and Paint this column pickers highlighted in a colour rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
+
+Then add a colour for each value:
+
+1. Click **Add A Value** and pick a value. It offers the statuses you routed into this table.
+2. Click the **colour square** to set the cell's background, or type a hex code such as `#007016`.
+3. Optionally click the **A** button to set a text colour, so the writing stays readable on a dark fill.
+
+Click **Save** when you are done.
+
+:::tip
+Only one cell changes, not the whole row. The column you paint does not have to be the one that decides. A table can show the engagement, client and owner with no status column at all, yet still turn the **engagement** cell green from the project's status.
 :::
 
 <br/>
 
-## Part 5: Colour the cells by value (optional)
+## Part 5: Colour and hide shapes on the slide (optional)
 
-You can colour a table's cells based on what they say — for example green for completed work and red for cancelled.
+Parts 3 and 4 cover tables. A slide often has other marked-up pieces too, such as the status badge in the corner of a project slide. These are set up from the **Details** page as well, and they work on **looping slides only**.
 
-### Step 9: Open Color Setup
+Mark the shape in PowerPoint by giving it a name or alt-text wrapped in braces, such as `{status}`. The template's **Details** page then lists it under the looping slide.
 
-On the table row, click **Color Setup** (it shows a count once you've added rules).
+### Step 13: Open a tagged shape
 
-![The Color Setup button on a summary table row highlighted](/img/wrike_slide_automation/09_color_setup_button.png)
+Click **Colours & visibility** on the shape's row.
 
-### Step 10: Map values to colours
+### Step 14: Say what the shape does
 
-Choose the **field** you want to colour by, then map each of its values to a colour.
+Under **What this shape does**, pick one:
 
-![The Color Setup dialog mapping status values to fill and text colours](/img/wrike_slide_automation/10_color_setup_dialog.png)
+- **Changes colour**: the shape stays on every slide and takes its colour from a Wrike field. For example, a banner that turns red when a project is at risk.
+- **Appears and disappears**: the shape is dropped from a project's slide unless the field says to show it. For example, a warning note that only shows on projects that have something to warn about.
+- **Both**: a shape that does each, keyed on its own field.
 
-For each row:
+![The Shape settings dialog with What this shape does set to Changes colour](/img/wrike_slide_automation/12_shape_settings.png)
 
-1. Pick a **value** from the dropdown. It offers the statuses you routed into this table, so the value always matches something real.
-2. Click the **colour square** to set the cell's background, or type a hex code such as `#007016`.
-3. Optionally set a **text colour** so the writing stays readable on a dark fill.
+Only the settings for your choice are shown.
 
-Click **Add Value** for each value you want to colour, then **Save**.
+- For **Changes colour**, pick the field, then add a colour for each value. **A rule with no values covers everything the others miss**, which is how you set a default colour.
+- For **Appears and disappears**, pick the field, then either list the values that show the shape, or switch on **Whenever the field has any value**.
+
+A shape you leave unconfigured simply appears on every slide, as drawn in the template.
+
+:::note
+If you try to save one of these rules on a shape that is not on a looping slide, TurboDocx refuses with: "Show/hide and highlight rules work on looping slides only. Mark the slide as a looping slide, then save the rule."
+:::
+
+### Step 15: (Optional) Fill a looping table from sub-projects
+
+A table on a looping slide can show a project's **sub-projects**, one row each. Click **Rows & colours** on its row, then switch on **Read the project's sub-projects, one row each**. Under **Which sub-projects**, you can pick a Checkbox field so that only ticked sub-projects appear. Leave it empty to list them all.
+
+![The Where the rows come from section, with the sub-projects switch highlighted](/img/wrike_slide_automation/14_looping_table_rows.png)
 
 <br/>
 
-## Step 11: Save the automation
+## Run it
 
-Click **Next** through the remaining steps, then **Save Configuration**.
-
-Your automation is live. The next time a project moves into the trigger status, TurboDocx builds the deck — summary tables filled, looping slides repeated per project — and attaches it to the Wrike item.
+The next time a project moves into the trigger status, TurboDocx builds the deck: summary tables filled, looping slides repeated per project. It attaches the deck to the Wrike item.
 
 <br/>
 
 ## Troubleshooting
 
 **The deck was not generated, and Wrike shows a comment about the inclusion field.**
-The Checkbox field chosen in Step 6 no longer works — it may have been deleted in Wrike, or changed to another field type. Pick a valid Checkbox field, or clear the field to include every project.
+The Checkbox field chosen in Step 7 no longer works. It may have been deleted in Wrike, or changed to another field type. Pick a valid Checkbox field, or clear the field to include every project.
 
 **Some projects are missing from the summary.**
-Their Wrike status isn't listed in any of your tables. Add it to the right table's **Statuses** in Step 8.
+Their Wrike status is not listed in any of your tables. Add it to the right table's statuses in Step 10.
 
 **A summary table stayed empty.**
-The **Table tag** doesn't match the table on the slide. Check the table's alt-text (or shape name) in PowerPoint and make it match the tag exactly.
+The table's tag does not match the table on the slide. Check the table's alt-text or shape name in PowerPoint and make it match the tag exactly.
 
-**The looping slide didn't repeat.**
-Check the slide is still marked as a **Looping slide** in Part 1, and that **Slide Automation** is switched on in Step 5.
+**Rows are missing from the end of a summary table.**
+The table ran out of room and **Continue long tables on extra slides** (Step 6) is off, so the rows that did not fit were left out. Switch it on to carry them onto extra slides.
 
-For anything else, see [Wrike Integration Troubleshooting & FAQ](./troubleshooting.md).
+**The looping slide did not repeat.**
+Check the slide is still marked as a **Looping slide** (Step 2), and that **Slide Automation** is switched on (Step 5).
+
+**A tagged banner is a block of colour with no words in it.**
+The variable behind it lost its Wrike field mapping, most often because the template was edited and uploaded again. Check on the **Details** page that the placeholder is still mapped to a Wrike field, and map it again if not.
+
+**A tagged shape never changes colour.**
+Its rule lists values the chosen field never reports. Reopen **Colours & visibility** and check that the values match what the field contains. If you changed the field after writing the rules, the old values no longer apply.
+
+**I can save no statuses or colours.**
+The template has no active Wrike automation. Create one in Part 2 first.
+
+For every message Wrike can show, see the [Slide Automation Reference](./slide-automation-reference.md). For anything else, see [Wrike Integration Troubleshooting & FAQ](./troubleshooting.md).
