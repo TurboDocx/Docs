@@ -25,7 +25,7 @@ Every name in the examples, such as "Q4 Client Portfolio", "Website Redesign" an
 
 ### What is the best Wrike structure for a status deck?
 
-Use **one parent project that holds one sub-project for each engagement**. You move the parent into the trigger status. Its children become the rows and the repeated slides.
+Use **one parent project that holds one sub-project for each engagement**. Its children become the rows and the repeated slides.
 
 ![The parent project Q4 Client Portfolio in table view. The five engagements it holds are boxed.](/img/wrike_slide_automation/wrike_01_portfolio_subprojects.png)
 
@@ -62,23 +62,17 @@ The summary slide then reads as a phase tracker, and the looping slide becomes a
 
 #### Pattern C: Clients as parents
 
-Use this when each client has its own deck. Make one parent project for each client, with that client's engagements as its sub-projects. Each deck then reads one client only. You move one client parent into the trigger status at a time.
+Use this when each client has its own deck. Make one parent project for each client, with that client's engagements as its sub-projects. Each deck then reads one client only.
 
 ![Pattern C: a folder named Client decks with a parent per client, Initech and Globex, each holding its engagements.](/img/wrike_slide_automation/wrike_06_pattern_c_clients.png)
 
 Do not put every client under one parent and hide the rest by hand. Use the inclusion checkbox (below) only to leave a few engagements out.
 
-#### Which slide order suits which Wrike pattern?
-
-| Wrike pattern | Slide order that suits it | Why |
-| --- | --- | --- |
-| **A: Portfolio parent** | Title, Agenda, Summary, Looping block, Next steps | The summary is the rollup across engagements, and the looping block is one engagement each. |
-| **B: Customer Portal (phases)** | Title, Summary, Looping block (one phase page each) | The summary reads as a phase tracker, and each phase gets its own page. |
-| **C: Clients as parents** | Title, Looping block, Summary, Next steps | Each deck is one client, so lead with the engagements and end with the rollup. |
+The slide order that suits each pattern is in [What order should the slides be in?](#what-order-should-the-slides-be-in).
 
 ### How do I design statuses so the tables split cleanly?
 
-The summary tables route each engagement by its **routing status**. Design your statuses first, then draw the tables to match. The trigger status on the parent needs no table. See [which status does what](./slide-automation-how-it-works.md#which-status-does-what) and [which table each engagement goes to](./slide-automation-how-it-works.md#summary-rows).
+The summary tables route each engagement by its **routing status**. **You decide which status goes to which table, in TurboDocx** ([Step 10](./slide-automation.md#step-10-pick-the-statuses) of the how-to), so design your statuses first and then set the tables to match. The trigger status on the parent needs no table. See [which status does what](./slide-automation-how-it-works.md#which-status-does-what) and [which table each engagement goes to](./slide-automation-how-it-works.md#summary-rows).
 
 A good split for professional services is three tables:
 
@@ -90,7 +84,7 @@ A good split for professional services is three tables:
 
 Follow these rules:
 
-- **Give every routing status a table.** An engagement whose status is in no table is left out of the summary, and no comment tells you.
+- **Give every routing status a table.** An engagement whose status is in no table gets no summary row, and no comment tells you. It still gets its looping slides.
 - **Use each status in one table only.** Otherwise an engagement could appear twice, and TurboDocx refuses to run.
 - **Use the same names across workflows.** Matching is by status **name**, ignoring capital letters. "In Progress" in two workflows is the same rule.
 - **Review the list when a workflow changes.** A new status needs a home.
@@ -100,7 +94,7 @@ Follow these rules:
 | Do | Don't | Why |
 | --- | --- | --- |
 | Use one parent project for each deck. | Don't spread one report over several unrelated parents. | The deck reads the direct children of one parent. |
-| Keep only engagements directly under the parent. | Don't leave loose tasks in the parent. | Tasks placed directly in the parent are treated like engagements. Each one gets its own summary row and its own looping slides. |
+| Keep only engagements directly under the parent. | Don't leave loose tasks in the parent. | Tasks placed directly in the parent are treated like engagements. Each one gets its own looping slides, and a summary row too if its status is routed to a table. |
 | Give every engagement a clear, short name. | Don't use long names with dates and codes. | The name prints in headings and table cells, and long names wrap and overflow. |
 | Use a **Checkbox** field to include or leave out an engagement. | Don't change an item's status just to hide it. | Status is for routing. Hiding by status drops it from the summary but not from the looping slides. |
 | Create a **dedicated trigger status**, for example "Create Status Deck". | Don't trigger on a status that people use in daily work. | The deck would be rebuilt every time someone moves a parent through that status. |
@@ -110,7 +104,7 @@ Follow these rules:
 | Write lists as real bullets or numbers in the description. | Don't use dashes or spaces to fake a list. | Real lists keep their bullets, nesting and numbering on the slide. |
 | Keep statuses to a small, named set. | Don't invent a status for each engagement. | Each status must be routed into one table. |
 
-This is the loose-tasks mistake in Wrike. The two tasks have no place in a status deck, yet each would get a summary row and its own looping slides.
+This is the loose-tasks mistake in Wrike. The two tasks have no place in a status deck, yet each would get its own looping slides, and a summary row if its status (for example New) is routed to a table.
 
 ![A parent that holds two loose tasks, Book meeting room and Send weekly email, next to two projects. The tasks are boxed.](/img/wrike_slide_automation/wrike_08_loose_tasks.png)
 
@@ -127,7 +121,7 @@ In this example, **Security Audit** has the box cleared, so it is left out of th
 
 ### How do I map custom fields to placeholders?
 
-Map each placeholder in the template to a Wrike field. See [Static Field Mapping](./field-mapping.md). Two habits help:
+Map each placeholder in the template to a Wrike field. The clicks are in [Step 2a of the how-to](./slide-automation.md#step-2a-map-placeholders-to-wrike-fields). Two habits help:
 
 - Use the same placeholder name for the same fact everywhere, such as `{client}`.
 - Map once on the template. Every automation that uses the template then shares the mapping.
@@ -150,7 +144,8 @@ The map page shows [where the description lands on the slide](./slide-automation
 2. Set the automation's **Trigger Status** to that status.
 3. Keep the **Automation Scope** on **Folder Level**. Paste the permalink of the folder that holds your portfolio parents into **Wrike Folder Permalink**.
 4. Leave **Include subfolders and subtasks (recursive)** ticked, so parents nested below that folder also trigger.
-5. Move **only the parent project** into the trigger status. Any item in the folder that enters it is treated as the parent of a deck.
+
+Any item in the folder that enters the trigger status is treated as the parent of a deck.
 
 The exact clicks are in Step 4 of the [how-to](./slide-automation.md#step-4-create-or-edit-the-automation).
 
@@ -164,11 +159,11 @@ Once an automation exists, the app locks the trigger status and the folder. It s
 
 Put the slides in the order a reader should see them. The deck keeps your order and only grows at the looping slides.
 
-| Pattern | Slide order | Good for |
-| --- | --- | --- |
-| **Portfolio review** | Title, Agenda, Summary, Looping block, Closing | Many engagements, one meeting. |
-| **Status pack** | Title, Summary, Looping block | A short weekly update. |
-| **Client pack** | Title, Agenda, Looping block, Summary, Next steps | Each engagement first, the rollup last. |
+| Slide pattern | Slide order | Good for | Fits Wrike pattern |
+| --- | --- | --- | --- |
+| **Portfolio review** | Title, Agenda, Summary, Looping block, Closing | Many engagements, one meeting. The summary is the rollup, and the looping block is one engagement each. | A: Portfolio parent |
+| **Status pack** | Title, Summary, Looping block | A short weekly update. The summary reads as a phase tracker, and each phase gets its own page. | B: Customer Portal (phases) |
+| **Client pack** | Title, Agenda, Looping block, Summary, Next steps | Each engagement first, the rollup last. Each deck is one client. | C: Clients as parents |
 
 Tips:
 
@@ -191,7 +186,7 @@ Use adjacent slides when an engagement needs an overview page and a detail page.
 
 Give each table its own **tag**, then choose its statuses.
 
-1. In PowerPoint, set the table's **alt-text** (right-click, **View Alt Text**) or its **shape name** to a short tag in braces, such as `{delivered}`. Braces are optional and capital letters do not matter.
+1. In PowerPoint, set the table's **alt-text** (right-click the table, then **View Alt Text**) or its **shape name** to a short tag in braces, such as `{delivered}`. Braces are optional and capital letters do not matter.
 2. Add a short heading above each table, for example "Delivered". Use a plain text box for each heading.
 3. In TurboDocx, open the template's **Details** page, and choose the statuses for each table.
 

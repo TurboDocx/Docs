@@ -135,7 +135,16 @@ The one exception is a template where **every** slide is a looping slide. Then n
 
 ### What happens to an engagement whose status is in no table?
 
-The engagement is left out of the summary tables. No comment is posted for it. It still gets its looping slides, because looping does not depend on status.
+The engagement gets no summary row. No comment is posted for it. It still gets its looping slides, because looping does not depend on status.
+
+### What happens to a loose task inside the parent?
+
+Everything directly inside the parent counts as an engagement, whether it is a sub-project or a loose task. A loose task is handled like any other engagement:
+
+- It always gets its looping slides, whatever its status.
+- It gets a summary row only if its Wrike status is routed to a summary table. A task with a status such as New, which no table lists, gets no row.
+
+So a stray task shows up in the deck even when the summary stays clean. Keep only engagements directly under the parent.
 
 To avoid silently missing engagements, add every status your engagements can have to one of the tables. See [Slide Automation Patterns](./slide-automation-patterns.md#how-do-i-design-statuses-so-the-tables-split-cleanly).
 

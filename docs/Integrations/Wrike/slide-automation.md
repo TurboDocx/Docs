@@ -30,12 +30,22 @@ This page covers the setup steps. To see where each slide gets its data first, r
 
 For the basics of connecting Wrike and creating an automation, see [Setting Up a Wrike Automation](./setting-up-automation.md).
 
+## What will you do?
+
+You work in three places. Most of the work happens once, when you set up the template. After that, the only thing you do each time is one status change in Wrike.
+
+| Part | Where | Who usually does it | What you do | Steps |
+| --- | --- | --- | --- | --- |
+| **1. PowerPoint** | Your .pptx file, on your computer | The person who designs the deck | Tag each summary table, style a sample row, give each table a heading. | [Part 0](#part-0-prepare-your-powerpoint) |
+| **2. TurboDocx** | The template's **Details** page and its Wrike automation | A TurboDocx admin | Mark which slide is the summary and which slides loop, map placeholders to Wrike fields, create the automation, choose which status goes to which table, and set optional colours. | [Parts 1 to 5](#part-1-tell-turbodocx-which-slides-do-what) |
+| **3. Wrike** | Your parent project | The project manager, each reporting cycle | Move the parent project into the trigger status. The deck is attached to it. | [Test it](#test-it) |
+
 ## Prerequisites
 
 - A **PowerPoint (.pptx)** template uploaded to TurboDocx
 - A connected Wrike account (see [Setting Up a Wrike Automation](./setting-up-automation.md))
 - A Wrike parent project that contains the engagements you want in the deck (an engagement is a sub-project of the parent)
-- Variables on your template mapped to Wrike fields (see [Static Field Mapping](./field-mapping.md))
+- Variables on your template mapped to Wrike fields (you do this in [Step 2a](#step-2a-map-placeholders-to-wrike-fields))
 
 :::note
 Slide automation only applies to PowerPoint templates. Word templates use [document generation](./document-generation-automation.md) instead.
@@ -47,11 +57,11 @@ Slide automation only applies to PowerPoint templates. Word templates use [docum
 
 Do this in PowerPoint before you upload the file. It takes a few minutes, and most "empty table" problems come from skipping it.
 
-1. **Tag each summary table.** On the summary slide, select a table, open **Alt Text** (right-click the table, then **View Alt Text**) and type its tag, for example `{delivered}`. Each tag must be unique on the slide. Braces are optional and capital letters do not matter, so `{delivered}`, `delivered` and `Delivered` all match. This guide writes tags in braces, the way the **Details** page shows them.
+1. **Tag each summary table.** On the summary slide, select a table and open **Alt Text**. Alt Text is the hidden description every PowerPoint shape carries, meant for screen readers. To open it, right-click the table, then choose **View Alt Text**. Type the table's tag there, for example `{delivered}`. Each tag must be unique on the slide. Braces are optional and capital letters do not matter, so `{delivered}`, `delivered` and `Delivered` all match. This guide writes tags in braces, the way the **Details** page shows them.
 2. **Style the last row as a sample row.** Put a placeholder in each cell of the table's **last row**, such as `{project_name}` and `{client}`. TurboDocx copies that row once for each project, so its borders, fonts and fills carry over.
 3. **Give each table a heading in its own text box.** Put a short text box, such as "Delivered", directly above each table. The heading travels with its table when the table continues on another slide.
 4. **Make the slide title a title placeholder from the layout.** Do not draw the title as a loose text box. A loose text box above the first table is taken for that table's heading.
-5. **Upload the file, then map every placeholder to a Wrike field.** See [Static Field Mapping](./field-mapping.md).
+5. **Upload the file.** You map its placeholders to Wrike fields in [Step 2a](#step-2a-map-placeholders-to-wrike-fields).
 
 For banners, status badges and other shapes you want to colour or hide, name the shape or give it alt-text in braces, such as `{status}`. See Part 5.
 
@@ -123,6 +133,27 @@ Click the role you want. Your choice saves straight away, and the slide's previe
 Mark your looping slides **before** you configure the automation. That way you can check the whole deck's shape in the preview first.
 :::
 
+### Step 2a: Map placeholders to Wrike fields
+
+A **placeholder** is a name in braces on a slide, such as `{client}`. You tell TurboDocx which Wrike field fills it. You do this once, on the template. Every automation that uses the template shares the mapping.
+
+1. On the **Details** page, find the placeholder in the **Template Variables** list. The list is grouped by slide. Click the arrow beside a table, such as `{delivered}`, to open its placeholders.
+2. Click the pencil icon on the placeholder's card (**Edit Variable**).
+3. Under **Default Value**, click the three dots, then choose **Wrike Field**.
+4. In **Select Wrike Field**, type part of the field's name, for example "Client", and click the field in the list. Built-in fields such as Title, Status and Description are under **General**. Your own custom fields are under **Custom Fields**.
+5. Click **Save Changes**. The placeholder's card now reads **Wrike: Client**.
+
+![The Select Wrike Field window with the Client field boxed, over the settings of the client placeholder](/img/wrike_slide_automation/16_field_mapping.png)
+
+What this setting does:
+
+![Three panels. In Wrike, the Client and Owner fields on the Website Redesign card. In TurboDocx, the client and owner placeholders mapped to them. On the slide, Globex and Sam Sample.](/img/wrike_slide_automation/strip_mapping.png)
+
+1. The Wrike field **Client** (Globex) is mapped to `{client}`, so the slide prints Globex.
+2. The Wrike field **Owner** (Sam Sample) is mapped to `{owner}`, so the slide prints Sam Sample.
+
+For more detail on field mapping, see [Static Field Mapping](./field-mapping.md).
+
 <br/>
 
 ## Part 2: Create the automation and turn on slide automation
@@ -145,11 +176,13 @@ The wizard has four steps: **When to trigger**, **What to do**, **Configure acti
 
 In **When to trigger**:
 
-1. Open **Trigger Status** and pick the workflow and status that starts the deck. They are listed as *Workflow → Status*, and you can pick more than one. We recommend a status used only for this deck. This is the **trigger status**. You will set it on the **parent project**, and it needs no summary table.
-2. Under **Automation Scope**, keep **Folder Level**.
-3. In Wrike, copy the link (permalink) to the folder that holds your portfolio **parent projects**. On the folder's item card, use the **Copy link to this item** button. Paste it into **Wrike Folder Permalink**, then click **Verify Permalink**. A green **Verified Successfully** message shows the folder's name.
-4. Leave **Include subfolders and subtasks (recursive)** ticked, so projects nested below the folder also trigger.
+1. Open **Trigger Status** and pick the workflow and status that starts the deck. They are listed as *Workflow → Status*, and you can pick more than one. We recommend a status used only for this deck. This is the **trigger status**.
+2. Under **Automation Scope**, keep **Folder Level**. **Folder Level** means only items inside one Wrike folder (and its subfolders) can start the deck. **Account Level** means any item in your whole Wrike account that reaches the status starts it. We advise against Account Level.
+3. In Wrike, copy the link to the folder that holds your portfolio **parent projects**. This link is the folder's **permalink**: an address that always opens that one folder. On the folder's item card, use the **Copy link to this item** button. Paste it into **Wrike Folder Permalink**, then click **Verify Permalink**. A green **Verified Successfully** message shows the folder's name.
+4. Leave **Include subfolders and subtasks (recursive)** ticked. Recursive means the automation also covers everything nested below the folder, not only the items directly inside it, so parents in subfolders also trigger.
 5. Click **Next**.
+
+![The When to trigger step with the Trigger Status field and the Folder Level permalink field highlighted. The permalink is verified.](/img/wrike_slide_automation/04b_trigger_and_scope.png)
 
 This is what the two Wrike sides look like: the trigger status in the status menu of the parent project, and the folder's copy link button.
 
@@ -157,9 +190,14 @@ This is what the two Wrike sides look like: the trigger status in the status men
 
 ![The card of the folder with the link button boxed.](/img/wrike_slide_automation/wrike_11_folder_permalink.png)
 
-See [Slide Automation Patterns](./slide-automation-patterns.md#what-is-the-safest-trigger-setup) for why this is the safest setup. We advise against **Account Level**: it applies to your whole Wrike account.
+What this setting does:
 
-![The When to trigger step with the Folder Level permalink field and the Verify Permalink button highlighted](/img/wrike_slide_automation/04b_trigger_and_scope.png)
+![Three panels. In Wrike, the status menu of the parent with Create Status Deck boxed, and the folder name. In TurboDocx, the Trigger Status and the folder permalink. On the slide, the whole 12-slide deck.](/img/wrike_slide_automation/strip_trigger.png)
+
+1. When you move the parent to **Create Status Deck**, it matches the automation's Trigger Status, and the whole deck is built.
+2. The folder that holds the parent. Its link goes into **Wrike Folder Permalink**, so only parents in that folder start a deck.
+
+See [Slide Automation Patterns](./slide-automation-patterns.md#what-is-the-safest-trigger-setup) for why this is the safest setup.
 
 In **What to do**, choose **Generate Document**. In **Configure action**, click **Use Current Template** to use the template you opened. To use another one, click **Browse**. The **Slide Automation** panel shows up once a template is chosen.
 
@@ -177,6 +215,12 @@ A summary table can have more rows than fit on one slide, when you have more pro
 
 ![The Continue long tables on extra slides switch highlighted and switched on](/img/wrike_slide_automation/11_continue_long_tables.png)
 
+What this setting does:
+
+![Three panels. In Wrike, a large portfolio with many In Progress rows. In TurboDocx, Continue long tables on extra slides switched on. On the slide, the summary continues on a second slide.](/img/wrike_slide_automation/strip_long_tables.png)
+
+1. A parent with 26 engagements has too many rows for one summary slide. With **Continue long tables on extra slides** on, the rows carry on over extra copies of the slide (pages 1 and 2 shown).
+
 With it on, the rows that do not fit continue on new slides. Each new slide is a copy of the summary slide that carries the next rows. It keeps the table's header, columns and widths. The heading above a table, such as "Delivered", is printed once, where that table starts.
 
 With it off, each table shows only the rows that fit on its own slide, and the rest are left out of the deck.
@@ -193,9 +237,15 @@ By default, **every direct child** of the triggering project goes into the deck.
 
 **This field is optional.** Leave it blank to include everything, which is what most teams want to start with.
 
-In Wrike, the field is a Checkbox column on your projects. Here the example field is "Include in report".
+In Wrike, a **Checkbox field** is a custom field that holds a tick box, ticked or not. You add it as a column on your projects. Here the example field is "Include in report".
 
 ![Wrike table view with the Include in report checkbox column highlighted](/img/wrike_slide_automation/wrike_03_inclusion_checkbox.png)
+
+What this setting does:
+
+![Three panels. In Wrike, the Include in report column with Security Audit unticked. In TurboDocx, Include in report chosen as the Project Inclusion Field. On the slide, the summary has no row for Security Audit.](/img/wrike_slide_automation/strip_inclusion.png)
+
+1. **Security Audit** has **Include in report** unticked. The automation reads that checkbox (the **Project Inclusion Field**), so the summary has no row for it, and it gets no looping slides either.
 
 :::caution
 If you do pick a field, it must be a **Checkbox** field. Picking another type, or picking a field that is later deleted in Wrike, stops the deck from being built, and TurboDocx posts a comment on the Wrike task that explains why.
@@ -221,7 +271,7 @@ Status and colour settings are saved against an automation. If the template has 
 
 ### Step 9: Open a table's settings
 
-On the **Details** page, find the **Summary slide** group. Each tagged table is one row. The statuses you can pick are the **routing statuses** your engagements use. Click **Choose Statuses** on the table's row. It shows a warning triangle until the table has statuses. Once they are saved, the same button reads **Statuses & Colours**. The dialog that opens is titled **Shape settings**, even for a table.
+On the **Details** page, find the **Summary slide** group. Each tagged table is one row. The statuses you can pick are the **routing statuses** your engagements use. Click **Choose Statuses** on the table's row. It shows a warning triangle until the table has statuses. Once they are saved, the same button lists them, for example **Statuses: In Progress**. The dialog that opens is titled **Shape settings**, even for a table.
 
 The **table tag** is the table's name on the slide. You set it in PowerPoint (Part 0), as the table's alt-text or its shape name, so TurboDocx knows which table to fill.
 
@@ -233,8 +283,16 @@ In **Which projects appear**, click **Pick the Wrike statuses** and choose the s
 
 ![The Which projects appear field highlighted in the Shape settings dialog](/img/wrike_slide_automation/08_status_picker.png)
 
+**You decide which status goes to which table, here in TurboDocx.** Wrike does not know about your tables, and TurboDocx does not guess. Each engagement goes to the table that lists its Wrike status.
+
+What this setting does:
+
+![Three panels. In Wrike, the two In Progress engagements. In TurboDocx, In Progress ticked for the in_flight table. On the slide, both engagements are rows of the In flight table.](/img/wrike_slide_automation/strip_statuses.png)
+
+1. ERP Rollout and Data Migration both have the Wrike status **In Progress**. You ticked In Progress for the `{in_flight}` table, so both land in it.
+
 :::note
-A status can belong to **only one** table, so a project never lands in two tables. If a project's status is in no table, it is **left out of the summary**, and no comment is posted about it. Give every status a table.
+A status can belong to **only one** table, so a project never lands in two tables. If a project's status is in no table, it gets **no summary row**, and no comment is posted about it. It still gets its looping slides, because looping does not look at status. Give every status a table.
 :::
 
 Click **Save**. Once a table has statuses, its row on the **Details** page shows them.
@@ -259,6 +317,14 @@ A rule asks two questions, because they are usually different:
 - **Paint this column**: the column that changes. The list comes from the table in your deck, so you pick a real column.
 
 ![The Decide by and Paint this column pickers highlighted in a colour rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
+
+What this setting does:
+
+![Three panels. In Wrike, the Status pills. In TurboDocx, a colour rule that decides by Status and paints the status column. On the slide, the Status cells are coloured.](/img/wrike_slide_automation/strip_colour_rule.png)
+
+1. **Decide by Status**: the rule reads each engagement's Wrike status.
+2. **Paint this column**: only the Status cells change, not the whole row.
+3. The colour you picked for the value fills the cell. In Progress is light blue here.
 
 Then add a colour for each value:
 
@@ -294,6 +360,12 @@ Under **What this shape does**, pick one:
 
 ![The Shape settings dialog with What this shape does set to Changes colour](/img/wrike_slide_automation/12_shape_settings.png)
 
+What this setting does:
+
+![Three panels. In Wrike, the Completed status of Website Redesign. In TurboDocx, the shape set to change colour with Completed green. On the slide, a green Completed badge.](/img/wrike_slide_automation/strip_shape_colour.png)
+
+1. The shape `{status}` is set to **Changes colour** from the Status field. Completed is green, so Website Redesign's badge is green.
+
 Only the settings for your choice are shown.
 
 - For **Changes colour**, pick the field, then add a colour for each value. **A rule with no values covers everything the others miss**, which is how you set a default colour.
@@ -311,6 +383,12 @@ A table on a looping slide can show a project's **sub-projects**, one row each. 
 
 ![The Where the rows come from section, with the sub-projects switch highlighted](/img/wrike_slide_automation/14_looping_table_rows.png)
 
+What this setting does:
+
+![Three panels. In Wrike, the sub-projects of Website Redesign. In TurboDocx, the switch to read sub-projects. On the slide, the milestones table with one row for each.](/img/wrike_slide_automation/strip_subprojects.png)
+
+1. Kick-off, Design sign-off and Go live are sub-projects of Website Redesign. With **Read the project's sub-projects, one row each** on, each one becomes a row of the milestones table.
+
 <br/>
 
 ## Test it
@@ -319,7 +397,7 @@ A table on a looping slide can show a project's **sub-projects**, one row each. 
 2. Move the **parent** into the trigger status, for example **Create Status Deck**.
 3. After a short wait, the deck is attached to the parent in Wrike. Open the attachment and check the title, the summary tables and the looping slides.
 
-Move the parent project into the trigger status. Its direct sub-projects become the rows and looping slides. If you move an engagement instead, the deck is built from that engagement's own sub-projects (its milestones).
+The parent's direct sub-projects become the rows and looping slides. If you move an engagement instead, the deck is built from that engagement's own sub-projects (its milestones).
 
 If no deck appears, look for a **Slide Automation Failed** comment on the parent.
 
