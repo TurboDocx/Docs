@@ -1,7 +1,7 @@
 ---
 title: "How to Structure Wrike for PowerPoint Status Decks: 3 Patterns"
 sidebar_position: 9.2
-description: Pick the Wrike structure for a PowerPoint status deck: a portfolio parent, one project in phases, or one parent per client. See what to move and what you get.
+description: "Pick the Wrike structure for a PowerPoint status deck: a portfolio parent, one project in phases, or one parent per client. See what to move and what you get."
 keywords:
   - wrike slide automation patterns
   - how to structure wrike for status reports
