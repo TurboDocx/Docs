@@ -38,15 +38,19 @@ To build this yourself, follow [How to Build a PowerPoint Status Deck from Wrike
 
 Wrike calls most things "projects". These pages use a few words to tell them apart.
 
-- **Parent project**: the one project that makes one deck. It holds your engagements. You move **this** item into the trigger status.
-- **Engagement**: a sub-project directly inside the parent. Each engagement gets one summary row and one copy of the looping slides.
+- **Parent project**: the one project that makes one deck. It holds your engagements.
+- **Engagement**: a sub-project directly inside the parent. Each engagement gets one summary row and one copy of the looping slides. A loose task placed directly in the parent counts as an engagement too, so keep only engagements there.
 - **Milestone**: a sub-project inside an engagement. Milestones can fill a table on their engagement's slide, one row each.
 - **Trigger status**: the Wrike status that starts the deck, for example **Create Status Deck**. It goes on the parent. It needs no table.
 - **Routing status**: the status on an engagement, such as Completed, In Progress or Planned. It decides which summary table the engagement lands in.
 - **Placeholder**: a name in braces on a slide, such as `{project_name}`. You map it to a Wrike field once, on the template.
 - **Table tag**: the name you give a summary table in PowerPoint, such as `{delivered}`, so TurboDocx knows which table to fill.
 - **Automation**: the rule that watches a Wrike folder and builds the deck when the trigger status is set. Some messages call it a **webhook**. It is the same thing.
-- **Permalink**: the link Wrike gives you to a folder with **Copy link to this item**. You paste it into the automation.
+- **Permalink**: the link Wrike gives you to a folder with **Copy link to this item**. It always opens that one folder. You paste it into the automation.
+- **Folder Level and Account Level**: the automation's scope. Folder Level watches one Wrike folder and its subfolders. Account Level watches your whole Wrike account. We recommend Folder Level.
+- **Recursive**: the automation's **Include subfolders and subtasks** option. It covers everything nested below the folder, not only what sits directly in it.
+- **Checkbox field**: a Wrike custom field that holds a tick box, such as "Include in report".
+- **Alt Text**: the hidden description every PowerPoint shape carries. In PowerPoint, right-click a table and choose **View Alt Text**. You type the table's tag there.
 
 ![Table view of the Q4 Client Portfolio parent project with its five engagements and, under four of them, the milestones Kick-off, Design sign-off and Go live.](/img/wrike_slide_automation/wrike_00_tree.png)
 
@@ -70,6 +74,8 @@ A deck uses two kinds of status. They are easy to mix up.
 - The **routing statuses** are on the **engagements**. Each one sends its engagement to one summary table.
 
 "Create Status Deck" does not need a table. Every status your engagements can have does.
+
+**You decide which status goes to which table, in TurboDocx.** You do it on the template's **Details** page, in [Step 10 of the how-to](./slide-automation.md#step-10-pick-the-statuses). Wrike does not route anything by itself.
 
 ## Slide by slide: where does each value come from?
 
@@ -101,7 +107,7 @@ Each summary table has a tag and a list of Wrike statuses. An engagement goes to
 The arrows cross because Wrike lists the rows in the opposite order to the slide. Follow the colours.
 
 - A status belongs to **one table only**, so an engagement never appears twice.
-- An engagement whose status is in no table is left out of the summary, and no comment tells you. Give every status a table.
+- An engagement whose status is in no table gets no summary row, and no comment tells you. It still gets its looping slides. Give every status a table.
 - The "Include in report" checkbox is an optional filter. When you set it, only ticked engagements appear, in the summary **and** in the looping slides.
 
 ### Summary slide, part 2: which Wrike column fills which cell?
@@ -226,7 +232,7 @@ Once the setup is done, the routine is short.
 
 ![The status menu of the parent project Q4 Client Portfolio. The Create Status Deck status is boxed.](/img/wrike_slide_automation/wrike_10_trigger_status.png)
 
-Move the parent project into the trigger status. Its direct sub-projects become the rows and looping slides. If you move an engagement instead, the deck is built from that engagement's own sub-projects (its milestones).
+Move the **parent** project, not an engagement. If you move an engagement instead, the deck is built from that engagement's own sub-projects (its milestones).
 
 If no deck appears, look for a **Slide Automation Failed** comment on the parent. The [reference](./slide-automation-reference.md#symptoms-and-fixes) lists every symptom and message.
 
