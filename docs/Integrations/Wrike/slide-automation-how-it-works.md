@@ -21,7 +21,7 @@ Slide automation turns **one PowerPoint template** and **one Wrike parent projec
 In this example:
 
 - The parent project, **Q4 Client Portfolio**, fills the title slide.
-- Its four ticked engagements fill the summary rows. Each one also gets its own two looping slides, in its own colour.
+- Its four ticked engagements fill the summary rows. Each one also gets its own two looping slides, in its own color.
 - **Security Audit** has "Include in report" switched off. It gets no row and no slides.
 - The agenda and the next steps slide are typed once in PowerPoint. They hold no Wrike data.
 
@@ -29,7 +29,7 @@ In this example:
 | --- | --- | --- | --- |
 | 1 | Parent project title and Report date | Slide 1, title | Q4 Client Portfolio, December 8, 2026 |
 | 2 | The parent's engagements | Slide 3, summary rows | Website Redesign, ERP Rollout, Data Migration, Mobile App Launch |
-| Colours | One engagement and its milestones | Its overview and milestones slides | Website Redesign = slides 4 and 5 |
+| Colors | One engagement and its milestones | Its overview and milestones slides | Website Redesign = slides 4 and 5 |
 | Dashed | Security Audit (Include in report off) | No row, no slides | Not in the deck |
 
 To build this yourself, follow [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md).
@@ -97,14 +97,14 @@ Each summary table has a tag and a list of Wrike statuses. An engagement goes to
 
 ![The Wrike table view above the summary slide. The Completed row goes to the Delivered table, the two In Progress rows to the In flight table and the Planned row to the Pipeline table. The unticked Security Audit row has no arrow.](/img/wrike_slide_automation/map_B1_rows.png)
 
-| Colour and arrow | Wrike rows | Slide table | Example values |
+| Color and arrow | Wrike rows | Slide table | Example values |
 | --- | --- | --- | --- |
 | Green | Status Completed | Delivered | Website Redesign |
 | Blue | Status In Progress | In flight | ERP Rollout, Data Migration |
 | Amber | Status Planned, ticked | Pipeline | Mobile App Launch |
 | Grey, dashed | Security Audit, Include in report off | None | Not in the deck |
 
-The arrows cross because Wrike lists the rows in the opposite order to the slide. Follow the colours.
+The arrows cross because Wrike lists the rows in the opposite order to the slide. Follow the colors.
 
 - A status belongs to **one table only**, so an engagement never appears twice.
 - An engagement whose status is in no table gets no summary row, and no comment tells you. It still gets its looping slides. Give every status a table.
@@ -126,7 +126,7 @@ Each placeholder in the table's sample row is mapped to a Wrike field once, on t
 | 6 | Status | `{status}` | Completed |
 | 7 | Next steps | `{next_steps}` | Handover pack sent to client |
 
-The Status column does two jobs. It picks the table, and a colour rule can paint its cell. Dates print as "Mon D, YYYY" on the slide, while Wrike's own screen may print them another way.
+The Status column does two jobs. It picks the table, and a color rule can paint its cell. Dates print as "Mon D, YYYY" on the slide, while Wrike's own screen may print them another way.
 
 ### Engagement overview: looping slide 1
 
@@ -137,7 +137,7 @@ A looping slide is copied once for each engagement. Each copy shows only that en
 | Badge | Wrike item or field | Slide placeholder | Example value |
 | --- | --- | --- | --- |
 | 1 | Card title | `{project_name}` | Website Redesign |
-| 2 | Status | `{status}` (the shape colour comes from a **Colours & Visibility** rule) | Completed |
+| 2 | Status | `{status}` (the shape color comes from a **Colours & Visibility** rule) | Completed |
 | 3 | Client field | `{client}` | Globex |
 | 4 | Owner field | `{owner}` | Sam Sample |
 | 5 | End of the date range | `{due_date}` | Jul 4, 2026 |

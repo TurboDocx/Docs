@@ -34,14 +34,14 @@ Find what you see in the first column. The exact Wrike comments are listed in th
 | The same title shows on every engagement slide. | The placeholder is on an ordinary slide. | Move it to the looping slide. |
 | Each engagement slide shows the portfolio name. | A looping placeholder is mapped to a parent field. | Map the placeholder to an engagement field. |
 | The first table sits under the slide title and covers the first heading. | The slide title is a plain text box, so it was taken for the first table's heading. | Make the title a title placeholder from the layout. Keep the real headings as text boxes. |
-| A banner is a block of colour with no text. | The placeholder behind it lost its Wrike field mapping, often after the template was replaced. | Map the placeholder again on the **Details** page. |
-| A shape never changes colour. | Its rule lists values the field never has. | Open **Colours & Visibility** and match the values to the field. |
+| A banner is a block of color with no text. | The placeholder behind it lost its Wrike field mapping, often after the template was replaced. | Map the placeholder again on the **Details** page. |
+| A shape never changes color. | Its rule lists values the field never has. | Open **Colours & Visibility** and match the values to the field. |
 | A shape rule will not save. | The shape is not on a looping slide. | Mark its slide as a looping slide. |
 | Rows are missing at the end of a table. | **Continue long tables on extra slides** is off. | Switch it on. |
 | The deck is not made, and Wrike has a comment about the inclusion field. | The chosen field is not a Checkbox, or it was deleted. | Pick a Checkbox field, or clear the setting. |
 | Wrike says the deck would repeat too many slides. | Looping slides times engagements is over 500. | Use fewer looping slides, or include fewer engagements. |
 | A deck has no engagement slides. | No engagement is included. | Tick at least one engagement, or clear the inclusion field. |
-| You cannot save statuses or colours. | The template has no active Wrike automation. | Create the automation first, then open the settings again. |
+| You cannot save statuses or colors. | The template has no active Wrike automation. | Create the automation first, then open the settings again. |
 
 ## Which comments can the automation post?
 
@@ -104,7 +104,7 @@ Some messages appear in TurboDocx when you save a setting. They never reach Wrik
 
 | Message | What it means | How to fix it |
 | --- | --- | --- |
-| `Show/hide and highlight rules work on looping slides only. Mark the slide as a looping slide, then save the rule.` | You tried to save a show or hide rule, or a colour rule, on a shape that is not on a looping slide. | Mark the slide as a **Looping slide**, then save the rule again. |
+| `Show/hide and highlight rules work on looping slides only. Mark the slide as a looping slide, then save the rule.` | You tried to save a show or hide rule, or a color rule, on a shape that is not on a looping slide. | Mark the slide as a **Looping slide**, then save the rule again. |
 | `Could not save. Please try again.` | A shape or table setting could not be saved. | Try again. |
 | `This template has no active Wrike automation yet. Create one first: the configuration is saved against it.` | Table and shape settings are stored on an automation, and the template has none. | Create the Wrike automation first, then open the settings again. |
 
@@ -159,7 +159,7 @@ TurboDocx prints the value the way a person would read it in Wrike. These cases 
 | A list or a multi-line description | One paragraph per line, with the bullets and numbers kept, in table cells and in text boxes. |
 
 :::note
-A colour rule matches a value against both the text shown in the cell and the raw Wrike value, so a rule written as `50` or as `50%` both work.
+A color rule matches a value against both the text shown in the cell and the raw Wrike value, so a rule written as `50` or as `50%` both work.
 :::
 
 A table cell that holds **several** placeholders is filled one placeholder at a time and is not split into paragraphs. Put a list placeholder alone in its cell.
