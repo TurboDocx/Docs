@@ -67,6 +67,10 @@ The diagram shows two separate jobs.
 
 The title slide, the agenda and any closing slide are not part of either job. They are filled once.
 
+In Wrike, the parent and its sub-projects look like this.
+
+![Wrike table view of the Q4 Client Portfolio project, with the project name and its four sub-projects highlighted](/img/wrike_slide_automation/wrike_01_portfolio_subprojects.png)
+
 ## Where does each placeholder get its value?
 
 A placeholder is a name in braces, such as `{project_name}`. You map each placeholder to a Wrike field in the template. Where the placeholder **sits** decides whose value it takes.
@@ -95,6 +99,10 @@ A summary slide can hold several tables. Each table has a **tag** and a list of 
 - The statuses decide which projects land in the table. A project goes to the table that lists its status.
 
 A status can be listed in **one table only**, so a project never appears twice. A project whose status is in no table is left out of the summary.
+
+The status is the one you set on the project in Wrike.
+
+![Wrike table view with the Status column highlighted](/img/wrike_slide_automation/wrike_02_statuses.png)
 
 ![A summary slide with three tables, one for delivered work, one for work in flight and one for the pipeline](/img/wrike_slide_automation/summary_three_tables.png)
 

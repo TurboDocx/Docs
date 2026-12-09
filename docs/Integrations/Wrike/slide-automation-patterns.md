@@ -18,7 +18,7 @@ A status deck is only as good as the two things behind it: how your Wrike projec
 Read [How Slide Automation Builds a Deck](./slide-automation-how-it-works.md) first if the words **summary slide** and **looping slide** are new to you. To set it up, follow [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md).
 
 :::note
-Every name in the examples, such as "Q4 Portfolio" and "Engagement A", is a made-up example. Use your own.
+Every name in the examples, such as "Q4 Client Portfolio", "Website Redesign" and "Globex", is a made-up example. The Wrike screenshots show a small example workspace built to match this page, and the slide images come from the same example. Use your own names.
 :::
 
 ## Looping slides in one minute
@@ -41,15 +41,18 @@ Use **one parent project that holds one sub-project for each engagement**. The p
 
 ```mermaid
 flowchart TD
-    P["Q4 Portfolio<br/>(parent project, trigger status here)"]
-    P --> A["Engagement A<br/>Completed"]
-    P --> B["Engagement B<br/>In Progress"]
-    P --> C["Engagement C<br/>In Progress"]
-    P --> D["Engagement D<br/>Planned"]
+    P["Q4 Client Portfolio<br/>(parent project, trigger status here)"]
+    P --> A["Website Redesign<br/>Completed"]
+    P --> B["ERP Rollout<br/>In Progress"]
+    P --> C["Data Migration<br/>In Progress"]
+    P --> D["Mobile App Launch<br/>Planned"]
     A --> A1["Milestone 1"]
     A --> A2["Milestone 2"]
-    B --> B1["Milestone 1"]
 ```
+
+This is what it looks like in Wrike. The parent holds four sub-projects, each with its own status.
+
+![Wrike table view of the Q4 Client Portfolio project, with the project name and its four sub-projects highlighted](/img/wrike_slide_automation/wrike_01_portfolio_subprojects.png)
 
 Why this works:
 
@@ -57,14 +60,16 @@ Why this works:
 - **Each sub-project is one engagement.** It gets one row in the summary and one set of looping slides.
 - **Milestones sit one level lower.** They can fill a table on that engagement's slide, one row each.
 
+![Wrike item card for Website Redesign, with its two milestone sub-projects highlighted](/img/wrike_slide_automation/wrike_09_milestone_subprojects.png)
+
 #### Pattern A: Portfolio parent with one sub-project per engagement
 
 Use this when you report on many engagements at once.
 
 | Wrike item | Becomes | Example |
 | --- | --- | --- |
-| Parent project | The deck, and the title slide values | "Q4 Portfolio" |
-| Sub-project | A summary row and one copy of the looping block | "Engagement A" |
+| Parent project | The deck, and the title slide values | "Q4 Client Portfolio" |
+| Sub-project | A summary row and one copy of the looping block | "Website Redesign" |
 | Sub-project of a sub-project | A row in a looping table, when that table reads sub-projects | "Milestone 1" |
 
 #### Pattern B: One engagement, many phases
@@ -73,14 +78,18 @@ Use this for a single large client. The parent is the engagement, and each sub-p
 
 | Wrike item | Becomes | Example |
 | --- | --- | --- |
-| Parent project | The deck, and the title slide values | "Engagement A" |
+| Parent project | The deck, and the title slide values | "Website Redesign (phases)" |
 | Sub-project | A phase slide | "Discovery", "Build", "Handover" |
 
 The summary slide then reads as a phase tracker, and the looping slide becomes a phase page.
 
+![Wrike table view of one engagement with its three phases highlighted: Handover, Build and Discovery](/img/wrike_slide_automation/wrike_05_pattern_b_phases.png)
+
 #### Pattern C: Clients as parents
 
 Use this when each client has its own deck. Make one parent project for each client, with that client's engagements as its sub-projects. Each deck then reads one client only.
+
+![Wrike table view of a folder holding two client parents, Initech and Globex, each expanded to show its own engagements](/img/wrike_slide_automation/wrike_06_pattern_c_clients.png)
 
 Do not put every client under one parent and hide the rest by hand. Use the **Project Inclusion Field** (below) only to leave a few items out.
 
@@ -106,6 +115,12 @@ A good split for professional services is three tables:
 | **In flight** | In Progress, Build, Review |
 | **Pipeline** | Planned, Proposed, On Hold |
 
+In Wrike, set each sub-project's status from one workflow. This example workflow, "Client Portfolio", has the statuses Proposed, Planned, In Progress, Create Status Deck and Completed.
+
+![Wrike table view with the Status column highlighted: Planned, In Progress, In Progress and Completed](/img/wrike_slide_automation/wrike_02_statuses.png)
+
+The tables then split the projects like this.
+
 ![The summary slide with three tables: Delivered, In flight and Pipeline](/img/wrike_slide_automation/summary_three_tables.png)
 
 Follow these rules:
@@ -129,9 +144,17 @@ Follow these rules:
 | Write lists as real bullets or numbers in the description. | Don't use dashes or spaces to fake a list. | Real lists keep their bullets, nesting and numbering on the slide. |
 | Keep statuses to a small, named set. | Don't invent a status for each project. | Each status must be routed into one table. |
 
+This is the loose-tasks mistake in Wrike. The two tasks have no place in a status deck, yet each would get a summary row and its own looping slides.
+
+![Wrike table view of a portfolio that holds two sub-projects and two loose tasks, with the tasks highlighted](/img/wrike_slide_automation/wrike_08_loose_tasks.png)
+
 #### How do I include only some engagements?
 
 Add a Wrike **Checkbox** custom field, for example "Include in report". Then choose it as the **Project Inclusion Field** in the automation. Only projects with the box ticked appear, in the summary and in the looping slides.
+
+In this example, "Mobile App Launch" has the box cleared, so it is left out of the deck.
+
+![Wrike table view with the Include in report checkbox column highlighted: one box cleared and three ticked](/img/wrike_slide_automation/wrike_03_inclusion_checkbox.png)
 
 - This field is **optional**. Leave it blank to include every direct child.
 - If you choose a field, it must be a **Checkbox**. A field that was deleted or changed in Wrike stops the deck, and Wrike gets a comment. See the [reference](./slide-automation-reference.md).
@@ -143,11 +166,21 @@ Map each placeholder in the template to a Wrike field. See [Static Field Mapping
 - Use the same placeholder name for the same fact everywhere, such as `{client_name}`.
 - Map once on the template. Every automation that uses the template then shares the mapping.
 
+In this example, "Client" and "Owner" are text custom fields on each sub-project. They fill the Client and Owner cells in the summary and on the looping slide.
+
+![Wrike table view with the Client and Owner custom field columns highlighted](/img/wrike_slide_automation/wrike_04_custom_fields.png)
+
 The position of a placeholder decides whose value it shows: the **parent's** on ordinary slides, **each project's** on looping slides.
 
 #### How do I make a description print as a list?
 
 Write the description in Wrike with real bullets or numbers. Put the placeholder **alone in its cell or text box** in PowerPoint. TurboDocx then writes one line for each item and keeps the bullets, the nesting and the numbering.
+
+This is a description written with real bullets, a nested level and numbers in Wrike.
+
+![Wrike item card whose description is a bulleted list with a nested level, followed by a numbered list](/img/wrike_slide_automation/wrike_07_list_description.png)
+
+On the slide it prints like this.
 
 ![A looping slide where a Wrike description prints as a bullet list with nesting and numbers](/img/wrike_slide_automation/list_looping_slide.png)
 
@@ -158,6 +191,14 @@ Write the description in Wrike with real bullets or numbers. Put the placeholder
 3. Keep the **Automation Scope** on **Folder Level**. In Wrike, copy the link to the folder that holds your portfolio parents, paste it into **Wrike Folder Permalink**, and click **Verify Permalink**.
 4. Leave **Include subfolders and subtasks (recursive)** ticked, so parents nested below that folder also trigger.
 5. Attach the document to the **same task or folder**, so the deck lands next to the work.
+
+Step 1 in Wrike: add the status to your workflow, as "Create Status Deck" is in this example. Do not move projects into it until the automation is ready.
+
+![The Wrike status menu of a project, with the Create Status Deck status highlighted](/img/wrike_slide_automation/wrike_10_trigger_status.png)
+
+Step 3 in Wrike: copy the link to the folder with the **Copy link to this item** button on its item card.
+
+![The header of a Wrike folder card with the Copy link button highlighted](/img/wrike_slide_automation/wrike_11_folder_permalink.png)
 
 In **Trigger Status** you pick *Workflow → Status* pairs, and you can pick more than one. Once an automation exists, the app locks the trigger status and the folder. It says "To change trigger status, delete and recreate this webhook", so to use another status, delete the automation and create it again.
 
