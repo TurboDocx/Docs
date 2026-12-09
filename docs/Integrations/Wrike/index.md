@@ -79,9 +79,9 @@ The Wrike integration uses a **status-triggered automation workflow** that you c
 | [How to Set Up Document Packages (Combined PDF)](./document-packages.md) | Merge every attachment on a task or project into one combined PDF and attach it back to Wrike |
 | [How to Add Signature Anchors](./signature-anchors.md) | Configure signature anchor fields in your template for TurboSign |
 | [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md) | Turn one PowerPoint template into a status deck with summary tables and a slide per project |
-| [How Slide Automation Builds a Deck from Wrike](./slide-automation-how-it-works.md) | How summary, looping and ordinary slides become one deck |
-| [Wrike Slide Automation Patterns for Professional Services](./slide-automation-patterns.md) | Recommended Wrike structures and PowerPoint template layouts, with common mistakes and fixes |
-| [Wrike Slide Automation Reference](./slide-automation-reference.md) | Every Wrike comment the automation posts, the limits, and edge cases |
+| [Status decks from Wrike: where each slide gets its data](./slide-automation-how-it-works.md) | Slide by slide, which Wrike item or field fills which part of the deck |
+| [Wrike Slide Automation Patterns for Professional Services](./slide-automation-patterns.md) | Recommended Wrike structures and PowerPoint template layouts, with do and don't rules |
+| [Wrike Slide Automation Reference](./slide-automation-reference.md) | Symptoms and fixes, every Wrike comment the automation posts, the limits, and edge cases |
 | [Troubleshooting and FAQ](./troubleshooting.md) | Common issues, solutions, and frequently asked questions |
 
 <br/>

@@ -1,7 +1,7 @@
 ---
 title: Wrike Slide Automation Reference
 sidebar_position: 9.3
-description: Every comment the Wrike slide automation can post, what it means and how to fix it, plus the limits and what happens when no projects match.
+description: Symptoms and fixes for Wrike slide automation, every comment it can post, the limits, and what happens when no engagements match.
 keywords:
   - wrike slide automation errors
   - wrike slide automation limits
@@ -13,11 +13,35 @@ keywords:
 
 # Wrike Slide Automation Reference
 
-This page lists the exact comments and limits of Wrike slide automation. Use it to look up a message you saw in Wrike.
+This page lists every symptom, the exact comments and the limits of Wrike slide automation. Use it to look up what you saw.
 
-- To learn how a deck is built, read [How Slide Automation Builds a Deck](./slide-automation-how-it-works.md).
+- To see where each slide gets its data, read [Status decks from Wrike: where each slide gets its data](./slide-automation-how-it-works.md).
 - To design your Wrike projects and your PowerPoint, read [Slide Automation Patterns](./slide-automation-patterns.md).
 - To set it up, follow [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md).
+
+## Symptoms and fixes {#symptoms-and-fixes}
+
+Find what you see in the first column. The exact Wrike comments are listed in the next section.
+
+| What you see | Likely cause | Fix |
+| --- | --- | --- |
+| No deck appears after you move the parent. | The wrong item was moved, or the status is not the trigger status. An engagement gives a deck of its milestones. | Move the **parent project** into the trigger status. Check the automation's **Trigger Status** and folder. |
+| An engagement is missing from the summary. | Its status is in no table. | Add the status to the right table on the template's **Details** page. |
+| A summary table stays empty. | The table's tag does not match its alt-text or shape name. | Make them match exactly. |
+| Wrike shows "The summary table tag ... was not found". | The summary role is on the wrong slide, or the tag was renamed. | Mark the right slide as the summary slide. Check the tag. |
+| The looping slide does not repeat. | The slide is not marked as looping, or **Slide Automation** is off. | Mark the slide. Switch the toggle on in the automation. |
+| Engagement slides appear in the wrong order. | The looping slides are not next to each other. | Move them together so they repeat as one block. |
+| The same title shows on every engagement slide. | The placeholder is on an ordinary slide. | Move it to the looping slide. |
+| Each engagement slide shows the portfolio name. | A looping placeholder is mapped to a parent field. | Map the placeholder to an engagement field. |
+| The first table sits under the slide title and covers the first heading. | The slide title is a plain text box, so it was taken for the first table's heading. | Make the title a title placeholder from the layout. Keep the real headings as text boxes. |
+| A banner is a block of colour with no text. | The placeholder behind it lost its Wrike field mapping, often after the template was replaced. | Map the placeholder again on the **Details** page. |
+| A shape never changes colour. | Its rule lists values the field never has. | Open **Colours & Visibility** and match the values to the field. |
+| A shape rule will not save. | The shape is not on a looping slide. | Mark its slide as a looping slide. |
+| Rows are missing at the end of a table. | **Continue long tables on extra slides** is off. | Switch it on. |
+| The deck is not made, and Wrike has a comment about the inclusion field. | The chosen field is not a Checkbox, or it was deleted. | Pick a Checkbox field, or clear the setting. |
+| Wrike says the deck would repeat too many slides. | Looping slides times engagements is over 500. | Use fewer looping slides, or include fewer engagements. |
+| A deck has no engagement slides. | No engagement is included. | Tick at least one engagement, or clear the inclusion field. |
+| You cannot save statuses or colours. | The template has no active Wrike automation. | Create the automation first, then open the settings again. |
 
 ## Which comments can the automation post?
 
@@ -49,7 +73,7 @@ Messages that contain a name or a number show it where this page shows `<...>`.
 | `"<field name>" is a "<type>" field, not a Checkbox. Slide automation can only filter projects by a Checkbox custom field. Update the Project Inclusion field in the webhook's document settings.` | The inclusion field you chose is not a Checkbox field in Wrike. The message names the field and its type. | Pick a Checkbox field in the **Project Inclusion Field**, or clear it. |
 | `the configured Project Inclusion field is not a recognized custom field, not a Checkbox. Slide automation can only filter projects by a Checkbox custom field. Update the Project Inclusion field in the webhook's document settings.` | The field no longer exists in Wrike. TurboDocx cannot name it. | Pick a field that exists, or clear the setting. |
 
-In the app, this is the **Project Inclusion Field** in the automation's **Configure action** step. The messages say "webhook's document settings" because that is the exact text Wrike shows.
+In the app, this is the **Project Inclusion Field** in the automation's **Configure action** step. The messages say "webhook's document settings" because that is the exact text Wrike shows. A webhook here is the same thing as the automation.
 
 :::note
 In the second message the field name part reads "the configured Project Inclusion field", and the type part reads "not a recognized custom field". The sentence reads awkwardly, but that is exactly what Wrike shows.
@@ -95,9 +119,11 @@ Some messages appear in TurboDocx when you save a setting. They never reach Wrik
 | Summary slides per template | 1 | Only one slide can be the summary slide. |
 | Summary tables per slide | No fixed limit | Each table needs its own tag and its own statuses. |
 
-## What happens when no projects match?
+## Edge cases
 
-If the inclusion field leaves no project, or the parent has no sub-projects:
+### What happens when no engagements match?
+
+If the inclusion field leaves no engagement, or the parent has no sub-projects:
 
 - The looping slides are **removed** from the deck.
 - Every other slide is kept, including the title slide, the summary slide and the closing slide.
@@ -105,15 +131,15 @@ If the inclusion field leaves no project, or the parent has no sub-projects:
 
 The one exception is a template where **every** slide is a looping slide. Then nothing would be left, so the automation stops and posts the `No projects matched, and every slide is a looping slide...` comment above.
 
-![A deck built with no matching projects: the title, agenda, an empty summary slide and the closing slide, with no looping slides](/img/wrike_slide_automation/zero_projects_deck.png)
+![A deck with no engagements: the looping slides are removed. The title, agenda, an empty summary slide and the next steps slide remain.](/img/wrike_slide_automation/zero_projects_deck.png)
 
-## What happens to a project whose status is in no table?
+### What happens to an engagement whose status is in no table?
 
-The project is left out of the summary tables. No comment is posted for it. It still gets its looping slides, because looping does not depend on status.
+The engagement is left out of the summary tables. No comment is posted for it. It still gets its looping slides, because looping does not depend on status.
 
-To avoid silently missing projects, add every status your projects can have to one of the tables. See [Slide Automation Patterns](./slide-automation-patterns.md#how-do-i-design-statuses-so-the-tables-split-cleanly).
+To avoid silently missing engagements, add every status your engagements can have to one of the tables. See [Slide Automation Patterns](./slide-automation-patterns.md#how-do-i-design-statuses-so-the-tables-split-cleanly).
 
-## What does the deck do with each type of Wrike value?
+### What does the deck do with each type of Wrike value?
 
 TurboDocx prints the value the way a person would read it in Wrike. These cases are confirmed:
 
@@ -131,7 +157,7 @@ A table cell that holds **several** placeholders is filled one placeholder at a 
 
 ## Related pages
 
-- [How Slide Automation Builds a Deck](./slide-automation-how-it-works.md)
+- [Status decks from Wrike: where each slide gets its data](./slide-automation-how-it-works.md)
 - [Slide Automation Patterns](./slide-automation-patterns.md)
 - [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md)
 - [Wrike Integration Troubleshooting & FAQ](./troubleshooting.md)
