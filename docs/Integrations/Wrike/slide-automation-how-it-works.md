@@ -1,7 +1,7 @@
 ---
-title: How Slide Automation Builds a Deck from Wrike
-sidebar_position: 9.1
-description: Understand how one PowerPoint template and one Wrike parent project become a full deck, with summary tables, repeated project slides and ordinary slides.
+title: "Status decks from Wrike: where each slide gets its data"
+sidebar_position: 8.5
+description: See, slide by slide, which Wrike item or field fills which part of a PowerPoint status deck, and which Wrike item you move to build it.
 keywords:
   - how wrike slide automation works
   - wrike powerpoint deck
@@ -9,118 +9,197 @@ keywords:
   - wrike looping slide
   - wrike parent project sub-projects deck
   - wrike status report powerpoint
+  - wrike trigger status
 ---
 
-# How Slide Automation Builds a Deck from Wrike
+# Status decks from Wrike: where each slide gets its data
 
-Slide automation turns **one PowerPoint template** and **one Wrike parent project** into **one deck**. This page explains the ideas behind it. Once they click, the setup steps and the design patterns are much easier to follow.
+Slide automation turns **one PowerPoint template** and **one Wrike parent project** into **one deck**. This page shows, slide by slide, where each value on the deck comes from. Read it first. The setup steps and the design advice are much easier once the picture is clear.
 
-- To set it up, follow [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md).
-- To design your projects and slides well, read [Slide Automation Patterns](./slide-automation-patterns.md).
-- To look up a message or a limit, see the [Slide Automation Reference](./slide-automation-reference.md).
+![The Wrike tree of Q4 Client Portfolio next to the 12 slides it produces: title, agenda and next steps are ordinary, one summary slide, and two looping slides for each of four engagements. Security Audit has no slides.](/img/wrike_slide_automation/map_E_deck.png)
+
+In this example:
+
+- The parent project, **Q4 Client Portfolio**, fills the title slide.
+- Its four ticked engagements fill the summary rows. Each one also gets its own two looping slides, in its own colour.
+- **Security Audit** has "Include in report" switched off. It gets no row and no slides.
+- The agenda and the next steps slide are typed once in PowerPoint. They hold no Wrike data.
+
+| Badge | Wrike item | Slide | Example value |
+| --- | --- | --- | --- |
+| 1 | Parent project title and Report date | Slide 1, title | Q4 Client Portfolio, December 8, 2026 |
+| 2 | The parent's engagements | Slide 3, summary rows | Website Redesign, ERP Rollout, Data Migration, Mobile App Launch |
+| Colours | One engagement and its milestones | Its overview and milestones slides | Website Redesign = slides 4 and 5 |
+| Dashed | Security Audit (Include in report off) | No row, no slides | Not in the deck |
+
+To build this yourself, follow [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md).
+
+## What do the Wrike words on these pages mean?
+
+Wrike calls most things "projects". These pages use a few words to tell them apart.
+
+- **Parent project**: the one project that makes one deck. It holds your engagements. You move **this** item into the trigger status.
+- **Engagement**: a sub-project directly inside the parent. Each engagement gets one summary row and one copy of the looping slides.
+- **Milestone**: a sub-project inside an engagement. Milestones can fill a table on their engagement's slide, one row each.
+- **Trigger status**: the Wrike status that starts the deck, for example **Create Status Deck**. It goes on the parent. It needs no table.
+- **Routing status**: the status on an engagement, such as Completed, In Progress or Planned. It decides which summary table the engagement lands in.
+- **Placeholder**: a name in braces on a slide, such as `{project_name}`. You map it to a Wrike field once, on the template.
+- **Table tag**: the name you give a summary table in PowerPoint, such as `{delivered}`, so TurboDocx knows which table to fill.
+- **Automation**: the rule that watches a Wrike folder and builds the deck when the trigger status is set. Some messages call it a **webhook**. It is the same thing.
+- **Permalink**: the link Wrike gives you to a folder with **Copy link to this item**. You paste it into the automation.
+
+![Table view of the Q4 Client Portfolio parent project with its five engagements and, under four of them, the milestones Kick-off, Design sign-off and Go live.](/img/wrike_slide_automation/wrike_00_tree.png)
 
 ## What are the three kinds of slide?
 
-Every slide in your template has one of three jobs.
+Every slide in your template has one of three jobs. You choose the summary slide and the looping slides on the template's **Details** page. Every other slide is ordinary.
 
 | Kind of slide | What it does | How many |
 | --- | --- | --- |
-| **Ordinary slide** | Stays as it is. Placeholders on it are filled once, with the **parent** project's values. | As many as you like. |
-| **Summary slide** | Holds tables that get **one row for each project**, grouped by status. | One per template. |
-| **Looping slide** | Is **copied once for each project**, and each copy shows that project's own values. | Up to 20 per template. |
+| **Ordinary slide** | Stays as it is. Placeholders on it are filled once, with the **parent's** values. | As many as you like. |
+| **Summary slide** | Holds tables with **one row for each engagement**, grouped by status. | One per template. |
+| **Looping slide** | Is **copied once for each engagement**. Each copy shows that engagement's own values. | Up to 20 per template. |
 
-You choose the summary slide and the looping slides on the template's **Details** page. Everything else is an ordinary slide.
+## Which status does what?
 
-![A finished deck: a title slide, an agenda, one summary slide, four projects each with two looping slides, and a closing slide](/img/wrike_slide_automation/deck_overview.png)
+A deck uses two kinds of status. They are easy to mix up.
 
-In this deck:
+![Two kinds of status. The trigger status on the parent, Create Status Deck, starts the deck. The routing statuses on the engagements, Completed, In Progress and Planned, pick the table.](/img/wrike_slide_automation/status_kinds.png)
 
-- The first two slides and the last slide are ordinary slides.
-- Slide 3 is the summary slide.
-- Slides 4 and 5 are looping slides. They appear once for each of the four projects, so the deck has eight looping slides.
+- The **trigger status** is on the **parent**. It starts the deck and fills nothing.
+- The **routing statuses** are on the **engagements**. Each one sends its engagement to one summary table.
 
-## How does a Wrike parent project become a deck?
+"Create Status Deck" does not need a table. Every status your engagements can have does.
 
-The Wrike item that triggers the automation is the **parent**. Its direct children (sub-projects, and tasks placed directly inside it) are the items that appear in the deck. For a professional services team this is usually a portfolio project with one sub-project for each engagement.
+## Slide by slide: where does each value come from?
 
-```mermaid
-flowchart TD
-    A["Wrike parent project<br/>(triggers the automation)"] --> B["Sub-project A<br/>status: Completed"]
-    A --> C["Sub-project B<br/>status: In Progress"]
-    A --> D["Sub-project C<br/>status: Planned"]
-    B --> E["Summary slide<br/>rows routed by status"]
-    C --> E
-    D --> E
-    E --> F["Delivered table"]
-    E --> G["In flight table"]
-    E --> H["Pipeline table"]
-    B --> I["Looping block<br/>copied for A"]
-    C --> J["Looping block<br/>copied for B"]
-    D --> K["Looping block<br/>copied for C"]
-    A --> L["Title slide<br/>filled once from the parent"]
-```
+### Title slide: filled from the parent
 
-The diagram shows two separate jobs.
+The title slide is an ordinary slide, so it takes the **parent's** values.
 
-1. **The summary slide** reads every included project and puts it in a table row. The project's **Wrike status** decides which table gets the row.
-2. **The looping block** is copied once for each project. Each copy reads only that project's values.
+![The parent card in Wrike beside the title slide. The parent's name and its Report date field fill the title slide. The parent's status is outlined and fills nothing.](/img/wrike_slide_automation/map_A_title.png)
 
-The title slide, the agenda and any closing slide are not part of either job. They are filled once.
+| Badge | Wrike item or field | Slide placeholder | Example value |
+| --- | --- | --- | --- |
+| 1 | Parent title | `{portfolio_name}` | Q4 Client Portfolio |
+| 2 | Report date field | `{report_date}` (in "Report date: ...") | December 8, 2026 |
+| Dashed | Parent status | None. It starts the run if it is the trigger status. | In Progress here |
 
-In Wrike, the parent and its sub-projects look like this.
+### Summary slide, part 1: which table does each engagement go to? {#summary-rows}
 
-![Wrike table view of the Q4 Client Portfolio project, with the project name and its four sub-projects highlighted](/img/wrike_slide_automation/wrike_01_portfolio_subprojects.png)
+Each summary table has a tag and a list of Wrike statuses. An engagement goes to the table that lists its status.
 
-## Where does each placeholder get its value?
+![The Wrike table view above the summary slide. The Completed row goes to the Delivered table, the two In Progress rows to the In flight table and the Planned row to the Pipeline table. The unticked Security Audit row has no arrow.](/img/wrike_slide_automation/map_B1_rows.png)
 
-A placeholder is a name in braces, such as `{project_name}`. You map each placeholder to a Wrike field in the template. Where the placeholder **sits** decides whose value it takes.
+| Colour and arrow | Wrike rows | Slide table | Example values |
+| --- | --- | --- | --- |
+| Green | Status Completed | Delivered | Website Redesign |
+| Blue | Status In Progress | In flight | ERP Rollout, Data Migration |
+| Amber | Status Planned, ticked | Pipeline | Mobile App Launch |
+| Grey, dashed | Security Audit, Include in report off | None | Not in the deck |
 
-| Where the placeholder is | Whose value it shows |
-| --- | --- |
-| On a title slide or any ordinary slide | The **parent** project's value. |
-| On a looping slide | **Each project's** own value, one per copy. |
-| In a summary table row | **Each project's** value, one row per project. |
+The arrows cross because Wrike lists the rows in the opposite order to the slide. Follow the colours.
 
-So `{portfolio_name}` on the title slide prints the parent's value, such as "Q4 Client Portfolio". `{project_name}` on a looping slide prints "Website Redesign" on the first copy, "ERP Rollout" on the second, and so on.
+- A status belongs to **one table only**, so an engagement never appears twice.
+- An engagement whose status is in no table is left out of the summary, and no comment tells you. Give every status a table.
+- The "Include in report" checkbox is an optional filter. When you set it, only ticked engagements appear, in the summary **and** in the looping slides.
 
-![A title slide where the placeholder shows the parent project's name and the report date](/img/wrike_slide_automation/title_slide.png)
+### Summary slide, part 2: which Wrike column fills which cell?
 
-![A looping slide filled with one project's name, client, owner, due date and scope, with a coloured status badge](/img/wrike_slide_automation/looping_slide.png)
+Each placeholder in the table's sample row is mapped to a Wrike field once, on the template.
 
-:::tip
-The same placeholder can sit on an ordinary slide and on a looping slide. The ordinary slide then shows the parent's value, and every looping copy shows its own project's value.
-:::
+![The Website Redesign row in Wrike above its row in the Delivered table on the summary slide. Seven numbered badges join each Wrike column to a slide cell.](/img/wrike_slide_automation/map_B2_columns.png)
 
-## How do summary tables route projects?
+| Badge | Wrike column | Slide placeholder | Example value |
+| --- | --- | --- | --- |
+| 1 | Name | `{project_name}` | Website Redesign |
+| 2 | Client | `{client}` | Globex |
+| 3 | Owner | `{owner}` | Sam Sample |
+| 4 | Start date | `{start_date}` | Mar 2, 2026 |
+| 5 | Due date | `{due_date}` | Jul 4, 2026 |
+| 6 | Status | `{status}` | Completed |
+| 7 | Next steps | `{next_steps}` | Handover pack sent to client |
 
-A summary slide can hold several tables. Each table has a **tag** and a list of **Wrike statuses**.
+The Status column does two jobs. It picks the table, and a colour rule can paint its cell. Dates print as "Mon D, YYYY" on the slide, while Wrike's own screen may print them another way.
 
-- The tag is the table's name on the slide. You set it as the table's alt-text or its shape name in PowerPoint.
-- The statuses decide which projects land in the table. A project goes to the table that lists its status.
+### Engagement overview: looping slide 1
 
-A status can be listed in **one table only**, so a project never appears twice. A project whose status is in no table is left out of the summary.
+A looping slide is copied once for each engagement. Each copy shows only that engagement's values.
 
-The status is the one you set on the project in Wrike.
+![The Website Redesign card in Wrike above its overview slide. Six numbered badges join the title, status, client, owner, due date and description to the slide.](/img/wrike_slide_automation/map_C_engagement.png)
 
-![Wrike table view with the Status column highlighted](/img/wrike_slide_automation/wrike_02_statuses.png)
+| Badge | Wrike item or field | Slide placeholder | Example value |
+| --- | --- | --- | --- |
+| 1 | Card title | `{project_name}` | Website Redesign |
+| 2 | Status | `{status}` (the shape colour comes from a **Colours & Visibility** rule) | Completed |
+| 3 | Client field | `{client}` | Globex |
+| 4 | Owner field | `{owner}` | Sam Sample |
+| 5 | End of the date range | `{due_date}` | Jul 4, 2026 |
+| 6 | Description, with bullets, nesting and numbers | `{description}` | Sign off the design; Migrate content (Blog, Help centre); 1. Test on mobile; 2. Go live |
 
-![A summary slide with three tables, one for delivered work, one for work in flight and one for the pipeline](/img/wrike_slide_automation/summary_three_tables.png)
+The description keeps its bullets, its nested levels and its numbers. Put the `{description}` placeholder alone in its text box.
+
+### Milestones: looping slide 2
+
+A table on a looping slide can read the engagement's **sub-projects** instead of its own fields. Each sub-project becomes one row.
+
+![The sub-projects of Website Redesign in Wrike above the Milestones slide. Four numbered columns and one numbered row group join them.](/img/wrike_slide_automation/map_D_milestones.png)
+
+| Badge | Wrike column | Slide column | Example value |
+| --- | --- | --- | --- |
+| 1 | Name | Milestone, `{milestone_name}` | Kick-off, Design sign-off, Go live |
+| 2 | Due date | Due, `{milestone_due}` | Mar 13, 2026; Apr 17, 2026; Jul 4, 2026 |
+| 3 | Status | Status, `{milestone_status}` | Completed |
+| 4 | Notes field | Notes, `{milestone_notes}` | Team confirmed; Client approved the final design; Launched on schedule |
+| 5 | Each sub-project | One table row each | 3 rows |
+
+Wrike lists the sub-projects newest first. The slide lists them oldest first.
+
+To turn this on for a table, see Step 15 in the [how-to](./slide-automation.md#step-15-optional-fill-a-looping-table-from-sub-projects).
+
+### Agenda and next steps: typed once
+
+The agenda and the closing slide are ordinary slides with no placeholders. You type them in PowerPoint and they stay as drawn. They hold no Wrike data.
 
 ## What happens when a table has too many rows?
 
-A table grows downward as rows are added. TurboDocx watches for the bottom of the slide:
+A table grows downward as rows are added. When the rows fit, nothing changes. When they do not fit, the summary continues on extra slides.
 
-- When the rows **fit**, nothing changes.
-- When they **do not fit**, the summary continues on extra slides. Each extra slide repeats the table's header row. A heading above a table is printed once, where that table starts. Shapes below a table that continues wait for the next page, so the order stays the same.
-- When you turn **Continue long tables on extra slides** off, the rows that fit stay and the rest are left out.
+This example is a separate parent, **Large Portfolio (overflow example)**, with 26 engagements. It builds a deck of 58 slides: two looping slides for each engagement, plus six others.
 
-![The second page of a long summary: the table header repeats, and the next table starts below it](/img/wrike_slide_automation/overflow_page2.png)
+![The first summary page of a large portfolio, with the Delivered table and the start of the In flight table.](/img/wrike_slide_automation/overflow_page1.png)
+
+![The summary table continues on a second page. The heading row repeats and the In Progress rows carry on.](/img/wrike_slide_automation/overflow_page2.png)
+
+![The Pipeline table moves to the next page with its heading.](/img/wrike_slide_automation/overflow_page3.png)
+
+- Each extra slide repeats the table's header row.
+- A heading above a table is printed once, where that table starts, and it travels with its table.
+- Shapes below a table that continues wait for the next page, so the order stays the same.
+- Footers, slide numbers and dates repeat on every page.
+- With **Continue long tables on extra slides** switched off, the rows that fit stay and the rest are left out.
+
+## The rule behind it all: where a placeholder sits
+
+A placeholder is filled from a Wrike field. Where the placeholder **sits** decides whose value it shows.
+
+| Where the placeholder is | Whose value it shows |
+| --- | --- |
+| On the title slide or any ordinary slide | The **parent's** value. |
+| On a looping slide | **Each engagement's** own value, one per copy. |
+| In a summary table row | **Each engagement's** value, one row per engagement. |
+
+So `{portfolio_name}` on the title slide prints "Q4 Client Portfolio". `{project_name}` on a looping slide prints "Website Redesign" on the first copy and "ERP Rollout" on the second.
+
+:::tip
+The same placeholder can sit on an ordinary slide and on a looping slide. The ordinary slide shows the parent's value, and every looping copy shows its own engagement's value.
+:::
 
 ## What happens to several looping slides in a row?
 
-Looping slides that sit next to each other form one **block**. The whole block repeats for the first project, then the whole block repeats for the second, and so on. The slides of one project stay together.
+Looping slides that sit next to each other form one **block**. The whole block repeats for the first engagement, then the whole block repeats for the second, and so on. The slides of one engagement stay together.
 
-Looping slides that are **not** next to each other are separate blocks. Each block repeats on its own, in place.
+Looping slides that are not next to each other are separate blocks. Each block repeats on its own, in place.
 
 ```mermaid
 flowchart LR
@@ -128,35 +207,31 @@ flowchart LR
         direction LR
         T1["Slide 1<br/>Title"] --> T2["Slide 2<br/>Summary"] --> T3["Slide 3<br/>Loop"] --> T4["Slide 4<br/>Loop"] --> T5["Slide 5<br/>Closing"]
     end
-    subgraph D["Deck for two projects"]
+    subgraph D["Deck for two engagements"]
         direction LR
         D1["Title"] --> D2["Summary"] --> D3["A: slide 3"] --> D4["A: slide 4"] --> D5["B: slide 3"] --> D6["B: slide 4"] --> D7["Closing"]
     end
     T --> D
 ```
 
-Slides 3 and 4 are next to each other, so they repeat together. The result reads "project A, project A, project B, project B", never "slide 3, slide 3, slide 4, slide 4".
+Slides 3 and 4 are next to each other, so they repeat together. The result reads "A, A, B, B", never "slide 3, slide 3, slide 4, slide 4".
 
-## What does a looping slide do with Wrike sub-projects?
+## Your weekly routine
 
-A looping slide is filled from one project. If the slide has a **table**, you can also choose where its rows come from:
+Once the setup is done, the routine is short.
 
-- By default the table's placeholders read the project's own fields.
-- You can switch a table to **read the project's sub-projects, one row each**. Then a project's milestones, for example, become the rows of a table on that project's slide.
-- You can limit those rows with a Checkbox field, so only ticked sub-projects appear.
+1. In Wrike, open the **parent project**, for example Q4 Client Portfolio.
+2. Move the **parent** into the trigger status, for example **Create Status Deck**.
+3. After a short wait, find the deck attached to the parent.
 
-![The Milestones looping slide: a table with one row for each of the project's sub-projects](/img/wrike_slide_automation/looping_milestones_slide.png)
+![The status menu of the parent project Q4 Client Portfolio. The Create Status Deck status is boxed.](/img/wrike_slide_automation/wrike_10_trigger_status.png)
 
-## Which projects are included?
+Move the parent project into the trigger status. Its direct sub-projects become the rows and looping slides. If you move an engagement instead, the deck is built from that engagement's own sub-projects (its milestones).
 
-Every direct child of the parent is included unless you choose a **Project Inclusion Field**. That field is a Wrike Checkbox. When it is set, only projects with the box ticked appear, in both the summary and the looping slides.
-
-## What stays the same on every page?
-
-Footers, slide numbers and dates stay put. When the summary continues on extra slides, these repeat on every page. Your slide design carries through.
+If no deck appears, look for a **Slide Automation Failed** comment on the parent. The [reference](./slide-automation-reference.md#symptoms-and-fixes) lists every symptom and message.
 
 ## Where to go next
 
-- [Slide Automation Patterns](./slide-automation-patterns.md) shows recommended Wrike and PowerPoint structures.
 - [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md) walks through the setup.
-- [Slide Automation Reference](./slide-automation-reference.md) lists every message and limit.
+- [Slide Automation Patterns](./slide-automation-patterns.md) shows recommended Wrike and PowerPoint structures.
+- [Slide Automation Reference](./slide-automation-reference.md) lists every symptom, message and limit.

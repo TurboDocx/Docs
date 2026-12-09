@@ -178,8 +178,8 @@ const sidebars = {
               label: 'Status decks in PowerPoint',
               collapsed: true,
               items: [
-                'Integrations/Wrike/slide-automation',
                 'Integrations/Wrike/slide-automation-how-it-works',
+                'Integrations/Wrike/slide-automation',
                 'Integrations/Wrike/slide-automation-patterns',
                 'Integrations/Wrike/slide-automation-reference',
               ],
