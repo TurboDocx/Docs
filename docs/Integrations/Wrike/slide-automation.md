@@ -112,9 +112,15 @@ In **When to trigger**:
 
 1. Open **Trigger Status** and pick the workflow and status that starts the deck. They are listed as *Workflow → Status*, and you can pick more than one. We recommend a status used only for this deck.
 2. Under **Automation Scope**, keep **Folder Level**.
-3. In Wrike, copy the link (permalink) to the folder that holds your portfolio projects. Paste it into **Wrike Folder Permalink**, then click **Verify Permalink**. A green **Verified Successfully** message shows the folder's name.
+3. In Wrike, copy the link (permalink) to the folder that holds your portfolio projects. On the folder's item card, use the **Copy link to this item** button. Paste it into **Wrike Folder Permalink**, then click **Verify Permalink**. A green **Verified Successfully** message shows the folder's name.
 4. Leave **Include subfolders and subtasks (recursive)** ticked, so projects nested below the folder also trigger.
 5. Click **Next**.
+
+This is what the two Wrike sides look like: the trigger status in the status menu, and the folder's copy link button.
+
+![The Wrike status menu of a project, with the Create Status Deck status highlighted](/img/wrike_slide_automation/wrike_10_trigger_status.png)
+
+![The header of a Wrike folder card with the Copy link button highlighted](/img/wrike_slide_automation/wrike_11_folder_permalink.png)
 
 See [Slide Automation Patterns](./slide-automation-patterns.md#what-is-the-safest-trigger-setup) for why this is the safest setup. We advise against **Account Level**: it applies to your whole Wrike account.
 
@@ -152,6 +158,10 @@ By default, **every direct child** of the triggering project goes into the deck.
 
 **This field is optional.** Leave it blank to include everything, which is what most teams want to start with.
 
+In Wrike, the field is a Checkbox column on your projects. Here the example field is "Include in report".
+
+![Wrike table view with the Include in report checkbox column highlighted](/img/wrike_slide_automation/wrike_03_inclusion_checkbox.png)
+
 :::caution
 If you do pick a field, it must be a **Checkbox** field. Picking another type, or picking a field that is later deleted in Wrike, stops the deck from being built, and TurboDocx posts a comment on the Wrike task that explains why.
 :::
@@ -176,7 +186,7 @@ Status and colour settings are saved against an automation. If the template has 
 
 ### Step 9: Open a table's settings
 
-On the **Details** page, find the **Summary slide** group. Each tagged table is one row. Click **Choose Statuses** on the table's row. Once statuses are saved, the button shows them, for example **Statuses: Completed**. The dialog that opens is titled **Shape settings**, even for a table.
+On the **Details** page, find the **Summary slide** group. Each tagged table is one row. The statuses you can pick are the statuses your Wrike projects use. Click **Choose Statuses** on the table's row. Once statuses are saved, the button shows them, for example **Statuses: Completed**. The dialog that opens is titled **Shape settings**, even for a table.
 
 The **table tag** is the table's name on the slide. You set it in PowerPoint (Part 0), as the table's alt-text or its shape name, so TurboDocx knows which table to fill.
 
