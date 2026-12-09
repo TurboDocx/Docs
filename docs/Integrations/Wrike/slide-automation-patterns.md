@@ -21,6 +21,16 @@ Read [How Slide Automation Builds a Deck](./slide-automation-how-it-works.md) fi
 Every name in the examples, such as "Q4 Portfolio" and "Engagement A", is a made-up example. Use your own.
 :::
 
+## Looping slides in one minute
+
+- Mark every slide that should repeat as a **Looping slide**. Slides that sit next to each other repeat together, as one block for each project.
+- A placeholder on a looping slide shows **that project's** value. On any other slide it shows the **parent's** value.
+- The summary slide has one row for each project, grouped into tables by Wrike status. There is one summary slide for each template.
+- Looping slides times projects must be 500 or fewer, and you can mark at most 20 looping slides.
+- Slides you do not mark are ordinary. They are filled once and kept as drawn.
+
+In this page, a **project** means a Wrike project or folder directly under the parent. Tasks placed directly in the parent count too (see the table below).
+
 <br/>
 
 ## Part 1: Structure your Wrike projects
@@ -74,6 +84,16 @@ Use this when each client has its own deck. Make one parent project for each cli
 
 Do not put every client under one parent and hide the rest by hand. Use the **Project Inclusion Field** (below) only to leave a few items out.
 
+#### Which slide order suits which Wrike pattern?
+
+| Wrike pattern | Slide order that suits it | Why |
+| --- | --- | --- |
+| **A: Portfolio parent** | **Portfolio review** or **Status pack**: Title, Summary, Looping block | The summary is the rollup across engagements, and the looping block is one engagement each. |
+| **B: One engagement, many phases** | Title, Summary, Looping block (one phase page each) | The summary reads as a phase tracker, and each phase gets its own page. |
+| **C: Clients as parents** | **Client pack**: Title, Looping block, Summary, Next steps | Each deck is one client, so lead with the engagements and end with the rollup. |
+
+The slide orders are described in Part 2.
+
 ### How do I design statuses so the tables split cleanly?
 
 The summary tables route each project by its **Wrike status**. Design your statuses first, then draw the tables to match.
@@ -100,6 +120,7 @@ Follow these rules:
 | Do | Don't | Why |
 | --- | --- | --- |
 | Use one parent project for each deck. | Don't spread one report over several unrelated parents. | The deck reads the direct children of one parent. |
+| Keep only engagements directly under the parent. | Don't leave loose tasks in the parent. | Tasks placed directly in the parent are treated like projects. Each one gets its own summary row and its own looping slides. |
 | Give every engagement a clear, short name. | Don't use long names with dates and codes. | The name prints in headings and table cells, and long names wrap and overflow. |
 | Use a **Checkbox** field to include or leave out an engagement. | Don't change an item's status just to hide it. | Status is for routing. Hiding by status drops it from the summary but not from the looping slides. |
 | Create a **dedicated trigger status**, for example "Create Status Deck". | Don't trigger on a status that people use in daily work. | The deck would be rebuilt every time someone moves a project through that status. |
@@ -134,10 +155,11 @@ Write the description in Wrike with real bullets or numbers. Put the placeholder
 
 1. Create a status that exists only for this automation, such as "Create Status Deck".
 2. Set the automation's **Trigger Status** to that status.
-3. Set the **Automation Scope** to **Folder Level**, on the folder that holds your portfolio parents.
-4. Attach the document to the **same task or folder**, so the deck lands next to the work.
+3. Keep the **Automation Scope** on **Folder Level**. In Wrike, copy the link to the folder that holds your portfolio parents, paste it into **Wrike Folder Permalink**, and click **Verify Permalink**.
+4. Leave **Include subfolders and subtasks (recursive)** ticked, so parents nested below that folder also trigger.
+5. Attach the document to the **same task or folder**, so the deck lands next to the work.
 
-You cannot change the trigger status of an existing automation. To use another status, delete the automation and create it again.
+In **Trigger Status** you pick *Workflow → Status* pairs, and you can pick more than one. Once an automation exists, the app locks the trigger status and the folder. It says "To change trigger status, delete and recreate this webhook", so to use another status, delete the automation and create it again.
 
 <br/>
 
@@ -180,7 +202,7 @@ Mark the looping slides on the template before you configure the automation, so 
 
 Give each table its own **tag**, then choose its statuses.
 
-1. In PowerPoint, set the table's **alt-text** or its **shape name** to a short tag, such as `delivered`.
+1. In PowerPoint, set the table's **alt-text** (right-click, **View Alt Text**) or its **shape name** to a short tag in braces, such as `{delivered}`. Braces are optional and capital letters do not matter.
 2. Add a short heading above each table, for example "Delivered". Use a plain text box for each heading.
 3. In TurboDocx, open the template's **Details** page, and choose the statuses for each table.
 
@@ -236,7 +258,7 @@ There are two separate tools, with different rules.
 | Tool | What it does | Where it works |
 | --- | --- | --- |
 | **Cell colour** on a table | Colours **one column** from a Wrike field's value. Example: a Status cell turns green when the status is "In Progress". | Summary tables, and looping tables that read sub-projects. |
-| **Colours & visibility** on a shape | Colours a shape from a value, or drops the shape from a project's slide unless a value says it should show. | **Looping slides only.** |
+| **Colours & Visibility** on a shape | Colours a shape from a value, or drops the shape from a project's slide unless a value says it should show. | **Looping slides only.** |
 
 ![The settings dialog for a summary table, with its statuses and a cell colour rule](/img/wrike_slide_automation/10_color_setup_dialog.png)
 
@@ -256,7 +278,7 @@ Rules to remember:
 | Looping slides per template | 20 |
 | Slides repeated per deck | 500 (looping slides times included projects) |
 | Summary slides per template | 1 |
-| Pages for one long summary table | 50 |
+| Pages one summary slide can continue onto | 50 |
 
 For all limits and messages, see the [reference](./slide-automation-reference.md).
 
@@ -275,7 +297,7 @@ For all limits and messages, see the [reference](./slide-automation-reference.md
 | Each project slide shows the portfolio name. | A looping placeholder is mapped to a parent field. | Map the placeholder to a project field. |
 | The first table sits under the slide title and covers the first heading. | The slide title is a plain text box, so it was taken for the first table's heading. | Make the title a title placeholder from the layout. Keep the real headings as text boxes. |
 | A banner is a block of colour with no text. | The placeholder behind it lost its Wrike field mapping, often after the template was replaced. | Map the placeholder again on the **Details** page. |
-| A shape never changes colour. | Its rule lists values the field never has. | Open **Colours & visibility** and match the values to the field. |
+| A shape never changes colour. | Its rule lists values the field never has. | Open **Colours & Visibility** and match the values to the field. |
 | A shape rule will not save. | The shape is not on a looping slide. | Mark its slide as a looping slide. |
 | Rows are missing at the end of a table. | **Continue long tables on extra slides** is off. | Switch it on. |
 | The deck is not made, and Wrike has a comment about the inclusion field. | The chosen field is not a Checkbox, or it was deleted. | Pick a Checkbox field, or clear the setting. |

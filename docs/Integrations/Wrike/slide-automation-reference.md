@@ -49,6 +49,8 @@ Messages that contain a name or a number show it where this page shows `<...>`.
 | `"<field name>" is a "<type>" field, not a Checkbox. Slide automation can only filter projects by a Checkbox custom field. Update the Project Inclusion field in the webhook's document settings.` | The inclusion field you chose is not a Checkbox field in Wrike. The message names the field and its type. | Pick a Checkbox field in the **Project Inclusion Field**, or clear it. |
 | `the configured Project Inclusion field is not a recognized custom field, not a Checkbox. Slide automation can only filter projects by a Checkbox custom field. Update the Project Inclusion field in the webhook's document settings.` | The field no longer exists in Wrike. TurboDocx cannot name it. | Pick a field that exists, or clear the setting. |
 
+In the app, this is the **Project Inclusion Field** in the automation's **Configure action** step. The messages say "webhook's document settings" because that is the exact text Wrike shows.
+
 :::note
 In the second message the field name part reads "the configured Project Inclusion field", and the type part reads "not a recognized custom field". The sentence reads awkwardly, but that is exactly what Wrike shows.
 :::
@@ -89,7 +91,7 @@ Some messages appear in TurboDocx when you save a setting. They never reach Wrik
 | Looping slides per template | 20 | When you save the slide roles. |
 | Slides repeated per deck | 500 | When the deck is built. Counted as looping slides times included projects, after the inclusion field has filtered the projects. |
 | Highest slide number you can mark | 1000 | When you save the slide roles. |
-| Pages for one long summary table | 50 | When the summary continues on extra slides. Rows past this are dropped and logged. |
+| Pages one summary slide can continue onto | 50 | When the summary continues on extra slides. The limit covers the whole summary slide, all its tables together. Rows past it are dropped and logged. |
 | Summary slides per template | 1 | Only one slide can be the summary slide. |
 | Summary tables per slide | No fixed limit | Each table needs its own tag and its own statuses. |
 
