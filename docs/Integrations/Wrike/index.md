@@ -80,7 +80,7 @@ The Wrike integration uses a **status-triggered automation workflow** that you c
 | [How to Add Signature Anchors](./signature-anchors.md) | Configure signature anchor fields in your template for TurboSign |
 | [How to Build a PowerPoint Status Deck from Wrike](./slide-automation.md) | Turn one PowerPoint template into a status deck with summary tables and a slide per project |
 | [Status decks from Wrike: where each slide gets its data](./slide-automation-how-it-works.md) | Slide by slide, which Wrike item or field fills which part of the deck |
-| [Wrike Slide Automation Patterns for Professional Services](./slide-automation-patterns.md) | Recommended Wrike structures and PowerPoint template layouts, with do and don't rules |
+| [How to Structure Wrike for PowerPoint Status Decks: 3 Patterns](./slide-automation-patterns.md) | Pick the Wrike structure for your deck: a portfolio parent, one project in phases, or one parent per client |
 | [Wrike Slide Automation Reference](./slide-automation-reference.md) | Symptoms and fixes, every Wrike comment the automation posts, the limits, and edge cases |
 | [Troubleshooting and FAQ](./troubleshooting.md) | Common issues, solutions, and frequently asked questions |
 
