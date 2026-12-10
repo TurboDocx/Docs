@@ -137,7 +137,7 @@ A looping slide is copied once for each engagement. Each copy shows only that en
 | Badge | Wrike item or field | Slide placeholder | Example value |
 | --- | --- | --- | --- |
 | 1 | Card title | `{project_name}` | Website Redesign |
-| 2 | Status | `{status}` (the shape color comes from a **Colours & Visibility** rule) | Completed |
+| 2 | Status | `{status}` (the shape color comes from a **Colors & Visibility** rule) | Completed |
 | 3 | Client field | `{client}` | Globex |
 | 4 | Owner field | `{owner}` | Sam Sample |
 | 5 | End of the date range | `{due_date}` | Jul 4, 2026 |
