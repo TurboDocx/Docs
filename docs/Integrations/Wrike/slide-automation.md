@@ -58,6 +58,16 @@ Slide automation only applies to PowerPoint templates. Word templates use [docum
 Do this in PowerPoint before you upload the file. It takes a few minutes, and most "empty table" problems come from skipping it.
 
 1. **Tag each summary table.** On the summary slide, select a table and open **Alt Text**. Alt Text is the hidden description every PowerPoint shape carries, meant for screen readers. To open it, right-click the table, then choose **View Alt Text**. Type the table's tag there, for example `{delivered}`. Each tag must be unique on the slide. Braces are optional and capital letters do not matter, so `{delivered}`, `delivered` and `Delivered` all match. This guide writes tags in braces, the way the **Details** page shows them.
+
+   Click the table's **border** so the whole table is selected, not a single cell, then right-click it and choose **View Alt Text**:
+
+   ![PowerPoint right-click menu on the Delivered table, with View Alt Text highlighted](/img/wrike_slide_automation/pptx_view_alt_text_menu.png)
+
+   The **Alt Text** pane opens on the right. Type the tag in its box. You can also open the pane from **Accessibility > Alt Text** on the ribbon. Leave **Mark as decorative** unticked.
+
+   ![PowerPoint with the Delivered table selected and the Alt Text pane open on the right. The box holds the tag delivered.](/img/wrike_slide_automation/pptx_alt_text_pane.png)
+
+   Repeat for the other tables on the slide, for example `{in_flight}` and `{pipeline}`. Prefer the Selection Pane? You can instead rename the table there (**Home > Arrange > Selection Pane**, double-click its name) to its tag. TurboDocx reads Alt Text first, then the shape name.
 2. **Style the last row as a sample row.** Put a placeholder in each cell of the table's **last row**, such as `{project_name}` and `{client}`. TurboDocx copies that row once for each project, so its borders, fonts and fills carry over.
 3. **Give each table a heading in its own text box.** Put a short text box, such as "Delivered", directly above each table. The heading travels with its table when the table continues on another slide.
 4. **Make the slide title a title placeholder from the layout.** Do not draw the title as a loose text box. A loose text box above the first table is taken for that table's heading.
@@ -144,7 +154,7 @@ Mark your looping slides **before** you configure the automation. That way you c
 
 A **placeholder** is a name in braces on a slide, such as `{client}`. You tell TurboDocx which Wrike field fills it. You do this once, on the template. Every automation that uses the template shares the mapping.
 
-1. On the **Details** page, find the placeholder in the **Template Variables** list. The list is grouped by slide. Click the arrow beside a table, such as `{delivered}`, to open its placeholders.
+1. On the **Details** page, find the placeholder in the **Template Variables** list. The list is grouped by slide, and placeholders on a summary or looping slide are not in the top of the list: expand that slide's **Shapes & more** section, then click the arrow beside a table, such as `{delivered}`, to open its placeholders. Placeholders in text boxes on a looping slide, such as `{client}`, are under that slide's **Shapes & more** too.
 2. Click the pencil icon on the placeholder's card (**Edit Variable**).
 3. Under **Default Value**, click the three dots, then choose **Wrike Field**.
 4. In **Select Wrike Field**, type part of the field's name, for example "Client", and click the field in the list. Built-in fields such as Title, Status and Description are under **General**. Your own custom fields are under **Custom Fields**.
