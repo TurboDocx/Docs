@@ -35,7 +35,7 @@ Find what you see in the first column. The exact Wrike comments are listed in th
 | Each engagement slide shows the portfolio name. | A looping placeholder is mapped to a parent field. | Map the placeholder to an engagement field. |
 | The first table sits under the slide title and covers the first heading. | The slide title is a plain text box, so it was taken for the first table's heading. | Make the title a title placeholder from the layout. Keep the real headings as text boxes. |
 | A banner is a block of color with no text. | The placeholder behind it lost its Wrike field mapping, often after the template was replaced. | Map the placeholder again on the **Details** page. |
-| A shape never changes color. | Its rule lists values the field never has. | Open **Colours & Visibility** and match the values to the field. |
+| A shape never changes color. | Its rule lists values the field never has. | Open **Colors & Visibility** and match the values to the field. |
 | A shape rule will not save. | The shape is not on a looping slide. | Mark its slide as a looping slide. |
 | Rows are missing at the end of a table. | **Continue long tables on extra slides** is off. | Switch it on. |
 | The deck is not made, and Wrike has a comment about the inclusion field. | The chosen field is not a Checkbox, or it was deleted. | Pick a Checkbox field, or clear the setting. |

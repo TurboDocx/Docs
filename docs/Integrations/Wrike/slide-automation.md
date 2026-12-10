@@ -354,9 +354,9 @@ You can color the cells of one column based on what a Wrike field says. For exam
 
 ### Step 11: Add a color rule
 
-In the same dialog, under **Cell colour**, click **Add A Colour Rule**.
+In the same dialog, under **Cell color**, click **Add A Color Rule**.
 
-![The Add A Colour Rule button highlighted](/img/wrike_slide_automation/09_color_setup_button.png)
+![The Add A Color Rule button highlighted](/img/wrike_slide_automation/09_color_setup_button.png)
 
 ### Step 12: Say what decides the color, and what gets painted
 
@@ -397,29 +397,29 @@ Mark the shape in PowerPoint by giving it a name or alt-text wrapped in braces, 
 
 ### Step 13: Open a tagged shape
 
-Click **Colours & Visibility** on the shape's row.
+Click **Colors & Visibility** on the shape's row.
 
 ### Step 14: Say what the shape does
 
 Under **What this shape does**, pick one:
 
-- **Changes colour**: the shape stays on every slide and takes its color from a Wrike field. For example, a banner that turns red when a project is at risk.
+- **Changes color**: the shape stays on every slide and takes its color from a Wrike field. For example, a banner that turns red when a project is at risk.
 - **Appears and disappears**: the shape is dropped from a project's slide unless the field says to show it. For example, a warning note that only shows on projects that have something to warn about.
 - **Both**: a shape that does each, keyed on its own field.
 
-![The Shape settings dialog with What this shape does set to Changes colour](/img/wrike_slide_automation/12_shape_settings.png)
+![The Shape settings dialog with What this shape does set to Changes color](/img/wrike_slide_automation/12_shape_settings.png)
 
 What this setting does:
 
 ![Three panels. In Wrike, the Completed status of Website Redesign. In TurboDocx, the shape set to change color with Completed green. On the slide, a green Completed badge.](/img/wrike_slide_automation/strip_shape_colour.png)
 
-1. The shape `{status}` is set to **Changes colour** from the Status field. Completed is green, so Website Redesign's badge is green.
+1. The shape `{status}` is set to **Changes color** from the Status field. Completed is green, so Website Redesign's badge is green.
 
 A **banner** is usually two shapes: a colored plate with a text box on top. Tag the **text box**. TurboDocx colors or hides the plate under it as well.
 
 Only the settings for your choice are shown.
 
-- For **Changes colour**, pick the field, then add a color for each value. **A rule with no values covers everything the others miss**, which is how you set a default color.
+- For **Changes color**, pick the field, then add a color for each value. **A rule with no values covers everything the others miss**, which is how you set a default color.
 - For **Appears and disappears**, pick the field, then either list the values that show the shape, or switch on **Whenever the field has any value**.
 
 A shape you leave unconfigured simply appears on every slide, as drawn in the template.
@@ -430,7 +430,7 @@ If you try to save one of these rules on a shape that is not on a looping slide,
 
 ### Step 15: (Optional) Fill a looping table from sub-projects
 
-A table on a looping slide can show a project's **sub-projects**, one row each. Click **Rows & Colours** on its row, then switch on **Read the project's sub-projects, one row each**. Under **Which sub-projects**, you can pick a Checkbox field so that only ticked sub-projects appear. Leave it empty to list them all.
+A table on a looping slide can show a project's **sub-projects**, one row each. Click **Rows & Colors** on its row, then switch on **Read the project's sub-projects, one row each**. Under **Which sub-projects**, you can pick a Checkbox field so that only ticked sub-projects appear. Leave it empty to list them all.
 
 ![The Where the rows come from section, with the sub-projects switch highlighted](/img/wrike_slide_automation/14_looping_table_rows.png)
 
