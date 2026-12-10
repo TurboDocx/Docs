@@ -59,13 +59,13 @@ Do this in PowerPoint before you upload the file. It takes a few minutes, and mo
 
 1. **Tag each summary table.** On the summary slide, select a table and open **Alt Text**. Alt Text is the hidden description every PowerPoint shape carries, meant for screen readers. To open it, right-click the table, then choose **View Alt Text**. Type the table's tag there, for example `{delivered}`. Each tag must be unique on the slide. Braces are optional and capital letters do not matter, so `{delivered}`, `delivered` and `Delivered` all match. This guide writes tags in braces, the way the **Details** page shows them.
 
-   Click the table's **border** so the whole table is selected, not a single cell, then right-click it and choose **View Alt Text**:
+   Click the table's **border** so the whole table is selected, not a single cell, then right-click it and choose **View Alt Text** (as shown in Microsoft PowerPoint):
 
-   ![PowerPoint right-click menu on the Delivered table, with View Alt Text highlighted](/img/wrike_slide_automation/pptx_view_alt_text_menu.png)
+   ![Microsoft PowerPoint right-click menu on the Delivered table, with View Alt Text boxed in red](/img/wrike_slide_automation/pptx_view_alt_text_menu.png)
 
-   The **Alt Text** pane opens on the right. Type the tag in its box. You can also open the pane from **Accessibility > Alt Text** on the ribbon. Leave **Mark as decorative** unticked.
+   The **Alt Text** pane opens on the right (as shown in Microsoft PowerPoint). Type the tag in its box, boxed in red below. You can also open the pane from **Accessibility > Alt Text** on the ribbon. Leave **Mark as decorative** unticked.
 
-   ![PowerPoint with the Delivered table selected and the Alt Text pane open on the right. The box holds the tag delivered.](/img/wrike_slide_automation/pptx_alt_text_pane.png)
+   ![Microsoft PowerPoint with the Delivered table, the Alt Text ribbon button and the Alt Text box (holding the tag delivered) boxed in red](/img/wrike_slide_automation/pptx_alt_text_pane.png)
 
    Repeat for the other tables on the slide, for example `{in_flight}` and `{pipeline}`. Prefer the Selection Pane? You can instead rename the table there (**Home > Arrange > Selection Pane**, double-click its name) to its tag. TurboDocx reads Alt Text first, then the shape name.
 2. **Style the last row as a sample row.** Put a placeholder in each cell of the table's **last row**, such as `{project_name}` and `{client}`. TurboDocx copies that row once for each project, so its borders, fonts and fills carry over.
