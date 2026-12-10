@@ -59,6 +59,14 @@ keywords:
 - Check that TurboSign is configured in your organization
 - See the [End-to-End Example](./signature-workflow.md) for full requirements
 
+### PowerPoint Deck Not Built, or Wrike Shows "Slide Automation Failed"
+
+**Cause:** A slide setting, table tag, status routing or project filter needs attention.
+
+**Solution:**
+- Look up the exact comment text in the [Slide Automation Reference](./slide-automation-reference.md). Each message lists what it means and how to fix it.
+- For design advice and common mistakes, see [Slide Automation Patterns](./slide-automation-patterns.md).
+
 <br/>
 
 ## Security Best Practices
@@ -94,7 +102,7 @@ Open the Wrike integration configuration in TurboDocx (**Settings → Features a
 
 ### Can I create automations for different workflows?
 
-Yes. Each automation is independent — you can set up different trigger statuses, folders, and templates for each one. For example, one automation for proposals and another for SOWs.
+Yes. Each automation is independent. You can set up different trigger statuses, folders, and templates for each one. For example, one automation for proposals and another for SOWs.
 
 <br/>
 
