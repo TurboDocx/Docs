@@ -284,6 +284,13 @@ export const NAMES = {
     'sharepoint default folder path',
     'set up onedrive for business',
   ],
+  '/docs/Advanced-Configuration/Domains': [
+    'verify email domain',
+    'dns txt record',
+    'prove we own our domain',
+    'waiting for dns',
+    'send dns steps to it',
+  ],
   '/docs/Advanced-Configuration/SCIM-Provisioning': [
     'user provisioning',
     'automatically add new employees',
