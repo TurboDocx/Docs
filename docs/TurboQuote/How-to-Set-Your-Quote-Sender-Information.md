@@ -77,7 +77,7 @@ Scroll down to the **Sender Information** section. This is exactly what appears 
 ![Sender Name, Sender Phone, and Sender Email fields highlighted](/img/quote-sender-settings/05-sender-information-fields.png)
 
 :::note API and integration quotes need this too
-A quote created through the API, an SDK, or an n8n workflow has no mailbox of its own — its "Prepared by" **email** can only come from this template. If it's not set, those calls are rejected with `400 SenderEmailRequired` until you configure it here.
+A quote created through the API, an SDK, or an n8n workflow has no mailbox of its own — its "Prepared by" **email** can only come from this template. If it's not set, the calls still work, but the quote shows the placeholder "Your Email" and the signature email's reply-to address is `no-reply@turbodocx.com`, so your customer's reply never reaches you. Set it here before you send.
 :::
 
 <br/>
