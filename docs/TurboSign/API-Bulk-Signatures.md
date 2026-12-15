@@ -88,7 +88,7 @@ The Bulk API supports four source types for your documents:
 
 - Source file (all jobs use same document)
 - Default metadata (documentName, documentDescription)
-- Sender information (`senderEmail` is required; `senderName` defaults to your API key's name)
+- Sender information (`senderEmail` is recommended; `senderName` defaults to your API key's name)
 
 **Document-Level:**
 
@@ -179,13 +179,13 @@ User-Agent: TurboDocx API Client
 | documentName        | String            | No            | Default document name for all jobs (max 255 chars)                |
 | documentDescription | String            | No            | Default description for all jobs (max 1000 chars)                 |
 | senderName          | String            | No            | Name of sender (max 255 chars). Defaults to your API key's name.  |
-| senderEmail         | String (email)    | **Yes**       | Batch-level reply-to address and the sender recorded in the audit trail |
+| senderEmail         | String (email)    | Recommended   | Batch-level reply-to address and the sender recorded in the audit trail. Without it, an API-key batch uses `no-reply@turbodocx.com` |
 | documents           | String (JSON)     | **Yes**       | JSON string array of document objects                             |
 
-:::warning senderEmail is required
-`senderEmail` is required at the batch level for API/SDK bulk sends — an API key has no mailbox
-of its own, so TurboDocx **rejects the batch (HTTP 400)** without it rather than sending from an
-unmonitored address. `senderName` is optional and defaults to your API key's name.
+:::warning Always send senderEmail
+Supply `senderEmail` at the batch level for API/SDK bulk sends. An API key has no mailbox of its
+own, so without it **the batch still goes out, but the reply-to address is `no-reply@turbodocx.com`**
+and a signer's reply does not reach you. `senderName` is optional and defaults to your API key's name.
 :::
 
 \* **File Source**: Must provide exactly ONE of:
