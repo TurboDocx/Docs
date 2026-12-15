@@ -54,20 +54,21 @@ has no mailbox of its own.**
   no email address to fall back to.
 
 :::note There is no per-request sender field on a quote
-Unlike TurboSign — where `senderEmail` is a **required field on every signature request body** —
-the TurboQuote API has **no `senderEmail` field** on create, update, or send. The sender is always
+Unlike TurboSign, where you can pass `senderEmail` on each signature request, the TurboQuote API has **no `senderEmail` field** on create, update, or send. The sender is always
 resolved server-side from your organization's quote template (Quote Settings). This is the one
 place to change it.
 :::
 
-Because of this, **an API-key call that needs a sender requires a sender email on your quote
-template.** If the template has no sender email set, the request is rejected:
+Because of this, **set a sender email on your quote template before you create quotes with an API
+key.** If the template has no sender email, the request still succeeds, but your customer sees a
+generic sender:
 
-```
-HTTP 400 — SenderEmailRequired
-```
+| Where | What the customer sees |
+| :--- | :--- |
+| "Prepared by" on the quote PDF | The name of your API key, and the placeholder "Your Email" |
+| Signature request email | The name of your API key, with `no-reply@turbodocx.com` as the reply-to address, so replies do not reach you |
 
-This applies to all four sender-resolving operations:
+This applies to all four operations that use the sender:
 
 | Operation | Endpoint |
 | :--- | :--- |
@@ -76,12 +77,8 @@ This applies to all four sender-resolving operations:
 | Send a quote | `POST /v1/quotes/:id/send` and `POST /v1/quotes/:id/send-with-deliverable` |
 | Handle an expired sent quote | `POST /v1/quotes/:id/handle-expired-sent` |
 
-A companion error, **`SenderNameRequired` (HTTP 400)**, is returned when no sender *name* can be
-resolved — set a **Sender Name** on the quote template (or give the API key a name).
-
-The error message tells you exactly how to fix it: set a sender email on your organization's quote
-template. Once configured, every subsequent create, duplicate, send, and expiry-handling call
-resolves cleanly.
+Because nothing is rejected, no error warns you about a missing sender. To check, fetch the quote and
+look for `preparedBy.email` (see [below](#reading-the-resolved-identity-in-code)) before you send it.
 
 :::info Duplicating attributes the copy to whoever duplicated it
 When you duplicate a quote, the copy is attributed to **the caller who ran the duplicate**, not to
@@ -90,9 +87,9 @@ the original quote's creator. Duplicating with an API key therefore produces a q
 :::
 
 :::info This only applies to API-key callers
-Quotes you create in the **TurboDocx web app** are never blocked — your own name and email are the
-fallback when the template has no sender fields. The requirement above exists only for API keys,
-which have no mailbox to fall back to.
+Quotes you create in the **TurboDocx web app** use your own name and email when the template has no
+sender fields. The generic sender above appears only for API keys, which have no mailbox to fall
+back to.
 :::
 
 ## Reading the resolved identity in code

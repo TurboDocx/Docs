@@ -232,7 +232,7 @@ User-Agent: TurboDocx API Client
 | recipients          | String (JSON)  | **Yes**       | JSON string array of recipient objects     |
 | fields              | String (JSON)  | Conditional\*\* | JSON string array of field objects. Must not be empty. Optional only when a recipient has a `role` |
 | senderName          | String         | No            | Name of sender (max 255 chars). Defaults to your API key's name. |
-| senderEmail         | String (email) | **Yes**       | Reply-to address on the signature email and the sender recorded in the audit trail |
+| senderEmail         | String (email) | Recommended   | Reply-to address on the signature email and the sender recorded in the audit trail. Without it, an API-key request uses `no-reply@turbodocx.com` |
 | ccEmails            | String (JSON)  | No            | JSON string array of CC email addresses    |
 | remindersEnabled    | Boolean        | No            | Send reminder emails to signers who haven't signed |
 | reminderDelay       | String (JSON)  | No            | Time to the FIRST reminder, `{"value":3,"unit":"days"}` |
@@ -272,12 +272,12 @@ expireAfter={"value":30,"unit":"hours"}
 See [Reminders & Expiration](#reminders--expiration) for the full behaviour.
 :::
 
-:::warning senderEmail is required
-`senderEmail` must be supplied on every API/SDK signature request. A request authenticated with
-an API key has no mailbox of its own, so TurboDocx **rejects the request with HTTP 400 and the
-error code `SenderEmailRequired`** rather than sending from an unmonitored address. `senderName`
-is optional — it defaults to the name of your API key (shown in the recipient's email and the
-audit trail); if no name can be resolved at all the API returns `400 SenderNameRequired`.
+:::warning Always send senderEmail
+Supply `senderEmail` on every API/SDK signature request. An API key has no mailbox of its own, so
+without it **the request still succeeds, but the reply-to address is `no-reply@turbodocx.com`** and a
+signer's reply does not reach you. `senderName` is optional: it defaults to the name of your API key
+(shown in the recipient's email and the audit trail). Some SDKs check for a sender email themselves,
+before any request is sent.
 
 TurboQuote works differently: quotes have **no `senderEmail` request field** — the sender is
 resolved from the org quote template. See
