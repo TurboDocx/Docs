@@ -53,57 +53,62 @@ These steps work in Claude on the web and in the Claude desktop app. To sign in 
 
    ![The Add menu with Add custom connector highlighted](/img/mcp_connectors/claude_02_add_menu_custom_connector.png)
 
-4. In **Name**, type `TurboDocx`.
+4. In **Server URL**, type `https://mcp.turbodocx.com/mcp`.
+
+   ![The Server URL field in the Add custom connector dialog](/img/mcp_connectors/claude_04_url_field.png)
+
+5. Click **Continue**.
+
+   ![The Server URL filled in, with the Continue button highlighted](/img/mcp_connectors/claude_05_filled_continue.png)
+
+6. In **Name**, type `TurboDocx`.
 
    ![The Name field in the Add custom connector dialog](/img/mcp_connectors/claude_03_name_field.png)
 
-5. In **MCP server URL**, type `https://mcp.turbodocx.com/mcp`.
+7. Open **Sign-in method** and select **API key**.
 
-   ![The MCP server URL field in the Add custom connector dialog](/img/mcp_connectors/claude_04_url_field.png)
+   Claude detects that TurboDocx also offers sign-in, so it picks **OAuth** first and may then show "This server uses OAuth, so it may not accept an API key." That is expected: TurboDocx accepts both.
 
-6. Click **Continue**.
+   ![The Sign-in method list with API key highlighted](/img/mcp_connectors/claude_apikey_01_sign_in_method.png)
 
-   ![The completed name and URL with the Continue button highlighted](/img/mcp_connectors/claude_05_filled_continue.png)
+8. In **API key**, paste your TurboDocx API key. Paste only the key: Claude adds `Bearer` for you.
 
-7. Under **Authentication**, select **No sign-in**.
+   ![The API key field filled in](/img/mcp_connectors/claude_apikey_02_api_key_field.png)
 
-   Claude may show a notice that the server offers sign-in and that the connector may fail without it. That is expected: you send your API key in the next step instead.
+9. Leave **Send as** on **Authorization: Bearer**.
 
-   ![No sign-in selected under Authentication](/img/mcp_connectors/claude_06_no_sign_in.png)
+   ![The Send as list with Authorization: Bearer selected](/img/mcp_connectors/claude_apikey_03_send_as.png)
 
-8. Under **Request headers**, click **+ Add header**.
+10. Click **Add**. Because of the notice in step 7, Claude may label the button **Add anyway**.
 
-   ![The Add header button under Request headers](/img/mcp_connectors/claude_07_add_header.png)
-
-9. Fill in the header row:
-   - **Header name:** leave it on `authorization`. Claude shows it in lowercase, which is fine: header names are not case-sensitive.
-   - **Value:** type `Bearer ` followed by your API key, for example `Bearer YOUR_API_KEY`. Keep the space after `Bearer`. Claude sends the value exactly as you type it.
-   - Keep **Required** checked.
-
-   ![The header row filled with authorization and Bearer YOUR_API_KEY](/img/mcp_connectors/claude_07b_header_filled.png)
-
-10. Leave **Advanced** as it is. **Transport** should stay on **Streamable HTTP**.
-
-    ![The Advanced section with Streamable HTTP selected](/img/mcp_connectors/claude_07c_advanced.png)
-
-11. Click **Add**.
-
-    ![The Add button at the bottom of the Add custom connector dialog](/img/mcp_connectors/claude_08_add_button.png)
+    ![The Add anyway button at the bottom of the Add custom connector dialog](/img/mcp_connectors/claude_08_add_button.png)
 
 TurboDocx now appears in your plugins list. Start a new chat and ask Claude something like "What TurboDocx templates do I have?" to check that it works.
 
 :::note
-Claude stores header values securely and does not show them again. To change the key later, remove the connector and add it again with the new key.
+Claude stores your API key securely and does not show it again. To change the key later, remove the connector and add it again with the new key.
 :::
 
 ## How do I connect by signing in instead of using an API key?
 
 Signing in connects the assistant as you. It can do what you can do in the organization you pick, and nothing in any other organization. These steps use Claude.ai; other apps that support sign-in for MCP servers work the same way.
 
-1. In Claude, add a custom connector as in steps 1 to 6 above: name `TurboDocx`, MCP server URL `https://mcp.turbodocx.com/mcp`.
-2. Under **Authentication**, keep the sign-in option (OAuth). Do not add a request header.
-3. Click **Add**, then **Connect**. Claude opens the TurboDocx sign-in page. Sign in with your TurboDocx account as you normally do.
+1. In Claude, add a custom connector as in steps 1 to 6 above: Server URL `https://mcp.turbodocx.com/mcp`, name `TurboDocx`.
+2. Leave **Sign-in method** on **OAuth** (Claude marks it **Detected**) and **OAuth client** on **Automatic registration (DCR)**. Do not add an API key or an extra header.
+
+   ![Sign-in method set to OAuth, marked Detected, in the Add custom connector dialog](/img/mcp_connectors/claude_oauth_01_sign_in_option.png)
+
+3. Click **Add**. Claude opens the TurboDocx sign-in page. Sign in with your TurboDocx account as you normally do.
+
+   ![The Sign in to TurboDocx page with the Continue button highlighted](/img/mcp_connectors/claude_oauth_03_sign_in_page.png)
+
+   If you close that page before signing in, the connector shows **Not connected**. Click **Connect** to open it again.
+
+   ![The TurboDocx connector marked Not connected, with the Connect button highlighted](/img/mcp_connectors/claude_oauth_02_connect.png)
+
 4. Start a chat and ask something like "What TurboDocx templates do I have?". The first time, TurboDocx answers with a link to approve the app instead of acting. Open the link.
+
+   ![Claude's reply with the link to approve the app](/img/mcp_connectors/claude_oauth_04_approve_link.png)
 5. On the approve page, check two things before you continue:
    - **The app's name**, for example "Allow Claude to act as you?".
    - **Where it signs in from**, shown in bold, for example **claude.ai**.
@@ -122,6 +127,8 @@ Approve another organization later the same way. The assistant works in the orga
 ### How do I see which apps are connected, or disconnect one?
 
 Open your profile menu and click **Connected apps**. The page lists every app you approved, the organization it works in, and when it was last used. Click **Revoke** to disconnect an app: its next request gets the approve link again instead of your data.
+
+![The Connected apps page listing Claude in Acme Example, with the Revoke button highlighted](/img/mcp_connectors/connected_apps.png)
 
 Apps that use an API key do not appear on this page. To stop one of those, revoke the key in **Settings** under **Developers** > **API keys**.
 
