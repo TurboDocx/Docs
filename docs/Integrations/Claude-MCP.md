@@ -61,7 +61,7 @@ These steps work in Claude on the web and in the Claude desktop app. To sign in 
 
    ![The Server URL filled in, with the Continue button highlighted](/img/mcp_connectors/claude_05_filled_continue.png)
 
-6. In **Name**, type `TurboDocx`.
+6. In **Name**, replace the name Claude filled in with `TurboDocx`.
 
    ![The Name field in the Add custom connector dialog](/img/mcp_connectors/claude_03_name_field.png)
 
