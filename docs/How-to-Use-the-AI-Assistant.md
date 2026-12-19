@@ -242,6 +242,10 @@ You can ask for any of these:
 
 The assistant prepares the change and shows a **Change this saved answer?** card. The card shows which saved answer it is, where it applies (for example *everywhere*), and what will change: a **Change** row with the old and new wording for text edits, or the list of options for stack and select edits. Click **Save change** to save it, or **Keep as is** to leave the answer untouched.
 
+For a wording change, the **Change** row shows the old words struck through and the new words underlined, in place, so you can see exactly what moves.
+
+![The Change this saved answer card for Payment Terms, with 45 struck through and 60 underlined in the Change row, and the Save change and Keep as is buttons](/img/edit_knowledge_base_in_assistant/change-saved-answer-card.png)
+
 If your change swaps words that are still in the answer, the assistant prepares the card straight away. If it would replace a whole text, it tells you what the answer says now and asks you once before preparing the card.
 
 ### Add an option to a select
