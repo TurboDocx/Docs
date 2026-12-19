@@ -18,6 +18,9 @@ keywords:
   - delete conversation
   - thinking
   - character limit
+  - edit saved answers
+  - knowledge base
+  - template folders
 ---
 
 # How to Use the AI Assistant
@@ -34,6 +37,7 @@ You stay in control. **Nothing is sent and nothing is changed until you approve 
 - 📄 **Turn a document into a template**, and update it later
 - ✅ **Approve or decline** anything the assistant wants to send
 - 🗂️ **Manage your conversations**: start a new one, rename it, or delete it
+- 📚 **Edit saved answers and folders** from the conversation
 - ✏️ **Stay within the message length limit**
 
 :::note
@@ -197,6 +201,125 @@ Click the **pencil and paper** icon near the top of the sidebar. It starts a fre
 
 Deleting a conversation removes it from your list. It does not delete any document, template or signature request the assistant made for you.
 
+## Edit saved answers and folders
+
+Saved answers (knowledge base entries) are the approved, reusable pieces of content your documents draw on. The assistant can read them, change them, delete them, create new ones, and organize your templates into folders, so you no longer have to open the Knowledgebases page for every small edit.
+
+The rule is the same as everywhere else in the assistant: **every change stops at an approval card first, and nothing is saved until you click.**
+
+```mermaid
+flowchart LR
+    A["You ask in plain words"] --> B["Assistant reads the saved answer"]
+    B --> C["Approval card shows the change"]
+    C -->|Save change| D["Saved"]
+    C -->|Keep as is| E["Nothing changes"]
+```
+
+:::note
+Saved answers that apply everywhere in your organization can only be changed by an administrator or a contributor. Saved answers that belong to a folder follow your usual folder permissions.
+:::
+
+### Read a saved answer
+
+The assistant can open a saved answer and read all of it, including every option of a stack or select and its fill-in fields. Reading changes nothing and shows no card. Long answers are read a page at a time.
+
+Ask, for example: *Read the saved answer Payment Terms in full.*
+
+![The assistant answering a request to read the Payment Terms saved answer, with a Read a saved answer row above the reply](/img/edit_knowledge_base_in_assistant/read-saved-answer.png)
+
+Whenever it prepares a change, the assistant reads the answer first. That is how it knows if someone else changed it in the meantime (see [If the answer changed while you were deciding](#if-the-answer-changed-while-you-were-deciding)).
+
+### Change a saved answer
+
+You can ask for any of these:
+
+- Find and replace words, or replace the whole text
+- Rename the answer, or change its description or placeholder
+- Add, edit, remove or move an option in a stack or select, and choose the default option
+- Change the fill-in fields (the `{token}` values) and their default values
+- Change the type: text, rich text, markdown or image
+- Convert between a single entry, a stack and a select
+
+The assistant prepares the change and shows a **Change this saved answer?** card. The card shows which saved answer it is, where it applies (for example *everywhere*), and what will change: a **Change** row with the old and new wording for text edits, or the list of options for stack and select edits. Click **Save change** to save it, or **Keep as is** to leave the answer untouched.
+
+For a wording change, the **Change** row shows the old words struck through and the new words underlined, in place, so you can see exactly what moves.
+
+![The Change this saved answer card for Payment Terms, with 45 struck through and 60 underlined in the Change row, and the Save change and Keep as is buttons](/img/edit_knowledge_base_in_assistant/change-saved-answer-card.png)
+
+If your change swaps words that are still in the answer, the assistant prepares the card straight away. If it would replace a whole text, it tells you what the answer says now and asks you once before preparing the card.
+
+### Add an option to a select
+
+A **select** is a saved answer with several options. The person generating a document picks one from a dropdown. A **stack** is similar, but it prints every option in order.
+
+Ask: *Add Oracle Cloud as an option to Cloud Select Text Only and make it the default.*
+
+The card lists every option in order. New options carry a **New** tag, and the default option is marked **Default**. Options are always identified internally, never by their text, so two options with similar wording are not mixed up.
+
+![The Change this saved answer card listing four options, with Oracle Cloud tagged New and Default, and the Save change and Keep as is buttons](/img/edit_knowledge_base_in_assistant/select-add-option-card.png)
+
+:::warning
+A new default only applies to documents that have not picked an option yet. The card says so. Documents where someone already picked an option keep their choice.
+:::
+
+When you click **Save change**, the card shrinks to a single **Saved** line.
+
+![The card after approval, now a single green Saved line](/img/edit_knowledge_base_in_assistant/select-add-option-saved.png)
+
+### Turn a single entry into a stack
+
+A **single entry** holds one piece of content. Converting it to a **stack** turns that content into the first option, so you can add more.
+
+Ask: *Turn the Payment Terms saved answer into a stack.*
+
+The card shows the mode change, for example **Single entry to Stack (prints every item)**.
+
+![The Change this saved answer card showing Mode Single entry to Stack, with Save change and Keep as is](/img/edit_knowledge_base_in_assistant/single-to-stack-card.png)
+
+Going the other way, from a stack or select back to a single entry, keeps only one option. The assistant asks which one to keep, and for a select it asks which option should be the default. It never guesses. Images cannot be converted between modes.
+
+### Delete a saved answer
+
+Ask: *Delete the BillRate saved answer.* The assistant only prepares a delete when you ask for one.
+
+The **Delete this saved answer?** card shows the answer, where it applies, and how many templates use it. If templates use it, a warning explains that those templates keep the placeholder but can no longer fill it from the knowledge base. Click **Delete** to remove the whole answer with its options and fill-in fields, or **Keep it** to stop.
+
+![The Delete this saved answer card with a warning that one template keeps the placeholder, and Delete and Keep it buttons](/img/edit_knowledge_base_in_assistant/delete-saved-answer-card.png)
+
+:::warning
+Deleting cannot be undone from the app. To remove just one option of a stack or select, ask the assistant to remove that option instead.
+:::
+
+### Create a saved answer
+
+Ask the assistant to save a section as a new saved answer. It can create every type: text, rich text, markdown or image, or a stack or select with 1 to 10 options. If the text contains `{token}` fill-in fields, the assistant needs a default value for each one, so it uses what you said or asks you. It never overwrites an existing answer: if one with the same placeholder already exists, it is skipped and the assistant tells you.
+
+### If the answer changed while you were deciding
+
+The card is based on the version the assistant read. If someone else changes the saved answer before you click, your change is **refused** and the assistant tells you, so you never overwrite their work. Ask again and the assistant reads the current version and prepares a fresh card.
+
+### Organize templates into folders
+
+Folders group your templates. Ask the assistant to:
+
+- **List** your folders, with how many templates and saved answers each holds
+- **Create** a folder, with an optional description
+- **Rename** a folder or change its description
+- **Move a template** into a folder, or take it out of every folder
+- **Delete** a folder, only when it is empty
+
+Folder names need at least 3 characters. Creating, renaming, moving and deleting each show a card first, for example **Create this folder?** with **Create folder** and **Don't create**.
+
+![The Create this folder card showing the folder name Renewals and its description, with Create folder and Don't create buttons](/img/edit_knowledge_base_in_assistant/create-folder-card.png)
+
+Moving one template shows **Move this template to Renewals?** with the template and where it is now. Click **Move templates** to go ahead.
+
+![The Move this template to Renewals card showing the template, from no folder, with Move templates and Keep where they are buttons](/img/edit_knowledge_base_in_assistant/move-template-card.png)
+
+A folder that still holds templates or saved answers is not deleted. The assistant tells you, and you move or delete what is inside first. A template that is open for editing cannot be moved. Moving templates needs an administrator or a contributor.
+
+![The assistant explaining that the folder still holds a template, so it was not deleted](/img/edit_knowledge_base_in_assistant/delete-folder-refused.png)
+
 ## Message length limit
 
 A single message can be up to **8,000 characters** long. That is roughly three pages of text.
@@ -221,6 +344,7 @@ Have a long document? Attach it as a file instead of pasting it in. Attached fil
 
 ## What's Next
 
+- [How to Create a Knowledgebase Entry](./TurboDocx-Templating/How-to-Create-a-Knowledgebase-Entry.md): create saved answers by hand in the Knowledgebases page.
 - [How to Review a Returned Copy](./TurboDocx-Templating/How-to-Review-a-Returned-Copy.md): go through the changes a client made to one of your documents.
 - [How to Create a Deliverable](./TurboDocx-Templating/How-to-Create-a-Deliverable.md): generate a document from a template yourself.
 - [Dashboard](./Dashboard.md): see which documents are waiting for signature.

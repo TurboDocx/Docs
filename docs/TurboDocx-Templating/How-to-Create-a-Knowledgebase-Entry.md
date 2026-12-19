@@ -69,6 +69,10 @@ From here you can add new entries, delete outdated or uneeded entries, manage yo
 
 <br/><br/><br/>
 
+## Edit entries from the AI Assistant
+
+You can also ask the AI Assistant to read, change, create or delete a knowledgebase entry (a saved answer), and to organize your templates into folders. Every change shows an approval card first, and nothing is saved until you click. See [Edit saved answers and folders](../How-to-Use-the-AI-Assistant.md#edit-saved-answers-and-folders).
+
 ## Finished
 
 Congratulations on creating your first Knowledgebases entry. 

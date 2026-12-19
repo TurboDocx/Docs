@@ -274,7 +274,7 @@ Every tool is scoped to the organization of your API key, and the organization i
 
 | Tool | What it does |
 | --- | --- |
-| `turbodocx_list_templates` | Read-only. Lists your organization's active templates. |
+| `turbodocx_list_templates` | Read-only. Lists your organization's active templates. Takes an optional `folder_id` to list only the templates in one folder. |
 | `turbodocx_get_template_schema` | Read-only. Lists the variables (placeholders) a template expects. |
 | `turbodocx_usual_values` | Read-only. Shows what your organization usually puts in each field of a template. |
 | `turbodocx_generate_deliverable` | Generates a new document from a template and variable values, and returns a TurboDocx download link valid for 24 hours. |
@@ -307,9 +307,49 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | Tool | What it does |
 | --- | --- |
 | `turbodocx_kb_list` | Read-only. Searches or lists your organization's approved, reusable content. |
-| `turbodocx_kb_create_entry` | Saves sections as new knowledge base entries. |
+| `turbodocx_kb_get_entry` | Read-only. Reads one entry in full by `variable_map_id`, with its options, fill-in fields and `version`. Long entries come back a page at a time (`offset`, `next_offset`). |
+| `turbodocx_kb_create_entry` | Saves sections as new knowledge base entries. An entry can be text, rich text, markdown or an image, or a stack or select of 1 to 10 options. An existing placeholder is skipped, never overwritten. |
+| `turbodocx_kb_update_entry` | Changes one entry: its text (find and replace, or the whole text), name, description or placeholder, its options and default, its fill-in fields, or its type. Needs `expected_version` from `turbodocx_kb_get_entry`. |
+| `turbodocx_kb_delete_entry` | Deletes one whole entry, with its options and fill-in fields. Needs `variable_map_id` and `expected_version`. To remove one option, use `turbodocx_kb_update_entry`. |
 | `turbodocx_kb_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
 | `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the knowledge base entry, so it follows the entry. |
+
+### Template folders
+
+| Tool | What it does |
+| --- | --- |
+| `turbodocx_list_folders` | Read-only. Lists your folders with `folder_id`, name, description, `template_count` and `entry_count`, plus the number of templates in no folder. Optional `search`, `limit` and `offset`. |
+| `turbodocx_create_folder` | Creates a folder. `name` is 3 to 255 characters, `description` is optional. A name already in use is allowed and returns a warning. |
+| `turbodocx_update_folder` | Renames a folder or changes its description. Needs `folder_id` and at least one of `name` or `description`. |
+| `turbodocx_delete_folder` | Deletes a folder by `folder_id`. A folder that still holds templates or knowledge base entries is not deleted. |
+| `turbodocx_move_template` | Moves one template into a folder, or out of every folder with `folder_id` set to `"none"`. A template that is open for editing, or already in that folder, is not moved. |
+
+Folders and templates are always picked by id, never by name. Call `turbodocx_list_folders` and `turbodocx_list_templates` first.
+
+### Read and edit knowledge base entries
+
+An entry is read first, then changed, so your AI app never overwrites newer work.
+
+```mermaid
+flowchart LR
+    A["turbodocx_kb_get_entry<br/>returns version"] --> B["turbodocx_kb_update_entry<br/>or _delete_entry<br/>with expected_version"]
+    B -->|Entry unchanged| C["Saved"]
+    B -->|Entry changed since the read| D["Refused: read again"]
+```
+
+1. **Read.** Call `turbodocx_kb_get_entry`. The returned `version` identifies exactly what your AI app saw.
+2. **Change.** Call `turbodocx_kb_update_entry` (or `turbodocx_kb_delete_entry`) with that `version` as `expected_version`. A call without it is refused.
+3. **If the entry changed in between**, nothing is saved and the AI app is told to read it again.
+
+Some rules your AI app follows:
+
+- Options of a stack or select are named by `item_id`, never by their text.
+- To change the mode (single, stack, select), the call sends `mode` on its own. Going to a single entry keeps one option, so the AI app asks you which one. A select needs the default option you name.
+- A new `{token}` in a rich text entry needs a default value.
+- Entries that apply everywhere need an administrator or contributor role on your key. Entries cannot move between everywhere and a folder: delete the entry and create it again.
+- Entries created through a Wrike integration cannot be changed or deleted here.
+
+In the TurboDocx app (the AI Assistant), every write shows an approval card first. See [Edit saved answers and folders](../How-to-Use-the-AI-Assistant.md#edit-saved-answers-and-folders). In other AI apps the tool runs when it is called, so your AI app should tell you exactly what will change and wait for your yes. Where your AI app shows TurboDocx cards, it calls `turbodocx_prepare_action` so you get the same card.
 
 ### Quotes (TurboQuote)
 
@@ -377,6 +417,7 @@ Requests made through MCP run as soon as the tool is called. **There's no confir
 | --- | --- |
 | Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_send_reminder`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
 | Spends a signature credit | `turbosign_create_review_link`, `turbosign_send_signature`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
+| Changes or removes saved content | `turbodocx_kb_update_entry`, `turbodocx_kb_delete_entry` (deleting cannot be undone), `turbodocx_delete_folder` |
 | Cancels, archives or removes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_remove_line_item`, and the four `turboquote_archive_*` tools |
 
 These are the protections you have:
