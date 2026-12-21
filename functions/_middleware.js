@@ -120,8 +120,9 @@ const searchBody = (q, docs) =>
   [
     '# Search results',
     '',
-    // The echo drops markdown/HTML syntax so a crafted query cannot plant a link or tag.
-    `Query: ${JSON.stringify(q.replaceAll(/[<>[\]()`]/g, ' '))}`,
+    // Echo only the search terms (lowercase letters and digits), never the raw query, so a
+    // crafted link cannot make this host repeat a URL or free-form instructions to an agent.
+    `Query terms: ${tokenize(q).join(' ') || '(none)'}`,
     '',
     ...(docs.length > 0
       ? docs.map((d, i) => resultLine(d, i))
