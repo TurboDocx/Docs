@@ -116,13 +116,10 @@ export const search = (index, q) => {
 
 const resultLine = (d, i) => `${i + 1}. [${d.t.replaceAll(/[[\]]/g, '')}](${d.u})${d.s ? `\n   ${d.s}` : ''}`;
 
-const searchBody = (q, docs) =>
+const searchBody = (docs) =>
   [
     '# Search results',
-    '',
-    // Echo only the search terms (lowercase letters and digits), never the raw query, so a
-    // crafted link cannot make this host repeat a URL or free-form instructions to an agent.
-    `Query terms: ${tokenize(q).join(' ') || '(none)'}`,
+    // No echo of the query: a crafted link must not make this host repeat text to an agent.
     '',
     ...(docs.length > 0
       ? docs.map((d, i) => resultLine(d, i))
@@ -204,7 +201,7 @@ export async function searchResponse(request, env) {
     return md('# Search unavailable\n\nThe search index could not be loaded. Try again shortly, or browse https://docs.turbodocx.com/llms.txt.\n', 503, { 'Retry-After': '60' });
   }
   // A QUERY body is not part of a URL cache key, so its results must not be cached.
-  const res = md(searchBody(q, search(index, q)), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
+  const res = md(searchBody(search(index, q)), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
   return request.method === 'HEAD' ? new Response(null, res) : res;
 }
 
