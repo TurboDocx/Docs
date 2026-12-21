@@ -11,8 +11,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { apiJsxToMarkdown } from './api-twin.mjs';
+import { buildSearchIndex } from './search-index.mjs';
 
 const SITE = 'https://docs.turbodocx.com';
+// Search for Agents advertisement in every twin's frontmatter; the HTML pages carry the
+// same values as agent:* <meta> tags (docusaurus.config.js themeConfig.metadata).
+export const AGENT_FRONTMATTER = [
+  'agent:',
+  '  instructions: "Use this search API to find relevant content across docs.turbodocx.com (guides, API reference, SDKs, integrations) with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."',
+  `  endpoint: "${SITE}/.well-known/search?q={query}"`,
+  '  method: "GET"',
+  `  documentation: "${SITE}/.well-known/search"`,
+].join('\n');
 const errors = [];
 const fail = (file, msg) => errors.push({ file, msg });
 
@@ -198,7 +208,7 @@ function run(out, write) {
     if (write) {
       const raw = apiJsxToMarkdown(stripFrontmatter(fs.readFileSync(p.md, 'utf8')).trim());
       const body = rewriteBody(raw, p, ctx);
-      fs.writeFileSync(p.md, `---\n${frontmatter(p, body)}\n---\n\n${body}\n`);
+      fs.writeFileSync(p.md, `---\n${frontmatter(p, body)}\n${AGENT_FRONTMATTER}\n---\n\n${body}\n`);
       if (!p.html.includes('type="text/markdown"')) {
         p.html = p.html.replace('</head>', `<link rel="alternate" type="text/markdown" href="${p.mdUrl}"></head>`);
         fs.writeFileSync(p.file, p.html);
@@ -206,7 +216,9 @@ function run(out, write) {
     }
 
     const md = fs.readFileSync(p.md, 'utf8');
-    if (!/^---\ntitle: .+\n(description: .+\n)?url: .+\n---\n/.test(md)) fail(p.md, 'missing title/description/url frontmatter');
+    if (!/^---\ntitle: .+\n(description: .+\n)?url: .+\n/.test(md)) fail(p.md, 'missing title/description/url frontmatter');
+    if (!md.startsWith('---\n') || !md.split('\n---\n')[0].includes(`\n${AGENT_FRONTMATTER}`)) fail(p.md, 'missing the agent: (Search for Agents) frontmatter block');
+    if (!p.html.includes('name="agent:endpoint"')) fail(p.file, 'missing <meta name="agent:endpoint"> (docusaurus.config.js themeConfig.metadata)');
     if (!/^# \S/m.test(md)) fail(p.md, 'has no "# H1" heading');
     if (/^<(MethodEndpoint|ParamsDetails|RequestSchema|StatusCodes)\b/m.test(md)) fail(p.md, 'raw API reference JSX left in the twin');
     if (!p.html.includes(`<link rel="alternate" type="text/markdown" href="${p.mdUrl}">`)) {
@@ -239,14 +251,34 @@ function run(out, write) {
     const bodies = links
       .map((url) => path.join(out, `${decodeURIComponent(url.slice(SITE.length + 1))}`))
       .filter((f) => fs.existsSync(f) && !seen.has(f) && seen.add(f))
-      .map((f) => fs.readFileSync(f, 'utf8').trim());
+      .map((f) => fs.readFileSync(f, 'utf8').replace(`${AGENT_FRONTMATTER}\n`, '').trim());
     const head =
       '# TurboDocx Documentation\n\n> Turbocharging your Document Workflows\n\n' +
       `Every page on ${SITE}, as markdown. Index: ${SITE}/llms.txt\n\n` +
       `Agents: MCP server https://mcp.turbodocx.com/mcp, OpenAPI spec ${SITE}/openapi.json, ` +
-      `API catalog ${SITE}/.well-known/api-catalog, agent skills ${SITE}/.well-known/agent-skills/index.json`;
+      `API catalog ${SITE}/.well-known/api-catalog, site search ${SITE}/.well-known/search?q={query}, agent skills ${SITE}/.well-known/agent-skills/index.json`;
     fs.writeFileSync(path.join(out, 'llms-full.txt'), `${[head, ...bodies].join('\n\n---\n\n')}\n`);
   }
+
+  // Search for Agents index (functions/_middleware.js answers /.well-known/search from it).
+  if (write) {
+    const indexed = pages.filter((p) => !p.noindex && fs.existsSync(p.md));
+    const index = buildSearchIndex(
+      indexed.map((p) => {
+        const md = fs.readFileSync(p.md, 'utf8');
+        const fm = md.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+        const field = (k) => {
+          const v = fm.match(new RegExp(`^${k}: (.+)$`, 'm'))?.[1];
+          return v ? JSON.parse(v) : '';
+        };
+        return { title: field('title'), description: field('description'), url: `${SITE}${p.mdUrl}`, body: stripFrontmatter(md) };
+      }),
+    );
+    if (index.docs.length !== twins) fail('agent-search-index.json', `${index.docs.length} pages indexed, ${twins} twins`);
+    for (const d of index.docs) if (!d.t || Object.keys(d.k).length === 0) fail('agent-search-index.json', `${d.u} has no title or terms`);
+    fs.writeFileSync(path.join(out, 'agent-search-index.json'), JSON.stringify(index));
+  }
+  if (!fs.existsSync(path.join(out, 'agent-search-index.json'))) fail('agent-search-index.json', 'missing; postbuild did not write it');
 
   for (const u of ctx.unresolved) console.log(`::warning::unlinked ${u} (target page is not built, e.g. a draft)`);
   console.log(

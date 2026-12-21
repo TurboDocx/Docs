@@ -216,6 +216,16 @@ const config = {
         { name: 'twitter:site', content: '@turbodocx' },
         { property: 'og:site_name', content: 'TurboDocx Documentation' },
         { property: 'og:type', content: 'website' },
+        // Search for Agents (functions/_middleware.js); the twins carry the same values as
+        // an agent: frontmatter block (scripts/agent-markdown.mjs AGENT_FRONTMATTER).
+        {
+          name: 'agent:instructions',
+          content:
+            'Use this search API to find relevant content across docs.turbodocx.com (guides, API reference, SDKs, integrations) with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.',
+        },
+        { name: 'agent:endpoint', content: 'https://docs.turbodocx.com/.well-known/search?q={query}' },
+        { name: 'agent:method', content: 'GET' },
+        { name: 'agent:documentation', content: 'https://docs.turbodocx.com/.well-known/search' },
       ],
       colorMode: {
         defaultMode: 'dark',
