@@ -118,6 +118,10 @@ jobs:
           for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
             curl -sf --retry 3 "$BASE_URL/.well-known/$f" | node -e 'JSON.parse(require("fs").readFileSync(0))' || err "/.well-known/$f"
           done
+          # Search for Agents: markdown results with the scanner's markers, and the agent:endpoint meta.
+          h=$(curl -s -D - -o search.md --retry 3 "$BASE_URL/.well-known/search?q=webhook%20signature")
+          { echo "$h" | grep -qi '^content-type: text/markdown' && echo "$h" | grep -qi '^accept-query:' && head -1 search.md | grep -qx '# Search results' && grep -q '^1\. \[' search.md; } || err "/.well-known/search is not returning markdown search results"
+          curl -s --retry 3 "$BASE_URL/docs" | grep -q 'name="agent:endpoint"' || err "/docs has no agent:endpoint meta tag"
           echo "$fails failing"
           [ "$fails" -eq 0 ]
 
