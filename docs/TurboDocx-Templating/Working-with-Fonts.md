@@ -80,39 +80,56 @@ Embedding only characters used in the document significantly reduces file size w
 
 ## Font Support in TurboDocx
 
-### PDF Generation (TurboSign)
+### Fonts installed for PDF generation
 
-TurboDocx's PDF generator includes many common fonts for high-quality document rendering:
+When TurboDocx turns a document into a PDF, it draws the text with the fonts installed on our document converter. These are available without embedding anything in your template:
 
 #### Sans-Serif Fonts
 - **Poppins** - Modern geometric font, ideal for headings and contemporary designs
-- **Lato** - Professional and neutral, excellent for body text and business documents  
+- **Lato** - Professional and neutral, excellent for body text and business documents
 - **Inter** - Screen-optimized font, perfect for digital documents and small text
 - **Roboto** - Clean and readable, Google's system font
 - **Open Sans** - Friendly and approachable, widely used in web and print
+- **Noto Sans** - Wide language coverage, with Noto Sans CJK SC for Chinese characters
 
 #### Serif Fonts
 - **Merriweather** - Elegant and readable, designed for long-form reading
+- **Gelasio** - Designed to match Georgia's letter widths
 - **Roboto Slab** - Modern slab serif that pairs well with sans-serif fonts
 - **Playfair Display** - Stylish display font for headers and decorative text
-- **Tinos** - Times New Roman alternative, perfect for traditional documents
 
 #### Monospace Fonts
 - **Courier Prime** - Clean monospace font for code snippets and technical content
 
-### System Fonts
+#### Script Fonts
+- **Dancing Script** and **Kaushan Script** - Handwriting-style fonts for signatures and accents
 
-TurboDocx also supports standard system fonts including:
-- Arial, Helvetica (substituted with Roboto)
-- Times New Roman (substituted with Tinos)
-- Georgia (substituted with Merriweather)
-- Calibri (substituted with Carlito)
-- Cambria (substituted with Caladea)
+### Microsoft fonts and what replaces them
+
+Microsoft fonts are not installed on our converter. TurboDocx swaps each one for an open-source font with the same letter widths where one exists, so line breaks and page counts stay the same.
+
+| Font in your template | Used in the PDF | Same letter widths? |
+|---|---|---|
+| Arial | Liberation Sans | Yes |
+| Helvetica | Liberation Sans | Yes |
+| Times New Roman | Liberation Serif | Yes |
+| Courier New | Liberation Mono | Yes |
+| Calibri | Carlito | Yes |
+| Cambria | Caladea | Yes |
+| Georgia | Gelasio | Yes |
+| Verdana | DejaVu Sans | No |
+| Tahoma | DejaVu Sans | No |
+
+:::note Georgia now uses Gelasio
+Georgia used to be drawn in Merriweather. It is now drawn in Gelasio, which has Georgia's letter widths, so Georgia documents keep the line breaks and page count they have in Word. Merriweather is still available if you pick it by name.
+:::
 
 :::info Font Substitution
-TurboDocx automatically substitutes proprietary fonts with high-quality open-source alternatives to ensure consistent rendering across all platforms if font's are not embedded within your Document Template. 
+Substitution only applies when a font is not embedded in your Document Template. An embedded font is always used as it is. Fonts that are neither embedded nor in the lists above are replaced by a default font, so embed any other font you need.
 :::
- 
+
+PDFs from Word templates in the swapped fonts may reflow slightly compared with the same document in Word.
+
 ## Troubleshooting Font Issues
 
 ### Common Problems and Solutions
