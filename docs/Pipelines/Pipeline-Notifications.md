@@ -91,6 +91,8 @@ Once a note is saved, the button reads **Edit failure note**.
 
 The Signed & delivered list is the same for every document. To copy a person who changes from one document to the next, such as the salesperson on an order, use **CC on this email (from a field)** under that list. Pick the field that holds their email address, and each run copies whoever that document names.
 
+![The CC on this email setting highlighted under the Signed and delivered list, set to a field from the cloud connector](/img/pipeline-notifications/cc-from-field.png)
+
 You can use two kinds of fields:
 
 - **Read from the Document**: a field you extract from the PDF. See **[Field Extraction](./Field-Extraction)**.
@@ -117,6 +119,8 @@ If a signer's address is wrong or can't receive mail while the document is still
 - This needs a CC field set for the store. If the address in that field is blank or invalid, the recipients are still told.
 - You get one alert per signer and address. If someone corrects the address and the new one bounces too, you're alerted again.
 - If your organization has turned off sender bounce alerts, none are sent.
+
+![The bounce alert email, naming the document, the signer and the address that failed, with a Fix signer email link](/img/pipeline-notifications/bounced-email-alert.png)
 
 To fix it, open the document from the link in the email and correct the signer's email address. This sends the request again. You need TurboDocx access to do this.
 

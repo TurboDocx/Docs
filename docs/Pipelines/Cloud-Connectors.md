@@ -53,6 +53,8 @@ Your connector can return more than the signer. For example, if the order record
 2. Under **Other fields the connector returns**, type the field name your connector sends, such as `salespersonEmail`, and press **Enter**. Use only letters, numbers and underscores, and a name that isn't already read from the Document.
 3. Use the field later in the pipeline, for example to **[CC the salesperson on the completion email](./Pipeline-Notifications#cc-someone-different-on-each-document)**.
 
+![The Other fields the connector returns setting highlighted on the Signers step, holding salespersonEmail](/img/pipeline-notifications/connector-return-fields.png)
+
 <br/>
 
 ## Built for Security
