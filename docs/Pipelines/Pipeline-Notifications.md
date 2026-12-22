@@ -104,6 +104,10 @@ What to expect:
 - The CC gets the same email as your recipients, including the ZIP if you attach it.
 - Only the Signed & delivered email uses the CC. Signing requests and failure alerts don't.
 
+:::caution Fields read from the Document
+An address read from the Document is chosen by whoever wrote it, and that person's copy can include the signed file. If outside parties write your documents, use a Cloud connector field instead.
+:::
+
 <br/>
 
 ## Per-Store Notifications
