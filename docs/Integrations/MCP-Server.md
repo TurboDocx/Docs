@@ -423,9 +423,9 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 
 Sending emails a real person, preparing a document for review spends a signature credit, and voiding cancels a live document or quote. You can't undo these from the AI app.
 
-How you approve them depends on the app:
+What happens first depends on the app:
 
-- **Apps that show TurboDocx cards (such as ChatGPT).** Sending or voiding goes through a confirmation card. The AI app prepares the action with `turbodocx_prepare_action`, which sends nothing. You approve or reject it on the card.
+- **Apps that support TurboDocx cards (such as ChatGPT).** The AI app is asked to show you a confirmation card before it sends or voids anything. When the card appears, approve or reject the action there.
 - **Other apps.** The AI app acts on your plain request, and the app may ask you first.
 
 | Effect | Tools |
@@ -438,7 +438,7 @@ These are the protections you have:
 
 1. **Your AI app's approval prompt.** Every tool tells the client whether it is read-only and whether it is destructive. Most clients ask you before running a tool that isn't read-only. Keep that prompt on for TurboDocx, and don't add the sending, voiding, archiving or deleting tools to an "always allow" list.
 2. **The role of your API key.** Each tool checks the key's role before it runs. A refused call changes nothing and returns `PermissionDenied`. A viewer key can only read. Use the narrowest role that works.
-3. **The server's instructions to the AI app.** Where TurboDocx cards show, the AI app is told to prepare the action and act only on the card. Elsewhere, it is told to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from pasted content and never to invent an email address.
+3. **The server's instructions to the AI app.** On apps that support TurboDocx cards, the AI app is asked to show a confirmation card before sending or voiding. In other apps, it is told to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from pasted content and never to invent an email address.
 4. **Built-in checks.** A document that is already out for signature can't be sent again or revised. Generating a document with the same name as a recent one returns the existing document instead of creating a second copy, unless the AI app explicitly asks for a duplicate.
 
 :::tip Try it safely first
