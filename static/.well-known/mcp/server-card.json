@@ -12,8 +12,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "TurboDocx API key, sent as a Bearer token",
-          "isRequired": true,
+          "description": "TurboDocx API key, sent as a Bearer token. Optional: clients can sign in with OAuth instead (the server publishes RFC 9728 metadata at https://mcp.turbodocx.com/.well-known/oauth-protected-resource).",
+          "isRequired": false,
           "isSecret": true,
           "value": "Bearer {token}",
           "variables": { "token": { "description": "TurboDocx API key", "isRequired": true, "isSecret": true } }
