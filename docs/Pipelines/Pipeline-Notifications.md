@@ -13,6 +13,7 @@ keywords:
   - attach signed document zip
   - routing store notifications
   - pipeline email recipients
+  - cc salesperson on signed document email
   - failure email note
 ---
 
@@ -86,6 +87,47 @@ Once a note is saved, the button reads **Edit failure note**.
 
 <br/>
 
+## CC Someone Different on Each Document
+
+The Signed & delivered list is the same for every document. To copy a person who changes from one document to the next, such as the salesperson on an order, use **CC on this email (from a field)** under that list. Pick the field that holds their email address, and each run copies whoever that document names.
+
+![The CC on this email setting highlighted under the Signed and delivered list, set to a field from the cloud connector](/img/pipeline-notifications/cc-from-field.png)
+
+You can use two kinds of fields:
+
+- **Read from the Document**: a field you extract from the PDF. See **[Field Extraction](./Field-Extraction)**.
+- **Cloud connector**: a field your connector returns along with the signer. See **[Return Extra Fields](./Cloud-Connectors#return-extra-fields)**.
+
+What to expect:
+
+- Everyone on the email can see the CC address.
+- If the field is empty or isn't an email address, the email still goes to your Signed & delivered recipients, without the CC.
+- The CC needs at least one **Signed & delivered** recipient. With none, no email is sent, so nobody is copied.
+- The CC gets the same email as your recipients, including the ZIP if you attach it.
+- The Signed & delivered email and the [bounce alert](#when-a-signing-email-bounces) use the CC. Signing requests and failure alerts don't.
+
+:::caution Fields read from the Document
+An address read from the Document is chosen by whoever wrote it, and that person's copy can include the signed file. If outside parties write your documents, use a Cloud connector field instead.
+:::
+
+<br/>
+
+### When a Signing Email Bounces
+
+If a signer's address is wrong or can't receive mail while the document is still waiting to be signed, TurboDocx emails that store's **Signed & delivered** recipients, with the CC person copied.
+
+- This needs a CC field set for the store. If the address in that field is blank or invalid, the recipients are still told.
+- You get one alert per signer and address. If someone corrects the address and the new one bounces too, you're alerted again.
+- If your organization has turned off sender bounce alerts, none are sent.
+
+![The bounce alert email, naming the document, the signer and the address that failed, with a Fix signer email link](/img/pipeline-notifications/bounced-email-alert.png)
+
+To fix it, open the document from the link in the email and correct the signer's email address. This sends the request again. You need TurboDocx access to do this.
+
+Some mail servers accept a message and then silently drop it, so not every bad address can be caught.
+
+<br/>
+
 ## Per-Store Notifications
 
 If your pipeline uses routing rules on the **Extract & Route** step, each routing rule is a "store" (for example, one region or one business unit). You can give any store its own recipients instead of the pipeline defaults.
@@ -100,6 +142,8 @@ Click the **Notify** chip to open the **Store notifications** panel for that sto
 
 - **Use pipeline default**: this store inherits the recipients you set in Default notifications.
 - **Custom recipients**: only the addresses you enter here are notified for this store.
+
+Under **Signed & delivered** you can also set the CC for that store: use the pipeline default, choose **No CC**, or pick a different field.
 
 Enter each address and press **Enter**, then click **Save**. If you leave a custom **Failed** list empty, that store falls back to the default failure recipients, so failures always reach someone.
 
