@@ -227,7 +227,7 @@ Once connected, Claude can:
 - Build quotes with TurboQuote.
 - Read your templates and fill in their variables.
 
-The assistant sends, voids or spends only when you ask for it in plain words. There is no approval card to confirm these actions, so say exactly what to send and to whom.
+If a TurboDocx confirmation card appears, approve or reject the action there. Otherwise Claude acts on your plain request and may ask you first, so say exactly what to send and to whom.
 
 Example prompts:
 

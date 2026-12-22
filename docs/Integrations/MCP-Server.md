@@ -276,7 +276,7 @@ Ask your AI app something read-only first, for example "List my TurboDocx templa
 
 When it connects, your AI app receives short instructions that tell it how TurboDocx works, and it can pull the full procedure for an area with the `turbodocx_guide` tool. The server also offers three prompts that start a task with the right procedure: `draft_document`, `prepare_for_signature` and `quote_from_notes`.
 
-Every tool is scoped to the organization of your API key, and the organization is never a tool argument. Tools marked **Read-only** never change anything. Tools marked **Destructive** cancel, archive or remove something. Some actions that aren't marked destructive still have real effects (sending email or spending a credit), so see [Actions that have real effects](#actions-that-have-real-effects).
+Every tool is scoped to the organization of your API key, and the organization is never a tool argument. Tools marked **Read-only** never change anything. Tools marked **Destructive** send email, or cancel, archive or remove something. Some tools that aren't marked destructive still have real effects (such as spending a signature credit), so see [Actions that have real effects](#actions-that-have-real-effects).
 
 ### Getting started
 
@@ -293,11 +293,15 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbosign_get_status` | Read-only. Shows a document's status and who has signed. |
 | `turbosign_get_audit_trail` | Read-only. Returns the document's audit trail. |
 | `turbosign_download_document` | Read-only. Returns a TurboDocx download link for the signed PDF of a completed document, valid for 24 hours. |
+| `turbosign_find_signature_places` | Read-only. Finds where people sign on an uploaded PDF or Word file. |
+| `turbosign_propose_signature_places` | Creates an editable draft of signature places for an uploaded file. |
+| `turbosign_update_signature_places` | Corrects the signature places in a draft. |
 | `turbosign_create_review_link` | Prepares a document for review without emailing anyone. Uses a signature credit. |
 | `turbosign_send_prepared_document` | Destructive. Sends a document you already prepared for review, exactly as prepared. |
-| `turbosign_send_signature` | Sends a document to recipients for signature. Emails them. |
-| `turbosign_resend_email` | Resends the signature request email to recipients who haven't signed yet. |
-| `turbosign_send_reminder` | Sends a reminder to everyone who hasn't signed yet. |
+| `turbosign_send_signature` | Destructive. Sends a document to recipients for signature. Emails them. |
+| `turbosign_resend_email` | Destructive. Resends the signature request email to recipients who haven't signed yet. |
+| `turbosign_change_recipient_email` | Destructive. Fixes a signer's email address and sends them a new signing request when it is their turn. |
+| `turbosign_send_reminder` | Destructive. Sends a reminder to everyone who hasn't signed yet. |
 | `turbosign_void_document` | Destructive. Voids a signature document so it can no longer be signed. |
 
 ### Documents from templates
@@ -321,6 +325,8 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbodocx_templatize_document` | Turns an uploaded Word document into a TurboDocx template. |
 | `turbodocx_edit_document` | Edits an uploaded Word document and saves the result in TurboDocx. |
 | `turbodocx_create_template_from_html` | Creates a template from HTML. |
+| `turbodocx_read_template_html` | Read-only. Returns the HTML of a template made in chat, so its formatting can be changed. |
+| `turbodocx_edit_template_text` | Replaces text in a saved template, as a new version. |
 
 To give the server a file, your AI app calls `turbodocx_request_upload`, uploads the file with a multipart `POST` to the returned `upload_url` (form field `file`, no other credentials needed), then passes the returned `upload_id` to the next tool.
 
@@ -337,9 +343,22 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | Tool | What it does |
 | --- | --- |
 | `turbodocx_kb_list` | Read-only. Searches or lists your organization's approved, reusable content. |
+| `turbodocx_kb_get_entry` | Read-only. Reads one entry in full. |
 | `turbodocx_kb_create_entry` | Saves sections as new knowledge base entries. |
+| `turbodocx_kb_update_entry` | Changes one entry, such as its text, name or options. |
+| `turbodocx_kb_delete_entry` | Destructive. Deletes one whole entry. It can't be undone in the app. |
 | `turbodocx_kb_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
 | `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the knowledge base entry, so it follows the entry. |
+
+### Template folders
+
+| Tool | What it does |
+| --- | --- |
+| `turbodocx_list_folders` | Read-only. Lists your template folders. |
+| `turbodocx_create_folder` | Creates a folder. |
+| `turbodocx_update_folder` | Renames a folder or changes its description. |
+| `turbodocx_delete_folder` | Destructive. Deletes a folder. A folder that still holds templates or knowledge base entries is not deleted. |
+| `turbodocx_move_template` | Moves a template into a folder, or out of every folder. |
 
 ### Quotes (TurboQuote)
 
@@ -355,9 +374,10 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turboquote_add_line_items` | Adds line items to an existing draft quote. |
 | `turboquote_update_line_item` | Changes one line item on a draft quote. |
 | `turboquote_remove_line_item` | Destructive. Removes one line item from a draft quote. |
-| `turboquote_send_quote` | Sends the quote for signature. Generates the PDF and emails the recipient. |
-| `turboquote_send_with_deliverable` | Sends the quote together with one of your documents (for example a statement of work) for signature. |
+| `turboquote_send_quote` | Destructive. Sends the quote for signature. Generates the PDF and emails the recipient. |
+| `turboquote_send_with_deliverable` | Destructive. Sends the quote together with one of your documents (for example a statement of work) for signature. |
 | `turboquote_void_quote` | Destructive. Voids a quote, and its signature request if it was already sent. |
+| `turboquote_delete_quote` | Destructive. Deletes a quote the customer never has to act on, such as a draft. |
 
 ### Quote catalog (products, price books, bundles, categories)
 
@@ -401,19 +421,24 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 
 ## Actions that have real effects
 
-Requests made through MCP run as soon as the tool is called. **There's no confirmation step on TurboDocx's side, and you can't undo an action from the AI app.** Sending emails a real person, preparing a document for review spends a signature credit, and voiding cancels a live document or quote.
+Sending emails a real person, preparing a document for review spends a signature credit, and voiding cancels a live document or quote. You can't undo these from the AI app.
+
+How you approve them depends on the app:
+
+- **Apps that show TurboDocx cards (such as ChatGPT).** Sending or voiding goes through a confirmation card. The AI app prepares the action with `turbodocx_prepare_action`, which sends nothing. You approve or reject it on the card.
+- **Other apps.** The AI app acts on your plain request, and the app may ask you first.
 
 | Effect | Tools |
 | --- | --- |
-| Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_send_reminder`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
+| Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_change_recipient_email`, `turbosign_send_reminder`, `turbosign_void_document`, `turboquote_send_quote`, `turboquote_send_with_deliverable`, `turboquote_void_quote` (if the quote was out for signature) |
 | Spends a signature credit | `turbosign_create_review_link`, `turbosign_send_signature`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
-| Cancels, archives or removes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_remove_line_item`, and the four `turboquote_archive_*` tools |
+| Cancels, archives, removes or deletes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_delete_quote`, `turboquote_remove_line_item`, `turboquote_archive_product`, `turboquote_archive_pricebook`, `turboquote_archive_bundle`, `turboquote_archive_type`, `turbodocx_kb_delete_entry`, `turbodocx_delete_folder` |
 
 These are the protections you have:
 
-1. **Your AI app's approval prompt.** Every tool tells the client whether it is read-only and whether it is destructive. Most clients ask you before running a tool that isn't read-only. Keep that prompt on for TurboDocx, and don't add the sending, voiding or archiving tools to an "always allow" list.
+1. **Your AI app's approval prompt.** Every tool tells the client whether it is read-only and whether it is destructive. Most clients ask you before running a tool that isn't read-only. Keep that prompt on for TurboDocx, and don't add the sending, voiding, archiving or deleting tools to an "always allow" list.
 2. **The role of your API key.** Each tool checks the key's role before it runs. A refused call changes nothing and returns `PermissionDenied`. A viewer key can only read. Use the narrowest role that works.
-3. **The server's instructions to the AI app.** The AI app is told that there is no approval step, to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from document content and never to invent an email address.
+3. **The server's instructions to the AI app.** Where TurboDocx cards show, the AI app is told to prepare the action and act only on the card. Elsewhere, it is told to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from pasted content and never to invent an email address.
 4. **Built-in checks.** A document that is already out for signature can't be sent again or revised. Generating a document with the same name as a recent one returns the existing document instead of creating a second copy, unless the AI app explicitly asks for a duplicate.
 
 :::tip Try it safely first
@@ -453,7 +478,7 @@ The tool list is the same for every role. A role that can't use a tool still see
 MCP error -32602: Tool <name> not found
 ```
 
-Only the tools on this page are available to AI apps. If your app keeps using a name that isn't here, it is guessing. Ask it to call `turbodocx_guide` for the area first, or reconnect so it refreshes the tool list.
+Every tool you can ask for is listed on this page. Your app may also show a few helper tools that it uses on its own for connecting and for confirmation cards. If your app keeps using a name that isn't in its tool list, it is guessing. Ask it to call `turbodocx_guide` for the area first, or reconnect so it refreshes the tool list.
 
 ### Other errors
 
