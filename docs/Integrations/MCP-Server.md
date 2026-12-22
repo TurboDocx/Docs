@@ -363,13 +363,7 @@ A template can get a clause from your knowledge base in two ways:
 
 A drift check finds the second kind, so your updated wording does not quietly stay out of some templates.
 
-```mermaid
-flowchart LR
-    KB["Knowledge base entry<br/>Payment Terms (updated)"]
-    KB -->|"placeholder {payment_terms}"| A["Template A<br/>follows the entry:<br/>gets the new wording"]
-    KB -.->|"change does not reach it"| B["Template B<br/>holds a pasted copy:<br/>keeps the old wording, drifts"]
-    B -->|"Swap the copy for the placeholder"| A2["Template B<br/>now follows the entry"]
-```
+![Diagram: a knowledge base entry reaches Template A through its placeholder, so Template A gets the new wording. Template B holds a pasted copy, so the change does not reach it and it keeps the old wording. Swapping the copy for the placeholder makes Template B follow the entry.](/img/kb_drift/follows-vs-own-copy.png)
 
 #### How do I check an entry for drift?
 
