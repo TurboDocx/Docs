@@ -106,6 +106,7 @@ Every TurboDocx product is also a REST API. Official SDKs cover JavaScript/TypeS
 ## Configure your organization
 
 - [Single Sign-On (SSO)](./Advanced-Configuration/Single-Sign-On.md): let your organization authenticate through your own identity provider.
+- [Domains](./Advanced-Configuration/Domains.md): prove an email domain once and reuse it for SSO.
 - [SCIM Provisioning](./Advanced-Configuration/SCIM-Provisioning.md): automate user account creation, updates, and deactivation from your identity provider.
 
 ## Troubleshooting
