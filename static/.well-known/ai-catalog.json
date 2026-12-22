@@ -3,8 +3,16 @@
   "entries": [
     {
       "identifier": "urn:air:turbodocx.com:mcp:turbodocx",
+      "displayName": "TurboDocx MCP Server",
       "type": "application/mcp-server-card+json",
-      "url": "https://www.turbodocx.com/.well-known/mcp/server-card.json"
+      "url": "https://www.turbodocx.com/.well-known/mcp/server-card.json",
+      "description": "Remote MCP server for TurboDocx: generate Word and PowerPoint documents from templates, send them for e-signature with TurboSign, and build quotes with TurboQuote.",
+      "representativeQueries": [
+        "generate a proposal from my TurboDocx template",
+        "send this contract for e-signature",
+        "check the signing status of my document",
+        "build a quote for this customer"
+      ]
     }
   ]
 }
