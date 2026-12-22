@@ -352,100 +352,6 @@ Some rules your AI app follows:
 
 In the TurboDocx app (the AI Assistant), every write shows an approval card first. See [Edit saved answers and folders](../How-to-Use-the-AI-Assistant.md#edit-saved-answers-and-folders). In other AI apps the tool runs when it is called, so your AI app should tell you exactly what will change and wait for your yes. Where your AI app shows TurboDocx cards, it calls `turbodocx_prepare_action` so you get the same card.
 
-### Check knowledge base drift
-
-#### What is knowledge base drift?
-
-A template can get a clause from your knowledge base in two ways:
-
-- **It uses the entry's placeholder**, for example `{payment_terms}`. The template follows the entry. When you change the entry, every new document from that template gets the new wording.
-- **It holds its own copy.** Someone pasted the clause wording into the template instead of the placeholder. The template keeps that old text. When you change the entry, the change does not reach this template, and over time its wording drifts away from the approved version.
-
-A drift check finds the second kind, so your updated wording does not quietly stay out of some templates.
-
-![Diagram: a knowledge base entry reaches Template A through its placeholder, so Template A gets the new wording. Template B holds a pasted copy, so the change does not reach it and it keeps the old wording. Swapping the copy for the placeholder makes Template B follow the entry.](/img/kb_drift/follows-vs-own-copy.png)
-
-#### How do I check an entry for drift?
-
-**On the knowledge base card.** In AI apps that show TurboDocx cards (for example Claude), the knowledge base card has a **Check drift** button on each entry. Click it to see the drift report for that entry. The check only reads: it changes nothing.
-
-**In words.** In any AI app, ask for example: *Which templates have their own copy of our payment terms?* Your AI app calls `turbodocx_kb_drift` and tells you what it found.
-
-The report on the card has three parts. This is a text sketch of its layout, not a screenshot:
-
-```text
-Payment Terms                                {payment_terms}
-
-Follows this entry
-  Master Services Agreement                  [Open in TurboDocx]
-
-Holds its own copy
-  Statement of Work
-    Drifted · 82% similar
-    Word file              Can be swapped    [Ask to swap] [Open in TurboDocx]
-  Order Form
-    Exact copy
-    Editor template        (reason it cannot be swapped)
-
-Checked 24 templates   More not checked                 [Refresh]
-```
-
-1. **Follows this entry.** Templates that use the entry by its placeholder. They pick up any change to the entry on their own. If none do, the card says *No template uses this entry.*
-2. **Holds its own copy.** Templates that hold a pasted copy of the clause. Each row shows:
-   - how close the copy is: **Exact copy** (word for word the same, so it has not drifted yet, but it will not follow future changes) or **Drifted · N% similar**
-   - the kind of template: **Word file** or **Editor template**
-   - either a **Can be swapped** badge with an **Ask to swap** button, or the reason the copy cannot be swapped
-
-   If no template holds a copy, the card says *No copies found. No template holds its own copy, so nothing has drifted.*
-3. **The footer.** **Checked N templates** says how many templates were scanned. **More not checked** appears when the scan reached its limit, so some templates were not looked at. **Refresh** runs the check again.
-
-**Open in TurboDocx** opens that template in TurboDocx. It appears when your AI app lets the card open links.
-
-#### How does a drift check work for a stack or select?
-
-For a stack or select, **Follows this entry** lists the templates that use the entry's own placeholder. Below it, the report has a section for each option (**Option 1**, **Option 2** and so on), with the templates that hold a copy of that option's text. Each option has its own **Check drift** button to check just that option.
-
-- Image options are not compared. They show **Skipped (image).**
-- A copy of a single option cannot be swapped yet. It shows *Swapping a stack option is not supported yet.* Change that template by hand.
-
-#### How do I make a template follow the entry again?
-
-Replace the template's pasted copy with the entry's placeholder. After that, the template follows the entry like any other.
-
-**On the card.** Click **Ask to swap** on a copy marked **Can be swapped**. This changes nothing by itself. It posts a request in the chat, for example *Swap the copy in "Statement of Work" for the "Payment Terms" entry*, and the card shows *Asked in the chat.* Your AI app then prepares the swap. **Ask to swap** appears when your AI app lets the card post messages.
-
-**In words.** Ask, for example: *Replace the copy in the Master Services Agreement with the knowledge base entry.*
-
-Your AI app calls `turbodocx_kb_swap_drift` for that one copy. Where your AI app shows TurboDocx cards, the swap stops at an approval card, and nothing is saved until you approve it. In other AI apps the tool runs when it is called, so your AI app should tell you which template and which copy it will change and wait for your yes.
-
-When the swap is saved:
-
-- Only the copy you picked is replaced, even when the clause appears more than once in the template.
-- The template's previous file is kept, and the change is recorded with who approved it.
-- Run the check again and the template moves from **Holds its own copy** to **Follows this entry**.
-
-#### Why can't a copy be swapped?
-
-Some copies cannot be replaced automatically. Nothing is changed, and you get the reason:
-
-| Reason | What to do |
-| --- | --- |
-| The copy spans several paragraphs. | Edit the template by hand to use the placeholder. |
-| The copy is not one run of text in the template, for example it crosses a field or a formatting change. | Change it yourself: in Word for a Word file, or with **Open in editor** for an editor template. |
-| The template changed since the check. | Check drift again, then ask for the swap again. |
-| The copy belongs to one option of a stack or select. | Not supported yet. Edit the template by hand. |
-
-#### Who can check and swap?
-
-| Action | Who can do it |
-| --- | --- |
-| Check drift | Administrators, contributors and users |
-| Swap a copy for the placeholder | Administrators and contributors, because it changes a template's wording |
-
-Viewers cannot use the knowledge base tools. A refused call changes nothing.
-
-You can run the same check and swap from the in-app [AI Assistant](../How-to-Use-the-AI-Assistant.md#check-which-templates-hold-their-own-copy), or with an API key through the [drift endpoints](../API/Redline-and-Template-API.md#endpoint-3-check-a-knowledge-base-entry-for-drift).
-
 ### Quotes (TurboQuote)
 
 | Tool | What it does |
@@ -503,6 +409,100 @@ You can run the same check and swap from the in-app [AI Assistant](../How-to-Use
 
 - **Upload a ready-made template file.** No tool takes a `.docx` or `.pptx` template as-is. Use the template upload in the app or the REST API, or have the AI app create one from an uploaded Word document (`turbodocx_templatize_document`) or from HTML.
 - **Manage API keys, organizations or users.**
+
+## Check knowledge base drift
+
+### What is knowledge base drift?
+
+A template can get a clause from your knowledge base in two ways:
+
+- **It uses the entry's placeholder**, for example `{payment_terms}`. The template follows the entry. When you change the entry, every new document from that template gets the new wording.
+- **It holds its own copy.** Someone pasted the clause wording into the template instead of the placeholder. The template keeps that old text. When you change the entry, the change does not reach this template, and over time its wording drifts away from the approved version.
+
+A drift check finds the second kind, so your updated wording does not quietly stay out of some templates.
+
+![Diagram: a knowledge base entry reaches Template A through its placeholder, so Template A gets the new wording. Template B holds a pasted copy, so the change does not reach it and it keeps the old wording. Swapping the copy for the placeholder makes Template B follow the entry.](/img/kb_drift/follows-vs-own-copy.png)
+
+### How do I check an entry for drift?
+
+**On the knowledge base card.** In AI apps that show TurboDocx cards (for example Claude), the knowledge base card has a **Check drift** button on each entry. Click it to see the drift report for that entry. The check only reads: it changes nothing.
+
+**In words.** In any AI app, ask for example: *Which templates have their own copy of our payment terms?* Your AI app calls `turbodocx_kb_drift` and tells you what it found.
+
+The report on the card has three parts. This is a text sketch of its layout, not a screenshot:
+
+```text
+Payment Terms                                {payment_terms}
+
+Follows this entry
+  Master Services Agreement                  [Open in TurboDocx]
+
+Holds its own copy
+  Statement of Work
+    Drifted · 82% similar
+    Word file              Can be swapped    [Ask to swap] [Open in TurboDocx]
+  Order Form
+    Exact copy
+    Editor template        (reason it cannot be swapped)
+
+Checked 24 templates   More not checked                 [Refresh]
+```
+
+1. **Follows this entry.** Templates that use the entry by its placeholder. They pick up any change to the entry on their own. If none do, the card says *No template uses this entry.*
+2. **Holds its own copy.** Templates that hold a pasted copy of the clause. Each row shows:
+   - how close the copy is: **Exact copy** (word for word the same, so it has not drifted yet, but it will not follow future changes) or **Drifted · N% similar**
+   - the kind of template: **Word file** or **Editor template**
+   - either a **Can be swapped** badge with an **Ask to swap** button, or the reason the copy cannot be swapped
+
+   If no template holds a copy, the card says *No copies found. No template holds its own copy, so nothing has drifted.*
+3. **The footer.** **Checked N templates** says how many templates were scanned. **More not checked** appears when the scan reached its limit, so some templates were not looked at. **Refresh** runs the check again.
+
+**Open in TurboDocx** opens that template in TurboDocx. It appears when your AI app lets the card open links.
+
+### How does a drift check work for a stack or select?
+
+For a stack or select, **Follows this entry** lists the templates that use the entry's own placeholder. Below it, the report has a section for each option (**Option 1**, **Option 2** and so on), with the templates that hold a copy of that option's text. Each option has its own **Check drift** button to check just that option.
+
+- Image options are not compared. They show **Skipped (image).**
+- A copy of a single option cannot be swapped yet. It shows *Swapping a stack option is not supported yet.* Change that template by hand.
+
+### How do I make a template follow the entry again?
+
+Replace the template's pasted copy with the entry's placeholder. After that, the template follows the entry like any other.
+
+**On the card.** Click **Ask to swap** on a copy marked **Can be swapped**. This changes nothing by itself. It posts a request in the chat, for example *Swap the copy in "Statement of Work" for the "Payment Terms" entry*, and the card shows *Asked in the chat.* Your AI app then prepares the swap. **Ask to swap** appears when your AI app lets the card post messages.
+
+**In words.** Ask, for example: *Replace the copy in the Master Services Agreement with the knowledge base entry.*
+
+Your AI app calls `turbodocx_kb_swap_drift` for that one copy. Where your AI app shows TurboDocx cards, the swap stops at an approval card, and nothing is saved until you approve it. In other AI apps the tool runs when it is called, so your AI app should tell you which template and which copy it will change and wait for your yes.
+
+When the swap is saved:
+
+- Only the copy you picked is replaced, even when the clause appears more than once in the template.
+- The template's previous file is kept, and the change is recorded with who approved it.
+- Run the check again and the template moves from **Holds its own copy** to **Follows this entry**.
+
+### Why can't a copy be swapped?
+
+Some copies cannot be replaced automatically. Nothing is changed, and you get the reason:
+
+| Reason | What to do |
+| --- | --- |
+| The copy spans several paragraphs. | Edit the template by hand to use the placeholder. |
+| The copy is not one run of text in the template, for example it crosses a field or a formatting change. | Change it yourself: in Word for a Word file, or with **Open in editor** for an editor template. |
+| The template changed since the check. | Check drift again, then ask for the swap again. |
+| The copy belongs to one option of a stack or select. | Not supported yet. Edit the template by hand. |
+
+### Who can check and swap?
+
+| Action | Who can do it |
+| --- | --- |
+| Check drift | Administrators, contributors and users |
+| Swap a copy for the placeholder | Administrators and contributors, because it changes a template's wording |
+
+Viewers cannot use the knowledge base tools. A refused call changes nothing.
+
+You can run the same check and swap from the in-app [AI Assistant](../How-to-Use-the-AI-Assistant.md#check-which-templates-hold-their-own-copy), or with an API key through the [drift endpoints](../API/Redline-and-Template-API.md#endpoint-3-check-a-knowledge-base-entry-for-drift).
 
 ## Actions that have real effects
 
