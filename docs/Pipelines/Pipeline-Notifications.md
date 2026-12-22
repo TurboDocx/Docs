@@ -13,6 +13,7 @@ keywords:
   - attach signed document zip
   - routing store notifications
   - pipeline email recipients
+  - cc salesperson on signed document email
   - failure email note
 ---
 
@@ -86,6 +87,25 @@ Once a note is saved, the button reads **Edit failure note**.
 
 <br/>
 
+## CC Someone Different on Each Document
+
+The Signed & delivered list is the same for every document. To copy a person who changes from one document to the next, such as the salesperson on an order, use **CC on this email (from a field)** under that list. Pick the field that holds their email address, and each run copies whoever that document names.
+
+You can use two kinds of fields:
+
+- **Read from the Document**: a field you extract from the PDF. See **[Field Extraction](./Field-Extraction)**.
+- **Cloud connector**: a field your connector returns along with the signer. See **[Return Extra Fields](./Cloud-Connectors#return-extra-fields)**.
+
+What to expect:
+
+- Everyone on the email can see the CC address.
+- If the field is empty or isn't an email address, the email still goes to your Signed & delivered recipients, without the CC.
+- The CC needs at least one **Signed & delivered** recipient. With none, no email is sent, so nobody is copied.
+- The CC gets the same email as your recipients, including the ZIP if you attach it.
+- Only the Signed & delivered email uses the CC. Signing requests and failure alerts don't.
+
+<br/>
+
 ## Per-Store Notifications
 
 If your pipeline uses routing rules on the **Extract & Route** step, each routing rule is a "store" (for example, one region or one business unit). You can give any store its own recipients instead of the pipeline defaults.
@@ -100,6 +120,8 @@ Click the **Notify** chip to open the **Store notifications** panel for that sto
 
 - **Use pipeline default**: this store inherits the recipients you set in Default notifications.
 - **Custom recipients**: only the addresses you enter here are notified for this store.
+
+Under **Signed & delivered** you can also set the CC for that store: use the pipeline default, choose **No CC**, or pick a different field.
 
 Enter each address and press **Enter**, then click **Save**. If you leave a custom **Failed** list empty, that store falls back to the default failure recipients, so failures always reach someone.
 

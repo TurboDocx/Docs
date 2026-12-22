@@ -41,7 +41,17 @@ Here's the flow in plain language:
 4. It **queries your system locally**, whether that's your database or your internal API, and gets the answer.
 5. It **returns the resolved values** to TurboDocx, and signing proceeds with the correct signer.
 
-Your sensitive systems are queried where they live. Only the resolved result, meaning the signer's name and email for that document, travels back to TurboDocx.
+Your sensitive systems are queried where they live. Only the resolved result travels back to TurboDocx: the signer's name and email for that document, plus any extra fields you choose to return.
+
+<br/>
+
+## Return Extra Fields
+
+Your connector can return more than the signer. For example, if the order record also holds the salesperson's email address, the connector can send it back in the same lookup.
+
+1. On the **Signers** step, choose the Cloud connector for your signer.
+2. Under **Other fields the connector returns**, type the field name your connector sends, such as `salespersonEmail`, and press **Enter**. Use only letters, numbers and underscores, and a name that isn't already read from the Document.
+3. Use the field later in the pipeline, for example to **[CC the salesperson on the completion email](./Pipeline-Notifications#cc-someone-different-on-each-document)**.
 
 <br/>
 
