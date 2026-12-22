@@ -1,17 +1,22 @@
 ---
-title: Connect AI Apps to TurboDocx with MCP
+title: Connect TurboDocx to AI Apps with MCP
 sidebar_label: MCP Server (AI Apps)
 sidebar_position: 1
 slug: /Integrations/mcp-server
-description: Connect Claude Code, Claude Desktop, Cursor, VS Code or any Model Context Protocol client to TurboDocx. Generate documents, send them for signature and build quotes from your AI app with an API key.
+description: Connect Claude, ChatGPT, Microsoft Copilot, Claude Code, Cursor, VS Code, n8n or any Model Context Protocol client to TurboDocx. Generate documents from Word, Google Docs, PowerPoint and Google Slides templates, send them for e-signature and build quotes from your AI app.
 keywords:
   - turbodocx mcp
   - mcp server
   - model context protocol
+  - remote mcp server
+  - mcp oauth
+  - claude mcp
+  - chatgpt mcp
+  - copilot studio mcp
   - claude code mcp
-  - claude desktop mcp
   - cursor mcp
   - vs code mcp
+  - n8n mcp
   - ai agent document generation
   - ai agent e-signature
   - turbosign mcp
@@ -23,17 +28,38 @@ keywords:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Connect AI Apps to TurboDocx with MCP
+# Connect TurboDocx to AI Apps with MCP
 
-TurboDocx runs a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI app such as Claude Code, Claude Desktop or Cursor can work in your TurboDocx organization directly. Once it is connected, you can ask your AI app in plain words to fill a template, send a document for signature, check who still has to sign, or build and send a quote, and it calls TurboDocx for you.
+TurboDocx runs a remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so AI apps such as Claude, ChatGPT, Microsoft Copilot and Cursor can work in your TurboDocx organization directly. Once connected, you can ask your AI app in plain words to fill a template, send a document for e-signature, check who still has to sign, or build and send a quote, and it calls TurboDocx for you.
 
 Your AI app brings its own model. The server gives it your organization's data and actions plus short written procedures for each area. It does not write content for you.
 
+## Which AI app do you use?
+
+Most apps connect by **signing in** with your TurboDocx account: nothing to copy, and the app acts as you. Developer tools and automations connect with an **API key**.
+
+| AI app | How it connects | Setup guide |
+| --- | --- | --- |
+| Claude (web, desktop and mobile) | Sign in or API key | [Connect TurboDocx to Claude](./Claude-MCP.md) |
+| ChatGPT | Sign in | [Connect TurboDocx to ChatGPT](./ChatGPT-MCP.md) |
+| Microsoft Copilot (Copilot Studio) | Sign in or API key | [Connect TurboDocx to Microsoft Copilot](./Microsoft-Copilot-MCP.md) |
+| Claude Code | Sign in or API key | [Connect TurboDocx to Claude Code](./Claude-MCP.md#how-do-i-connect-turbodocx-to-claude-code) |
+| Cursor | API key | [Connect TurboDocx to Cursor](./Cursor-MCP.md) |
+| VS Code (GitHub Copilot) | API key | [Connect TurboDocx to VS Code](./VS-Code-MCP.md) |
+| n8n AI Agent | API key | [Connect TurboDocx to n8n](./n8n-MCP.md) |
+| Any other MCP client | API key | [Connect your AI app](#connect-your-ai-app) below |
+
+:::tip The quickest way: copy the steps from TurboDocx
+In TurboDocx, click **Use in your AI tools** at the top right of the Assistant home. Pick your app, and the panel shows its steps with the server URL and every other value ready to copy. Administrators can create an API key right in the panel.
+
+![The Use in your AI tools button at the top right of the TurboDocx Assistant home](/img/ai_tools_panel/01_button.png)
+:::
+
 ## What you need
 
-- A TurboDocx account in the organization you want to connect.
-- A TurboDocx **API key** for that organization. To create one, open TurboDocx, click your avatar, then **Settings**, then **API keys** (under **Developers**). The key works with the role it was given (administrator, contributor, user or viewer), so pick the role that matches what the AI app should be allowed to do. A viewer key can read but cannot send or change anything.
-- An MCP client that supports the **Streamable HTTP** transport and lets you set a request header.
+- A TurboDocx account in the organization you want to connect. Apps that sign in need nothing else.
+- For an API key instead: a TurboDocx **API key** for that organization. To create one, open TurboDocx, click your avatar, then **Settings**, then **API keys** (under **Developers**). The key works with the role it was given (administrator, contributor, user or viewer), so pick the role that matches what the AI app should be allowed to do. A viewer key can read but cannot send or change anything.
+- An MCP client that supports the **Streamable HTTP** transport. With an API key, the client must also let you set a request header.
 
 ## Server address
 
@@ -47,7 +73,7 @@ The server speaks JSON-RPC 2.0 over Streamable HTTP with `POST` requests. It is 
 
 The server accepts a Bearer token in the `Authorization` header. It does not read cookies.
 
-### API key (recommended)
+### API key
 
 ```http
 Authorization: Bearer <YOUR_TURBODOCX_API_KEY>
@@ -77,7 +103,7 @@ curl https://mcp.turbodocx.com/mcp/.well-known/oauth-protected-resource
 A client that signs in this way sends the resulting access token as `Authorization: Bearer <access token>`. Unlike an API key, a signed-in user token doesn't pick an organization by itself: the request must also carry `x-rapiddocx-org-id: <YOUR_ORGANIZATION_ID>`, and the user must be an active member of that organization. You can copy your organization ID from **Settings**, then **Features and integrations**.
 
 :::tip Apps that sign in on their own
-Apps that register themselves and sign in (for example, custom connectors in claude.ai or ChatGPT) don't send `x-rapiddocx-org-id`. Their first request answers with a link to approve the app instead of acting. Open it, check the app's name and the address it signs in from, pick the organization and click **Approve**; from then on the app works as you in that organization, and you can revoke it under **Connected apps** in your profile menu. See [Connect TurboDocx to Claude and n8n with MCP](./Claude-MCP.md#how-do-i-connect-by-signing-in-instead-of-using-an-api-key).
+Apps that register themselves and sign in (for example, custom connectors in claude.ai or ChatGPT) don't send `x-rapiddocx-org-id`. Their first request answers with a link to approve the app instead of acting. Open it, check the app's name and the address it signs in from, pick the organization and click **Approve**; from then on the app works as you in that organization, and you can revoke it under **Connected apps** in your profile menu. See [Connect TurboDocx to Claude](./Claude-MCP.md#how-do-i-connect-by-signing-in-instead-of-using-an-api-key).
 :::
 
 ## Connect your AI app
@@ -189,7 +215,11 @@ Add to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
 </TabItem>
 <TabItem value="generic" label="Any MCP client">
 
-Use these settings in any client that supports remote servers:
+Use these settings in any client that supports remote servers. The **Other apps and agents** tab of the **Use in your AI tools** panel shows the same values ready to copy.
+
+![The Use in your AI tools panel with the Other apps and agents tab selected](/img/ai_tools_panel/11_other_apps.png)
+
+
 
 | Setting   | Value                                         |
 | --------- | --------------------------------------------- |

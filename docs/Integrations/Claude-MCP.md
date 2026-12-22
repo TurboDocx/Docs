@@ -1,34 +1,33 @@
 ---
-title: Connect TurboDocx to Claude and n8n with MCP
-sidebar_label: MCP server (Claude, n8n)
-description: Connect TurboDocx to Claude.ai, ChatGPT, Claude Code and n8n AI agents through the TurboDocx MCP server, by signing in with your TurboDocx account or with an API key, then draft documents, send for signature and build quotes.
+title: Connect TurboDocx to Claude and Claude Code
+sidebar_label: Claude and Claude Code
+sidebar_position: 1.1
+description: Add TurboDocx to Claude (web, desktop and mobile) and Claude Code as an MCP connector by signing in with your TurboDocx account or with an API key, then generate documents, send them for e-signature and build quotes from Claude.
 keywords:
   - turbodocx mcp
-  - turbodocx mcp server
+  - turbodocx claude
   - claude connector
   - claude custom connector
+  - claude mcp
+  - claude code mcp
   - mcp oauth
   - turbodocx connected apps
-  - chatgpt connector
-  - claude code mcp
-  - model context protocol
-  - turbodocx claude
   - turbosign claude
   - turboquote claude
-  - n8n mcp client
-  - n8n ai agent turbodocx
+  - claude e-signature
+  - claude document generation
 ---
 
-# Connect TurboDocx to Claude and n8n with MCP
+# Connect TurboDocx to Claude and Claude Code
 
 The TurboDocx MCP server lets an AI assistant work with your TurboDocx organization. Once connected, you can ask it to draft documents from your templates, send documents for signature with TurboSign, and build quotes with TurboQuote.
 
-This page covers Claude.ai (web and desktop), ChatGPT, Claude Code and n8n.
+This page covers Claude on the web, desktop and mobile, and Claude Code. For other AI apps, see [Connect TurboDocx to AI apps with MCP](./MCP-Server.md).
 
 There are two ways to connect:
 
 - **Sign in with your TurboDocx account.** The assistant acts as you, in the organization you approve, and everything it does is marked "via Claude" (or the app's name) in TurboDocx. No API key to copy or keep safe. See [How do I connect by signing in instead of using an API key?](#how-do-i-connect-by-signing-in-instead-of-using-an-api-key)
-- **An API key.** The client sends your key in an `Authorization` header with the value `Bearer YOUR_API_KEY`. Use this for Claude Code, n8n and other clients that cannot sign in.
+- **An API key.** The client sends your key in an `Authorization` header with the value `Bearer YOUR_API_KEY`. Use this when each request should run as the key's owner, for example in shared automations.
 
 ## What do I need before I start?
 
@@ -154,6 +153,25 @@ Claude acts with that person's TurboDocx permissions, in their TurboDocx organiz
 
 ## How do I connect TurboDocx to Claude Code?
 
+:::tip Copy the command from TurboDocx
+In TurboDocx, click **Use in your AI tools** at the top right of the Assistant home and pick **Claude Code**. The panel shows the command ready to copy, for signing in or with an API key.
+
+![The Use in your AI tools panel with the Claude Code tab selected](/img/ai_tools_panel/07_claude_code_signin.png)
+:::
+
+To sign in with your TurboDocx account:
+
+1. In your terminal, run:
+
+   ```bash
+   claude mcp add --transport http --scope user turbodocx https://mcp.turbodocx.com/mcp
+   ```
+
+2. In Claude Code, type `/mcp`, pick **turbodocx** and choose **Authenticate**.
+3. In the browser, sign in to TurboDocx and approve Claude Code for your organization.
+
+To use an API key instead:
+
 1. In your terminal, run this command, replacing `YOUR_API_KEY` with your API key:
 
    ```bash
@@ -162,7 +180,7 @@ Claude acts with that person's TurboDocx permissions, in their TurboDocx organiz
 
 2. Start Claude Code and type `/mcp` to check that the `turbodocx` server shows as connected.
 
-By default the server is added for the current project on your machine only. To use it in every project, add `--scope user` to the command. Do not use `--scope project` with this command: it writes the server, including your API key, to a `.mcp.json` file that teams usually commit to source control.
+With an API key and no `--scope`, the server is added for the current project on your machine only. To use it in every project, add `--scope user` to the command. Do not use `--scope project` with this command: it writes the server, including your API key, to a `.mcp.json` file that teams usually commit to source control.
 
 ### How do I share the connection with my team without sharing the key?
 
@@ -194,29 +212,15 @@ Claude Code fills in `${TURBODOCX_API_KEY}` when it connects. If the variable is
 
 ## How do I connect TurboDocx to an n8n AI agent?
 
-n8n's built-in **MCP Client Tool** node lets an n8n **AI Agent** use TurboDocx. You don't need the TurboDocx community node for this.
-
-1. In your workflow, open the **AI Agent** node and add a tool.
-2. Choose **MCP Client Tool**.
-3. Set the endpoint to `https://mcp.turbodocx.com/mcp`. If the node asks for a transport, choose **HTTP Streamable**.
-4. Under **Authentication**, choose **Bearer Auth**.
-5. Create a new credential and paste your API key as the bearer token. Paste the key only, without the word `Bearer`: n8n adds it for you.
-6. Under **Tools to Include**, choose **All**, or pick only the tools your agent needs.
-7. Save the node and run the workflow. Ask the agent something like "List my TurboDocx templates" to check that it works.
-
-To call one TurboDocx tool directly in a workflow step without an agent, use n8n's **MCP Client** node with the same endpoint and bearer credential, then select the tool.
-
-:::tip
-An agent can send emails, documents and quotes through these tools. Use **Tools to Include** to give it only the tools it needs, for example leave out the send and void tools if the agent should only draft.
-:::
+See [Connect TurboDocx to an n8n AI Agent with MCP](./n8n-MCP.md).
 
 ## Can I connect TurboDocx to ChatGPT?
 
-Yes, by signing in. Add TurboDocx as a connector in ChatGPT with the MCP server URL `https://mcp.turbodocx.com/mcp`, sign in with your TurboDocx account, then approve the app and pick your organization as in [How do I connect by signing in instead of using an API key?](#how-do-i-connect-by-signing-in-instead-of-using-an-api-key). The approve page names ChatGPT and the address it signs in from, for example **chatgpt.com**.
+Yes, by signing in. See [Connect TurboDocx to ChatGPT](./ChatGPT-MCP.md).
 
 ## What can an assistant do with TurboDocx?
 
-Once connected, Claude or your n8n agent can:
+Once connected, Claude can:
 
 - Draft documents from your organization's templates.
 - Send documents for signature with TurboSign.
