@@ -136,6 +136,22 @@ Apps that use an API key do not appear on this page. To stop one of those, revok
 
 Everything an assistant does carries a small label next to who did it: **via Claude** (or the app's name) for an app you signed in to, **via MCP** for an app using an API key, **via API** for your own API calls, and **via Assistant** for the assistant inside TurboDocx. Look for it in a document's preview, a template's version history, a quote's edit history and a signature request's audit trail. Work you do yourself in TurboDocx has no label.
 
+## How do I add TurboDocx for my whole Claude organization?
+
+This is for owners and admins of Claude Team and Enterprise. You add TurboDocx once, and each member signs in with their own TurboDocx account.
+
+1. As a Claude Owner, open **Organization settings** > **Connectors** in Claude's admin settings.
+2. Add TurboDocx. If it is listed in Claude's connector directory, add it from there. Otherwise, add a custom connector with the server URL `https://mcp.turbodocx.com/mcp`, keep **Sign-in method** on **OAuth**, and click **Add**. It then appears in your members' list of connectors.
+3. Ask each member to open the TurboDocx connector in their own connectors list, click **Connect**, and sign in with their own TurboDocx account.
+
+Claude acts with that person's TurboDocx permissions, in their TurboDocx organization. Nobody shares an API key.
+
+**Does a TurboDocx administrator need to approve it?** No. Each member approves it for themselves. The first time they use it, Claude replies with a link to app.turbodocx.com, where they pick their organization and click **Approve**.
+
+![The approve page asking Allow Claude to act as you, with the organization picker and the Approve and Cancel buttons](/img/mcp_connectors/oauth_approve_page.png)
+
+**How do I remove access?** An Owner removes the TurboDocx connector in **Organization settings** > **Connectors**, which removes it for everyone in the Claude organization. A member can also disconnect their own access in TurboDocx under [Connected apps](#how-do-i-see-which-apps-are-connected-or-disconnect-one).
+
 ## How do I connect TurboDocx to Claude Code?
 
 1. In your terminal, run this command, replacing `YOUR_API_KEY` with your API key:
@@ -149,6 +165,8 @@ Everything an assistant does carries a small label next to who did it: **via Cla
 By default the server is added for the current project on your machine only. To use it in every project, add `--scope user` to the command. Do not use `--scope project` with this command: it writes the server, including your API key, to a `.mcp.json` file that teams usually commit to source control.
 
 ### How do I share the connection with my team without sharing the key?
+
+This is for Claude Code with API keys. For Claude Team and Enterprise, see [How do I add TurboDocx for my whole Claude organization?](#how-do-i-add-turbodocx-for-my-whole-claude-organization)
 
 Add the server to the project's `.mcp.json` file and read the key from an environment variable, so the file holds no secret:
 
