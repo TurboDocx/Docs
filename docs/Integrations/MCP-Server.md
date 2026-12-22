@@ -38,7 +38,7 @@ Your AI app brings its own model. The server gives it your organization's data a
 ## Server address
 
 ```
-https://api.turbodocx.com/mcp
+https://mcp.turbodocx.com/mcp
 ```
 
 The server speaks JSON-RPC 2.0 over Streamable HTTP with `POST` requests. It is stateless: it does not issue an `Mcp-Session-Id`, so every request carries its own `Authorization` header. If you open the address in a browser (a `GET`), you are redirected to the TurboDocx website. That is expected and doesn't mean the server is down.
@@ -63,7 +63,7 @@ The server also publishes OAuth 2.0 Protected Resource Metadata ([RFC 9728](http
 - The metadata document is public JSON:
 
 ```bash
-curl https://api.turbodocx.com/mcp/.well-known/oauth-protected-resource
+curl https://mcp.turbodocx.com/mcp/.well-known/oauth-protected-resource
 ```
 
 ```json
@@ -76,8 +76,8 @@ curl https://api.turbodocx.com/mcp/.well-known/oauth-protected-resource
 
 A client that signs in this way sends the resulting access token as `Authorization: Bearer <access token>`. Unlike an API key, a signed-in user token doesn't pick an organization by itself: the request must also carry `x-rapiddocx-org-id: <YOUR_ORGANIZATION_ID>`, and the user must be an active member of that organization. You can copy your organization ID from **Settings**, then **Features and integrations**.
 
-:::caution Clients that can only sign in
-Some apps (for example, web-based connectors in ChatGPT or claude.ai) can sign in with OAuth but can't add a custom header. Without `x-rapiddocx-org-id`, the server rejects their requests with `401`. For now, use an API key in a client that lets you set headers, such as the ones below.
+:::tip Apps that sign in on their own
+Apps that register themselves and sign in (for example, custom connectors in claude.ai or ChatGPT) don't send `x-rapiddocx-org-id`. Their first request answers with a link to approve the app instead of acting. Open it, check the app's name and the address it signs in from, pick the organization and click **Approve**; from then on the app works as you in that organization, and you can revoke it under **Connected apps** in your profile menu. See [Connect TurboDocx to Claude and n8n with MCP](./Claude-MCP.md#how-do-i-connect-by-signing-in-instead-of-using-an-api-key).
 :::
 
 ## Connect your AI app
@@ -92,7 +92,7 @@ Add the server from your terminal:
 ```bash
 export TURBODOCX_API_KEY="<YOUR_TURBODOCX_API_KEY>"
 
-claude mcp add --transport http turbodocx https://api.turbodocx.com/mcp \
+claude mcp add --transport http turbodocx https://mcp.turbodocx.com/mcp \
   --header "Authorization: Bearer $TURBODOCX_API_KEY"
 ```
 
@@ -103,7 +103,7 @@ Or commit a project `.mcp.json` that reads the key from the environment, so the 
   "mcpServers": {
     "turbodocx": {
       "type": "http",
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${TURBODOCX_API_KEY}"
       }
@@ -127,7 +127,7 @@ Claude Desktop's config file starts local servers, so use the [`mcp-remote`](htt
       "args": [
         "-y",
         "mcp-remote",
-        "https://api.turbodocx.com/mcp",
+        "https://mcp.turbodocx.com/mcp",
         "--header",
         "Authorization:${TURBODOCX_AUTH_HEADER}"
       ],
@@ -150,7 +150,7 @@ Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 {
   "mcpServers": {
     "turbodocx": {
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:TURBODOCX_API_KEY}"
       }
@@ -177,7 +177,7 @@ Add to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
   "servers": {
     "turbodocx": {
       "type": "http",
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${input:turbodocx-api-key}"
       }
@@ -194,7 +194,7 @@ Use these settings in any client that supports remote servers:
 | Setting   | Value                                         |
 | --------- | --------------------------------------------- |
 | Transport | Streamable HTTP                               |
-| URL       | `https://api.turbodocx.com/mcp`               |
+| URL       | `https://mcp.turbodocx.com/mcp`               |
 | Header    | `Authorization: Bearer <YOUR_TURBODOCX_API_KEY>` |
 
 To connect from your own code, use the official TypeScript SDK (`npm install @modelcontextprotocol/sdk`):
@@ -204,7 +204,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const transport = new StreamableHTTPClientTransport(
-  new URL("https://api.turbodocx.com/mcp"),
+  new URL("https://mcp.turbodocx.com/mcp"),
   { requestInit: { headers: { Authorization: `Bearer ${process.env.TURBODOCX_API_KEY}` } } }
 );
 
@@ -226,7 +226,7 @@ await client.close();
 Requests must accept both JSON and server-sent events, or the server answers `406 Not Acceptable`:
 
 ```bash
-curl -X POST https://api.turbodocx.com/mcp \
+curl -X POST https://mcp.turbodocx.com/mcp \
   -H "Authorization: Bearer $TURBODOCX_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
@@ -399,7 +399,7 @@ The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resou
 - The `Authorization` header is present and reads `Bearer <key>` with a single space.
 - The key is copied in full and is still active (it hasn't been deleted or regenerated in **Settings**, then **API keys**).
 - The key's user is still an active member of the organization.
-- If you sign in with OAuth instead of an API key, the request also carries `x-rapiddocx-org-id` with an organization you belong to.
+- If you sign in with OAuth instead of an API key, either the request carries `x-rapiddocx-org-id` with an organization you belong to, or (for an app that signed in on its own) you approved the app for an organization under **Connected apps**. A tool answer with an approve link means the approval is missing or was revoked.
 
 ### Working in the wrong organization
 
