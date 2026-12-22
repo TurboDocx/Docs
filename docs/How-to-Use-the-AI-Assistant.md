@@ -298,6 +298,16 @@ Ask the assistant to save a section as a new saved answer. It can create every t
 
 The card is based on the version the assistant read. If someone else changes the saved answer before you click, your change is **refused** and the assistant tells you, so you never overwrite their work. Ask again and the assistant reads the current version and prepares a fresh card.
 
+### Check which templates hold their own copy
+
+A template should use a saved answer through its placeholder, for example `{payment_terms}`. Then a change to the saved answer reaches every new document. Sometimes the wording was pasted into a template instead. That template holds its own copy: your updated wording never reaches it, and over time it drifts.
+
+Ask: *Which templates have their own copy of our payment terms?* The assistant checks and tells you which templates follow the saved answer and which hold a copy, and how close each copy still is. Checking changes nothing.
+
+To fix a copy, ask: *Replace the copy in the Master Services Agreement with the knowledge base entry.* The assistant replaces that pasted copy with the placeholder, so the template follows the saved answer from now on. Like every change, it stops at an approval card first, and nothing is saved until you click. Swapping needs an administrator or a contributor.
+
+For what the check reports and why some copies cannot be swapped, see [Check knowledge base drift](./Integrations/MCP-Server.md#check-knowledge-base-drift).
+
 ### Organize templates into folders
 
 Folders group your templates. Ask the assistant to:

@@ -73,6 +73,10 @@ From here you can add new entries, delete outdated or uneeded entries, manage yo
 
 You can also ask the AI Assistant to read, change, create or delete a knowledgebase entry (a saved answer), and to organize your templates into folders. Every change shows an approval card first, and nothing is saved until you click. See [Edit saved answers and folders](../How-to-Use-the-AI-Assistant.md#edit-saved-answers-and-folders).
 
+## Find templates that hold their own copy
+
+Use the entry's placeholder in your templates rather than pasting its text. A template that holds a pasted copy does not get your changes to the entry. To find those templates and switch them to the placeholder, see [Check knowledge base drift](../Integrations/MCP-Server.md#check-knowledge-base-drift).
+
 ## Finished
 
 Congratulations on creating your first Knowledgebases entry. 
