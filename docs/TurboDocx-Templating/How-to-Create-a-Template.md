@@ -14,6 +14,10 @@ keywords:
 
 Congratulations on starting your first template. In this guide, we will show you how to create your first template and how to upload it to your TurboDocx account.
 
+:::tip Prefer to build it in your browser?
+You can write the document, add variables and publish it as a template without Word. See [Build a Template in the Web Editor](./Build-a-Template-in-the-Web-Editor.md).
+:::
+
 ## Video Tutorial
 
 <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', maxWidth: '100%'}}>
