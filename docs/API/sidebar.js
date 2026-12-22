@@ -91,6 +91,14 @@ module.exports = [
   },
   {
     type: "category",
+    label: "Redlines & Template Upkeep",
+    collapsed: false,
+    items: [
+      { type: "doc", id: "API/Redline-and-Template-API", label: "Redline and Template API" }
+    ]
+  },
+  {
+    type: "category",
     label: "Embedded Signing",
     link: index("/API/embedded-signing", "Embed TurboSign signing in your own app."),
     collapsed: true,
