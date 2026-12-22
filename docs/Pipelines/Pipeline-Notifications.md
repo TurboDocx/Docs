@@ -102,11 +102,25 @@ What to expect:
 - If the field is empty or isn't an email address, the email still goes to your Signed & delivered recipients, without the CC.
 - The CC needs at least one **Signed & delivered** recipient. With none, no email is sent, so nobody is copied.
 - The CC gets the same email as your recipients, including the ZIP if you attach it.
-- Only the Signed & delivered email uses the CC. Signing requests and failure alerts don't.
+- The Signed & delivered email and the [bounce alert](#when-a-signing-email-bounces) use the CC. Signing requests and failure alerts don't.
 
 :::caution Fields read from the Document
 An address read from the Document is chosen by whoever wrote it, and that person's copy can include the signed file. If outside parties write your documents, use a Cloud connector field instead.
 :::
+
+<br/>
+
+### When a Signing Email Bounces
+
+If a signer's address is wrong or can't receive mail while the document is still waiting to be signed, TurboDocx emails that store's **Signed & delivered** recipients, with the CC person copied.
+
+- This needs a CC field set for the store. If the address in that field is blank or invalid, the recipients are still told.
+- You get one alert per signer and address. If someone corrects the address and the new one bounces too, you're alerted again.
+- If your organization has turned off sender bounce alerts, none are sent.
+
+To fix it, open the document from the link in the email and correct the signer's email address. This sends the request again. You need TurboDocx access to do this.
+
+Some mail servers accept a message and then silently drop it, so not every bad address can be caught.
 
 <br/>
 
