@@ -33,7 +33,9 @@ const config = {
     {
       src: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js',
       crossorigin: 'anonymous',
-    }
+    },
+    // WebMCP tools for in-browser agents (static/webmcp.js); a no-op without WebMCP.
+    { src: '/webmcp.js', type: 'module', async: true },
   ],
   stylesheets: [
     {
