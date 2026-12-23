@@ -8,6 +8,7 @@
     "build": "docusaurus build",
     "postbuild": "node scripts/agent-markdown.mjs build",
     "check:md": "node scripts/agent-markdown.mjs check",
+    "search:eval": "node scripts/search-eval.mjs --check",
     "test": "node --test scripts/*.test.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
