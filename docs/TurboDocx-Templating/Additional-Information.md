@@ -1,8 +1,10 @@
 ---
-title: Additional Information 
+title: Template Variables, Tips and Tricks
+sidebar_label: Additional Information
 sidebar_position: 20
 description: Explore TurboDocx variable entry methods, AI-powered content generation, paragraph formatting, and advanced tips for template creation.
 keywords:
+  - template variables
   - variable entries
   - ai content generation
   - paragraph formatting
@@ -10,7 +12,7 @@ keywords:
   - turbodocx variables
   - advanced text editor
 ---
-# Guides, Tips and Tricks
+# Template Variables, Tips and Tricks
 Here you will find additional standalone guides to features, uses and tips.
 <br/><br/>
 
