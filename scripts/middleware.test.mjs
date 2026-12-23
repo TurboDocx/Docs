@@ -112,6 +112,14 @@ test('search ranks title and multi-term matches first', () => {
   assert.deepEqual(search(index, 'constructor tostring'), []);
 });
 
+test('search folds spellings, fixes one typo and boosts title and URL matches', () => {
+  const index = buildSearchIndex(pages);
+  assert.equal(search(index, 'esignature api')[0].t, 'TurboSign API');
+  assert.equal(search(index, 'pyhton sdk')[0].t, 'Python SDK');
+  assert.equal(search(index, 'webhook signature verification')[0].t, 'Webhooks');
+  assert.deepEqual(search(index, 'kubernets'), []);
+});
+
 test('search: 503 with Retry-After while the index is missing', async () => {
   const res = await ask('/.well-known/search?q=sign');
   assert.equal(res.status, 503);
