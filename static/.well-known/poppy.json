@@ -1,0 +1,9 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "TurboDocx",
+    "domain": "www.turbodocx.com",
+    "logo_uri": "https://www.turbodocx.com/logo.png"
+  },
+  "web": {}
+}
