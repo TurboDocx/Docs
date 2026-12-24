@@ -34,6 +34,11 @@ test('one of a page\'s names beats a page that only shares words with it', () =>
   assert.ok(results[0].score > 1.8 * results[1].score, 'also against the 0.5 a page for the other kind of reader gets');
 });
 
+test('the brand still counts inside a name, so x-turbodocx-signature is not "signature"', () => {
+  const docs = [page('hooks', 'Webhooks', 'Signature header. '.repeat(9), { names: ['x-turbodocx-signature'], description: 'Signature' }), { ...pages[0], names: ['signature'] }];
+  assert.equal(rank({ index: buildSearchIndex(docs), query: 'signature' }).results[0].page.t, 'How to Get a Document Signed');
+});
+
 test('words ending in -ing and -ed find their short form', () => {
   assert.deepEqual(tokenize('sending creating stopped stops filling need string'), ['send', 'creat', 'stop', 'stop', 'fill', 'need', 'str']);
   assert.deepEqual(tokenize('pricing signed signing'), ['price', 'sign', 'sign']);
@@ -74,6 +79,12 @@ test('a section named like the search lifts its page', () => {
   const twin = (u, h) => ({ ...readerIndex.docs[2], u, h });
   const docs = [twin('/a', [['Other', 'other', '']]), twin('/b', [['Signature fields', 'signature-fields', '']])];
   assert.equal(readerSearch({ index: { ...readerIndex, docs }, query: 'signature fields' }).results[0].page.u, '/b');
+});
+
+test('a name does not shrink to one everyday word once its small words are gone', () => {
+  // "who signed" would be just "sign", and win every search for it.
+  const shrunk = Object.values(NAMES).flat().filter((name) => name.includes(' ') && new Set(tokenize(name)).size < 2);
+  assert.deepEqual(shrunk, ['log in', 'what are pipelines']);
 });
 
 test('a name belongs to one page', () => {

@@ -38,7 +38,8 @@ export const slugText = (url) =>
 
 // Pre-tokenized so a cold request does not tokenize every title and name. The brand name says
 // nothing on its own site, so it is not a title or URL word.
-const titleWords = (text) => [...new Set(tokenize(text).filter((t) => t !== 'turbodocx'))].join(' ');
+const wordsOf = (terms) => [...new Set(terms)].join(' ');
+const titleWords = (text) => wordsOf(tokenize(text).filter((t) => t !== 'turbodocx'));
 
 // pages: [{ title, url, description, body, names?, audience? }] -> { docs: [{ t, u, s, k: { term: weight }, w: [title words, URL words], n?: [words of each name], a?: audience }], v: typo candidates }
 // names: what else people call the page ("docusign", "login").
@@ -93,7 +94,7 @@ export function buildSearchIndex(pages) {
       k[t] ??= Math.max(weight(t, w.get(t), len), 1);
     }
     // Title and URL words for the query-time title and URL match boost (see titleWords).
-    return { t: p.title, u: p.url, s: snippetOf(p.description, p.body), k, w: [titleWords(p.title), titleWords(slugText(p.url))], ...(p.names && { n: p.names.map(titleWords).filter(Boolean) }), ...(p.audience && { a: p.audience }) };
+    return { t: p.title, u: p.url, s: snippetOf(p.description, p.body), k, w: [titleWords(p.title), titleWords(slugText(p.url))], ...(p.names && { n: p.names.map((name) => wordsOf(tokenize(name))).filter(Boolean) }), ...(p.audience && { a: p.audience }) };
   });
   // Typo-fix candidates for the query side: every indexed word of 4+ letters, most pages first.
   const seen = new Map();

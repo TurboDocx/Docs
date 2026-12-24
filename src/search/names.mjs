@@ -937,6 +937,7 @@ export const NAMES = {
     'upload template and generate',
   ],
   '/docs/TurboDocx-Templating/Additional-Information': [
+    'variable',
     'template variables',
     'merge fields',
     'dynamic fields',
@@ -969,6 +970,8 @@ export const NAMES = {
     'letterhead colors and logo',
   ],
   '/docs/TurboDocx-Templating/How-to-Create-a-Deliverable': [
+    'document',
+    'deliverable',
     'generate a document',
     'make document from template',
     'download as pdf',
@@ -1029,6 +1032,7 @@ export const NAMES = {
     'report slides template',
   ],
   '/docs/TurboDocx-Templating/How-to-Create-a-Template': [
+    'template',
     'upload template',
     'new template',
     'make word template',
@@ -1162,6 +1166,7 @@ export const NAMES = {
     'load many products at once',
   ],
   '/docs/TurboQuote/Creating-a-New-Quote': [
+    'quote',
     'turboquote',
     'cpq',
     'proposal',
@@ -1195,9 +1200,9 @@ export const NAMES = {
     'replies go to wrong inbox',
   ],
   '/docs/TurboQuote/Prepared-By-and-Sender-Identity': [
-    'who is quote from',
+    'quote sender name',
     'wrong name on quote',
-    'prepared by',
+    'prepared by name',
     'where prepared by comes from',
     'quote creator name shown',
     'same sender on all quotes',
@@ -1289,7 +1294,6 @@ export const NAMES = {
   '/docs/TurboSign/Conditional-Fields': [
     'hide a field',
     'show a field',
-    'if then logic',
     'field depends on checkbox',
     'unlock field when ticked',
     'show text box when checked',
@@ -1323,7 +1327,7 @@ export const NAMES = {
     'signature stamp style',
   ],
   '/docs/TurboSign/Managing-Your-Signatures': [
-    'who signed',
+    'who signed contract',
     'remind signer',
     'cancel document',
     'download signed document',
@@ -1356,6 +1360,8 @@ export const NAMES = {
     'waiver form pdf',
   ],
   '/docs/TurboSign/Setting-up-TurboSign': [
+    'signature',
+    'sign',
     'stop reminder emails',
     'get a document signed',
     'turbosign',
@@ -1366,7 +1372,7 @@ export const NAMES = {
     'sign document myself',
     'automatic signer reminders',
     'send button is greyed out',
-    'we can\'t use this pdf',
+    'pdf upload rejected',
     'add someone to receive copy',
     'adobe sign or hellosign',
     'who signs first or after',

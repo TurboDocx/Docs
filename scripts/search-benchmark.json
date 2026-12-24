@@ -658,6 +658,12 @@
     { "kind": "wording", "q": "Active__c false restore document setup metadata", "best": "/docs/Integrations/turbosign-for-salesforce/scripted-setup.md" },
     { "kind": "wording", "q": "summary table tag not found on slide", "best": "/docs/Integrations/Wrike/slide-automation-reference.md" },
     { "kind": "wording", "q": "TURBODOCX STATUS=401", "best": "/docs/Integrations/turbosign-for-salesforce/scripted-setup.md" },
+    { "kind": "task", "q": "signature", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "who": "app", "readerOnly": true },
+    { "kind": "task", "q": "template", "best": "/docs/TurboDocx-Templating/How-to-Create-a-Template.md", "who": "app", "readerOnly": true },
+    { "kind": "task", "q": "quote", "best": "/docs/TurboQuote/Creating-a-New-Quote.md", "who": "app", "readerOnly": true },
+    { "kind": "task", "q": "variables", "best": "/docs/TurboDocx-Templating/Additional-Information.md", "who": "app", "readerOnly": true },
+    { "kind": "task", "q": "documents", "best": "/docs/TurboDocx-Templating/How-to-Create-a-Deliverable.md", "who": "app", "readerOnly": true },
+    { "kind": "task", "q": "sign", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "who": "app", "readerOnly": true },
     { "kind": "none", "q": "chocolate lasagna", "none": true },
     { "kind": "none", "q": "kubernetes", "none": true },
     { "kind": "none", "q": "zzqx", "none": true }
