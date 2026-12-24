@@ -6,6 +6,7 @@ import {
 } from '@tabler/icons-react';
 import { BROWSE } from '../suggested.mjs';
 import { isDev, marks, viewOf } from '../state.mjs';
+import { mailTo } from '../../utils/contact.mjs';
 
 // Draws what state.mjs says. The browser's own modal dialog keeps Tab inside, blocks the page behind
 // and closes on Esc (and on Android's back gesture).
@@ -27,7 +28,7 @@ const Where = ({ page }) => (
   </span>
 );
 
-function PageRow({ page, terms }) {
+export function ResultPage({ page, terms }) {
   const Icon = ICONS[page.b] ?? (page.m ? IconTerminal2 : IconCode);
   return (
     <>
@@ -61,7 +62,7 @@ function Row({ row, i, active, terms, onGo, onPoint, dispatch }) {
       {row.kind === 'section' ? (
         <><IconHash size={14} aria-hidden /><span className="dx-row-title"><Marked text={row.section[0]} terms={terms} /></span></>
       ) : (
-        <PageRow page={row.page} terms={terms} />
+        <ResultPage page={row.page} terms={terms} />
       )}
       <kbd className="dx-kb dx-row-key" aria-hidden>Enter</kbd>
     </a>
@@ -236,7 +237,7 @@ export default function SearchDialog({ state, dispatch }) {
               <div className="dx-empty">
                 <span className="dx-empty-icon"><IconSearch size={20} aria-hidden /></span>
                 <b>No results for "{query}"</b>
-                <p>Check the spelling, or try another word for the same thing. If the docs should cover this, <a href="mailto:team@turbodocx.com?subject=Docs%20feedback">tell the docs team</a>.</p>
+                <p>Check the spelling, or try another word for the same thing. If the docs should cover this, <a href={mailTo({ subject: 'Docs feedback', body: `I searched the docs for: ${query}\n` })}>tell the docs team</a>.</p>
                 {state.literal && <button type="button" className="dx-button" onClick={() => act({ type: 'type', query: state.query })}>Search with spelling fixed</button>}
               </div>
             )}

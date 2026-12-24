@@ -27,7 +27,7 @@ function DocArticleJsonLd() {
       '@id': `${siteConfig.url}${metadata.permalink}`,
     },
     ...(metadata.lastUpdatedAt && {
-      dateModified: new Date(metadata.lastUpdatedAt * 1000).toISOString(),
+      dateModified: new Date(metadata.lastUpdatedAt).toISOString(),
     }),
     ...(frontMatter.keywords && {
       keywords: Array.isArray(frontMatter.keywords)

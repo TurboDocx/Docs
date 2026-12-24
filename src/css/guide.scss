@@ -1,0 +1,374 @@
+// Guides: numbered steps, framed pictures and their viewer, code, the end of the page, the 404 page.
+
+// "At a glance" box under the title: <div className="dx-meta"> with a list in it.
+.markdown .dx-meta {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--dx-line);
+  border-radius: 12px;
+  background: var(--dx-subtle);
+  color: var(--dx-ink2);
+  font-size: 14px;
+  line-height: 20px;
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+  }
+  strong {
+    color: var(--dx-ink);
+  }
+}
+
+// src/rehype/step-sections.mjs
+.dx-step {
+  position: relative;
+  margin-top: 28px;
+  padding-left: 44px;
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--dx-pri-50);
+    color: var(--dx-pri-ink);
+    content: attr(data-step);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  > :is(h2, .dx-landed-box) h2,
+  > h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 599px) {
+  .dx-step {
+    padding-left: 0;
+    > h2 {
+      padding-left: 40px;
+    }
+  }
+}
+
+.dx-shot {
+  position: relative;
+  display: block;
+  margin: 16px 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--dx-line2);
+  border-radius: 12px;
+  background: var(--dx-page);
+  > img {
+    width: auto;
+    max-height: 640px;
+    margin: 0 auto;
+  }
+  &-open {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--dx-line2);
+    border-radius: 8px;
+    background: var(--dx-surface);
+    color: var(--dx-ink2);
+    cursor: pointer;
+    // the whole picture opens the viewer
+    &::before {
+      position: absolute;
+      inset: -100vmax;
+      content: '';
+    }
+  }
+}
+.dx-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 64px 24px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--dx-on-btn);
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  &::backdrop {
+    background: var(--dx-viewer);
+  }
+  > img {
+    max-width: 100%;
+    min-height: 0;
+    max-height: calc(100dvh - 160px);
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  &-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    small {
+      opacity: 0.8;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+  &-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--dx-on-btn) 40%, transparent);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    &:hover {
+      background: color-mix(in srgb, var(--dx-on-btn) 12%, transparent);
+    }
+    &:focus-visible {
+      outline-color: var(--dx-on-btn);
+    }
+  }
+  &-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+// Code: one bar with the name and Copy (src/theme/CodeBlock/Layout)
+.dx-code {
+  overflow: hidden;
+  &-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 6px 0 16px;
+    border-bottom: 1px solid var(--dx-line);
+    color: var(--dx-ink2);
+    font-family: var(--ifm-font-family-base);
+    font-size: 13px;
+    line-height: 18px;
+    [class*='buttonGroup'] {
+      position: static;
+      display: flex;
+      flex-shrink: 0;
+      gap: 6px;
+      button {
+        min-width: 36px;
+        height: 32px;
+        padding: 0 8px;
+        border: 1px solid var(--dx-line2);
+        border-radius: 8px;
+        background: var(--dx-surface);
+        color: var(--dx-ink);
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 1;
+      }
+      // The icon alone does not say what the button does.
+      button[title='Copy'] {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        &::after {
+          content: 'Copy';
+        }
+      }
+      button[aria-label='Copied'] {
+        border-color: transparent;
+        background: var(--dx-ok-bg);
+        color: var(--dx-ok);
+        &::after {
+          content: 'Copied';
+        }
+      }
+    }
+  }
+  pre {
+    margin: 0;
+    border-radius: 0;
+    background: transparent !important;
+    font-size: 13.5px;
+    line-height: 22px;
+  }
+}
+
+// End of the page
+.dx-page-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--dx-line);
+  color: var(--dx-ink2);
+  font-size: 14px;
+  line-height: 20px;
+  b {
+    font-weight: 500;
+  }
+}
+.dx-page-date {
+  margin-left: auto;
+  color: var(--dx-mute);
+  font-size: 13px;
+}
+.dx-feedback-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--dx-ok);
+}
+.dx-feedback-form {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: 8px;
+  label {
+    color: var(--dx-ink);
+    font-weight: 500;
+  }
+  textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--dx-line2);
+    border-radius: 8px;
+    background: var(--dx-surface);
+    color: var(--dx-ink);
+    font: inherit;
+  }
+  > div {
+    display: flex;
+    gap: 8px;
+  }
+}
+.dx-button--primary {
+  border-color: transparent;
+  background: var(--dx-btn);
+  color: var(--dx-on-btn);
+  &:hover {
+    background: var(--dx-btn-hover);
+    color: var(--dx-on-btn);
+  }
+}
+.dx-button--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+// 404
+.dx-not-found {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  h1 {
+    margin: 12px 0 8px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  p {
+    margin: 0 0 20px;
+    color: var(--dx-ink2);
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .dx-label {
+    margin-top: 20px;
+  }
+}
+.dx-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dx-page);
+  color: var(--dx-ink2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.dx-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 8px 0 14px;
+  border: 1px solid var(--dx-line2);
+  border-radius: 8px;
+  color: var(--dx-mute);
+  &:focus-within {
+    border-color: var(--dx-pri);
+    box-shadow: 0 0 0 3px var(--dx-pri-50);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: var(--dx-ink);
+    font: inherit;
+    font-size: 16px;
+    outline: 0;
+  }
+}
+.dx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+// A choice of variants (pip, Poetry, Pipenv) above its code
+.markdown .tabs-container:not(:has(> .tabs > .tab-lang)) {
+  margin: 16px 0 20px;
+  > .tabs {
+    gap: 4px;
+    margin: 0;
+    border-bottom: 1px solid var(--dx-line);
+    > .tabs__item {
+      padding: 10px 8px;
+      border-bottom-width: 2px;
+      border-radius: 0;
+      color: var(--dx-ink2);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+      &--active {
+        color: var(--dx-pri-ink);
+      }
+    }
+  }
+  > .margin-top--md {
+    margin-top: 12px !important;
+  }
+}

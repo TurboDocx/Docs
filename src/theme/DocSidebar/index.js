@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from '@docusaurus/router';
 import DocSidebar from '@theme-original/DocSidebar';
-import { BackgroundGradientAnimation } from "@site/src/components/background-gradient-animation";
 
 // When you land on a doc (e.g. from a search result or a direct link), Docusaurus
 // highlights + expands the active sidebar item but does NOT scroll the sidebar to

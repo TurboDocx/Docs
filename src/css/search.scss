@@ -72,7 +72,7 @@ $phone: 599px;
   }
 }
 @media (hover: none) {
-  .dx-trigger .dx-kb {
+  :is(.dx-trigger, .dx-home-search) .dx-kb {
     display: none;
   }
 }

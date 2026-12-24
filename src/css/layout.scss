@@ -1,0 +1,209 @@
+// The page: contents of the area on the left, a reading column of at most 720px, "On this page".
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--dx-line) !important;
+}
+main[class*='docMainContainer'] {
+  min-width: 0;
+  > .container {
+    max-width: 1100px;
+    padding: 28px 48px 72px !important;
+  }
+}
+[class*='docs-doc-id-API/'] main[class*='docMainContainer'] > .container {
+  max-width: 1240px;
+}
+[class*='docItemContainer'] > article {
+  max-width: 720px;
+}
+[class*='docs-doc-id-API/'] [class*='docItemContainer'] > article {
+  max-width: none;
+}
+.pagination-nav,
+.dx-page-end {
+  max-width: 720px;
+}
+@media (max-width: 996px) {
+  main[class*='docMainContainer'] > .container {
+    padding: 20px 20px 48px !important;
+  }
+}
+.dx-contents {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+// Breadcrumbs
+.theme-doc-breadcrumbs {
+  margin-bottom: 20px;
+  --ifm-breadcrumb-padding-horizontal: 0px;
+  --ifm-breadcrumb-padding-vertical: 0px;
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    &:not(:last-child)::after {
+      width: 14px;
+      height: 14px;
+      margin: 0 0 0 6px;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 8px;
+      opacity: 0.6;
+    }
+  }
+  .breadcrumbs__link {
+    background: none;
+    border-radius: 2px;
+    color: var(--dx-ink2);
+    font-size: inherit;
+    font-weight: 400;
+    &[href]:hover {
+      background: none;
+      color: var(--dx-pri);
+      text-decoration: underline;
+    }
+  }
+  .breadcrumbs__item--active .breadcrumbs__link {
+    color: var(--dx-ink);
+  }
+}
+@media (max-width: 599px) {
+  // On a phone only the parent and the page show.
+  .theme-doc-breadcrumbs .breadcrumbs__item:not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+}
+
+// On this page
+.theme-doc-toc-desktop {
+  padding-top: 38px;
+  &::before {
+    display: block;
+    margin-bottom: 8px;
+    padding-left: 0;
+    color: var(--dx-mute);
+    content: 'On this page';
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+}
+.table-of-contents {
+  padding: 0;
+  border-left: 1px solid var(--dx-line);
+  font-size: 13px;
+  line-height: 18px;
+  ul {
+    padding-left: 12px;
+  }
+  li {
+    margin: 0;
+  }
+  .table-of-contents__link {
+    display: block;
+    margin-left: -1px;
+    padding: 5px 12px;
+    border-left: 2px solid transparent;
+    color: var(--dx-ink2);
+    &:hover {
+      color: var(--dx-ink);
+      text-decoration: none;
+    }
+    &--active,
+    &--active:hover {
+      border-left-color: var(--dx-pri);
+      color: var(--dx-pri-ink);
+      font-weight: 500;
+    }
+    code {
+      font-size: 12px;
+    }
+  }
+}
+.theme-doc-toc-mobile {
+  margin: 0 0 20px;
+  border: 1px solid var(--dx-line2);
+  border-radius: 12px;
+  background: var(--dx-surface);
+  overflow: hidden;
+  > div,
+  > div > div {
+    background: var(--dx-surface);
+  }
+  > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    background: var(--dx-subtle);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .table-of-contents {
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    font-size: 15px;
+    line-height: 22px;
+    li {
+      margin: 0;
+    }
+    .table-of-contents__link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 16px;
+      border: 0;
+    }
+  }
+}
+
+// Previous and next
+.pagination-nav {
+  gap: 16px;
+  margin-top: 40px;
+  &__link {
+    padding: 14px 16px;
+    border: 1px solid var(--dx-line2);
+    border-radius: 12px;
+    &:hover {
+      border-color: var(--dx-pri);
+    }
+  }
+  &__sublabel {
+    margin: 0;
+    color: var(--dx-mute);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  &__label {
+    color: var(--dx-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    &::before,
+    &::after {
+      content: none !important;
+    }
+  }
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr;
+    &__link--next {
+      grid-column: auto;
+    }
+  }
+}
