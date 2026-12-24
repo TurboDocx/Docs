@@ -24,180 +24,157 @@ keywords:
 
 # How to Track Your Documents from the Dashboard
 
-Your Dashboard is the first place to look when you want to know what your documents are doing right now.
+See which documents are still waiting for a signature, find the ones that have stalled, and remind the people who need to sign.
 
-The most common reason to open it is simple: you sent some documents out for signature, and you want to know which ones have not come back yet. This guide walks you through exactly that, from opening the Dashboard to sending a reminder.
+<span id="what-youll-learn"></span>
 
-## What You'll Learn
+<div className="dx-meta">
 
-- 📊 **Open the Dashboard** and pick the time period you care about
-- ✍️ **Read the signature flow** to see how far your documents got
-- ⏰ **Find the documents that have stalled** and are waiting on someone
-- 📧 **Send a reminder** to the people who still need to sign
-- 🌍 **See where in the world** your documents are being signed
+- **About 3 minutes**
+- You need: at least one document sent for signature
+
+</div>
 
 ## Step 1: Open the Dashboard
 
-1. Look at the narrow sidebar running down the far left of the screen.
-2. Click the **bar chart icon**. It sits directly below the house (Home) icon.
+In the left menu, click **Dashboard**. It is right below **Home**.
 
-![Left sidebar with the bar chart Dashboard icon highlighted](/img/dashboard/open_dashboard.png)
+![The left menu with Dashboard highlighted](/img/dashboard/open_dashboard.png)
 
-:::tip
-When you sign in, your home page opens on the [AI Assistant](./How-to-Use-the-AI-Assistant.md), and the sidebar may be showing your conversations instead of the app's pages. If you don't see the house and bar chart icons, click **Browse** (the grid icon) at the very top of the sidebar first.
+If you don't see it, the menu is showing your conversations with the [AI Assistant](./How-to-Use-the-AI-Assistant.md). Click **Browse** at the top of the menu first.
 
-![The Browse and Chat switch at the top of the sidebar highlighted](/img/dashboard/browse_switch.png)
-:::
+![The Browse and Chat switch at the top of the left menu highlighted](/img/dashboard/browse_switch.png)
 
-The Dashboard opens and shows everything at a glance.
+The Dashboard only ever shows your own organization's documents, so your numbers, names and places differ from these pictures.
 
-![The TurboDocx Dashboard showing the signing activity globe, the in flight panel, and the signature flow](/img/dashboard/dashboard_overview.png)
+![The Dashboard with the signing activity globe, the In flight panel and the signature flow](/img/dashboard/dashboard_overview.png)
 
-:::note
-Your Dashboard will look different from the pictures here. It only ever shows your own organization's documents, so the numbers, names and places are yours.
-:::
+## Step 2: Choose the Time Period {#step-2-choose-the-time-period}
 
-## Step 2: Choose the time period
+Every number on the page covers one time period, so check it first.
 
-Everything on the Dashboard is filtered to one time period. Before you read any number, check that the period is the one you want.
-
-1. Find the dropdown in the top right corner of the page. It says **This Week** when you first arrive.
-2. Click it.
+1. In the top right corner, click the dropdown. It starts on **This Week**.
 
 ![The Dashboard header with the This Week time period dropdown highlighted](/img/dashboard/time_range.png)
 
-3. Pick the period you want from the list: **This Week**, **This Month**, **Last 6 Months**, or **This Year**.
+2. Pick **This Week**, **This Month**, **Last 6 Months** or **This Year**. The whole page updates.
 
 ![The time period dropdown open, showing This Week, This Month, Last 6 Months and This Year](/img/dashboard/time_range_options.png)
 
-The whole page updates to match your choice.
+## Step 3: Read the Signature Flow {#step-3-read-the-signature-flow}
 
-## Step 3: Read the signature flow
+The **Signature flow** panel, across the middle of the page, shows how far the documents you sent have got.
 
-The **Signature Flow** panel is the wide strip across the middle of the page. It answers one question: of everything you sent out, how far did it get?
-
-![The Signature Flow panel highlighted, showing counts for Sent, Viewed and Signed](/img/dashboard/signature_flow.png)
-
-It reads left to right, and each step is a stage a document passes through:
+![The Signature flow panel highlighted, showing counts for Sent, Viewed and Signed](/img/dashboard/signature_flow.png)
 
 | Stage | What it means |
 |-------|---------------|
 | **Sent** | You sent the document out. It is now with your signers. |
-| **Viewed** | A signer opened it. The small percentage tells you how many of your sent documents got that far. |
+| **Viewed** | A signer opened it. The small percentage is the share of sent documents that got this far. |
 | **Signed** | Everybody signed. The document is finished. |
 
-On the far right of the panel, **Typically signed in** tells you how long your documents usually take to come back. That is your realistic answer when somebody asks "how long will this take?"
+On the right, **Typically signed in** tells you how long your documents usually take to come back.
 
-:::tip
-A big gap between **Sent** and **Viewed** usually means your emails are not reaching people. A big gap between **Viewed** and **Signed** means they are reaching people who are not finishing. The two problems have very different fixes, so it is worth knowing which one you have.
-:::
+- **A big gap between Sent and Viewed** usually means your emails are not reaching people.
+- **A big gap between Viewed and Signed** means people open the document but don't finish.
 
-You may also see a small line under **Signed** such as `1 finishing up`. Some documents take a moment to be certified after the last person signs. They are already signed, and they need no action from you. The line disappears on its own.
+A line such as `1 finishing up` under **Signed** means a document is being certified after the last signature. It is already signed, you don't need to do anything, and the line disappears on its own.
 
-## Step 4: Find the documents that have stalled
+## Step 4: Find the Documents That Have Stalled {#step-4-find-the-documents-that-have-stalled}
 
-Now for the part you came for. Look at the **In Flight** panel on the right hand side. This is everything that is still out there, waiting.
+The **In flight** panel, on the right, lists everything still waiting:
 
-The three numbers at the top break it down:
-
-- **Awaiting signature**: sent, but nobody has signed yet.
-- **Viewed, not signed**: somebody opened it and then stopped. These are your warmest leads for a nudge.
+- **Awaiting signature**: sent, but not signed yet.
+- **Viewed, not signed**: somebody opened it and then stopped. These are the best ones to remind.
 - **Stalled over 72h**: nothing has happened for three days.
 
-If a signer's email bounced or couldn't be sent, the document appears first, under **Can't reach the signer**. Each row shows the document, the signer, and what happened (for example `Pat Lee · Bounced`). Click the row to open **Fix signer email**, correct the address, and resend. See [How to Fix a Signer's Email Address](./TurboSign/Managing-Your-Signatures.md#how-to-fix-a-signers-email-address). Documents in this list don't also appear in **Needs a Nudge**, because a reminder to an address that bounced would bounce too.
+Below the numbers, **Needs a nudge** lists the documents that have been waiting the longest. A value like `4d` means four days.
 
-Underneath them is **Needs a Nudge**, a short list of the specific documents that have been sitting the longest.
+![The Needs a nudge list highlighted inside the In flight panel](/img/dashboard/needs_a_nudge.png)
 
-![The Needs a Nudge list highlighted inside the In Flight panel](/img/dashboard/needs_a_nudge.png)
+**If an email didn't arrive,** the document appears first, under **Can't reach the signer**, with the signer and what happened (for example `Pat Lee · Bounced`). Click the row to open **Fix signer email**, correct the address, and resend. See [How to Fix a Signer's Email Address](./TurboSign/Managing-Your-Signatures.md#how-to-fix-a-signers-email-address). These documents don't also appear in **Needs a nudge**, because a reminder would bounce too.
 
-Each row shows the document name on the left, and how long it has been waiting on the right. A value like `4d` means four days.
+## Step 5: Send a Reminder {#step-5-send-a-reminder}
 
-## Step 5: Send a reminder
+1. In the **Needs a nudge** list, click a document. Your **Signatures** list opens.
+2. Find the document there and click **⋮** at the end of its row.
+3. Click **Send Reminder**.
 
-1. Click any document in the **Needs a Nudge** list.
-2. TurboDocx takes you to your TurboSign documents, where that document is listed.
-3. Find the document in the list and click the **⋮** (three dots) button at the end of its row.
-4. Choose **Send Reminder**.
+Everyone whose turn it is to sign gets a reminder email. People who already signed, and people later in the signing order, are not emailed.
 
-Everyone who still has to sign gets a reminder email. People who already signed are not emailed again.
+You can send a reminder even if automatic reminders are off, or if the document has already had all of its automatic reminders. To resend the original email or void a document, see [Managing Your Signatures](./TurboSign/Managing-Your-Signatures.md).
 
 :::note
-If **Send Reminder** is greyed out, that document is not waiting on a signer any more. The most common reason is that everybody has now signed and TurboDocx is finishing the document off, in which case there is nobody left to remind.
+If **Send Reminder** is greyed out, that document is not waiting on a signer any more. Usually everybody has signed and TurboDocx is finishing the document.
 :::
 
-:::tip
-**Send Reminder** works on its own, separately from any automatic reminder schedule you have set up. You can use it even if automatic reminders are switched off, and even if a document has already had all the automatic reminders it was allowed. For the full set of things you can do to a document after sending it, including resending the original email and voiding a document, see [Managing Your Signatures](./TurboSign/Managing-Your-Signatures.md).
-:::
+## See Where Your Documents Are Being Signed {#step-6-see-where-your-documents-are-being-signed}
 
-## Step 6: See where your documents are being signed
+The **Signing activity** panel, at the top left, shows the places your documents were sent from and signed in. A line joins the sender to each signer on the same document.
 
-The large panel at the top left is **Signing Activity**. It plots the places your documents were sent from and signed in, with a line joining the sender to each signer on the same document.
+Three buttons in its top right corner change the view:
 
-Three small buttons sit in the top right corner of that panel.
-
-![The three Signing Activity buttons highlighted: globe, list and fullscreen](/img/dashboard/globe_controls.png)
-
-From left to right, they are:
+![The three Signing activity buttons highlighted: globe, list and fullscreen](/img/dashboard/globe_controls.png)
 
 | Button | What it does |
 |--------|--------------|
-| 🌐 **Globe** | Shows the spinning globe. Drag it to turn it, and scroll to zoom. |
-| ☰ **List** | Shows the same information as a plain list of places instead. |
-| ⤢ **Fullscreen** | Opens the globe across the whole screen. |
+| **Globe** | Shows the spinning globe. Drag it to turn it, and scroll to zoom. |
+| **List** | Shows the same information as a list: each place, how many documents, and how they are doing. |
+| **Fullscreen** | Opens the globe across the whole screen, with the list down the side. |
 
-Click the **fullscreen** button for a much bigger view, with the list of places down the side. Click a place in that list and the globe turns to face it. Press **Escape**, or click the **✕** in the top right, to come back.
+In fullscreen, click a place in the list and the globe turns to face it. To come back, press **Escape** or click the **x** in the top right.
 
 ![The signing activity globe in fullscreen, with the list of locations down the left side](/img/dashboard/globe_fullscreen.png)
 
-If you would rather read the numbers than look at a map, click the **list** button.
-
-![The Signing Activity panel showing the list of locations, with the list button highlighted](/img/dashboard/locations_list.png)
-
-Each row gives you the place, how many documents it accounts for, and how those documents are doing.
+![The Signing activity panel showing the list of locations, with the list button highlighted](/img/dashboard/locations_list.png)
 
 :::note
-The globe needs a reasonably modern graphics card. If yours cannot draw it, or if the globe fails to load, TurboDocx shows the list instead so you still get the information. The buttons stay available either way, so you can always switch back.
-
-Locations come from the general area a document was opened in, accurate to roughly the nearest city. TurboDocx never shows a street address, and the underlying network addresses are never sent to your browser.
+Locations are accurate to roughly the nearest city. TurboDocx never shows a street address, and the underlying network addresses are never sent to your browser.
 :::
 
-## Optional: Switch to a dark Dashboard
+## Optional: Switch to a Dark Dashboard {#optional-switch-to-a-dark-dashboard}
 
-The Dashboard can be shown light or dark, independently of the rest of TurboDocx.
-
-1. Click the **moon** button in the top right, just to the left of the time period dropdown.
+In the top right, click the **moon** button next to the time period. Click the same button, now a **sun**, to switch back. Only the Dashboard changes, and it remembers your choice.
 
 ![The Dashboard header with the dark theme moon button highlighted](/img/dashboard/theme_toggle.png)
 
-The page switches to a dark theme. Click the same button, now showing a **sun**, to switch back.
-
 ![The Dashboard in its dark theme](/img/dashboard/dark_mode.png)
 
-Your choice is remembered, so the Dashboard will look the same the next time you open it.
+## What Else Is on the Dashboard {#what-else-is-on-the-dashboard}
 
-## What else is on the Dashboard
+Scroll down for more panels.
 
-Scroll down and you will find four more panels.
-
-![The lower half of the Dashboard showing Deliverables, Time to Generate, Return, Quoting and Recent Deliverables](/img/dashboard/lower_panels.png)
+![The lower half of the Dashboard showing Deliverables, Time to generate, Return, Quoting and Recent deliverables](/img/dashboard/lower_panels.png)
 
 | Panel | What it tells you |
 |-------|-------------------|
 | **Deliverables** | How many documents you generated in the period. |
-| **Time to Generate** | How long generating one usually takes. |
+| **Time to generate** | How long generating one usually takes. |
 | **Return** | Roughly how much time and money you saved, compared with how long this work took before TurboDocx. Click **How this is calculated** to see the workings, and **Update Usage Metrics** to correct the assumptions it uses. |
-| **Quoting** | Your TurboQuote pipeline: open value, how many quotes are active, how many you won, and your win rate. This panel only appears if your plan includes TurboQuote. |
-| **Recent Deliverables** | The documents you generated most recently, newest first. Click **View All** to see the rest. |
+| **Quoting** | Your TurboQuote pipeline: its value, how many quotes are active, how many you won, and your win rate. This panel only appears if your plan includes TurboQuote. |
+| **Recent deliverables** | The documents you generated most recently, newest first. Click **View all** to see the rest. |
 
 ## Troubleshooting
 
-**A panel says there is nothing to show.** That panel had no activity in the time period you picked. Try a longer period, such as **This Year**.
+### Why do the numbers look too low?
 
-**The globe is marked Sample.** Nobody has signed one of your documents in the period you picked yet. Until they do, the Signing Activity panel shows sample places so you can see how it works. They are not your data.
+The Dashboard probably covers **This Week**, which is where it starts. Pick a longer period in the top right.
 
-**The numbers look too low.** Check the time period dropdown in the top right first. **This Week** is the default, and it is the most common reason a Dashboard looks emptier than expected.
+### Why does a panel say there is nothing to show?
 
-**The Quoting panel is missing.** Quoting only appears for plans that include TurboQuote. Contact your administrator if you think it should be there.
+It had no activity in the period you picked. Try a longer one, such as **This Year**.
+
+### Why is the globe marked Sample?
+
+Nobody has signed one of your documents in the period you picked. Until they do, **Signing activity** shows sample places so you can see how it works. They are not your data.
+
+### Why do I see a list instead of the globe?
+
+Your device can't draw the globe, which needs a reasonably modern graphics card, or the globe failed to load. The list has the same information.
+
+### Why is the Quoting panel missing?
+
+Your plan does not include TurboQuote. Contact your administrator if you think it should be there.
 
 ## What's Next
 

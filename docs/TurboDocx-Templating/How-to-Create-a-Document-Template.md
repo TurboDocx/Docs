@@ -33,21 +33,14 @@ keywords:
 
 # Create Document Templates for Automated Proposals, Contracts & Reports
 
-Transform data from meetings, CRM systems, and integrations into professional documents automatically. This guide shows you how to create document templates for proposals, statements of work, quotes, and contracts that can be populated with content from your connected data sources.
+Write a document once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new proposal, statement of work, quote or contract, from what you type, your Knowledgebase or your connected systems.
 
-**Perfect for creating:**
-- 📄 **Proposals** from discovery calls, opportunities, and project data
-- 📋 **Statements of Work (SOW)** based on requirement discussions and business data
-- 💰 **Quotes & Estimates** using meeting notes, specifications, and pricing information
-- 📝 **Project Contracts** incorporating terms from calls and account details
-- 🤝 **Service Agreements** with details from consultations and contact systems
-- 📊 **Reports & Summaries** with action items, metrics, and data from your integrations
+<div className="dx-meta">
 
-Transform conversations and CRM data into professional documents automatically - streamlining your workflow with intelligent document generation.
+- **About 5 minutes**, once your document is written
+- You need: a document in Word or Google Docs
 
-<br/>
-
-Congratulations on starting your first document template. In this guide, we will show you how to create your first document template and how to upload it to your TurboDocx account.
+</div>
 
 ## Video Tutorial
 
@@ -63,69 +56,52 @@ Congratulations on starting your first document template. In this guide, we will
   ></iframe>
 </div>
 
-## Step 1: Create New Document Template
+## Step 1: Mark What Changes {#step-1-create-new-document-template}
 
-Let's start with creating our first document template. <br />
+1. Open your document in Word, Google Docs or a similar app. It can be new, or one you already use.
+2. Replace each part that changes with a name in `{brackets}`. We call this a variable. It can be a single item, such as `{Date}` or `{CustomerName}`, or a whole section, such as `{Scope}`. Find and replace helps in a long document.
 
-1. Open up whatever application you will be using to create your document (Word, Google Drive, etc).
-<br/><br/>
-2. Anything you would like to be a variable or an item that will change from document to document will be put between these `{brackets}`. This can be single items such as `{Date}` or `{CustomerName}` or it can be whole sections such as `{Scope}` as seen in the images below.
+![The first page of a Word template with variables such as CustomerName and Date in brackets](/img/how_to_create_a_template/CreatingATemplateDoc1Title.PNG)
 
-![Word document template with bracket variables like CustomerName and Date](/img/how_to_create_a_template/CreatingATemplateDoc1Title.PNG)
-![Second page of template document showing Scope section variable](/img/how_to_create_a_template/CreatingATemplateDoc2Title.PNG)
+![The second page of the template with a variable for the whole Scope section](/img/how_to_create_a_template/CreatingATemplateDoc2Title.PNG)
 
-3. Once you've finished your document with the variables that you want please save it and move on to the next step.
-<br /><br />
+3. Save the document.
 
-:::tip
+Two rules keep variables working:
 
-- If you've previously created a document you want to use as a template, go ahead and use that. Just remember to replace all the variables within the `{brackets}`. Find and replace may be helpful here.
+- **Use one word.** Don't put spaces inside the `{brackets}`.
+- **Give images and rich text their own line.** To check, turn on paragraph marks:
 
-- All variables will need to be one word, so do not put any spaces in the middle of the `{brackets}`.
+![The paragraph marker tool in the Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
 
-- Remember your Knowledgebase, if the variable has the same name as something in your Knowledgebase TurboDocx will use the info from the Knowledgebase to fill in the corresponding Variable.
-
-- If you want to include an image or rich text, make sure the variable is on it's own line. Use the show paragraph tool if you need help. The location for that tool in Word and Google Docs are in the image below.  
-![Paragraph marker tool location in Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
-
+:::note
+If a variable has the same name as an entry in your Knowledgebase, TurboDocx fills it in from there.
 :::
 
-<br/><br/><br/>
+## Step 2: Upload the Document {#step-2-upload-template-document}
 
-## Step 2: Upload Template Document
+1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+2. In the top right corner, click **New Template**.
 
-Now that we've created our first template, let's upload it to TurboDocx.<br/><br/><br/>
+![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-1. Login to your TurboDocx account you should land on the Templates tab if not it can be found on the left side. Then, On the top right of your window, click on the "New Template" button.
+3. Click **Upload Template** and choose your document, or drag the file onto the card.
 
-![TurboDocx Templates tab with New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
+![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
 
-2. Click the **Upload Template** card, then choose the document you saved in the last step (or drag and drop it onto the card).
+You can also upload a **PDF**, but only to collect signatures: it has no variables and opens on **Prepare & Sign**, where you add signers and place signature fields. See [How to Use a PDF as a Signature Template](/docs/TurboSign/PDF-Signature-Templates).
 
-![Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
+## Step 3: Check Your Variables {#step-3-your-template-is-created}
 
-<br/><br/><br/>
+When the upload finishes, you see **Template has been created successfully!**. A few seconds later the template opens, ready for your first document.
 
-## Step 3: Your template is created
+Check that every variable from your document is listed as a field to fill in. If one is missing, make sure it is in `{brackets}` with no spaces in the name, then upload the file again.
 
-As soon as the upload finishes, TurboDocx creates the template, shows **Template has been created successfully!**, and a few seconds later opens it so you can generate your first document.<br/><br/>
+You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
 
-- The variables TurboDocx found in your `{brackets}` are listed on that page as fields to fill in.
-- You can add default values for your variables later, from the template's details page.
+<span id="finished"></span>
 
-:::tip
+## What's Next
 
-- Tags can be very useful to help find certain templates, and Knowledgebase entries. Don't forget to utilize them! You can also always come back and add them in the future.
-- If a variable is missing, go back to step one and check that it's in `{brackets}` with no spaces in the name, then upload the file again.
-
-:::
-
-:::note Uploading a PDF
-You can also upload a **PDF**. A PDF becomes a signature-only template: it has no variables and opens on **Prepare & Sign**, where you add signers and place signature fields. See [How to Use a PDF as a Signature Template](/docs/TurboSign/PDF-Signature-Templates).
-:::
-
-<br/><br/><br/>
-
-## Finished
-
-Congratulations on uploading your first document template. It's open and ready to use, and you'll also find it in the **Templates** list.
+- [Create a deliverable](./How-to-Create-a-Deliverable.md): generate your first document from the template. It is also in the **Templates** list.
+- [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.

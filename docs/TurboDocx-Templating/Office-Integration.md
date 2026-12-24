@@ -13,227 +13,139 @@ keywords:
 
 # Office Integration
 
-Edit your TurboDocx templates and deliverables directly in Microsoft Word and PowerPoint with full Office functionality, while keeping everything synchronized and preventing editing conflicts.
+Open a template in Word or PowerPoint straight from TurboDocx, edit it, and save. Your changes go back to TurboDocx, and nobody else can edit the template while you work.
 
-## What You Can Do
+<div className="dx-meta">
 
-With Office Integration, you can:
-- **Open templates in Word** - Edit with all Word features (track changes, comments, formatting, etc.)
-- **Open presentations in PowerPoint** - Use PowerPoint's full editing capabilities
-- **Save changes automatically** - Your edits sync back to TurboDocx in real-time
-- **Work safely** - File locking prevents others from editing while you work
-- **See updates instantly** - PDF previews regenerate automatically after changes
+- **About 2 minutes**, plus your edits
+- You need: a Windows computer with Microsoft Word or PowerPoint installed
+- A Word (.docx) or PowerPoint (.pptx) template you can edit
 
-## Supported Applications
+</div>
 
-- **Microsoft Word** - For `.docx` template files
-- **Microsoft PowerPoint** - For `.pptx` presentation files
-
-:::info Office Installation Required
-You need Microsoft Office installed on your computer. The web versions of Office don't support this integration.
+:::note
+This feature is in beta and works only with Microsoft Office on Windows. On a Mac, or with Office on the web, [upload an edited file](#edit-without-office-on-windows) instead.
 :::
 
-## How to Use Office Integration
+<span id="what-you-can-do"></span>
+<span id="supported-applications"></span>
+<span id="how-to-use-office-integration"></span>
+<span id="common-workflows"></span>
+<span id="quick-edit-workflow"></span>
+<span id="extended-editing-session"></span>
 
-### Opening a Document
+## Step 1: Open the Template in Office {#opening-a-document}
 
-1. **Find your template or deliverable** in TurboDocx
-2. **Click "Open in Word"** or **"Open in PowerPoint"** button
-3. **Wait for Office to launch** - This may take a few seconds
-4. **Start editing** - The document opens with all your content ready to edit
+1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+2. Open the menu of your template and click **Edit Template & Preferences**.
+3. On the template's page, click **Edit Template in Word** or **Edit Template in PowerPoint**. On a small screen the button says **Edit Template**.
 
-:::tip First Time Setup
-Your browser may ask permission to open Office applications. Click "Allow" or "Open" to enable the integration.
-:::
+![A template page with the Edit Template In Word button highlighted](/img/office_integration/edit_in_word.png)
 
-### While Editing
+4. If your browser asks for permission to open Office, click **Allow** or **Open**.
 
-**What you'll see:**
-- Your document opens in Word/PowerPoint as normal
-- An overlay appears in your browser showing "Editing in Progress"
-- The document is locked - other users can't edit it while you work
+Word or PowerPoint opens after a few seconds. You can also start while you fill in a document: open the settings menu and click **Edit in Word** or **Edit in PowerPoint**.
 
-**What you can do:**
-- Edit the document with full Office features
-- Use track changes, comments, and formatting tools
-- Save your work frequently (Ctrl+S or Cmd+S)
-- Work offline - changes sync when you're back online
+## Step 2: Edit and Save {#while-editing}
 
-**What happens automatically:**
-- Your changes save back to TurboDocx when you press Ctrl+S
-- Template variables are detected and updated
-- PDF previews regenerate in the background
-- Other users see the document is being edited
+1. Edit the template as usual. Track changes, comments and formatting all work.
+2. Press **Ctrl+S** often. Each save sends your changes to TurboDocx, and the PDF preview is made again in the background.
 
-### Finishing Your Edits
+<span id="working-offline"></span>
+<span id="save-frequently"></span>
 
-When you're done editing:
+Your browser shows **Editing in Progress** while you work, and the template stays locked for other people, also when you take a break. If you lose your connection, you can keep working. Your changes sync when you are back online, so save again then.
 
-1. **Save your final changes** in Word/PowerPoint (Ctrl+S)
-2. **Return to your browser** with TurboDocx open
-3. **Click "I'm Done Editing"** on the overlay
-4. **The document becomes available** for other users
+## Step 3: Finish Editing {#finishing-your-edits}
 
-:::warning Important: What Happens After "I'm Done Editing"
-Once you click "I'm Done Editing", **your Office document becomes read-only**. If you try to save again in Word/PowerPoint, you'll get an error message. This is normal and prevents conflicts with other users.
+1. Save one last time with **Ctrl+S**.
+2. Go back to TurboDocx in your browser.
+3. Click **I'm Done Editing**.
 
-**If you need to make more changes:**
-- Click "Open in Word" again to start a new editing session
-- This will give you a fresh editing session with save permissions
+<span id="template-variable-updates"></span>
+<span id="use-im-done-editing-properly"></span>
+
+TurboDocx unlocks the template and reloads it, with any variables you added or changed. Fill in the new ones if they need a default value.
+
+:::warning
+After you click **I'm Done Editing**, the file still open in Word or PowerPoint can't be saved to TurboDocx any more. To make more changes, click **Edit Template in Word** again and work in the file that opens.
 :::
 
 ## What Other Users See
 
-### When Someone is Editing
-- **Lock indicator** shows who is currently editing
-- **"Being edited by [Name]"** message appears
-- **All editing functions are disabled** for other users
-- **PDF preview updates** as the editor saves changes
+<span id="when-someone-is-editing"></span>
+<span id="when-editing-is-complete"></span>
+<span id="collaboration-workflow"></span>
+<span id="collaboration-etiquette"></span>
 
-### When Editing is Complete
-- **Lock is automatically removed**
-- **All users can edit again**
-- **Updated PDF preview** reflects the latest changes
+While you edit, other people see **Template Currently Being Edited** with your name, and can't change the template. When you click **I'm Done Editing**, the lock is removed and they can edit it, with your latest changes in the preview. Only one person can edit at a time, so finish your session when you are done.
 
-## Common Workflows
+## Edit Without Office on Windows
 
-### Quick Edit Workflow
-Perfect for small changes:
+Edit the file on your computer, then upload it to the same template:
 
-1. Click "Open in Word"
-2. Make your changes
-3. Save (Ctrl+S)
-4. Click "I'm Done Editing"
+1. On the template's page, click the arrow next to **Edit Template in Word**.
+2. Click **Upload DOCX** (or **Upload PPTX**).
 
-### Extended Editing Session
-For major revisions:
+![The menu under the arrow next to Edit Template in Word, with Upload DOCX highlighted](/img/office_integration/upload_docx.png)
 
-1. Click "Open in Word"
-2. Make multiple rounds of changes
-3. Save frequently throughout your session
-4. Take breaks - your session stays active
-5. When completely finished, click "I'm Done Editing"
+3. Drop your file in the window, or click it to choose one.
 
-### Collaboration Workflow
-Working with team members:
+## Which Templates Can't Be Opened in Office?
 
-1. **Person A** opens document for editing
-2. **Person B** sees lock message and waits
-3. **Person A** completes edits and clicks "I'm Done Editing"
-4. **Person B** can now click "Open in Word" to make their changes
-
-### Template Variable Updates
-When you add or modify template variables:
-
-1. Edit your template in Word
-2. Save your changes (Ctrl+S)
-3. Return to browser - you'll see "Files are changed" button
-4. Click "Files are changed" to update variables
-5. Fill in any new template variables
-6. Click "I'm Done Editing" when finished
-
-## Troubleshooting
-
-### "Office Won't Open" Issues
-
-**Problem:** Clicking "Open in Word" doesn't open the document
-
-**Solutions:**
-1. **Check Office Installation** - Make sure Microsoft Office is installed and activated
-2. **Try a Different Browser** - Edge works best, Chrome is also good
-3. **Allow Pop-ups** - Your browser might be blocking the Office protocol
-4. **Restart Your Browser** - Close all tabs and restart
-5. **Clear Cache** - Clear your browser cache and cookies
-
-### "Can't Save" Issues
-
-**Problem:** Getting errors when trying to save in Word/PowerPoint
-
-**Most Common Cause:** You clicked "I'm Done Editing" but Office is still open
-
-**Solution:** This is normal behavior! Once you click "I'm Done Editing", Word becomes read-only to prevent conflicts.
-
-**To continue editing:**
-1. Go back to TurboDocx in your browser
-2. Click "Open in Word" again
-3. This starts a new editing session with save permissions
-
-**Other Save Issues:**
-- **Check your internet connection** - Saves need an internet connection
-- **Make sure no one else is editing** - Only one person can edit at a time
-- **Try saving again** - Sometimes network delays cause temporary save failures
-
-### "Document is Locked" Messages
-
-**Problem:** TurboDocx says the document is being edited by someone else
-
-**What this means:** Another user currently has the document open for editing
-
-**Solutions:**
-1. **Wait for them to finish** - They'll click "I'm Done Editing" when finished
-2. **Contact the person** - Ask them if they're still actively editing
-3. **Admin can force unlock** - If you're an admin and the person isn't responding
-
-### "Long Delay" When Opening Word
-
-**Problem:** Word takes 10+ seconds to open after making template changes
-
-**Why this happens:** TurboDocx is processing your template variable changes
-
-**Solutions:**
-- **Be patient** - This is normal after variable updates
-- **Don't click multiple times** - Wait for Word to open
-- **Check your internet speed** - Slow connections take longer
-
-## Tips for Best Results
-
-### Save Frequently
-- Press **Ctrl+S** (Windows) or **Cmd+S** (Mac) often
-- Don't rely on auto-save - manual saves sync faster
-- Save before making major changes
-
-### Use "I'm Done Editing" Properly
-- **Always click it** when you're completely finished
-- **Don't click it** if you plan to continue editing soon
-- **Remember** - Office becomes read-only after clicking
-
-### Collaboration Etiquette
-- **Communicate with your team** about who's editing what
-- **Don't keep documents open** unnecessarily
-- **Finish editing sessions promptly** so others can work
-
-### Working Offline
-- You can work offline - changes sync when you reconnect
-- Save frequently when you're back online
-- Avoid having multiple people edit the same document offline
+- **Templates provided by TurboDocx.** Download the template, change it and upload it as a new one.
+- **Templates built in the TurboDocx editor.** Click **Edit template** to change them in the editor.
 
 ## System Requirements
 
-### Computer Requirements
-- **Windows 10/11** or **macOS** (latest versions recommended)
-- **Microsoft Office installed** (Office 365, Office 2019, or newer)
-- **Stable internet connection** for syncing changes
+<span id="computer-requirements"></span>
+<span id="browser-requirements"></span>
+<span id="office-versions"></span>
 
-### Browser Requirements
-- **Chrome** (recommended)
-- **Microsoft Edge** (recommended)
-- **Firefox** (may need setup)
-- **Safari** (limited support)
+| | Works | Notes |
+|---|---|---|
+| **Windows 10 or 11** | Yes | With a stable internet connection |
+| **macOS** | No | [Upload an edited file](#edit-without-office-on-windows) instead |
+| **Office 365, 2021 or 2019** | Yes | Installed on your computer |
+| **Office Online (web versions)** | No | |
+| **Older Office versions** | Not reliably | |
+| **Microsoft Edge, Chrome** | Yes | Recommended |
+| **Firefox** | Yes | May need setup |
 
-### Office Versions
-- ✅ **Office 365** - Full support
-- ✅ **Office 2021** - Full support
-- ✅ **Office 2019** - Full support
-- ❌ **Office Online** - Not supported (web versions)
-- ❌ **Older versions** - May not work properly
+## Troubleshooting
 
-## Getting Help
+<span id="tips-for-best-results"></span>
 
-If you're still having issues:
+### Why won't Word or PowerPoint open? {#office-wont-open-issues}
 
-1. **Contact your team admin** - They can check locks and permissions
-2. **Try a different computer** - Helps identify computer-specific issues
-3. **Test with a different template** - Helps identify template-specific issues
-4. **Check with IT support** - They can verify Office installation and network settings
+Office is missing, or your browser is blocking it.
 
-Remember: Office Integration is designed to work seamlessly, but like any technology, sometimes you need to try a few solutions to get everything working perfectly!
+1. Check that Microsoft Office is installed and activated.
+2. Allow pop-ups for TurboDocx in your browser.
+3. Close all tabs and restart the browser.
+4. Try Microsoft Edge or Chrome.
+5. Clear your browser's cache and cookies.
+
+### Why can't I save? {#cant-save-issues}
+
+You probably clicked **I'm Done Editing** while the file was still open. Go back to TurboDocx and click **Edit Template in Word** again to get a file you can save.
+
+If you didn't click it, check your internet connection and try again.
+
+### Why is the template locked? {#document-is-locked-messages}
+
+Someone else is editing it. The message shows who. Wait until they click **I'm Done Editing**, or ask them to.
+
+If they don't answer, an administrator can click **Force Unlock Template**.
+
+:::warning
+Force unlocking can lose the other person's unsaved changes. They have to start a new editing session or upload their file again.
+:::
+
+### Why does Word take so long to open? {#long-delay-when-opening-word}
+
+TurboDocx is processing changes to your variables. This can take 10 seconds or more after you change them. Wait, and don't click the button again.
+
+### What if it still doesn't work? {#getting-help}
+
+Try another template, then another computer, to find out which one causes it. Your administrator can check locks and permissions, and your IT team can check the Office installation and network.

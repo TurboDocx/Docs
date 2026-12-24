@@ -16,9 +16,21 @@ keywords:
 
 # Template Troubleshooting
 
-Before you throw your computer, watch this video! Your variables aren't broken, but your template might need a little bit of tender loving care. Here are the most common issues and how to fix them.
+When a variable doesn't fill in or an image is missing, the cause is usually its name, its place on the line, or the image format. Check these in order.
 
-<br />
+<span id="quick-troubleshooting-steps"></span>
+<span id="1-check-variable-naming"></span>
+<span id="2-verify-line-placement"></span>
+<span id="3-use-paragraph-markers"></span>
+<span id="4-check-your-image-formats"></span>
+<span id="6-test-your-template"></span>
+
+1. [The name is one word](#1-variable-naming-rules), with no spaces: `{CustomerName}`.
+2. [Images, rich text, sections and variable stacks are on their own line](#2-variables-must-be-on-their-own-line).
+3. [Images are PNG or JPEG](#4-images-must-be-png-or-jpeg).
+4. [In a presentation, each variable is in its own rectangle shape](#5-for-presentation-templates).
+
+After each fix, [create a deliverable](./How-to-Create-a-Deliverable.md) to test the template. If it still fails, test with simple text variables first, then add the complex ones back.
 
 ## Video Tutorial
 
@@ -34,61 +46,25 @@ Before you throw your computer, watch this video! Your variables aren't broken, 
   ></iframe>
 </div>
 
-<br />
-
 ## Common Variable Issues
 
-### 1. Variable Naming Rules
+### Why isn't my variable recognized? {#1-variable-naming-rules}
 
-All variables must be **one word only** - no spaces allowed inside the `{brackets}`.
+Its name probably has a space. A variable name must be one word inside the `{brackets}`.
 
-<div style={{display: 'grid', gap: '20px', marginBottom: '32px'}}>
+| Works | Doesn't work |
+|---|---|
+| `{CustomerName}` | `{Customer Name}` |
+| `{ProjectDate}` | `{Project Date}` |
+| `{ScopeSection}` | `{Scope Section}` |
 
-<div style={{backgroundColor: 'var(--ifm-color-success-contrast-background)', border: '1px solid var(--ifm-color-success-dark)', borderRadius: '8px', padding: '20px'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px'}}>
-    <span style={{fontSize: '20px'}}>✅</span>
-    <strong style={{color: 'var(--ifm-color-success-dark)', fontSize: '18px'}}>Correct - One word only</strong>
-  </div>
-  <div style={{backgroundColor: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-200)', borderRadius: '6px', padding: '16px', fontFamily: 'monospace', fontSize: '16px', lineHeight: '1.6'}}>
-    <code style={{backgroundColor: 'var(--ifm-color-success-contrast-background)', padding: '4px 8px', borderRadius: '4px', marginRight: '12px', color: 'var(--ifm-color-success-contrast-foreground)'}}>{'{CustomerName}'}</code>
-    <code style={{backgroundColor: 'var(--ifm-color-success-contrast-background)', padding: '4px 8px', borderRadius: '4px', marginRight: '12px', color: 'var(--ifm-color-success-contrast-foreground)'}}>{'{ProjectDate}'}</code>
-    <code style={{backgroundColor: 'var(--ifm-color-success-contrast-background)', padding: '4px 8px', borderRadius: '4px', color: 'var(--ifm-color-success-contrast-foreground)'}}>{'{ScopeSection}'}</code>
-  </div>
-  <div style={{marginTop: '12px', fontSize: '14px', color: 'var(--ifm-color-success-contrast-foreground)', fontStyle: 'italic'}}>
-    ✨ These variable names will work perfectly in your templates
-  </div>
-</div>
+Use descriptive names, such as `{ProjectStartDate}` instead of `{Date}`, and write them the same way in every template.
 
-<div style={{backgroundColor: 'var(--ifm-color-danger-contrast-background)', border: '1px solid var(--ifm-color-danger-dark)', borderRadius: '8px', padding: '20px'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px'}}>
-    <span style={{fontSize: '20px'}}>❌</span>
-    <strong style={{color: 'var(--ifm-color-danger-dark)', fontSize: '18px'}}>Incorrect - Contains spaces</strong>
-  </div>
-  <div style={{backgroundColor: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-200)', borderRadius: '6px', padding: '16px', fontFamily: 'monospace', fontSize: '16px', lineHeight: '1.6'}}>
-    <code style={{backgroundColor: 'var(--ifm-color-danger-contrast-background)', padding: '4px 8px', borderRadius: '4px', marginRight: '12px', color: 'var(--ifm-color-danger-contrast-foreground)', textDecoration: 'line-through'}}>{'{Customer Name}'}</code>
-    <code style={{backgroundColor: 'var(--ifm-color-danger-contrast-background)', padding: '4px 8px', borderRadius: '4px', marginRight: '12px', color: 'var(--ifm-color-danger-contrast-foreground)', textDecoration: 'line-through'}}>{'{Project Date}'}</code>
-    <code style={{backgroundColor: 'var(--ifm-color-danger-contrast-background)', padding: '4px 8px', borderRadius: '4px', color: 'var(--ifm-color-danger-contrast-foreground)', textDecoration: 'line-through'}}>{'{Scope Section}'}</code>
-  </div>
-  <div style={{marginTop: '12px', fontSize: '14px', color: 'var(--ifm-color-danger-contrast-foreground)', fontStyle: 'italic'}}>
-    ⚠️ Spaces inside brackets will prevent variables from being recognized
-  </div>
-</div>
+### Why is my image missing or my formatting gone? {#2-variables-must-be-on-their-own-line}
 
-</div>
+The variable shares its line with other text. Sections, images, rich text and variable stacks each need their own line.
 
-:::tip Naming Best Practices
-- Use **CamelCase** for multi-word variables: `{CustomerName}` instead of `{Customer Name}`
-- Keep names **descriptive but concise**: `{ProjectStartDate}` instead of `{Date}`
-- Be **consistent** across your templates: always use the same format
-:::
-
-<br />
-
-### 2. Variables Must Be On Their Own Line
-
-**Critical Rule:** When inserting sections, images, rich text, or a variable stack, the variable needs to be on its own line. Don't squeeze it into a sentence.
-
-If a variable that needs its own line sits inside a sentence, TurboDocx still generates the document and prints the value as plain text instead:
+If one of them sits inside a sentence, TurboDocx still generates the document and prints the value as plain text instead:
 
 - A variable stack prints its entries as plain lines, one per line, without paragraph formatting.
 - An image is left out.
@@ -98,161 +74,73 @@ When you open a template that has a stack inside a sentence, the template detail
 
 #### Examples: How to Format Variables Correctly
 
-<div style={{display: 'grid', gap: '24px', marginBottom: '32px'}}>
+Leave a blank line above and below the variable.
 
-<div style={{backgroundColor: 'var(--ifm-color-danger-contrast-background)', border: '1px solid var(--ifm-color-danger-dark)', borderRadius: '8px', padding: '20px'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px'}}>
-    <span style={{fontSize: '20px'}}>❌</span>
-    <strong style={{color: 'var(--ifm-color-danger-dark)', fontSize: '18px'}}>Incorrect - Variable mixed with other text</strong>
-  </div>
-  <div style={{backgroundColor: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-200)', borderRadius: '6px', padding: '16px', fontFamily: 'monospace', fontSize: '14px', lineHeight: '1.5'}}>
-    <div style={{marginBottom: '12px'}}>
-      <strong>Rich Text/Section Variables:</strong><br/>
-      <code style={{backgroundColor: 'var(--ifm-color-emphasis-100)', padding: '2px 4px', borderRadius: '3px'}}>Proposal Section: {'{ProposalSection}'}, If you have any questions about the proposal...</code>
-    </div>
-    <div>
-      <strong>Image Variables:</strong><br/>
-      <code style={{backgroundColor: 'var(--ifm-color-emphasis-100)', padding: '2px 4px', borderRadius: '3px'}}>Photo: {'{HeadshotImage}'}, Nicolas Fry, CEO</code>
-    </div>
-  </div>
-  <div style={{marginTop: '12px', fontSize: '14px', color: 'var(--ifm-color-danger-contrast-foreground)', fontStyle: 'italic'}}>
-    ⚠️ This format will prevent variables from working properly
-  </div>
-</div>
+**Doesn't work:** the variable is mixed with other text.
 
-<div style={{backgroundColor: 'var(--ifm-color-success-contrast-background)', border: '1px solid var(--ifm-color-success-dark)', borderRadius: '8px', padding: '20px'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px'}}>
-    <span style={{fontSize: '20px'}}>✅</span>
-    <strong style={{color: 'var(--ifm-color-success-dark)', fontSize: '18px'}}>Correct - Variable on its own line</strong>
-  </div>
-  <div style={{backgroundColor: 'var(--ifm-background-surface-color)', border: '1px solid var(--ifm-color-emphasis-200)', borderRadius: '6px', padding: '16px', fontFamily: 'monospace', fontSize: '14px', lineHeight: '1.5'}}>
-    <div style={{marginBottom: '20px'}}>
-      <strong>Rich Text/Section Variables:</strong><br/>
-      <code style={{backgroundColor: 'var(--ifm-color-emphasis-100)', padding: '2px 4px', borderRadius: '3px', display: 'block', marginTop: '8px'}}>
-        Proposal Section:<br/><br/>
-        {'{ProposalSection}'}<br/><br/>
-        If you have any questions about the proposal...
-      </code>
-    </div>
-    <div>
-      <strong>Image Variables:</strong><br/>
-      <code style={{backgroundColor: 'var(--ifm-color-emphasis-100)', padding: '2px 4px', borderRadius: '3px', display: 'block', marginTop: '8px'}}>
-        Photo:<br/><br/>
-        {'{HeadshotImage}'}<br/><br/>
-        Nicolas Fry, CEO
-      </code>
-    </div>
-  </div>
-  <div style={{marginTop: '12px', fontSize: '14px', color: 'var(--ifm-color-success-contrast-foreground)', fontStyle: 'italic'}}>
-    ✨ This format ensures variables work correctly and content flows properly
-  </div>
-</div>
+```text
+Proposal Section: {ProposalSection}, If you have any questions about the proposal...
 
-</div>
+Photo: {HeadshotImage}, Alex Smith, CEO
+```
 
-:::tip Key Takeaway
-Notice how in the correct examples, each variable is **completely isolated** on its own line with blank lines above and below. This separation is crucial for rich text, images, and section variables to function properly.
-:::
+**Works:** the variable is on its own line.
 
-<br />
+```text
+Proposal Section:
 
-### 3. Use Paragraph Markers to Debug
+{ProposalSection}
 
-One of the most common mistakes is thinking a variable is on its own line when it's not. To be sure, turn on the paragraph marker tool:
+If you have any questions about the proposal...
+```
 
-**In Microsoft Word:**
-- Click the paragraph icon (¶) to reveal hidden spaces and line breaks
-- It's the fastest way to catch formatting issues before they break your template
+```text
+Photo:
 
-**In Google Docs:**
-- Go to **View → Show non-printing characters**
-- You'll get the same results as Word
+{HeadshotImage}
 
-![Paragraph marker tool location in Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
+Alex Smith, CEO
+```
 
-When you activate the tool, it will resemble the image below. Since `{CustomerName}` is plain text, it can be incorporated into a paragraph. However, we will be utilizing a chart in Rich Text for `{Scope}`, so it needs to be on its own line. Paragraph symbols will indicate this distinction clearly.
+### How do I check that a variable is on its own line? {#3-use-paragraph-markers-to-debug}
 
-![Paragraph markers showing inline text variable vs. section variable on its own line](/img/additional_information/ptoolexample.png)
+Turn on paragraph marks to see hidden spaces and line breaks:
 
-<br />
+- **Microsoft Word:** click the paragraph icon (¶).
+- **Google Docs:** go to **View**, then **Show non-printing characters**.
 
-### 4. Images Must Be PNG or JPEG
+![The paragraph marker tool in the Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
 
-Your document or presentation can only carry **PNG** and **JPEG** images. If you put any other
-format into a rich text or image variable, TurboDocx leaves a short message in its place:
+In the picture below, `{CustomerName}` is plain text, so it can sit inside a paragraph. `{Scope}` will hold a chart in rich text, so it has its own line, with a paragraph mark at the end.
+
+![A document with paragraph marks on: CustomerName inside a paragraph and Scope on its own line](/img/additional_information/ptoolexample.png)
+
+### Why does my document say "Image not supported"? {#4-images-must-be-png-or-jpeg}
+
+The image isn't a PNG or JPEG. A document or presentation can only hold those two formats, so TurboDocx puts a short message in place of any other:
 
 ```
 [Image not supported: SVG — use PNG or JPEG (diagram.svg)]
 ```
 
-That message tells you three things: the format that wasn't accepted, what to use instead, and
-the file name, so you can find it among many images.
+The message gives the format that wasn't accepted, what to use instead, and the file name, so you can find it among many images.
 
 **Formats that get replaced with the message:** SVG, GIF, WebP, BMP, TIFF, HEIC, AVIF and ICO.
 
-:::caution The editor will show you the image anyway
+**How to fix it:** open the image in any editor, save it as PNG or JPEG, replace it in your variable and generate again. For logos and diagrams saved as SVG, export at 2x the size you need to keep them sharp.
 
-The rich text editor previews SVGs, GIFs and WebP files perfectly well, because your browser can
-display them even though a Word or PowerPoint file can't store them. So an image can look right
-while you're editing and still be replaced in the finished deliverable.
-
-If you see the "Image not supported" message in a document you just generated, that's why —
-nothing is broken. Convert the image and generate again.
-
+:::note
+The rich text editor still shows SVG, GIF and WebP images, because your browser can display them. An image can look right while you edit and be replaced in the finished document.
 :::
 
-**How to fix it:** open the image in any editor and re-save it as PNG or JPEG, then replace it in
-your variable. For logos and diagrams saved as SVG, exporting at 2× the size you need keeps them
-looking sharp.
+### Why don't variables work in my presentation? {#5-for-presentation-templates}
 
-<br />
+Put each variable in its own rectangle shape, not in a text box. Give the shape no fill and no outline so it is invisible. See [How to Create Presentation Templates](./How-to-Create-a-Presentation-Template.md).
 
-## Quick Troubleshooting Steps
+<span id="need-more-help"></span>
 
-When your variables aren't working, follow these steps in order:
+## Related Guides
 
-### 1. Check Variable Naming
-No spaces inside brackets - use `{CustomerName}` not `{Customer Name}`
-
-### 2. Verify Line Placement  
-Variables for images, rich text, or sections must be on their own line
-
-### 3. Use Paragraph Markers
-Turn on ¶ symbols to see hidden formatting issues
-
-### 4. Check Your Image Formats
-Only PNG and JPEG can go into a deliverable — convert SVG, GIF, WebP, BMP, TIFF, HEIC, AVIF and ICO first
-
-### 5. For Presentation Templates
-Use invisible rectangle shapes, not text boxes → [See presentation setup guide](./How-to-Create-a-Presentation-Template)
-
-### 6. Test Your Template
-Create a simple deliverable to verify everything works → [Learn how to create deliverables](./How-to-Create-a-Deliverable)
-<br/>
-
-:::tip Advanced Troubleshooting & Best Practices
-
-**If variables still aren't working:**
-- **Start simple:** Test with basic text variables first, then add complex ones
-- **Double-check spacing:** Use paragraph markers to confirm variables are completely isolated
-- **For presentations:** Ensure shapes are truly invisible (no fill, no outline)
-
-**Best practices for success:**
-- **Test your template** by creating a deliverable before finalizing → [See how](./How-to-Create-a-Deliverable)
-- **Keep variable names descriptive** but concise
-- **Use consistent formatting** across all templates → [Document templates](./How-to-Create-a-Document-Template) | [Presentation templates](./How-to-Create-a-Presentation-Template)
-
-:::
-
-## Need More Help?
-
-Still stuck? We're here to help! Check out our comprehensive guides:
-
-- [📄 Document Templates](./How-to-Create-a-Document-Template) - Learn to create Word/Google Doc templates
-- [📊 Presentation Templates](./How-to-Create-a-Presentation-Template) - Learn to create PowerPoint templates  
-- [🎯 Create Deliverables](./How-to-Create-a-Deliverable) - Learn to generate documents from templates
-- [📚 Full Documentation](https://docs.turbodocx.com) - Complete TurboDocx documentation
-
-If you need additional help, don't hesitate to reach out to our support team.
-
-<br />
+- [Create a document template](./How-to-Create-a-Document-Template.md) in Word or Google Docs.
+- [Create a presentation template](./How-to-Create-a-Presentation-Template.md) in PowerPoint.
+- [Create a deliverable](./How-to-Create-a-Deliverable.md) from a template.
