@@ -262,7 +262,7 @@ template instead.
   [TurboSign API](./API-Signatures.md) uses only the recipients and fields in the request, unless
   a recipient names one of the template's roles (`recipients[].role`):
   - **PDF template:** send its `templateId`. See
-    [Use it from code](./PDF-Signature-Templates.md#use-it-from-code).
+    [Use it from code](./API-PDF-Signature-Templates.md).
   - **Word or PowerPoint template:** generate a document from the template, then send its
     `deliverableId`. The roles and the fields made from template variables are sent with it.
     Fields placed at a fixed position are not, because the generated pages can differ from the

@@ -1,8 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useContext, useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import { useHistory, useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import Heading from '@theme-original/Heading';
+import MobileContents from '@theme-original/DocItem/TOC/Mobile';
+import { ContentsUnderTitle } from '@theme/DocItem/TOC/Mobile';
 
 // Where a search result lands: the heading is tinted, says which search led there, and takes focus,
 // so a screen reader starts reading from it (src/search/SearchDialog passes `fromSearch`).
@@ -27,7 +29,7 @@ function Landed({ query, children }) {
   );
 }
 
-export default function HeadingWrapper(props) {
+function LandingHeading(props) {
   const { hash, state } = useLocation();
   const query = useIsBrowser() && state?.fromSearch;
   const isTarget = hash ? props.id && hash === `#${props.id}` : props.as === 'h1';
@@ -36,5 +38,15 @@ export default function HeadingWrapper(props) {
     <Landed query={query}>
       <Heading {...props} className={clsx(props.className, 'dx-landed')} />
     </Landed>
+  );
+}
+
+export default function HeadingWrapper(props) {
+  const contents = useContext(ContentsUnderTitle) && props.as === 'h1';
+  return (
+    <>
+      <LandingHeading {...props} />
+      {contents && <MobileContents />}
+    </>
   );
 }

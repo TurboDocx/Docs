@@ -4885,7 +4885,7 @@ new Field(
 Use `action: 'unlock'` to keep a field visible but read-only until the box is checked. A
 malformed rule returns `400 InvalidConditionalRule`; a well-formed rule whose
 `controllingFieldKey` matches no checkbox **fails open** (the field stays visible/editable). See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields).
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields).
 
 ---
 
@@ -5899,7 +5899,7 @@ const fields: Field[] = [
 
 A malformed rule returns `400 InvalidConditionalRule`; a well-formed rule whose
 `controllingFieldKey` matches no checkbox **fails open** (the field stays visible/editable). See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields).
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields).
 
 **Template Configuration:**
 
@@ -5981,7 +5981,7 @@ fields = [
 
 A malformed rule returns `400 InvalidConditionalRule`; a well-formed rule whose
 `controllingFieldKey` matches no checkbox **fails open** (the field stays visible/editable). See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields).
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields).
 
 **Template Configuration:**
 
@@ -6117,7 +6117,7 @@ fields = [
 
 A malformed rule returns `400 InvalidConditionalRule`; a well-formed rule whose
 `controllingFieldKey` matches no checkbox **fails open** (the field stays visible/editable). See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields).
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields).
 
 **Template Configuration:**
 
@@ -6190,7 +6190,7 @@ fields := []turbodocx.Field{
 
 A malformed rule returns `400 InvalidConditionalRule`; a well-formed rule whose
 `ControllingFieldKey` matches no checkbox **fails open** (the field stays visible/editable). See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields).
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields).
 
 </TabItem>
 </Tabs>

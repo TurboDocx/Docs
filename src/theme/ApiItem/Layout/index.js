@@ -1,5 +1,6 @@
 import React, {useEffect} from 'react';
 import ApiItemLayout from '@theme-original/ApiItem/Layout';
+import { ContentsUnderTitle } from '@theme/DocItem/TOC/Mobile';
 import Head from '@docusaurus/Head';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -79,12 +80,14 @@ function useTallStickyColumn(isApiPage) {
 
 export default function ApiItemLayoutWrapper(props) {
   // This layout also renders every non-API doc (docItemComponent is @theme/ApiItem).
-  const {frontMatter} = useDoc();
+  const {frontMatter, toc} = useDoc();
   useTallStickyColumn(Boolean(frontMatter.api));
   return (
     <>
       <DocArticleJsonLd />
-      <ApiItemLayout {...props} />
+      <ContentsUnderTitle.Provider value={!frontMatter.hide_table_of_contents && toc.length > 0}>
+        <ApiItemLayout {...props} />
+      </ContentsUnderTitle.Provider>
     </>
   );
 }

@@ -290,6 +290,8 @@ module.exports = {
       items: [
         page('TurboSign/API-Signatures', 'TurboSign API guide'),
         page('TurboSign/API-Bulk-Signatures', 'Bulk signatures API'),
+        page('TurboSign/API-PDF-Signature-Templates', 'Send a PDF template'),
+        page('TurboSign/API-Conditional-Fields', 'Conditional fields API'),
         page('TurboSign/Webhooks', 'Webhooks'),
         {
           type: 'category',
@@ -318,7 +320,7 @@ module.exports = {
       label: 'TurboQuote API & SDK',
       slug: '/category/turboquote-api-and-sdk',
       description: 'Create and send quotes from code.',
-      items: [page('SDKs/quote', 'TurboQuote SDK')],
+      items: [page('SDKs/quote', 'TurboQuote SDK'), page('TurboQuote/API-Prepared-By', 'Prepared by in the API')],
     }),
     group({
       label: 'Documents API & SDK',

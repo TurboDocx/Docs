@@ -52,11 +52,31 @@
     align-self: flex-start;
   }
 }
+// There the two columns dissolve, so the example request can sit right after the description, before the field list.
 @media (max-width: 996px) {
+  .theme-api-markdown {
+    flex-flow: column nowrap;
+    margin: 0;
+  }
   .openapi-left-panel__container,
   .openapi-right-panel__container {
-    flex: 0 0 100%;
-    max-width: 100%;
+    display: contents;
+    > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+  .openapi-right-panel__container > .openapi-tabs__code-container {
+    order: 1;
+    margin: 0 0 1.5rem;
+  }
+  .openapi-left-panel__container > h2,
+  .openapi-left-panel__container > h2 ~ *,
+  .openapi-left-panel__container > .openapi-tabs__container {
+    order: 2;
+  }
+  .openapi-right-panel__container > :not(.openapi-tabs__code-container) {
+    order: 3;
   }
 }
 
@@ -348,8 +368,8 @@
 }
 @media (max-width: 996px) {
   .openapi-tabs__code-container .openapi-tabs__code-list-container {
-    flex-wrap: wrap;
     gap: 0.25rem;
+    overflow-x: auto;
     .openapi-tabs__code-item {
       flex: 0 0 auto !important;
       min-width: 3.5rem;
