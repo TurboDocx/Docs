@@ -1,7 +1,7 @@
 ---
 title: TurboSign SDK
 sidebar_position: 2
-sidebar_label: TurboSign
+sidebar_label: TurboSign SDK
 description: 'TurboSign SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: send documents for signature, track status, download signed PDFs and audit trails.'
 keywords:
 - turbodocx javascript

@@ -1,6 +1,6 @@
 ---
 title: How to Save a Signature Setup on a Template
-sidebar_label: Signature Setups on Templates
+sidebar_label: Save a signature setup
 sidebar_position: 1.6
 description: Set up signers, signature fields, CC, the email message and reminders once on a Word, PowerPoint or PDF template, save it, and reuse it every time the template is sent for signature.
 keywords:

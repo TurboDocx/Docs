@@ -1,7 +1,7 @@
 ---
 title: SDKs Overview
 sidebar_position: 1
-sidebar_label: Overview
+sidebar_label: Quickstart and API key
 description: Official TurboDocx SDKs for JavaScript, Python, PHP, Go, Java, and Ruby. Get started with document generation, deliverables, digital signatures, and quoting.
 keywords:
   - turbodocx sdk

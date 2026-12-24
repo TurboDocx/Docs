@@ -14,16 +14,187 @@ keywords:
   - sign in
   - forgot password
   - create an account
+hide_table_of_contents: true
 ---
 
+import { HomeIcon, HomeSearch } from '@site/src/components/DocsHome';
 
-# Welcome to TurboDocx 
+# TurboDocx documentation
 
-![TurboDocx welcome banner for document automation platform](/img/welcome_to_dev-docs/Welcome.png)
+Guides for the app, connections to the tools you already use, and the API.
+
+<HomeSearch />
+
+<div className="dx-home-links">
+
+Suggested
+
+- [Send a document for signature](./TurboSign/Setting-up-TurboSign.md)
+- [Create a template](./TurboDocx-Templating/How-to-Create-a-Template.md)
+- [Build a quote](./TurboQuote/Creating-a-New-Quote.md)
+- [Find your API key](./SDKs/index.md#1-get-your-credentials)
+
+</div>
+
+## Using TurboDocx
+
+<div className="dx-tiles">
+<div>
+
+<HomeIcon name="file" />
+
+### [Documents and templates](/docs/category/turbodocx-templating) {#generate-documents-and-presentations}
+
+Turn a Word or PowerPoint file into a reusable template, then fill it in.
+
+- [Create a template](./TurboDocx-Templating/How-to-Create-a-Template.md)
+- [Create a deliverable](./TurboDocx-Templating/How-to-Create-a-Deliverable.md)
+- [Variables](./TurboDocx-Templating/Additional-Information.md)
+
+</div>
+<div>
+
+<HomeIcon name="sign" />
+
+### [TurboSign](/docs/category/turbosign) {#get-documents-signed}
+
+Send documents for e-signature and track who has signed.
+
+- [Send a document for signature](./TurboSign/Setting-up-TurboSign.md)
+- [Manage your signatures](./TurboSign/Managing-Your-Signatures.md)
+- [Send in bulk](./TurboSign/Bulk-Signature-Sending.md)
+
+</div>
+<div>
+
+<HomeIcon name="quote" />
+
+### [TurboQuote](/docs/category/turboquote) {#build-and-send-quotes}
+
+Build quotes and proposals from products and price books.
+
+- [Create a quote](./TurboQuote/Creating-a-New-Quote.md)
+- [Add a product](./TurboQuote/Adding-a-New-Product.md)
+- [Quote numbering](./TurboQuote/How-to-Configure-Quote-Numbering.md)
+
+</div>
+<div>
+
+<HomeIcon name="automation" />
+
+### [Automation](/docs/category/pipelines)
+
+Pipelines take a folder of documents through extraction and signing.
+
+- [How Pipelines work](./Pipelines/TurboDocx-Pipelines.md)
+- [Create an e-signature pipeline](./Pipelines/Creating-an-E-Signature-Pipeline.md)
+
+</div>
+</div>
+
+## Connect your other tools
+
+<div className="dx-home-tools">
+
+- [Salesforce](./Integrations/SalesForce.md)
+- [HubSpot](./Integrations/Hubspot.md)
+- [Wrike](./Integrations/Wrike/index.md)
+- [Google Drive](./Integrations/Google-Drive.md)
+- [OneDrive and SharePoint](./Integrations/OneDrive-and-SharePoint.md)
+- [Zoom](./Integrations/Zoom.md)
+- [Microsoft Teams](./Integrations/Teams.md)
+- [Fireflies AI](./Integrations/Fireflies.md)
+- [ConnectWise PSA](./Integrations/ConnectWise-PSA.md)
+- [AI apps (MCP)](./Integrations/MCP-Server.md)
+- [All integrations](/docs/category/integrations)
+
+</div>
+
+## For developers: code, API and SDKs {#build-on-the-api-and-sdks}
+
+<div className="dx-tiles">
+<div>
+
+<HomeIcon name="key" />
+
+### [API & SDK basics](/docs/API)
+
+Get your API key, install an SDK in your language, make a first call.
+
+</div>
+<div>
+
+<HomeIcon name="code" />
+
+### [TurboSign API & SDK](/docs/category/turbosign-api-and-sdk)
+
+Send, track and embed signing from your own code. Webhooks.
+
+</div>
+<div>
+
+<HomeIcon name="code" />
+
+### [TurboQuote API & SDK](/docs/category/turboquote-api-and-sdk)
+
+Create and send quotes from code.
+
+</div>
+<div>
+
+<HomeIcon name="terminal" />
+
+### [Documents API & SDK](/docs/category/documents-api-and-sdk)
+
+Templates, variables and generated documents: every endpoint.
+
+</div>
+</div>
+
+## Account and sign-in help
+
+<div className="dx-home-help">
+<div>
+
+<HomeIcon name="user" />
+
+[Sign in or create an account](#sign-in-or-create-an-account)
+
+One sign-in page for everyone: work email, Google or your company single sign-on.
+
+</div>
+<div>
+
+<HomeIcon name="key" />
+
+[Forgot your password](#forgot-your-password)
+
+Reset it from the sign-in page. With single sign-on, use your identity provider.
+
+</div>
+<div>
+
+<HomeIcon name="mail" />
+
+[Please verify your email](#please-verify-your-email)
+
+What the message means and how to get a new verification email.
+
+</div>
+<div>
+
+<HomeIcon name="shield" />
+
+[Set up single sign-on (SSO)](./Advanced-Configuration/Single-Sign-On.md)
+
+For admins: connect your identity provider over SAML or OpenID Connect.
+
+</div>
+</div>
+
+## What TurboDocx does
 
 TurboDocx generates DOCX and PPTX documents from templates, collects legally binding e-signatures with TurboSign, and builds sales quotes and proposals with TurboQuote. Every product works from the TurboDocx app, a REST API, or an official SDK, so you can do this by hand or automate it from your own systems.
-
-This page is a map of the documentation. Pick the path that matches what you're trying to do.
 
 ## What you need before you start
 
@@ -35,7 +206,7 @@ This page is a map of the documentation. Pick the path that matches what you're 
 
 TurboDocx uses one sign-in page for everyone. It opens whenever you visit the app signed out.
 
-**Sign in**
+### Sign in
 
 1. Go to the TurboDocx app. The **Sign in to TurboDocx** page asks you to enter your work email.
 2. Enter your email and continue.
@@ -45,13 +216,13 @@ TurboDocx uses one sign-in page for everyone. It opens whenever you visit the ap
    - If you use Google, choose the Google sign-in option and pick your account.
 4. You land on your home page.
 
-**Create an account**
+### Create an account
 
 1. On the **Sign in to TurboDocx** page, click **Create an account**.
 2. Fill in the **Create your account** form, or use the Google sign-in option.
 3. Verify your email address if asked. Look for the message we send and follow the link in it.
 
-**Forgot your password**
+### Forgot your password
 
 1. Enter your email on the sign-in page, then click **Forgot password?** on the **Enter your password** page.
 2. Follow the instructions in the email we send you to choose a new password. If nothing arrives, check your spam folder.
@@ -65,43 +236,6 @@ When you sign in, your home page is the AI Assistant. Type what you need in plai
 
 - [How to Use the AI Assistant](./How-to-Use-the-AI-Assistant.md): ask questions, attach files, turn a document into a template, and approve what it sends.
 - [Dashboard](./Dashboard.md): see which documents are waiting for signature and send reminders. To open it, click **Browse** at the top of the left sidebar, then the bar chart icon.
-
-## Generate documents and presentations
-
-TurboDocx Templating turns an existing Word or PowerPoint file into a reusable template with variables, then fills it in to produce a finished document.
-
-- [How to Create a Template](./TurboDocx-Templating/How-to-Create-a-Template.md): turn an existing document into a reusable template.
-- [How to Create a Document Template](./TurboDocx-Templating/How-to-Create-a-Document-Template.md) and [How to Create a Presentation Template](./TurboDocx-Templating/How-to-Create-a-Presentation-Template.md): format-specific walkthroughs for Word and PowerPoint.
-- [How to Create a Deliverable](./TurboDocx-Templating/How-to-Create-a-Deliverable.md): generate a finished document from a template.
-- [How to Review a Returned Copy](./TurboDocx-Templating/How-to-Review-a-Returned-Copy.md): go through the edits and comments a client made to one of your documents, then save the result.
-
-## Get documents signed
-
-TurboSign sends documents for e-signature, tracks who has signed, and keeps the completed audit trail.
-
-- [Setting up TurboSign](./TurboSign/Setting-up-TurboSign.md): send your first document for signature.
-- [Managing Your Signatures](./TurboSign/Managing-Your-Signatures.md): resend, remind, void, and download signed documents.
-- [API Signatures](./TurboSign/API-Signatures.md): send and track signature requests from your own code.
-
-## Build and send quotes
-
-TurboQuote builds sales quotes and proposals from a product catalog, price books, and line items.
-
-- [Creating a New Quote](./TurboQuote/Creating-a-New-Quote.md): build your first quote.
-- [Adding a New Product](./TurboQuote/Adding-a-New-Product.md) and [Bulk Importing from a Spreadsheet](./TurboQuote/Bulk-Importing-from-a-Spreadsheet.md): populate your product catalog.
-
-## Build on the API and SDKs
-
-Every TurboDocx product is also a REST API. Official SDKs cover JavaScript/TypeScript, Python, PHP, Go, Java, and Ruby, so most teams never call the raw API by hand.
-
-- [SDKs Overview](./SDKs/index.md): pick your language, install the client library, and find your API key.
-- [Deliverable API](./API/Deliverable-API.md): the document-generation endpoints behind the Deliverable SDKs.
-
-## Connect your other tools
-
-- [Google Drive](./Integrations/Google-Drive.md) and [OneDrive and SharePoint](./Integrations/OneDrive-and-SharePoint.md): import templates from cloud storage and export deliverables back to it.
-- [Salesforce](./Integrations/SalesForce.md), [HubSpot](./Integrations/Hubspot.md), [Zoom](./Integrations/Zoom.md), and [Wrike](./Integrations/Wrike/index.md): trigger document generation and signature workflows from the tools your team already uses.
-- [TurboDocx Pipelines](./Pipelines/TurboDocx-Pipelines.md): automate document intake, field extraction, and signing end to end.
 
 ## Configure your organization
 

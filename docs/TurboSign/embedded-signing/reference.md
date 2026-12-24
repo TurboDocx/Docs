@@ -1,7 +1,7 @@
 ---
 title: Embedded Signing API Reference
 slug: /TurboSign/embedded-signing/reference
-sidebar_label: API reference
+sidebar_label: Embedded signing reference
 sidebar_position: 6
 description: Reference for TurboSign embedded signing. createEmbeddedSignature, createSigningUrl, getEmbeddedSigningSettings and the turbosign:completed event, each with request and response fields, a code sample in every SDK language, and errors.
 keywords:

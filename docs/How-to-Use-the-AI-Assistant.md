@@ -1,6 +1,6 @@
 ---
 title: How to Use the AI Assistant
-sidebar_label: AI Assistant
+sidebar_label: Home page and AI Assistant
 sidebar_position: 1.5
 description: Use the TurboDocx AI Assistant on your home page to ask questions, attach Word or PDF files, turn a document into a template, and approve anything it wants to send.
 keywords:

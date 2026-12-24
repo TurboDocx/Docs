@@ -1,6 +1,6 @@
 ---
 title: How to Review a Returned Copy
-sidebar_label: Review a Returned Copy
+sidebar_label: Review a returned copy
 sidebar_position: 6.5
 description: When a client sends back a Word copy of your document with edits or comments, compare it with your version, accept or reject each change, and save the result as a new version or a new document.
 keywords:
