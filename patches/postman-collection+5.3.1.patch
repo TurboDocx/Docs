@@ -1,0 +1,12 @@
+diff --git a/node_modules/postman-collection/lib/superstring/dynamic-variables.js b/node_modules/postman-collection/lib/superstring/dynamic-variables.js
+index 83424a3..7d8028a 100644
+--- a/node_modules/postman-collection/lib/superstring/dynamic-variables.js
++++ b/node_modules/postman-collection/lib/superstring/dynamic-variables.js
+@@ -1,4 +1,6 @@
+-var faker = require('@faker-js/faker/locale/en'),
++// Patched: faker 5 is vulnerable and faker 10 dropped the API used below. These generators only fill
++// Postman {{$random...}} variables, which the docs do not use, so they return ''.
++var faker = new Proxy(function () { return ''; }, { get: function () { return faker; } }),
+     uuid = require('uuid'),
+ 
+     // locale list generated from: https://github.com/chromium/chromium/blob/master/ui/base/l10n/l10n_util.cc
