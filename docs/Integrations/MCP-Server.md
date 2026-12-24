@@ -85,7 +85,7 @@ Authorization: Bearer <YOUR_TURBODOCX_API_KEY>
 
 The server also publishes OAuth 2.0 Protected Resource Metadata ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)), so MCP clients can find out where to sign in:
 
-- Any `401` response includes `WWW-Authenticate: Bearer resource_metadata="<metadata URL>"`.
+- Any `401` response includes `WWW-Authenticate: Bearer resource_metadata="<metadata URL>", scope="openid profile email offline_access"`.
 - The metadata document is public JSON:
 
 ```bash
@@ -96,7 +96,8 @@ curl https://mcp.turbodocx.com/mcp/.well-known/oauth-protected-resource
 {
   "resource": "https://mcp.turbodocx.com/mcp",
   "authorization_servers": ["<TurboDocx sign-in server>"],
-  "bearer_methods_supported": ["header"]
+  "bearer_methods_supported": ["header"],
+  "scopes_supported": ["openid", "profile", "email", "offline_access"]
 }
 ```
 
@@ -350,6 +351,8 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turbodocx_kb_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
 | `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the knowledge base entry, so it follows the entry. |
 
+Creating, changing and deleting entries, and swapping a copy, need the **administrator** or **contributor** role. A **user** can search and read entries.
+
 ### Template folders
 
 | Tool | What it does |
@@ -359,6 +362,8 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turbodocx_update_folder` | Renames a folder or changes its description. |
 | `turbodocx_delete_folder` | Destructive. Deletes a folder. A folder that still holds templates or knowledge base entries is not deleted. |
 | `turbodocx_move_template` | Moves a template into a folder, or out of every folder. |
+
+Every role can list folders. Creating, changing and deleting folders, and moving templates, need the **administrator** or **contributor** role.
 
 ### Quotes (TurboQuote)
 
@@ -449,7 +454,7 @@ Use `turbosign_create_review_link` to prepare a document and check it before any
 
 ### `401 Unauthorized`
 
-The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resource_metadata="..."` header. The server doesn't say which check failed, on purpose. Check, in order:
+The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resource_metadata="...", scope="..."` header. The server doesn't say which check failed, on purpose. Check, in order:
 
 - The `Authorization` header is present and reads `Bearer <key>` with a single space.
 - The key is copied in full and is still active (it hasn't been deleted or regenerated in **Settings**, then **API keys**).

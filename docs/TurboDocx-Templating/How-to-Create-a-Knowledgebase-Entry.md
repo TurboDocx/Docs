@@ -16,7 +16,8 @@ Save content you use again and again, such as your company name, a rate or a sta
 <div className="dx-meta">
 
 - **About 3 minutes**
-- You need: the content you want to reuse
+- You need: the **Administrator** or **Contributor** role, to create, edit or delete entries
+- The content you want to reuse
 - The name of the variable it should fill, such as `{Scope}`
 
 </div>
