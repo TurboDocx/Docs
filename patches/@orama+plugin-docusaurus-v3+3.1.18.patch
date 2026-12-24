@@ -1,22 +1,17 @@
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-index 4a1b45a..14165da 100644
+index 4a1b45a..7fce2ca 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-@@ -114,6 +114,13 @@ async function createOramaGzip({ oramaInstance, context }) {
-     writeFileSync(indexPath(context.generatedFilesDir, version), gzippedOrama);
-     console.debug('Orama: Gzipped index file created.');
- }
-+// TurboDocx: one docs instance holds guides, API and SDKs, so the stock
-+// category (the instance id, "default") made a single facet. Bucket by the
-+// top-level docs folder instead; anything else is a user guide.
-+const DOCS_BUCKETS = { API: 'API reference', SDKs: 'SDKs', TurboSign: 'TurboSign', TurboQuote: 'TurboQuote', Integrations: 'Integrations' };
-+export function docsBucket(path) {
-+    return DOCS_BUCKETS[(path || '').split(/[/#]/)[2]] || 'Guides';
-+}
- async function fetchOramaDocs(searchDataConfig, context) {
-     let versions = [];
-     const docsInstances = [];
-@@ -133,7 +140,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -10,6 +10,8 @@ import MarkdownIt from 'markdown-it';
+ import matter from 'gray-matter';
+ import { createOramaInstance, fetchEndpointConfig, loggedOperation } from './utils.js';
+ import { DeployType } from './types.js';
++// TurboDocx: chips by product and audience, instead of one "default" chip for the whole docs instance.
++import { docsBucket } from '../../../../src/utils/docsBucket.mjs';
+ async function generateDocs({ siteDir, version, category, data }) {
+     const { title, permalink, source } = data;
+     const fileContent = readFileSync(source.replace('@site', siteDir), 'utf-8');
+@@ -133,7 +135,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                          const currentVersion = loadedVersions.find((v) => v.versionName === version);
                          if (!currentVersion)
                              return;
@@ -25,7 +20,7 @@ index 4a1b45a..14165da 100644
                              siteDir: context.siteDir,
                              version,
                              category: docsInstance,
-@@ -166,7 +173,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -166,7 +168,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                      const loadedInstance = value[instance];
                      if (!loadedInstance)
                          return;
@@ -34,7 +29,7 @@ index 4a1b45a..14165da 100644
                          siteDir: context.siteDir,
                          version: 'current',
                          category: 'pages',
-@@ -184,7 +191,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -184,7 +186,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                  section: curr.originalTitle,
                  version: curr.version,
                  path: curr.path,
