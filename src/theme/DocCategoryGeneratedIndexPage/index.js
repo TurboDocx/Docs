@@ -31,9 +31,10 @@ export default function DocCategoryGeneratedIndexPage({ categoryGeneratedIndex: 
   const category = useCurrentSidebarCategory();
   const { start, sections = {}, developers } = category.customProps ?? {};
   const sorted = Object.entries(sections).map(([name, ids]) => [name, category.items.filter((item) => ids.includes(item.docId))]);
-  const placed = [start, ...Object.values(sections).flat()];
-  const rest = category.items.filter((item) => !placed.includes(item.docId));
-  const first = category.items.find((item) => item.docId === start);
+  // Groups inside a group have no docId, so an unset `start` must not match them.
+  const first = start && category.items.find((item) => item.docId === start);
+  const placed = Object.values(sections).flat();
+  const rest = category.items.filter((item) => item !== first && !placed.includes(item.docId));
   return (
     <>
       <PageMetadata title={page.title} description={page.description} keywords={page.keywords} image={useBaseUrl(page.image)} />
