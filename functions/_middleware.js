@@ -10,8 +10,6 @@
 import { ANSWERS } from '../src/search/answers.mjs';
 import { answerFor, MAX_RESULTS, search } from '../src/search/core.mjs';
 
-export { search };
-
 const MD_TYPE = 'text/markdown; charset=utf-8';
 
 // Agent discovery links (keep in sync with the Link rules in static/_headers).

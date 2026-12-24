@@ -5,6 +5,7 @@
 // query is a sum of looked-up weights. Measure ranking changes with npm run search:eval.
 // Same file as the other TurboDocx site's copy; keep them in step.
 
+// oxlint-disable-next-line import/no-relative-parent-imports -- one engine for the build, the site and agents
 import { tokenize } from '../src/search/core.mjs';
 
 const TERMS_PER_PAGE = 80;

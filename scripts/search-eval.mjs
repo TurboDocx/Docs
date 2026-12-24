@@ -34,7 +34,8 @@ if (!fs.existsSync(indexFile)) {
 const raw = fs.readFileSync(indexFile, 'utf8');
 const index = JSON.parse(raw);
 
-const { search, onRequest } = await import('../functions/_middleware.js');
+// oxlint-disable-next-line import/no-relative-parent-imports -- scores the code that is deployed
+const [{ search }, { onRequest }] = await Promise.all([import('../src/search/core.mjs'), import('../functions/_middleware.js')]);
 
 const problems = [];
 const urls = new Set(index.docs.map((d) => d.u));
@@ -52,8 +53,8 @@ for (const q of bench.queries) {
 const median = (a) => a.toSorted((x, y) => x - y)[Math.floor(a.length / 2)];
 const COLD = `
 import fs from 'node:fs';
-const [mw, idx, q] = process.argv.slice(1);
-const { search } = await import(mw);
+const [core, idx, q] = process.argv.slice(1);
+const { search } = await import(core);
 const raw = fs.readFileSync(idx, 'utf8');
 const a = performance.now();
 const index = JSON.parse(raw);
@@ -62,7 +63,7 @@ search(index, q);
 console.log(JSON.stringify([b - a, performance.now() - b]));`;
 const coldRuns = Array.from({ length: 7 }, () =>
   JSON.parse(
-    execFileSync(process.execPath, ['--input-type=module', '-e', COLD, path.join(root, 'functions/_middleware.js'), indexFile, bench.queries[0].q], {
+    execFileSync(process.execPath, ['--input-type=module', '-e', COLD, path.join(root, 'src/search/core.mjs'), indexFile, bench.queries[0].q], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }),
@@ -125,7 +126,8 @@ const noneQueries = rows.filter((x) => x.q.none).map((r) => r.q.q);
 const empties = [];
 for (const q of noneQueries) {
   // oxlint-disable-next-line no-await-in-loop -- a handful of queries, run one after another on purpose
-  empties.push((await ask(q)).includes('No results.'));
+  const answer = await ask(q);
+  empties.push(answer.includes('No results.'));
 }
 for (const [i, empty] of empties.entries()) {
   if (!empty) {
@@ -135,7 +137,8 @@ for (const [i, empty] of empties.entries()) {
 
 for (const { q, links } of bench.queries.filter((x) => x.links)) {
   // oxlint-disable-next-line no-await-in-loop -- as above
-  if (!(await ask(q)).includes(`](${links})`)) {
+  const answer = await ask(q);
+  if (!answer.includes(`](${links})`)) {
     problems.push(`"${q}" should link ${links}`);
   }
 }
@@ -165,6 +168,7 @@ for (const r of rows) {
 }
 
 if (bench.readerIndex) {
+  // oxlint-disable-next-line import/no-relative-parent-imports -- as above
   const { readerSearch } = await import('../src/search/reader.mjs');
   const readerIndex = JSON.parse(fs.readFileSync(path.join(root, bench.readerIndex), 'utf8'));
   for (const who of ['app', 'dev']) {
@@ -174,7 +178,7 @@ if (bench.readerIndex) {
       const got = readerSearch({ index: readerIndex, query: q.q }).results.map((r) => r.page.u);
       const rank = got.findIndex((u) => ok.has(u)) + 1;
       if (rank !== 1) {
-        console.log(`  MISS [reader ${who}] "${q.q}": ${rank ? `rank ${rank}` : 'not found'}; got ${got.slice(0, 3).join(', ') || '(none)'}`);
+        console.log(`  MISS [reader ${who}] "${q.q}": ${rank ? `rank ${rank}` : 'not found'}; got ${got.length > 0 ? got.slice(0, 3).join(', ') : '(none)'}`);
       }
       return rank;
     });

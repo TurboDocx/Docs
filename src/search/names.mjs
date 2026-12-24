@@ -8,6 +8,7 @@ export const NAMES = {
   '/docs/TurboSign/Setting-up-TurboSign': ['turbosign', 'docusign', 'adobe sign', 'send for signature', 'signature', 'signature field'],
   '/docs/TurboSign/Managing-Your-Signatures': ['remind signer', 'cancel document', 'download signed document'],
   '/docs/TurboSign/Email-Deliverability-and-DKIM-DMARC': ['email spam', 'email not received'],
+  '/docs/SDKs/quote': ['turboquote api', 'turboquote sdk'],
   '/docs/TurboQuote/Creating-a-New-Quote': ['turboquote', 'cpq', 'proposal'],
   '/docs/TurboQuote/Adding-a-New-Product': ['price book', 'product catalog'],
   '/docs/TurboQuote/Bulk-Importing-from-a-Spreadsheet': ['import products', 'excel', 'csv'],

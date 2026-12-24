@@ -159,9 +159,12 @@ export function rank({ index, query, typing = false, literal = false, weigh = ()
       return { page, score: sum * hits.length * boost * weigh(page) };
     })
     .filter((r) => r.score > 0)
-    // sort, not toSorted: this also runs in readers' browsers
+    // oxlint-disable-next-line unicorn/no-array-sort -- toSorted is missing in older browsers, and readers search in theirs
     .sort((a, b) => b.score - a.score);
-  const corrected = fixed.reduce((text, [from, to]) => text.replace(from, to), fixed.length > 0 ? query.toLowerCase().trim() : '');
+  let corrected = fixed.length > 0 ? query.toLowerCase().trim() : '';
+  for (const [from, to] of fixed) {
+    corrected = corrected.replace(from, to);
+  }
   return { terms, corrected, results };
 }
 

@@ -3,7 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSearchIndex } from './search-index.mjs';
-import { onRequest, wantsMarkdown, twinPath, search } from '../functions/_middleware.js';
+import { onRequest, wantsMarkdown, twinPath } from '../functions/_middleware.js';
+import { search } from '../src/search/core.mjs';
 
 const assets = { '/docs.md': '# Docs', '/docs/API/Deliverable-API.md': '# Deliverable API', '/docs/Some%20Page.md': '# Encoded' };
 const env = {
