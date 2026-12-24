@@ -277,7 +277,7 @@ function run(out, write) {
         return v ? JSON.parse(v) : '';
       };
       const route = `/${p.route}`;
-      return { route, html: p.html, title: field('title'), description: field('description'), url: `${SITE}${p.mdUrl}`, body: stripFrontmatter(md), names: namesFor(route), audience: audienceOf(route) };
+      return { route, html: p.html, title: field('title'), description: field('description'), url: `${SITE}${p.mdUrl}`, body: stripFrontmatter(md), names: namesFor({ route, html: p.html, title: field('title') }), audience: audienceOf(route) };
     });
     const index = buildSearchIndex(contents);
     if (index.docs.length !== twins) fail('agent-search-index.json', `${index.docs.length} pages indexed, ${twins} twins`);

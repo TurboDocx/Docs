@@ -48,7 +48,9 @@ export function buildSearchIndex(pages) {
       }
     };
     // Headings outside code blocks only: a "# comment" in a bash sample is not a heading.
-    const prose = p.body.replaceAll(/^(```|~~~)[\s\S]*?^\1/gm, '');
+    // A list item or heading that is only a link names another page, so its words are not this page's.
+    const body = p.body.replaceAll(/^\s*(?:[-*]|#{1,6}) \[[^\]]+\]\([^)]*\)(?:\s*\{#[^}]+\})?\s*$/gm, '');
+    const prose = body.replaceAll(/^(```|~~~)[\s\S]*?^\1/gm, '');
     add(p.title, FIELDS.title);
     const names = (p.names ?? []).join(' ');
     add(names, FIELDS.names);
@@ -58,7 +60,7 @@ export function buildSearchIndex(pages) {
     for (const h of headings) {
       add(h, FIELDS.heading);
     }
-    add(p.body, FIELDS.body);
+    add(body, FIELDS.body);
     // Words the page is about by its own account (title, URL, summary, headings).
     const own = new Set(tokenize([p.title, names, slugText(p.url), p.description, ...headings].join(' ')));
     return { w, own, len: [...w.values()].reduce((a, b) => a + b, 0) };

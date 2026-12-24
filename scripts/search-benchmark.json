@@ -76,6 +76,13 @@
     { "kind": "api", "q": "generate-deliverable", "best": "/docs/API/generate-deliverable.md", "also": ["/docs/API/Deliverable-API.md"], "who": "dev", "readerOnly": true },
     { "kind": "product", "q": "agent skills", "best": "/docs/SDKs/agent-skills.md", "who": "dev", "readerOnly": true },
     { "kind": "elsewhere", "q": "pricing", "links": "https://www.turbodocx.com/pricing" },
+    { "kind": "task", "q": "send a document", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "who": "app" },
+    { "kind": "task", "q": "get a document signed", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "who": "app" },
+    { "kind": "task", "q": "create a quote", "best": "/docs/TurboQuote/Creating-a-New-Quote.md", "who": "app" },
+    { "kind": "task", "q": "add a product", "best": "/docs/TurboQuote/Adding-a-New-Product.md", "who": "app" },
+    { "kind": "task", "q": "create a deliverable", "best": "/docs/TurboDocx-Templating/How-to-Create-a-Deliverable.md", "who": "app" },
+    { "kind": "task", "q": "send in bulk", "best": "/docs/TurboSign/Bulk-Signature-Sending.md", "who": "app" },
+    { "kind": "task", "q": "manage signatures", "best": "/docs/TurboSign/Managing-Your-Signatures.md", "who": "app" },
     { "kind": "none", "q": "chocolate lasagna", "none": true },
     { "kind": "none", "q": "kubernetes", "none": true },
     { "kind": "none", "q": "zzqx", "none": true }

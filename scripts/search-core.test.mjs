@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildSearchIndex } from './search-index.mjs';
+import { namesFor } from './reader-index.mjs';
 import { answerFor, rank } from '../src/search/core.mjs';
 import { ANSWERS } from '../src/search/answers.mjs';
 import { NAMES } from '../src/search/names.mjs';
@@ -68,4 +69,18 @@ test('every answer says what its page says', () => {
 
 test('other names belong to real pages', () => {
   assert.ok(Object.keys(NAMES).every((route) => route.startsWith('/docs')));
+});
+
+test('a menu of links does not make a page about what it links to', () => {
+  const hub = page('home', 'Home', '- [Order a pizza](/pizza)\n\n### [Order a pizza](/pizza) {#p}\n\nPick a [pizza guide](/pizza) to start.');
+  const [doc] = buildSearchIndex([...pages, hub]).docs.slice(-1);
+  assert.equal('order' in doc.k, false);
+  assert.equal('pizza' in doc.k, true); // a link inside a sentence still counts
+});
+
+test('the menu label is another name for the page', () => {
+  const html = '<nav class="theme-doc-breadcrumbs"><span class="breadcrumbs__link">Guides</span><span class="breadcrumbs__link">Send in bulk</span></nav>';
+  assert.deepEqual(namesFor({ route: '/docs/x', html, title: 'Bulk Signature Sending' }), ['Send in bulk']);
+  assert.equal(namesFor({ route: '/docs/x', html, title: 'Send in bulk' }), undefined);
+  assert.equal(namesFor({ route: '/docs/x', html: html.replace('Send in bulk', 'Overview'), title: 'Embedded' }), undefined);
 });

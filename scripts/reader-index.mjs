@@ -48,10 +48,16 @@ function sections({ html, body }) {
     .filter(([text]) => text);
 }
 
-const crumbs = (html) =>
-  [...(html.match(/<nav class="theme-doc-breadcrumbs[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<(?:a|span) class="breadcrumbs__link"[^>]*>(?:<span[^>]*>)?([^<]+)/g)].map((m) => decode(m[1])).slice(0, -1);
+const trail = (html) =>
+  [...(html.match(/<nav class="theme-doc-breadcrumbs[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<(?:a|span) class="breadcrumbs__link"[^>]*>(?:<span[^>]*>)?([^<]+)/g)].map((m) => decode(m[1]));
 
-export const namesFor = (route) => NAMES[route];
+// A page's other names: the hand-written ones, and what the menu calls it (the end of its breadcrumb).
+export function namesFor({ route, html, title }) {
+  const label = trail(html).at(-1);
+  const own = label && label !== title && !['Overview', 'Introduction'].includes(label) ? [label] : [];
+  const names = [...(NAMES[route] ?? []), ...own];
+  return names.length > 0 ? names : undefined;
+}
 
 // index: the agents' index; pages: [{ route, html, body }] in the same order.
 export function buildReaderIndex({ index, pages }) {
@@ -60,7 +66,7 @@ export function buildReaderIndex({ index, pages }) {
     docs: index.docs.map(({ s, ...doc }, i) => {
       const { route, html, body } = pages[i];
       const method = body.match(/^`(GET|POST|PUT|PATCH|DELETE) https?:/m)?.[1];
-      return { ...doc, u: route, d: s, b: docsBucket(route), c: crumbs(html), h: sections({ html, body }), ...(method && { m: method }) };
+      return { ...doc, u: route, d: s, b: docsBucket(route), c: trail(html).slice(0, -1), h: sections({ html, body }), ...(method && { m: method }) };
     }),
   };
 }
