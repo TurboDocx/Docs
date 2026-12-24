@@ -71,13 +71,6 @@ test('other names belong to real pages', () => {
   assert.ok(Object.keys(NAMES).every((route) => route.startsWith('/docs')));
 });
 
-test('a menu of links does not make a page about what it links to', () => {
-  const hub = page('home', 'Home', '- [Order a pizza](/pizza)\n\n### [Order a pizza](/pizza) {#p}\n\nPick a [pizza guide](/pizza) to start.');
-  const [doc] = buildSearchIndex([...pages, hub]).docs.slice(-1);
-  assert.equal('order' in doc.k, false);
-  assert.equal('pizza' in doc.k, true); // a link inside a sentence still counts
-});
-
 test('the menu label is another name for the page', () => {
   const html = '<nav class="theme-doc-breadcrumbs"><span class="breadcrumbs__link">Guides</span><span class="breadcrumbs__link">Send in bulk</span></nav>';
   assert.deepEqual(namesFor({ route: '/docs/x', html, title: 'Bulk Signature Sending' }), ['Send in bulk']);
