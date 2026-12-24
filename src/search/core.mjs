@@ -18,7 +18,12 @@ const FOLD = new Map([
   ['pricing', 'price'],
   ['cost', 'price'],
 ]);
-// Lowercase words, no stop words, plural "s"/"ies" dropped (templates -> template), variants folded.
+// "-ing" and "-ed" dropped (sending -> send, stopped -> stop, filling -> fill).
+const stem = (t) => {
+  const root = /^(.{3,})(?:ing|ed)$/.exec(t)?.[1];
+  return root?.replace(/(.{2,})([^lsz])\2$/, '$1$2') ?? t;
+};
+// Lowercase words, no stop words, plural "s"/"ies" and endings dropped (templates -> template), variants folded.
 const singular = (t) => {
   if (t.length > 4 && t.endsWith('ies')) {
     return `${t.slice(0, -3)}y`;
@@ -33,7 +38,8 @@ export const tokenize = (s) =>
     .filter((t) => t.length > 1 && !STOP.has(t))
     .map((t) => {
       const one = singular(t);
-      return FOLD.get(one) ?? one;
+      const root = stem(FOLD.get(one) ?? one);
+      return FOLD.get(root) ?? root;
     });
 
 // Edit distance at most 1 (one letter changed, added, dropped, or two neighbours swapped).
@@ -129,10 +135,12 @@ const queryTerms = ({ index, c, query, typing, literal }) => {
 // Each page scores the sum of its matched term weights (BM25F, precomputed at build), times
 // how many query terms it matched, times a boost for how well the query and the page's title
 // and URL slug cover each other ("pricing" -> /pricing, not every page that mentions prices).
-// A page's other names (d.n, optional) count the same way, most of all when the query is that name.
+// A page's other names (d.n, optional) count most: the more of one name the query says, the higher,
+// and a query that is exactly a name counts double.
 const TITLE_BOOST = 1;
 const SLUG_BOOST = 2;
-const NAME_BOOST = 6;
+const NAME_BOOST = 12;
+const EXACT_NAME = 2;
 
 // Every matching page, best first: { terms, corrected, results: [{ page, score }] }. `corrected`
 // is the query with its typos fixed, or ''. weigh(page) multiplies a page's score.
@@ -153,10 +161,10 @@ export function rank({ index, query, typing = false, literal = false, weigh = ()
       const sum = hits.reduce((s, t) => s + page.k[t], 0);
       c.title[i] ??= new Set(page.w[0].split(' '));
       c.slug[i] ??= new Set(page.w[1].split(' '));
-      c.names[i] ??= (page.n ?? []).map((name) => new Set(tokenize(name)));
+      c.names[i] ??= (page.n ?? []).map((name) => new Set(name.split(' ')));
       const named = Math.max(0, ...c.names[i].map((name) => cover(name)));
-      const boost = 1 + TITLE_BOOST * cover(c.title[i]) + SLUG_BOOST * cover(c.slug[i]) + NAME_BOOST * named ** 2;
-      return { page, score: sum * hits.length * boost * weigh(page) };
+      const boost = 1 + TITLE_BOOST * cover(c.title[i]) + SLUG_BOOST * cover(c.slug[i]) + NAME_BOOST * named;
+      return { page, score: sum * hits.length * boost * (named === 1 ? EXACT_NAME : 1) * weigh(page) };
     })
     .filter((r) => r.score > 0)
     // oxlint-disable-next-line unicorn/no-array-sort -- toSorted is missing in older browsers, and readers search in theirs

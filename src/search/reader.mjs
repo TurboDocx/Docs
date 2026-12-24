@@ -4,7 +4,7 @@ import { DEV_BUCKETS, PRODUCT_BUCKETS } from '../utils/docsBucket.mjs';
 import { ANSWERS } from './answers.mjs';
 import { answerFor, rank, tokenize } from './core.mjs';
 
-const DEV_WORDS = /\b(sdks?|apis?|npm|pip|endpoints?|python|javascript|typescript|java|php|ruby)\b/g;
+const DEV_WORDS = /\b(sdks?|apis?|npm|pip|endpoints?|python|javascript|typescript|java|php|ruby|node(js)?|react|vue|angular|iframe|webhooks?|json|payloads?|curl|https?|backend|polling|hooks?|callbacks?|bearer|headers?|param(eter)?s?|uuid|programmatically)\b/g;
 const CODE = /[a-z][A-Z]|(^|\s)\/\w|[_@]|\w\.\w/;
 // Readers of both kinds type these, so neither side is favoured.
 const EITHER = /\b(install|go)\b|\//;
@@ -13,9 +13,20 @@ const BRANDS = /turbo(sign|quote|docx)|sharepoint|onedrive|hubspot|connectwise/g
 // People say "endpoint" for "API"; the guides rarely do, so on its own the word finds the wrong pages.
 const ENDPOINT = /\bendpoints?\b/gi;
 const MAX_SECTIONS = 2;
+const HEADING_BOOST = 0.5;
+
+// How well the search and the page's best matching heading cover each other, 0 to 1.
+const headingWords = new WeakMap(); // page -> the words of each heading
+function headingCover({ page, words }) {
+  if (!headingWords.has(page)) headingWords.set(page, page.h.map(([text]) => new Set(tokenize(text))));
+  return Math.max(0, ...headingWords.get(page).filter(({ size }) => size > 0).map((heading) => {
+    const hits = words.filter((word) => heading.has(word)).length;
+    return hits ** 2 / (words.length || 1) / heading.size;
+  }));
+}
 
 // { lead, weigh }: the chip a search for just a product should lead with, and what to multiply a
-// page's score by, from its chip (page.b).
+// page's score by, from its chip (page.b) and its headings.
 function preferences(query) {
   const lower = query.toLowerCase();
   const topic = lower.replace(DEV_WORDS, '');
@@ -23,7 +34,9 @@ function preferences(query) {
   const product = PRODUCT_BUCKETS.find(([name]) => /^\W*$/.test(topic.replace(name, '')) && name.test(topic));
   const lead = product?.[dev ? 2 : 1];
   const devWeight = dev ? 1.6 : EITHER.test(lower) ? 1 : 0.5;
-  return { lead, weigh: (page) => (page.b === lead ? 10 : DEV_BUCKETS.includes(page.b) ? devWeight : 1) };
+  const words = [...new Set(tokenize(query))];
+  const audience = (page) => (page.b === lead ? 10 : DEV_BUCKETS.includes(page.b) ? devWeight : 1);
+  return { lead, weigh: (page) => audience(page) * (1 + HEADING_BOOST * headingCover({ page, words })) };
 }
 
 // page.h: [[heading, id, first sentence]]

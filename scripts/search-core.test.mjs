@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildSearchIndex } from './search-index.mjs';
 import { namesFor } from './reader-index.mjs';
-import { answerFor, rank } from '../src/search/core.mjs';
+import { answerFor, rank, tokenize } from '../src/search/core.mjs';
 import { ANSWERS } from '../src/search/answers.mjs';
 import { NAMES } from '../src/search/names.mjs';
 import { readerSearch } from '../src/search/reader.mjs';
@@ -27,6 +27,24 @@ test('another name for a page finds it first', () => {
   assert.equal(titles('turbosign sdk')[0], 'TurboSign SDK');
 });
 
+test('one of a page\'s names beats a page that only shares words with it', () => {
+  const [named, other] = [page('a', 'Void a Document', 'Void.', { names: ['stop agreement'] }), page('b', 'Agreement', 'Stop agreement. '.repeat(20), { names: ['stop agreement in salesforce'], description: 'Stop agreement' })];
+  const { results } = rank({ index: buildSearchIndex([named, other]), query: 'stop agreement' });
+  assert.equal(results[0].page.t, 'Void a Document');
+  assert.ok(results[0].score > 1.8 * results[1].score, 'also against the 0.5 a page for the other kind of reader gets');
+});
+
+test('words ending in -ing and -ed find their short form', () => {
+  assert.deepEqual(tokenize('sending creating stopped stops filling need string'), ['send', 'creat', 'stop', 'stop', 'fill', 'need', 'str']);
+  assert.deepEqual(tokenize('pricing signed signing'), ['price', 'sign', 'sign']);
+});
+
+test('an error code deep in a long page is found', () => {
+  const filler = Array.from({ length: 300 }, (_, i) => `filler${i} filler${i}`).join(' ');
+  const long = buildSearchIndex([page('errors', 'Errors', `${filler}\n\n| \`SignerRoleUnfilled\` | A role has no signer. |`), ...pages]);
+  assert.equal(rank({ index: long, query: 'SignerRoleUnfilled' }).results[0]?.page.t, 'Errors');
+});
+
 test('a half-typed last word is completed only when asked', () => {
   assert.equal(titles('salesf', { typing: true })[0], 'Salesforce');
   assert.deepEqual(titles('salesf'), []);
@@ -44,6 +62,23 @@ test('readers get app pages first, developers get developer pages first', () => 
   assert.equal(first('turbosign'), 'TurboSign');
   assert.equal(first('turbosign sdk'), 'TurboSign API & SDK');
   assert.equal(first('send for signature'), 'TurboSign');
+});
+
+test('words only developers use bring developer pages first', () => {
+  const first = (query) => readerSearch({ index: readerIndex, query }).results[0].page.b;
+  for (const word of ['react', 'nodejs', 'iframe', 'webhook', 'json payload']) assert.equal(first(`${word} turbosign`), 'TurboSign API & SDK', word);
+  assert.equal(first('code turbosign'), 'TurboSign', 'signers get a code by text message');
+});
+
+test('a section named like the search lifts its page', () => {
+  const twin = (u, h) => ({ ...readerIndex.docs[2], u, h });
+  const docs = [twin('/a', [['Other', 'other', '']]), twin('/b', [['Signature fields', 'signature-fields', '']])];
+  assert.equal(readerSearch({ index: { ...readerIndex, docs }, query: 'signature fields' }).results[0].page.u, '/b');
+});
+
+test('a name belongs to one page', () => {
+  const names = Object.values(NAMES).flat();
+  assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), []);
 });
 
 test('a result lists the sections that match', () => {
