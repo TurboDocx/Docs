@@ -44,7 +44,7 @@ index 4a1b45a..14165da 100644
          }
          return acc;
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
-index 5f3a2ef..ad898ef 100644
+index 5f3a2ef..536acbf 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
 @@ -8,6 +8,7 @@ import { pluginAnalytics } from '@orama/plugin-analytics';
@@ -55,12 +55,12 @@ index 5f3a2ef..ad898ef 100644
  function getOramaPlugins(plugins) {
      const pluginsArray = [];
      if (plugins === null || plugins === void 0 ? void 0 : plugins.analytics) {
-@@ -34,7 +35,7 @@ async function getOramaLocalData(indexGzipURL, plugins) {
-             plugins: getOramaPlugins(plugins)
-         });
-         load(db, parsedData);
--        return db;
-+        return tuneSearch(db);
-     }
-     catch (error) {
-         console.error('Error loading search index:', error);
+@@ -84,6 +85,8 @@ export default function useOrama() {
+                 oramaInstance = await getOramaLocalData(indexGzipURL, oramaData.plugins);
+                 searchBoxBasicConfig = { clientInstance: oramaInstance };
+             }
++            if (oramaInstance)
++                tuneSearch(oramaInstance);
+             setSearchBoxConfig({
+                 basic: {
+                     ...searchBoxBasicConfig,
