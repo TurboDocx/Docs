@@ -39,6 +39,8 @@ test('the brand still counts inside a name, so x-turbodocx-signature is not "sig
   assert.equal(rank({ index: buildSearchIndex(docs), query: 'signature' }).results[0].page.t, 'How to Get a Document Signed');
   const exact = buildSearchIndex([page('hooks', 'Hooks', 'Signature header.', { names: ['x-turbodocx-signature'] }), page('sign', 'Signature', 'Signature. TurboDocx. '.repeat(9), { names: ['signature'], description: 'Signature with TurboDocx' }), page('other', 'Other', 'Nothing.')]);
   assert.equal(rank({ index: exact, query: 'x-turbodocx-signature' }).results[0].page.t, 'Hooks', 'the whole name wins');
+  assert.equal(rank({ index: exact, query: 'turbodocx signature' }).results[0].page.t, 'Signature', 'as a word of its own the brand adds nothing');
+  assert.equal(rank({ index: exact, query: 'TurboDocx' }).results.length > 0, true, 'but it can be the whole search');
 });
 
 test('results stay while a word is being typed', () => {

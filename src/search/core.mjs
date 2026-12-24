@@ -55,6 +55,13 @@ const near = (a, b) => {
 // what its query needs: each page's title and URL words (d.w, written by the build) as sets,
 // and the typo-fix candidates by first letter.
 const BRAND = 'turbodocx';
+// Every page is about the brand, so next to other words it says nothing ("turbodocx signature").
+// Inside a code name it stays ("x-turbodocx-signature").
+const BRAND_WORD = /(^|\s)turbodocx(?=\s|$)/gi;
+const withoutBrand = (query) => {
+  const rest = query.replace(BRAND_WORD, ' ');
+  return tokenize(rest).length > 0 ? rest : query;
+};
 const MAX_FIXES = 3;
 const caches = new WeakMap();
 const cacheOf = (index) => {
@@ -97,7 +104,7 @@ const fix = (index, c, word) => {
 // typo fix ("pyhton" -> python). Words with no match stay and simply score nothing.
 // typing: the last word may be half typed ("salesf" -> salesforce). literal: change nothing.
 const queryTerms = ({ index, c, query, typing, literal }) => {
-  const words = tokenize(query);
+  const words = tokenize(withoutBrand(query));
   const out = [];
   const fixed = [];
   for (let i = 0; i < words.length; i += 1) {
