@@ -2,8 +2,8 @@
 // Run: node --test scripts/middleware.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSearchIndex, tokenize as buildTokenize } from './search-index.mjs';
-import { onRequest, wantsMarkdown, twinPath, tokenize, search } from '../functions/_middleware.js';
+import { buildSearchIndex } from './search-index.mjs';
+import { onRequest, wantsMarkdown, twinPath, search } from '../functions/_middleware.js';
 
 const assets = { '/docs.md': '# Docs', '/docs/API/Deliverable-API.md': '# Deliverable API', '/docs/Some%20Page.md': '# Encoded' };
 const env = {
@@ -93,11 +93,6 @@ const searchEnv = {
 };
 const ask = (path, method = 'GET', init = {}) =>
   onRequest({ request: new Request(`https://docs.turbodocx.com${path}`, { method, ...init }), env: searchEnv, next: () => Promise.resolve(html()) });
-
-test('tokenize matches the build-side copy', () => {
-  const text = 'How do I send PDFs for e-Signature? Templates, API keys & Node.js 24';
-  assert.deepEqual(tokenize(text), buildTokenize(text));
-});
 
 test('search ranks title and multi-term matches first', () => {
   const index = buildSearchIndex(pages);

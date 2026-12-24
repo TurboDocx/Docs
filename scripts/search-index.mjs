@@ -3,40 +3,9 @@
 // from it. Free-plan Functions get ~10 ms CPU, so the build does the heavy lifting:
 // each page keeps only its top terms, pre-weighted (BM25F), and a short snippet, so a
 // query is a sum of looked-up weights. Measure ranking changes with npm run search:eval.
-// tokenize() has a copy in functions/_middleware.js; scripts/middleware.test.mjs keeps them equal.
 // Same file as the other TurboDocx site's copy; keep them in step.
 
-const STOP = new Set(
-  'a an and are as at be by can do does for from how i if in into is it its many me much my no not of on or our so that the their them then there this to us use used using was we what when where which who why will with you your'.split(' '),
-);
-// Spellings of one idea folded to one term, on both the index and the query side.
-const FOLD = new Map([
-  ['esignature', 'signature'],
-  ['esign', 'sign'],
-  ['signing', 'sign'],
-  ['signed', 'sign'],
-  ['doc', 'document'],
-  ['pricing', 'price'],
-  ['cost', 'price'],
-]);
-
-// Lowercase words, no stop words, plural "s"/"ies" dropped (templates -> template), variants folded.
-const singular = (t) => {
-  if (t.length > 4 && t.endsWith('ies')) {
-    return `${t.slice(0, -3)}y`;
-  }
-  if (t.length > 3 && t.endsWith('s') && !t.endsWith('ss')) {
-    return t.slice(0, -1);
-  }
-  return t;
-};
-export const tokenize = (s) =>
-  (String(s).toLowerCase().match(/[a-z0-9]+/g) ?? [])
-    .filter((t) => t.length > 1 && !STOP.has(t))
-    .map((t) => {
-      const one = singular(t);
-      return FOLD.get(one) ?? one;
-    });
+import { tokenize } from '../src/search/core.mjs';
 
 const TERMS_PER_PAGE = 80;
 const SNIPPET = 300;
