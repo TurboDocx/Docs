@@ -3,6 +3,8 @@
 
 // One Light / One Dark for every code block, readable at 4.5:1 (see code-themes.js).
 const { lightCodeTheme, darkCodeTheme } = require('./code-themes');
+const path = require('path');
+const { ogImage } = require('./og-images');
 
 // [item, [[], [], []]]
 const apiConfig = require('./dev-docs-openapi.js');
@@ -48,6 +50,12 @@ const config = {
       return result;
     },
     mermaid: true,
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      const image = ogImage({ docPath: path.relative('docs', params.filePath).split(path.sep).join('/') });
+      if (image && !result.frontMatter.image) result.frontMatter.image = image;
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },

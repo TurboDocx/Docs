@@ -7,7 +7,7 @@ const group = (label, items) => ({
   type: "category",
   label: `API reference: ${label}`,
   collapsed: true,
-  link: { type: "generated-index", title: label, slug: `/API/endpoints/${label.toLowerCase()}`, description: `${label} endpoints of the TurboDocx API.` },
+  link: { type: "generated-index", image: "/img/og/api-reference.png", title: label, slug: `/API/endpoints/${label.toLowerCase()}`, description: `${label} endpoints of the TurboDocx API.` },
   items,
 });
 
