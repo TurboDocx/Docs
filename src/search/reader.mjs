@@ -12,15 +12,16 @@ const EITHER = /\b(install|go)\b|\//;
 const BRANDS = /turbo(sign|quote|docx)|sharepoint|onedrive|hubspot|connectwise/gi;
 const MAX_SECTIONS = 2;
 
-// What to multiply a page's score by, from its chip (page.b).
-export function weightFor(query) {
+// { lead, weigh }: the chip a search for just a product should lead with, and what to multiply a
+// page's score by, from its chip (page.b).
+function preferences(query) {
   const lower = query.toLowerCase();
   const topic = lower.replace(DEV_WORDS, '');
   const dev = topic !== lower || CODE.test(query.replace(BRANDS, ''));
   const product = PRODUCT_BUCKETS.find(([name]) => /^\W*$/.test(topic.replace(name, '')) && name.test(topic));
   const lead = product?.[dev ? 2 : 1];
   const devWeight = dev ? 1.6 : EITHER.test(lower) ? 1 : 0.5;
-  return (page) => (page.b === lead ? 10 : DEV_BUCKETS.includes(page.b) ? devWeight : 1);
+  return { lead, weigh: (page) => (page.b === lead ? 10 : DEV_BUCKETS.includes(page.b) ? devWeight : 1) };
 }
 
 // page.h: [[heading, id, first sentence]]
@@ -33,8 +34,10 @@ const matchingSections = ({ page, terms }) =>
     .map(({ section }) => section);
 
 export function readerSearch({ index, query, literal = false }) {
-  const { terms, corrected, results } = rank({ index, query, literal, typing: !literal, weigh: weightFor(query) });
+  const { lead, weigh } = preferences(query);
+  const { terms, corrected, results } = rank({ index, query, literal, typing: !literal, weigh });
   return {
+    lead: results[0]?.page.b === lead ? lead : undefined,
     terms,
     corrected,
     answer: answerFor({ answers: ANSWERS, query: corrected || query }),

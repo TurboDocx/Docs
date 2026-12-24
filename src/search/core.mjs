@@ -159,7 +159,8 @@ export function rank({ index, query, typing = false, literal = false, weigh = ()
       return { page, score: sum * hits.length * boost * weigh(page) };
     })
     .filter((r) => r.score > 0)
-    .toSorted((a, b) => b.score - a.score);
+    // sort, not toSorted: this also runs in readers' browsers
+    .sort((a, b) => b.score - a.score);
   const corrected = fixed.reduce((text, [from, to]) => text.replace(from, to), fixed.length > 0 ? query.toLowerCase().trim() : '');
   return { terms, corrected, results };
 }

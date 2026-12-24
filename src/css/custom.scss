@@ -3,6 +3,7 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 @import "./design-preferences.scss";
+@import "./tokens.scss";
 @import "./shadcn.scss";
 @import "./root-and-body.scss";
 @import "./headings-and-paragraphs.scss";
@@ -14,7 +15,7 @@
 @import "./navbar.scss";
 @import "./footer.scss";
 @import "./language-tabs.scss";
-@import "./searchbar.scss";
+@import "./search.scss";
 @import "./table-of-conents.scss";
 @import "./chatbot.scss";
 @import "./coding-languages.scss";

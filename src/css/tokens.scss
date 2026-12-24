@@ -1,0 +1,52 @@
+// The TurboDocx app's colours, for both themes. New docs styles use these names, never raw colours.
+:root {
+  --dx-page: #f1f3f5;
+  --dx-surface: #ffffff;
+  --dx-subtle: #f8f9fa;
+  --dx-hover: #f1f3f5;
+  --dx-line: #e9ecef;
+  --dx-line2: #dee2e6;
+  --dx-ink: #212529;
+  --dx-ink2: #495057;
+  --dx-mute: #667085;
+  --dx-pri: #2b579a;
+  --dx-pri-ink: #22467b;
+  --dx-pri-50: #eaeff8;
+  --dx-ok: #2b8a3e;
+  --dx-ok-bg: #ebfbee;
+  --dx-warn: #c2410c;
+  --dx-warn-bg: #fff4e6;
+  --dx-dng: #c92a2a;
+  --dx-dng-bg: #fff5f5;
+  --dx-dng-line: #ffe3e3;
+  --dx-scrim: rgba(15, 23, 42, 0.45);
+  --dx-sk1: #eef0f3;
+  --dx-sk2: #f7f8fa;
+  --dx-sh-dlg: 0 24px 64px rgba(15, 23, 42, 0.28);
+  --dx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme='dark'] {
+  --dx-page: #0e1116;
+  --dx-surface: #161a21;
+  --dx-subtle: #1b2029;
+  --dx-hover: #222833;
+  --dx-line: #262c36;
+  --dx-line2: #323a46;
+  --dx-ink: #e9ecef;
+  --dx-ink2: #c3c9d2;
+  --dx-mute: #98a1ae;
+  --dx-pri: #8ab0e8;
+  --dx-pri-ink: #a9c4ee;
+  --dx-pri-50: rgba(91, 141, 214, 0.16);
+  --dx-ok: #69db7c;
+  --dx-ok-bg: rgba(105, 219, 124, 0.12);
+  --dx-warn: #ffa94d;
+  --dx-warn-bg: rgba(255, 169, 77, 0.12);
+  --dx-dng: #ff8787;
+  --dx-dng-bg: rgba(250, 82, 82, 0.12);
+  --dx-dng-line: rgba(250, 82, 82, 0.3);
+  --dx-scrim: rgba(0, 0, 0, 0.6);
+  --dx-sk1: #1f242d;
+  --dx-sk2: #2a313d;
+  --dx-sh-dlg: 0 24px 64px rgba(0, 0, 0, 0.6);
+}

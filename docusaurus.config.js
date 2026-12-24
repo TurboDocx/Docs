@@ -92,7 +92,6 @@ const config = {
   organizationName: 'TurboDocx', // Usually your GitHub org/user name.
   projectName: 'docusaurus', // Usually your repo name.
   plugins: ['docusaurus-plugin-sass',
-    "@orama/plugin-docusaurus-v3",
     [
       '@docusaurus/plugin-client-redirects',
       {
