@@ -200,3 +200,22 @@
 /docs/TurboSign/Setting%20up%20TurboSign /docs/TurboSign/Setting-up-TurboSign 301
 /docs/TurboSign/Setting%20up%20TurboSign/ /docs/TurboSign/Setting-up-TurboSign 301
 /docs/TurboSign/Setting%20up%20TurboSign.html /docs/TurboSign/Setting-up-TurboSign 301
+
+# Old API reference URLs with a .api or .info suffix (the generator's earlier routes) still
+# get crawled and 404. Point each at its current page.
+/docs/API/read-tag.api /docs/API/read-tag 301
+/docs/API/replay-webhook-delivery.api /docs/API/replay-webhook-delivery 301
+/docs/API/delete-template.api /docs/API/delete-template 301
+/docs/API/upload-template-with-optional-default-values.api /docs/API/upload-template-with-optional-default-values 301
+/docs/API/update-tag.api /docs/API/update-tag 301
+/docs/API/delete-tags-by-i-ds.api /docs/API/delete-tags-by-i-ds 301
+/docs/API/edit-template-metadata.api /docs/API/edit-template-metadata 301
+/docs/API/get-templates-and-folders.api /docs/API/get-templates-and-folders 301
+/docs/API/extract-template-placeholders-and-generate-preview.api /docs/API/extract-template-placeholders-and-generate-preview 301
+/docs/API/create-tag.api /docs/API/create-tag 301
+/docs/API/read-variables-folder.api /docs/API/read-variables-folder 301
+/docs/API/delete-variables-by-i-ds.api /docs/API/delete-variables-by-i-ds 301
+/docs/API/create-image-variable-folder.api /docs/API/create-image-variable-folder 301
+/docs/API/update-variable-by-id.api /docs/API/update-variable-by-id 301
+/docs/API/create-deliverable.api /docs/API/generate-deliverable 301
+/docs/API/turbodocx-api-documentation.info /docs/API/turbodocx-api-documentation 301

@@ -1,7 +1,7 @@
 ---
 title: Email Deliverability (DKIM / DMARC / SPF)
 sidebar_position: 7
-description: Diagnose and resolve DKIM, DMARC, or SPF failures on TurboDocx and TurboSign emails, including security gateway message rewrites.
+description: Find out why TurboSign signature emails land in spam or junk, and resolve DKIM, DMARC, or SPF failures on TurboDocx and TurboSign emails, including security gateway message rewrites.
 keywords:
   - turbosign email deliverability
   - dkim failure
@@ -14,11 +14,13 @@ keywords:
   - email troubleshooting
   - email bounced
   - signer email not received
+  - signature email in spam
+  - email going to junk
 ---
 
 # Email Deliverability (DKIM / DMARC / SPF)
 
-TurboDocx emails, including TurboSign signature requests and reminders, are sent from an authenticated domain with DKIM, SPF, and DMARC in place. If a message shows a DKIM, DMARC, or SPF failure, this page walks you through what to check and how to resolve it.
+TurboDocx emails, including TurboSign signature requests and reminders, are sent from an authenticated domain with DKIM, SPF, and DMARC in place. If a message shows a DKIM, DMARC, or SPF failure, this page walks you through what to check and how to resolve it. A failed check is a common reason a signature email goes to spam or junk, or is quarantined.
 
 The most common cause is something modifying the email **in transit, after it was signed**, usually a security gateway between the sender and the inbox. The steps below help you confirm where it's happening and what to do about it.
 
