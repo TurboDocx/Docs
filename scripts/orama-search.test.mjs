@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { create, insertMultiple, search } from '@orama/orama';
-import { tuneSearch } from '../src/utils/oramaSearch.js';
+import { ranking, tuneSearch } from '../src/utils/oramaSearch.js';
 
 const db = tuneSearch(create({ schema: { title: 'string', category: 'enum', version: 'enum' } }));
 await insertMultiple(db, [
@@ -44,6 +44,17 @@ test('a product search leads with app pages, or developer pages when it says so'
   const first = async (term) => (await run(term)).hits[0].document.category;
   assert.equal(await first('TurboSign'), 'TurboSign');
   assert.equal(await first('turbosign api'), 'TurboSign API & SDK');
+});
+
+test('words app users also type do not favour developer pages', () => {
+  const app = [1, 1, { category: 'Integrations' }];
+  const dev = [2, 1, { category: 'API & SDK basics' }];
+  for (const term of ['install salesforce', 'go to dashboard', 'SharePoint/OneDrive setup']) {
+    assert.equal(ranking(term)(app, dev), 0, term);
+  }
+  for (const term of ['install python sdk', '/v1/documents', '@turbodocx/sdk', 'createSignature']) {
+    assert.ok(ranking(term)(app, dev) > 0, term);
+  }
 });
 
 test('chips keep one order, app chips first', async () => {

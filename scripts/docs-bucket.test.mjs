@@ -41,3 +41,13 @@ test('no page full of code sits in an app chip', () => {
   });
   assert.deepEqual(misplaced, [], 'add a rule for these pages in src/utils/docsBucket.mjs');
 });
+
+test('section rules still match the headings they were written for', () => {
+  const developerSections = (page) =>
+    [...readFileSync(`docs/${page}.md`, 'utf8').matchAll(/^#{2,3} (.+)$/gm)]
+      .map(([, heading]) => heading.match(/\{#(.+)\}/)?.[1] ?? heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-'))
+      .filter((slug) => DEV_BUCKETS.includes(docsBucket(`/docs/${page}#${slug}`))).length;
+  assert.equal(developerSections('TurboSign/Conditional-Fields'), 8);
+  assert.equal(developerSections('TurboSign/PDF-Signature-Templates'), 1);
+  assert.equal(developerSections('TurboQuote/Prepared-By-and-Sender-Identity'), 2);
+});

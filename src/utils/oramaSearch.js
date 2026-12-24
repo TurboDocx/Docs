@@ -1,8 +1,10 @@
 import { search } from '@orama/orama';
 import { APP_BUCKETS, DEV_BUCKETS, PRODUCT_BUCKETS } from './docsBucket.mjs';
 
-const DEV_WORDS = /\b(sdks?|apis?|npm|pip|install|endpoints?|python|javascript|typescript|java|php|ruby|go)\b/g;
-const CODE = /[a-z][A-Z]|[/_@]|\w\.\w/;
+const DEV_WORDS = /\b(sdks?|apis?|npm|pip|endpoints?|python|javascript|typescript|java|php|ruby)\b/g;
+const CODE = /[a-z][A-Z]|(^|\s)\/\w|[_@]|\w\.\w/;
+// Readers of both kinds type these, so neither side is favoured.
+const EITHER = /\b(install|go)\b|\//;
 // Camel case in a search means code, except in product names.
 const BRANDS = /turbo(sign|quote|docx)|sharepoint|onedrive|hubspot|connectwise/gi;
 
@@ -14,8 +16,9 @@ export function ranking(term) {
   const dev = topic !== lower || CODE.test(term.replace(BRANDS, ''));
   const product = PRODUCT_BUCKETS.find(([name]) => /^\W*$/.test(topic.replace(name, '')) && name.test(topic));
   const lead = product?.[dev ? 2 : 1];
+  const devWeight = dev ? 1.6 : EITHER.test(lower) ? 1 : 0.5;
   const weight = ({ category }) =>
-    category === lead ? 10 : DEV_BUCKETS.includes(category) ? (dev ? 1.6 : 0.5) : 1;
+    category === lead ? 10 : DEV_BUCKETS.includes(category) ? devWeight : 1;
   return ([, a, docA], [, b, docB]) => b * weight(docB) - a * weight(docA);
 }
 
