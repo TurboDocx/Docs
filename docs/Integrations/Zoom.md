@@ -166,7 +166,7 @@ The scope lets TurboDocx read your cloud recordings.
 4. Paste the **Client ID** and **Client Secret** from your Zoom app.
 5. Click **Save Configuration**.
 
-   ![The Zoom Configuration window with the Client ID, the Client Secret and the Save Configuration button highlighted](/img/zoom_integration/enterclientidsecretandpresssaveconfiguration.png)
+   ![The Zoom Configuration window with the Client ID and Client Secret filled in and the Save Configuration button highlighted](/img/zoom_integration/enterclientidsecretandpresssaveconfiguration.png)
 
 <details>
 <summary>Optional: enter the credentials while you fill in a document <small>1 min read</small></summary>

@@ -262,7 +262,7 @@ If your sandbox uses a My Domain login, click **Use Custom Domain** on the Sales
 2. Log in to Salesforce in the window that opens, and confirm the connection.
 3. Back in TurboDocx, click **Refresh Fields**. The button appears once you are connected. It loads your Salesforce fields, including custom ones, and checks that the connection works.
 
-   ![The Salesforce Configuration window with the Refresh Fields button highlighted and a message that the fields were updated](/img/salesforce-integration/refresh_fields.png)
+   ![The Salesforce Configuration window with the Refresh Fields button highlighted](/img/salesforce-integration/refresh_fields.png)
 
 The sync can take 2 to 5 minutes, depending on the size of your Salesforce org.
 

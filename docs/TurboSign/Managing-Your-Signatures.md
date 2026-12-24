@@ -115,7 +115,7 @@ Look at the **Status** column. If a signer's email bounces, it shows **Email bou
 | **Marked as spam** | The signer reported the email as spam. | Check the address with the signer before sending again. |
 | **Failed** | We couldn't send the email. | Click **⋮**, then **Resend Email**. |
 
-To list only the documents with a problem, open the **Status** filter and pick **Delivery problems**. You can combine it with other statuses, such as **Under Review**.
+To list only the documents with a problem, click the filter button in the search box, open **All statuses** and pick **Delivery problems**. You can combine it with other statuses, such as **Under review**.
 
 :::note
 **Delivered** doesn't mean read. The email may still have been filtered into spam or junk. TurboSign doesn't track opens.

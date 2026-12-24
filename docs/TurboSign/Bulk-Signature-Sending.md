@@ -74,7 +74,7 @@ If this is your first batch, try it with 5 to 10 rows.
 ## Step 1: Open the Bulk Send Wizard
 
 1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
-2. Open the template you want to send. You land on the **Edit Template & Preferences** page.
+2. On the template you want to send, click **•••**, then **Edit Template & Preferences**.
 3. At the top, click **Bulk Send**.
 
 ![The template page with the Bulk Send button highlighted at the top](/img/turbosign/bulk/bulk-send-button.jpeg)
@@ -84,7 +84,7 @@ If this is your first batch, try it with 5 to 10 rows.
 <span id="how-to-upload"></span>
 <span id="supported-formats"></span>
 
-1. Drop your `.csv` or `.xlsx` file on the upload area, or click **Browse Files**.
+1. Drop your `.csv` or `.xlsx` file on the upload area, or click **Browse files**.
 
    ![The Upload Spreadsheet step with the upload area highlighted](/img/turbosign/bulk/spreadsheet-upload.jpeg)
 
@@ -107,7 +107,7 @@ If this is your first batch, try it with 5 to 10 rows.
 - **A signature field.** Click **Sign** next to the variable. The recipient then signs it or fills it in.
 - **Nothing.** Choose **Empty Value**.
 
-![The Map Columns step with one variable matched to a column and two set as signature and date fields](/img/turbosign/bulk/column-mapping.jpeg)
+![The Map Columns step with two variables matched to columns and two set as date and company fields highlighted](/img/turbosign/bulk/column-mapping.jpeg)
 
 ![A variable with the Sign button highlighted](/img/turbosign/bulk/signature-field-toggle.jpeg)
 
@@ -195,7 +195,7 @@ Check what your recipients will get. The document is on the right, with the valu
 
 <span id="what-to-review"></span>
 
-1. In **Batch Name**, type a name you will recognize later. It starts as the template's name.
+1. In **Batch Name**, type a name you will recognize later.
 2. Check the number of documents and the first recipients.
 
 <span id="submitting"></span>
@@ -218,7 +218,7 @@ In the left menu, under **TurboSign**, click **Signatures**. Then click **Bulk B
 
 Each batch shows its status, when it was created and updated, and four counts: **Total Jobs**, **Succeeded**, **Failed** and **Pending**. A job is one document.
 
-![The batches list with one pending batch of three documents](/img/turbosign/bulk/batches-dashboard.jpeg)
+![The batches list with one completed batch of three documents highlighted](/img/turbosign/bulk/batches-dashboard.jpeg)
 
 <span id="batch-statuses"></span>
 
