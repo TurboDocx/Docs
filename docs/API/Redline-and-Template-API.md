@@ -68,7 +68,7 @@ A review and an upload belong to the key that created them. Applying a review, o
 | Upload | administrator, contributor, user, viewer |
 | Suggest fields, create template | administrator, contributor, user |
 
-A role that is not allowed gets `403` with the body `Forbidden`. When you apply a review, copying a change into a template needs administrator or contributor, and so does copying one into an org-wide knowledge base entry. A `user` can still apply the change to the document itself.
+A role that is not allowed gets `403` with the body `Forbidden`. When you apply a review, copying a change into a template needs administrator or contributor, and so does copying one into any knowledge base entry. A `user` can still apply the change to the document itself.
 
 ---
 
