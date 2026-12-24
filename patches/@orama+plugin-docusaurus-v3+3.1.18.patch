@@ -1,7 +1,8 @@
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
+index 4a1b45a..14165da 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-@@ -114,6 +114,13 @@
+@@ -114,6 +114,13 @@ async function createOramaGzip({ oramaInstance, context }) {
      writeFileSync(indexPath(context.generatedFilesDir, version), gzippedOrama);
      console.debug('Orama: Gzipped index file created.');
  }
@@ -15,7 +16,7 @@ diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modul
  async function fetchOramaDocs(searchDataConfig, context) {
      let versions = [];
      const docsInstances = [];
-@@ -133,7 +140,7 @@
+@@ -133,7 +140,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                          const currentVersion = loadedVersions.find((v) => v.versionName === version);
                          if (!currentVersion)
                              return;
@@ -24,7 +25,7 @@ diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modul
                              siteDir: context.siteDir,
                              version,
                              category: docsInstance,
-@@ -166,7 +173,7 @@
+@@ -166,7 +173,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                      const loadedInstance = value[instance];
                      if (!loadedInstance)
                          return;
@@ -33,7 +34,7 @@ diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modul
                          siteDir: context.siteDir,
                          version: 'current',
                          category: 'pages',
-@@ -184,7 +191,7 @@
+@@ -184,7 +191,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                  section: curr.originalTitle,
                  version: curr.version,
                  path: curr.path,
@@ -42,40 +43,24 @@ diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modul
              });
          }
          return acc;
-diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
---- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
-+++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/index.js
-@@ -11,6 +11,13 @@
- const OramaSearchBox = lazy(() => import('@orama/react-components').then((module) => ({
-     default: module.OramaSearchBox
- })));
-+// TurboDocx: most readers are end users, so on the All tab rank guides above
-+// API/SDK hits. Developers still get those hits lower down and on their own tabs.
-+// ponytail: flat weight, tuned on 6 queries; revisit if guides over-rank.
-+const DEV_BUCKETS = ['API reference', 'SDKs'];
-+const DEV_WEIGHT = 0.5;
-+const weighted = ([, score, doc]) => score * (DEV_BUCKETS.includes(doc === null || doc === void 0 ? void 0 : doc.category) ? DEV_WEIGHT : 1);
-+export const guidesFirst = (a, b) => weighted(b) - weighted(a);
- // Add `where` when collectionManager is provided
- // Handles different query APIs
- function formatSearchParams(versionName, collectionManager) {
-@@ -33,7 +40,8 @@
-     return (React.createElement(React.Fragment, null,
-         React.createElement(OramaSearchButton, { colorScheme: colorMode, className: "DocSearch-Button", ...searchBtnConfig }, searchBtnConfig === null || searchBtnConfig === void 0 ? void 0 : searchBtnConfig.text),
-         React.createElement(OramaSearchBox, { ...(collectionManager ? {} : searchBoxConfig.basic), ...searchBoxConfig.custom, oramaCoreClientInstance: collectionManager, colorScheme: colorMode, searchParams: {
--                where: formatSearchParams('current', collectionManager)
-+                where: formatSearchParams('current', collectionManager),
-+                ...(collectionManager ? {} : { sortBy: guidesFirst })
-             } })));
- }
- function getVersionName(version) {
-@@ -62,7 +70,8 @@
-     return (React.createElement(React.Fragment, null,
-         React.createElement(OramaSearchButton, { colorScheme: colorMode, className: "DocSearch-Button", ...searchBtnConfig }, (searchBtnConfig === null || searchBtnConfig === void 0 ? void 0 : searchBtnConfig.text) || 'Search'),
-         React.createElement(OramaSearchBox, { ...(collectionManager ? {} : searchBoxConfig.basic), ...searchBoxConfig.custom, oramaCoreClientInstance: collectionManager, colorScheme: colorMode, searchParams: {
--                where: searchParams
-+                where: searchParams,
-+                ...(collectionManager ? {} : { sortBy: guidesFirst })
-             } })));
- }
- export default function OramaSearchWrapper() {
+diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+index 5f3a2ef..ad898ef 100644
+--- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
++++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+@@ -8,6 +8,7 @@ import { pluginAnalytics } from '@orama/plugin-analytics';
+ import { CollectionManager } from '@orama/core';
+ import { DOCS_PRESET_SCHEMA } from '../../constants.js';
+ import { createOramaInstance } from '../../utils.js';
++import { tuneSearch } from '@site/src/utils/oramaSearch';
+ function getOramaPlugins(plugins) {
+     const pluginsArray = [];
+     if (plugins === null || plugins === void 0 ? void 0 : plugins.analytics) {
+@@ -34,7 +35,7 @@ async function getOramaLocalData(indexGzipURL, plugins) {
+             plugins: getOramaPlugins(plugins)
+         });
+         load(db, parsedData);
+-        return db;
++        return tuneSearch(db);
+     }
+     catch (error) {
+         console.error('Error loading search index:', error);
