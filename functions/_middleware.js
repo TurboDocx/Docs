@@ -85,12 +85,15 @@ const SEARCH_HEADERS = {
 const resultLine = (d, i) => `${i + 1}. [${d.t.replaceAll(/[[\]]/g, '')}](${d.u})${d.s ? `\n   ${d.s}` : ''}`;
 
 // The written answer to the query, if there is one, as the first result in place of its page.
-const withAnswer = (docs, q) => {
+const withAnswer = ({ index, docs, q, audience }) => {
   const answer = answerFor({ answers: ANSWERS, query: q });
   if (!answer) {
     return docs;
   }
   const u = answer.href ?? `https://docs.turbodocx.com${answer.page}.md`;
+  if (audience && index.docs.find((d) => d.u === u)?.a !== audience) {
+    return docs;
+  }
   return [{ t: answer.title, u, s: answer.text }, ...docs.filter((d) => d.u !== u)].slice(0, MAX_RESULTS);
 };
 
@@ -184,7 +187,7 @@ export async function searchResponse(request, env) {
     return md('# Search unavailable\n\nThe search index could not be loaded. Try again shortly, or browse https://docs.turbodocx.com/llms.txt.\n', 503, { 'Retry-After': '60' });
   }
   // A QUERY body is not part of a URL cache key, so its results must not be cached.
-  const res = md(searchBody(withAnswer(search(index, q, audience), q)), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
+  const res = md(searchBody(withAnswer({ index, docs: search(index, q, audience), q, audience })), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
   return request.method === 'HEAD' ? new Response(null, res) : res;
 }
 

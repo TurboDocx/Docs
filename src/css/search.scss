@@ -444,6 +444,10 @@ dialog.dx-search {
     .dx-row-title {
       color: var(--dx-pri-ink);
     }
+    .dx-row-about,
+    .dx-where {
+      color: var(--dx-ink2);
+    }
     .dx-row-icon {
       border-color: transparent;
       color: var(--dx-pri-ink);

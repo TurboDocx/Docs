@@ -81,10 +81,10 @@ const crossRow = ({ side, counts, chip }) => {
 
 function groupsOf({ state, found, shown, counts, chip }) {
   const { lead } = found;
-  const listed = shown.slice(0, state.limit);
-  const more = shown.length > listed.length ? [{ kind: 'more' }] : [];
+  const cutOff = (results) => ({ listed: results.slice(0, state.limit), more: results.length > state.limit ? [{ kind: 'more' }] : [] });
   if (chip !== 'All' || state.audience !== 'all') {
     const side = state.audience === 'all' ? sideOf(shown[0].page) : state.audience;
+    const { listed, more } = cutOff(shown);
     const other = side === 'dev' ? 'app' : 'dev';
     return [
       { name: chip === 'All' ? SIDES[side] : chip, rows: [...listed.flatMap(pageRows), ...more] },
@@ -93,7 +93,8 @@ function groupsOf({ state, found, shown, counts, chip }) {
   }
   const side = sideOf(shown[0].page);
   const other = side === 'dev' ? 'app' : 'dev';
-  const mine = listed.filter(({ page }) => sideOf(page) === side);
+  // The limit counts the leading side only, so "Show more pages" always adds some.
+  const { listed: mine, more } = cutOff(shown.filter(({ page }) => sideOf(page) === side));
   const rest = shown.filter(({ page }) => sideOf(page) !== side);
   if (rest.length === 0) return [{ name: SIDES[side], rows: [...mine.flatMap(pageRows), ...more] }];
   const first = [];

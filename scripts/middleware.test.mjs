@@ -171,4 +171,7 @@ test('search: audience is an optional filter, never needed', async () => {
   assert.deepEqual(await links('/.well-known/search?q=generate%20documents%20signature&audience=developers'), ['Python SDK']);
   assert.ok((await links('/.well-known/search?q=generate%20documents%20signature')).length > 1);
   assert.ok((await links('/.well-known/search?q=generate%20documents%20signature&audience=nobody')).length > 1);
+  // A written answer is a page like any other here: these pages are not marked for developers.
+  assert.deepEqual(await links('/.well-known/search?q=reset%20password&audience=developers'), []);
+  assert.equal((await links('/.well-known/search?q=reset%20password'))[0], 'Forgot your password');
 });

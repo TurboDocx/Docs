@@ -92,6 +92,24 @@ test('a long list grows, and the first new row becomes active', () => {
   assert.equal(after.rows.filter((r) => r.kind === 'page').length, 14);
 });
 
+test('every "Show more pages" adds pages, also when both audiences match', () => {
+  const both = Array.from({ length: 60 }, (_, i) => ({ title: `Zebra ${i}`, b: i % 4 === 0 ? 'Guides' : 'TurboSign API & SDK', body: 'A zebra.' })).concat(Array.from({ length: 60 }, (_, i) => ({ title: `Lion ${i}`, b: 'Guides', body: 'A lion.' })));
+  const zebras = buildSearchIndex(both.map((p) => ({ ...p, url: `https://x.test/docs/${encodeURIComponent(p.title)}.md`, description: '' })));
+  const docs = zebras.docs.map((d, i) => ({ ...d, u: `/docs/${i}`, d: '', b: both[i].b, c: [], h: [] }));
+  let s = run({ type: 'open' }, { type: 'loaded', index: { v: zebras.v, docs } }, type('zebra'));
+  const pagesIn = (state) => viewOf(state).rows.filter((r) => r.kind === 'page').length;
+  let clicks = 0;
+  while (viewOf(s).rows.some((r) => r.kind === 'more')) {
+    const next = reduce(s, { type: 'more' });
+    assert.ok(pagesIn(next) > pagesIn(s), `click ${clicks + 1} added nothing`);
+    s = next;
+    clicks += 1;
+  }
+  const lead = viewOf(s).rows[0].page.b;
+  const shown = viewOf(s).rows.filter((r) => r.kind === 'page' && r.page.b === lead).length;
+  assert.equal(shown, both.filter((p) => p.b === lead && p.title.startsWith('Zebra')).length);
+});
+
 test('typos: says what it searched, and can search the exact text', () => {
   const fixed = run(...ready, type('tempalte'));
   assert.equal(viewOf(fixed).corrected, 'template');
@@ -140,6 +158,10 @@ test('reopening after a failed download tries again', () => {
 
 test('a failed download is not kept, a good one is', async () => {
   const { loadIndex } = await import('../src/search/load.mjs');
+  const { timeout } = AbortSignal;
+  delete AbortSignal.timeout; // Safari 15 and iOS 15 do not have it
+  await assert.rejects(loadIndex({ fetch: async () => new Response('', { status: 404 }) }), /404/);
+  AbortSignal.timeout = timeout;
   await assert.rejects(loadIndex({ fetch: async () => new Response('', { status: 500 }) }), /500/);
   await assert.rejects(loadIndex({ limit: 5, fetch: (_, { signal }) => new Promise((_resolve, reject) => { const alive = setTimeout(() => {}, 1000); signal.addEventListener('abort', () => { clearTimeout(alive); reject(signal.reason); }); }) }), /timeout/i);
   let calls = 0;
