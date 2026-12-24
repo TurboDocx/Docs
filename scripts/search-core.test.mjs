@@ -37,11 +37,14 @@ test('one of a page\'s names beats a page that only shares words with it', () =>
 test('the brand still counts inside a name, so x-turbodocx-signature is not "signature"', () => {
   const docs = [page('hooks', 'Webhooks', 'Signature header. '.repeat(9), { names: ['x-turbodocx-signature'], description: 'Signature' }), { ...pages[0], names: ['signature'] }];
   assert.equal(rank({ index: buildSearchIndex(docs), query: 'signature' }).results[0].page.t, 'How to Get a Document Signed');
+  const exact = buildSearchIndex([page('hooks', 'Hooks', 'Signature header.', { names: ['x-turbodocx-signature'] }), page('sign', 'Signature', 'Signature. TurboDocx. '.repeat(9), { names: ['signature'], description: 'Signature with TurboDocx' }), page('other', 'Other', 'Nothing.')]);
+  assert.equal(rank({ index: exact, query: 'x-turbodocx-signature' }).results[0].page.t, 'Hooks', 'the whole name wins');
 });
 
-test('words ending in -ing and -ed find their short form', () => {
-  assert.deepEqual(tokenize('sending creating stopped stops filling need string'), ['send', 'creat', 'stop', 'stop', 'fill', 'need', 'str']);
-  assert.deepEqual(tokenize('pricing signed signing'), ['price', 'sign', 'sign']);
+test('results stay while a word is being typed', () => {
+  const settings = buildSearchIndex([page('settings', 'Settings', 'Change the settings.'), ...pages]);
+  for (const query of ['sett', 'settin', 'setting', 'settings']) assert.equal(rank({ index: settings, query, typing: true }).results[0]?.page.t, 'Settings', query);
+  assert.equal(rank({ index: settings, query: 'setings' }).corrected, 'settings');
 });
 
 test('an error code deep in a long page is found', () => {

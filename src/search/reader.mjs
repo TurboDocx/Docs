@@ -4,7 +4,7 @@ import { DEV_BUCKETS, PRODUCT_BUCKETS } from '../utils/docsBucket.mjs';
 import { ANSWERS } from './answers.mjs';
 import { answerFor, rank, tokenize } from './core.mjs';
 
-const DEV_WORDS = /\b(sdks?|apis?|npm|pip|endpoints?|python|javascript|typescript|java|php|ruby|node(js)?|react|vue|angular|iframe|webhooks?|json|payloads?|curl|https?|backend|polling|hooks?|callbacks?|bearer|headers?|param(eter)?s?|uuid|programmatically)\b/g;
+const DEV_WORDS = /\b(sdks?|apis?|npm|pip|endpoints?|python|javascript|typescript|java|php|ruby|node(js)?|react|vue|angular|iframe|webhooks?|json|payloads?|curl|https?|backend|polling|hooks?|callbacks?|bearer|param(eter)?s?|uuid|programmatically)\b/g;
 const CODE = /[a-z][A-Z]|(^|\s)\/\w|[_@]|\w\.\w/;
 // Readers of both kinds type these, so neither side is favoured.
 const EITHER = /\b(install|go)\b|\//;
