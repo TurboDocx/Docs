@@ -55,7 +55,7 @@ For anything else, click the three dots in the field and choose an option:
 | **Date** | Pick a date from a calendar |
 | **Disable Variable** | Leave the variable out of this document |
 
-![The three dots of the CustomerLogo field highlighted, with its menu of options open](/img/how_to_create_a_deliverable/step_10.png)
+![The menu of the CustomerLogo variable, opened from its three dots and highlighted](/img/how_to_create_a_deliverable/step_10.png)
 
 **Text Editor**, **Image** and **Create Variable Stack** need the variable to be alone on its own line in the template, or in its own shape on a slide. If one of them is grayed out, click it to see why.
 
@@ -82,9 +82,9 @@ If the entry has variables of its own, fill those in too. See [Subvariables](./A
 ### Image
 
 1. Click the three dots, then **Image**.
-2. Drop your picture on the window, or click it to choose a file. It must be a JPEG or PNG, up to 5 MB.
+2. Drop your picture on the window, or click it to choose a file. It must be a JPEG or PNG. Keep it under 5 MB.
 
-![The image upload window open over the variable fields](/img/how_to_create_a_deliverable/step_img.PNG)
+![The image upload window with the area to drop a picture highlighted](/img/how_to_create_a_deliverable/step_img.PNG)
 
 </details>
 
@@ -109,7 +109,7 @@ If the entry has variables of its own, fill those in too. See [Subvariables](./A
 1. Click the three dots, then **Date**.
 2. Pick the day in the calendar.
 
-![The calendar open on a variable field, next to the menu with the Date option](/img/how_to_create_a_deliverable/date.png)
+![The calendar open above the Date variable and highlighted](/img/how_to_create_a_deliverable/date.png)
 
 </details>
 
@@ -118,7 +118,7 @@ If the entry has variables of its own, fill those in too. See [Subvariables](./A
 
 **Put several entries in one variable.** Click the three dots, then **Create Variable Stack**. Click the plus button to add an entry, up to 10, and the minus button to remove one. Each entry can be text, an image or a Knowledgebase entry. Presentations don't have this option.
 
-![A variable stack with two entries, its plus and minus buttons and the Create Variable Stack option highlighted](/img/how_to_create_a_deliverable/step_vs.PNG)
+![A variable stack with two entries, with its minus and plus buttons highlighted](/img/how_to_create_a_deliverable/step_vs.PNG)
 
 :::note A stack needs its own line in the template
 Like an image, a variable stack must sit alone on its own line (its own paragraph) in the template. A stack placed inside a sentence, such as `Terms: {Terms}`, cannot print as paragraphs, so the document prints its entries as plain lines instead: images are left out and formatting is lost.

@@ -31,7 +31,7 @@ Create a product while you build a quote, then add it as a line item. The produc
 
 Open your quote. Next to **Line items**, click **Add products**.
 
-![A draft quote with the Add Product button highlighted above the line items](/img/turboquote/product-step-01.png)
+![A draft quote with the Add products button highlighted above the line items](/img/turboquote/product-step-01.png)
 
 If the product is already in the catalog, tick it and go to Step 5.
 
@@ -39,7 +39,7 @@ If the product is already in the catalog, tick it and go to Step 5.
 
 Next to the search box, click **New product**.
 
-![The Product Catalog window with the New Product button highlighted next to the search box](/img/turboquote/product-step-03.png)
+![The Product Catalog window with the New product button highlighted next to the search box](/img/turboquote/product-step-03.png)
 
 ## Step 3: Describe the Product {#step-3-focus-the-product-name-field}
 
@@ -47,7 +47,7 @@ Fill in the **General** tab:
 
 1. Type the **Name**. Customers see it on quotes.
 
-   ![The New Product form with the Product Name box highlighted](/img/turboquote/product-step-04.png)
+   ![The New Product form with the Name box highlighted](/img/turboquote/product-step-04.png)
 
    <span id="step-4-select-or-enter-a-product-category"></span>
    <span id="step-5-choose-a-category-from-the-dropdown"></span>
@@ -95,7 +95,7 @@ Fill in the **General** tab:
 
 4. Click **Create product**.
 
-   ![The pricing tab filled in, with the margin shown and the Create Product button highlighted](/img/turboquote/product-step-12.png)
+   ![The pricing tab filled in, with the margin shown and the Create product button highlighted](/img/turboquote/product-step-12.png)
 
 The product uses the quote's currency. You can't change it here.
 
@@ -108,7 +108,7 @@ The product uses the quote's currency. You can't change it here.
    ![The Product Catalog with the new product selected and its checkbox highlighted](/img/turboquote/product-step-13.png)
 
 2. Tick any other products you want to add.
-3. In the bottom right corner, click **Insert 1 Product**. The button counts the products you ticked.
+3. In the bottom right corner, click **Add 1 product**. The button counts the products you ticked.
 
 <span id="summary"></span>
 

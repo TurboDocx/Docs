@@ -33,11 +33,11 @@ Pick who the quote is for, fill in its details and create it. You then add produ
 
 <span id="step-2-initiate-quote-creation-from-the-turboquote-quotes-list-page"></span>
 
-![The Quotes page with the New Quote button highlighted](/img/turboquote/step-03.png)
+![The Quotes page with the New quote button highlighted](/img/turboquote/step-03.png)
 
-You can also get to **Quotes** from the home page. With the assistant, click **Create a quote** under the chat box: it opens in a new tab. Without it, click the **Create a Quote** card.
+You can also start from the home page. With the assistant, click **Build a quote** under the chat box and tell it who the quote is for. Without it, click the **Create a Quote** card.
 
-![The home page with the Create a Quote card highlighted](/img/turboquote/step-02.png)
+![The home page with Build a quote highlighted under the chat box](/img/turboquote/step-02.png)
 
 ## Step 2: Choose the Customer {#step-11-select-the-contact-card-for-the-new-quote}
 
@@ -102,7 +102,7 @@ The new contact is chosen for you and **Quote details** opens.
 
 2. Check the **Currency**. Only products and bundles in this currency can be added.
 3. Under **Quote type**, choose **One-time**, **Fixed term** or **Auto-renewing**.
-4. Set the **Valid until** date and, if you charge it, turn on **Apply tax**.
+4. Set the **Valid until** date. It starts 30 days from today. If you charge tax, turn it on under **Tax**.
 
 The **Quote number** is assigned when you create the quote. To change its format, see [How to Configure Quote Numbering](./How-to-Configure-Quote-Numbering.md).
 

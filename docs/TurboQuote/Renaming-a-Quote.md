@@ -48,7 +48,7 @@ Use this when the quote is already open.
 
 1. Click the **quote name** at the top of the page.
 2. Type the new name.
-3. Press **Enter**, or click anywhere else, to save. Press **Esc** to keep the old name.
+3. Press **Enter**, or click anywhere else, to save. To keep the old name, type it back before you leave the box.
 
 If the save fails, you see a message and the old name comes back. Type the new name again.
 
