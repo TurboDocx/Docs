@@ -89,6 +89,6 @@ A required field that is still hidden or locked doesn't stop the signer from fin
 
 ## With the API and SDKs
 
-<span id="how-it-works"></span><span id="the-metadata-contract"></span><span id="worked-example-a-checkbox-reveals-a-text-field"></span><span id="worked-example-a-checkbox-unlocks-a-locked-field"></span><span id="reveal-a-field-when-a-box-is-cleared"></span><span id="validation-and-fail-open-behavior"></span><span id="tips"></span><span id="how-the-app-maps-to-the-api"></span>
+<span id="how-it-works"></span><span id="the-metadata-contract"></span><span id="worked-example-a-checkbox-reveals-a-text-field"></span><span id="worked-example-a-checkbox-unlocks-a-locked-field"></span><span id="reveal-a-field-when-a-box-is-cleared"></span><span id="validation-and-fail-open-behavior"></span><span id="tips"></span><span id="how-the-app-maps-to-the-api"></span><span id="related"></span>
 
 To set the same rule from code, see the [Conditional Fields API](./API-Conditional-Fields.md): the `metadata` rule, worked examples and validation.

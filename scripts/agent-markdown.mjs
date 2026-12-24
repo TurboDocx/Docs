@@ -138,6 +138,10 @@ function rewriteBody(body, page, ctx) {
         .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (m, bang, text, href) =>
           bang ? `![${text}](${href.replace(/^\/(?!\/)/, `${SITE}/`)})` : link(text, href),
         )
+        // Old #anchors kept for the web page, and the reading time of a folded part, mean nothing here.
+        .replace(/^(#{1,6} .*?) *\{#[^}\s]+\}$/gm, '$1')
+        .replace(/<span id="[^"]*"><\/span>/g, '')
+        .replace(/ *<small>[^<]*<\/small>(?=<\/summary>)/g, '')
         .replace(/^# /gm, (h) => (h1Seen++ ? '## ' : h));
     })
     .join('');

@@ -428,3 +428,21 @@
     margin-top: 12px !important;
   }
 }
+
+// Old #anchors kept as empty markers: land below the top bar, as headings do.
+.markdown span[id]:empty {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}
+
+@media print {
+  .dx-footer,
+  .dx-page-end,
+  .dx-shot-open {
+    display: none !important;
+  }
+  // Folded parts print open.
+  details::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
+  }
+}

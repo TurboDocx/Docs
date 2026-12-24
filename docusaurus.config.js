@@ -101,11 +101,6 @@ const config = {
             from: '/docs/Integrations/Wrike/job-books',
             to: '/docs/Integrations/Wrike/document-packages',
           },
-          // Contents lists of the old single menu, now part of the Developers area.
-          { from: '/docs/API/getting-started', to: '/docs/API' },
-          { from: '/docs/API/endpoints', to: '/docs/API' },
-          { from: '/docs/API/sdks-and-integrations', to: '/docs/SDKs' },
-          { from: '/docs/API/embedded-signing', to: '/docs/TurboSign/embedded-signing' },
         ],
       },
     ],

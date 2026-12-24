@@ -219,3 +219,17 @@
 /docs/API/update-variable-by-id.api /docs/API/update-variable-by-id 301
 /docs/API/create-deliverable.api /docs/API/generate-deliverable 301
 /docs/API/turbodocx-api-documentation.info /docs/API/turbodocx-api-documentation 301
+
+# Contents lists of the old single menu, now part of the Developers area.
+/docs/API/getting-started /docs/API 301
+/docs/API/getting-started/ /docs/API 301
+/docs/API/getting-started.html /docs/API 301
+/docs/API/endpoints /docs/API 301
+/docs/API/endpoints/ /docs/API 301
+/docs/API/endpoints.html /docs/API 301
+/docs/API/sdks-and-integrations /docs/SDKs 301
+/docs/API/sdks-and-integrations/ /docs/SDKs 301
+/docs/API/sdks-and-integrations.html /docs/SDKs 301
+/docs/API/embedded-signing /docs/TurboSign/embedded-signing 301
+/docs/API/embedded-signing/ /docs/TurboSign/embedded-signing 301
+/docs/API/embedded-signing.html /docs/TurboSign/embedded-signing 301
