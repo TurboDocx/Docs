@@ -30,7 +30,7 @@
       font-weight: 500;
     }
     &--active:not(.menu__link--sublist) {
-      background: var(--dx-pri-50);
+      background-color: var(--dx-pri-50);
     }
     &--sublist {
       color: var(--dx-ink);

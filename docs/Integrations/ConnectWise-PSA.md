@@ -108,7 +108,7 @@ The role decides what TurboDocx can see. Every permission is at the **Inquire** 
 | Service Desk | **Reports** | Inquire All | Provides access to service desk reporting data for comprehensive document generation |
 | Service Desk | **Resource Scheduling** | Inquire All | Provides access to scheduling data for resource allocation reports and planning documents |
 | Service Desk | **Service Tickets** | Inquire All | Essential for accessing ticket data to generate service reports and client summaries |
-| Service Desk | **Service Tickets, Finance** | Inquire All | Enables access to ticket financial data for billing reports and cost analysis |
+| Service Desk | **Service Tickets - Finance** | Inquire All | Enables access to ticket financial data for billing reports and cost analysis |
 | System | **Member Maintenance** | Inquire All | Required to identify team members for assignment and attribution in generated documents |
 | System | **My Company** | Inquire All | Provides access to company configuration and branding information for document customization |
 | Time and Expense | **Time Entry** | Inquire | Enables access to time tracking data for billing reports and project summaries |

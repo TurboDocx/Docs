@@ -155,7 +155,7 @@ Check in **Complete Table Preview** that the text is easy to read on each backgr
 
 ## What's Next?
 
-- Generate a document from one of your templates to see your branding in it.
+- Create a document with TurboDocx AI to see your branding in it.
 - [Create a template](./How-to-Create-a-Template.md) that uses your branding.
 - [Add knowledge base entries](./How-to-Create-a-Knowledgebase-Entry.md) to fill your documents automatically.
 
@@ -171,11 +171,11 @@ A logo with one color or low contrast gives little to work with. [Set the colors
 
 ### Why don't I see my changes? {#problem-changes-not-appearing}
 
-Check that you clicked **Save Changes**, wait 30 seconds, then generate a test document. If the preview doesn't change either, refresh the page and try again.
+Check that you clicked **Save Changes**, wait 30 seconds, then create a test document with TurboDocx AI. If the preview doesn't change either, refresh the page and try again.
 
 ### Why doesn't a template use my branding? {#template-application-issues}
 
-The template may have its own settings that win. Check that it uses your organization's brand settings, then save it again after you change your branding.
+Brand settings apply to documents TurboDocx AI creates. A document made from your own Word or PowerPoint template keeps the colors, sizes and fonts of that template, so change them in the file.
 
 ### Why is the font different from my brand font? {#getting-help}
 

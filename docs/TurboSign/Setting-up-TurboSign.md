@@ -198,6 +198,7 @@ The value applies to every field of that type for that signer. To fill in severa
 - **Signature** and **Initials** fields can't have a default value.
 - To stop the signer from changing a value, tick **Make field read-only** under **Lock Field**.
 - Each field has a character limit. A counter appears when you get close to it.
+- Don't put passwords, Social Security numbers or other confidential data in a default value.
 :::
 
 ### Setting a date field's value
@@ -312,7 +313,7 @@ A signer has no field yet. Give each one at least one field. If you see "Some re
 
 ### What if a signer didn't get the email? {#recipient-says-they-cant-havent-received-the-email}
 
-Check their address and email status in the **Signatures** list, then [resend the email](./Managing-Your-Signatures.md). If emails often go missing, see [Email Deliverability](./Email-Deliverability-and-DKIM-DMARC.md).
+Check their address and email status in the **Signatures** list, then [resend the email](./Managing-Your-Signatures.md). If the request had an expiration date, check that it hasn't passed: an expired link no longer works. If emails often go missing, see [Email Deliverability](./Email-Deliverability-and-DKIM-DMARC.md).
 
 ### What if I made a mistake in the document? {#i-made-a-mistake-in-the-document}
 

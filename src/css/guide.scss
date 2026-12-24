@@ -337,6 +337,7 @@
 
 // 404
 .dx-not-found {
+  width: 100%;
   max-width: 672px;
   margin: 0 auto;
   padding: 72px 24px;
@@ -353,6 +354,9 @@
   }
   .dx-label {
     margin-top: 20px;
+  }
+  .dx-field {
+    margin-bottom: 20px;
   }
 }
 .dx-pill {

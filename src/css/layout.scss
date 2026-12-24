@@ -150,6 +150,17 @@ main[class*='docMainContainer'] {
     background: var(--dx-subtle);
     font-size: 15px;
     font-weight: 500;
+    &::before {
+      order: 1;
+      margin: 0 8px 0 auto;
+      color: var(--dx-mute);
+      content: var(--dx-sections, '') / '';
+      font-size: 13px;
+      font-weight: 400;
+    }
+    &::after {
+      order: 2;
+    }
   }
   .table-of-contents {
     margin: 0;

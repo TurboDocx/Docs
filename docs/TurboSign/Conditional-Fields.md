@@ -83,6 +83,8 @@ Finish placing any other fields and send the document. The signer sees the depen
 :::note Keep the checkbox and its dependent fields with the same signer
 The controlling checkbox and the fields it controls should belong to the **same recipient**, so the
 person ticking the box is the same person who fills in the revealed field.
+
+A required field that is still hidden or locked doesn't stop the signer from finishing.
 :::
 
 ## With the API and SDKs

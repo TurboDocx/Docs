@@ -2818,7 +2818,7 @@ x-rapiddocx-org-id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 **Solutions**:
 
 - Verify PDF file is not corrupted, password-protected or restricted (re-save a restricted PDF with Print › Save as PDF)
-- Check file size is under maximum limit (typically 10MB)
+- Check file size is under maximum limit (25 MB)
 - Ensure file is actually a PDF (check MIME type)
 - Verify network connection and try again
 - For fileLink, ensure URL is accessible

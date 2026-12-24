@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { useHistory, useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import Heading from '@theme-original/Heading';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import MobileContents from '@theme-original/DocItem/TOC/Mobile';
 import { ContentsUnderTitle } from '@theme/DocItem/TOC/Mobile';
 
@@ -41,12 +42,22 @@ function LandingHeading(props) {
   );
 }
 
+// The contents button of the phone layout says how many sections the page has.
+function PhoneContents() {
+  const count = useDoc().toc.filter(({ level }) => level === 2).length;
+  return (
+    <div style={count > 1 ? { '--dx-sections': `"${count} sections"` } : undefined}>
+      <MobileContents />
+    </div>
+  );
+}
+
 export default function HeadingWrapper(props) {
   const contents = useContext(ContentsUnderTitle) && props.as === 'h1';
   return (
     <>
       <LandingHeading {...props} />
-      {contents && <MobileContents />}
+      {contents && <PhoneContents />}
     </>
   );
 }

@@ -235,7 +235,7 @@ If your company uses single sign-on, there is no TurboDocx password to reset. Re
 When you sign in, your home page is the AI Assistant. Type what you need in plain words, such as "what is waiting on a signature?", or attach a Word or PDF file and ask what to do with it. Nothing is sent or changed until you approve it.
 
 - [How to Use the AI Assistant](./How-to-Use-the-AI-Assistant.md): ask questions, attach files, turn a document into a template, and approve what it sends.
-- [Dashboard](./Dashboard.md): see which documents are waiting for signature and send reminders. To open it, click **Browse** at the top of the left sidebar, then the bar chart icon.
+- [Dashboard](./Dashboard.md): see which documents are waiting for signature and send reminders. To open it, click **Dashboard** in the left menu. If you don't see it, click **Browse** at the top of the menu first.
 
 ## Configure your organization
 

@@ -218,6 +218,13 @@
     margin-top: 8px;
     font-size: 28px;
     line-height: 36px;
+    text-align: left;
+  }
+  .docs-doc-id-Welcome-to-TurboDocx .markdown > :is(h1, header) + p {
+    text-align: left;
+  }
+  .dx-home-links {
+    justify-content: flex-start;
   }
 }
 @media (hover: none) {

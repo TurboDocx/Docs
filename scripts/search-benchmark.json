@@ -18,7 +18,7 @@
     { "kind": "task", "q": "two signers on one device", "best": "/docs/TurboSign/embedded-signing/sequential-signers.md", "who": "dev" },
     { "kind": "task", "q": "use my own fonts in templates", "best": "/docs/TurboDocx-Templating/Working-with-Fonts.md", "who": "app" },
     { "kind": "api", "q": "webhook signature verification", "best": "/docs/TurboSign/Webhooks.md", "also": ["/docs/SDKs/webhooks.md"], "who": "dev" },
-    { "kind": "api", "q": "api", "best": "/docs/API/turbodocx-api-documentation.md", "also": ["/docs/API.md", "/docs/SDKs.md"], "who": "dev" },
+    { "kind": "api", "q": "api", "best": "/docs/API/turbodocx-api-documentation.md", "also": ["/docs/SDKs.md"], "who": "dev" },
     { "kind": "api", "q": "deliverable api", "best": "/docs/API/Deliverable-API.md", "also": ["/docs/SDKs/deliverable.md"], "who": "dev" },
     { "kind": "api", "q": "void document", "best": "/docs/API/void-document.md", "who": "dev", "readerAlso": ["/docs/TurboSign/Managing-Your-Signatures.md"] },
     { "kind": "api", "q": "download signed pdf", "best": "/docs/API/download-signed-document.md", "who": "dev", "readerAlso": ["/docs/TurboSign/Managing-Your-Signatures.md"] },

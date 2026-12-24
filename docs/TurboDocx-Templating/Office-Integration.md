@@ -1,6 +1,6 @@
 ---
 title: Office Integration
-description: Edit TurboDocx templates and deliverables directly in Microsoft Word and PowerPoint with real-time sync and file locking.
+description: Edit TurboDocx templates directly in Microsoft Word and PowerPoint with real-time sync and file locking.
 keywords:
   - office integration
   - microsoft word
