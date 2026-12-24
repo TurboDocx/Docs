@@ -7,7 +7,8 @@
 // _headers rules are not applied to responses built here, so set headers ourselves.
 // Tests: node --test scripts/middleware.test.mjs
 
-import { MAX_RESULTS, search } from '../src/search/core.mjs';
+import { ANSWERS } from '../src/search/answers.mjs';
+import { answerFor, MAX_RESULTS, search } from '../src/search/core.mjs';
 
 export { search };
 
@@ -70,6 +71,7 @@ const withAgentHeaders = (response) => {
 // frontmatter. The ranking is src/search/core.mjs. Same code as www.turbodocx.com's functions/_middleware.js; keep them in step.
 const SEARCH_PATH = '/.well-known/search';
 const SEARCH_INDEX = '/agent-search-index.json';
+const AUDIENCES = ['app', 'developers'];
 const MAX_QUERY = 200;
 // QUERY bodies larger than this (or without a Content-Length) are refused unread.
 const MAX_BODY = 2048;
@@ -83,6 +85,16 @@ const SEARCH_HEADERS = {
 };
 
 const resultLine = (d, i) => `${i + 1}. [${d.t.replaceAll(/[[\]]/g, '')}](${d.u})${d.s ? `\n   ${d.s}` : ''}`;
+
+// The written answer to the query, if there is one, as the first result in place of its page.
+const withAnswer = (docs, q) => {
+  const answer = answerFor({ answers: ANSWERS, query: q });
+  if (!answer) {
+    return docs;
+  }
+  const u = answer.href ?? `https://docs.turbodocx.com${answer.page}.md`;
+  return [{ t: answer.title, u, s: answer.text }, ...docs.filter((d) => d.u !== u)].slice(0, MAX_RESULTS);
+};
 
 const searchBody = (docs) =>
   [
@@ -103,6 +115,8 @@ Search every page on docs.turbodocx.com (guides, API reference, SDKs, integratio
 
 - GET ${SEARCH_PATH}?q={query} (URL-encode the query)
 - QUERY ${SEARCH_PATH} with a text/plain body, or application/json {"q": "..."}
+
+Add &audience=app (steps in the app, no code) or &audience=developers (API, SDKs, webhooks) to see only those pages.
 
 Results list up to ${MAX_RESULTS} pages: title, link to the page as markdown, and a short summary.
 `;
@@ -162,6 +176,9 @@ export async function searchResponse(request, env) {
   if (!q) {
     return md(USAGE, 400);
   }
+  // Optional and not advertised in agent:endpoint, which needs only q. An unknown value filters nothing.
+  const asked = new URL(request.url).searchParams.get('audience');
+  const audience = AUDIENCES.includes(asked) ? asked : undefined;
   let index;
   try {
     index = await loadIndex(env, request.url);
@@ -169,7 +186,7 @@ export async function searchResponse(request, env) {
     return md('# Search unavailable\n\nThe search index could not be loaded. Try again shortly, or browse https://docs.turbodocx.com/llms.txt.\n', 503, { 'Retry-After': '60' });
   }
   // A QUERY body is not part of a URL cache key, so its results must not be cached.
-  const res = md(searchBody(search(index, q)), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
+  const res = md(searchBody(withAnswer(search(index, q, audience), q)), 200, request.method === 'QUERY' ? { 'Cache-Control': 'no-store' } : {});
   return request.method === 'HEAD' ? new Response(null, res) : res;
 }
 

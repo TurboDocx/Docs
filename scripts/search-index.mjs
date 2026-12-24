@@ -10,7 +10,7 @@ import { tokenize } from '../src/search/core.mjs';
 const TERMS_PER_PAGE = 80;
 const SNIPPET = 300;
 // BM25F: per-field weights on term counts, then saturation and length normalization.
-const FIELDS = { title: 6, slug: 4, description: 2, heading: 2, body: 1 };
+const FIELDS = { title: 6, names: 6, slug: 4, description: 2, heading: 2, body: 1 };
 const K1 = 1.2;
 const B = 0.75;
 
@@ -37,7 +37,8 @@ export const slugText = (url) =>
 // nothing on its own site, so it is not a title or URL word.
 const titleWords = (text) => [...new Set(tokenize(text).filter((t) => t !== 'turbodocx'))].join(' ');
 
-// pages: [{ title, url, description, body }] -> { docs: [{ t, u, s, k: { term: weight }, w: [title words, URL words] }], v: typo candidates }
+// pages: [{ title, url, description, body, names?, audience? }] -> { docs: [{ t, u, s, k: { term: weight }, w: [title words, URL words], n?: names, a?: audience }], v: typo candidates }
+// names: what else people call the page ("docusign", "login").
 export function buildSearchIndex(pages) {
   const weighted = pages.map((p) => {
     const w = new Map();
@@ -49,6 +50,8 @@ export function buildSearchIndex(pages) {
     // Headings outside code blocks only: a "# comment" in a bash sample is not a heading.
     const prose = p.body.replaceAll(/^(```|~~~)[\s\S]*?^\1/gm, '');
     add(p.title, FIELDS.title);
+    const names = (p.names ?? []).join(' ');
+    add(names, FIELDS.names);
     add(slugText(p.url), FIELDS.slug);
     add(p.description, FIELDS.description);
     const headings = [...prose.matchAll(/^#{1,3} (.+)$/gm)].map((m) => m[1]);
@@ -57,7 +60,7 @@ export function buildSearchIndex(pages) {
     }
     add(p.body, FIELDS.body);
     // Words the page is about by its own account (title, URL, summary, headings).
-    const own = new Set(tokenize([p.title, slugText(p.url), p.description, ...headings].join(' ')));
+    const own = new Set(tokenize([p.title, names, slugText(p.url), p.description, ...headings].join(' ')));
     return { w, own, len: [...w.values()].reduce((a, b) => a + b, 0) };
   });
   const df = new Map();
@@ -87,7 +90,7 @@ export function buildSearchIndex(pages) {
       k[t] ??= Math.max(weight(t, w.get(t), len), 1);
     }
     // Title and URL words for the query-time title and URL match boost (see titleWords).
-    return { t: p.title, u: p.url, s: snippetOf(p.description, p.body), k, w: [titleWords(p.title), titleWords(slugText(p.url))] };
+    return { t: p.title, u: p.url, s: snippetOf(p.description, p.body), k, w: [titleWords(p.title), titleWords(slugText(p.url))], ...(p.names && { n: p.names }), ...(p.audience && { a: p.audience }) };
   });
   // Typo-fix candidates for the query side: every indexed word of 4+ letters, most pages first.
   const seen = new Map();

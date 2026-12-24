@@ -60,7 +60,7 @@ const caches = new WeakMap();
 const cacheOf = (index) => {
   let c = caches.get(index);
   if (!c) {
-    c = { title: [], slug: [], vocab: null };
+    c = { title: [], slug: [], names: [], vocab: null };
     caches.set(index, c);
   }
   return c;
@@ -95,52 +95,88 @@ const fix = (index, c, word) => {
 // Query words as index terms: a word the index lacks is joined with its neighbour when the
 // two form an indexed term ("turbo sign" -> turbosign), or, if it is long, replaced by its
 // typo fix ("pyhton" -> python). Words with no match stay and simply score nothing.
-const queryTerms = (index, c, q) => {
-  const words = tokenize(q);
+// typing: the last word may be half typed ("salesf" -> salesforce). literal: change nothing.
+const queryTerms = ({ index, c, query, typing, literal }) => {
+  const words = tokenize(query);
   const out = [];
-  let fixes = 0;
+  const fixed = [];
   for (let i = 0; i < words.length; i += 1) {
-    const known = indexed(index, words[i]);
-    const joined = words[i] + (words[i + 1] ?? '');
+    const word = words[i];
+    const known = indexed(index, word);
+    const joined = word + (words[i + 1] ?? '');
+    const completed =
+      typing && !known && i === words.length - 1 && word.length > 2 && !/\s$/.test(query)
+        ? (index.v ?? '').split(' ').find((t) => t.startsWith(word))
+        : undefined;
     if (i + 1 < words.length && !(known && indexed(index, words[i + 1])) && indexed(index, joined)) {
       out.push(joined);
       i += 1;
-    } else if (known || words[i].length < 5 || fixes >= MAX_FIXES) {
-      out.push(words[i]);
+    } else if (completed) {
+      out.push(completed);
+    } else if (known || literal || word.length < 5 || fixed.length >= MAX_FIXES) {
+      out.push(word);
     } else {
-      fixes += 1;
-      out.push(fix(index, c, words[i]));
+      const to = fix(index, c, word);
+      out.push(to);
+      if (to !== word) {
+        fixed.push([word, to]);
+      }
     }
   }
-  return [...new Set(out)];
+  return { terms: [...new Set(out)], fixed };
 };
 
 // Each page scores the sum of its matched term weights (BM25F, precomputed at build), times
 // how many query terms it matched, times a boost for how well the query and the page's title
 // and URL slug cover each other ("pricing" -> /pricing, not every page that mentions prices).
+// A page's other names (d.n, optional) count the same way, most of all when the query is that name.
 const TITLE_BOOST = 1;
 const SLUG_BOOST = 2;
-export const search = (index, q) => {
+const NAME_BOOST = 6;
+
+// Every matching page, best first: { terms, corrected, results: [{ page, score }] }. `corrected`
+// is the query with its typos fixed, or ''. weigh(page) multiplies a page's score.
+export function rank({ index, query, typing = false, literal = false, weigh = () => 1 }) {
   const c = cacheOf(index);
-  const terms = queryTerms(index, c, q);
+  const { terms, fixed } = queryTerms({ index, c, query, typing, literal });
   const counted = terms.filter((t) => t !== BRAND).length || 1;
   const cover = (set) => {
     const n = terms.filter((t) => set.has(t)).length;
     return n === 0 ? 0 : (n / counted) * (n / set.size);
   };
-  return index.docs
-    .map((d, i) => {
-      const hits = terms.filter((t) => Object.hasOwn(d.k, t));
+  const results = index.docs
+    .map((page, i) => {
+      const hits = terms.filter((t) => Object.hasOwn(page.k, t));
       if (hits.length === 0) {
-        return { d, score: 0 };
+        return { page, score: 0 };
       }
-      const sum = hits.reduce((s, t) => s + d.k[t], 0);
-      c.title[i] ??= new Set(d.w[0].split(' '));
-      c.slug[i] ??= new Set(d.w[1].split(' '));
-      return { d, score: sum * hits.length * (1 + TITLE_BOOST * cover(c.title[i]) + SLUG_BOOST * cover(c.slug[i])) };
+      const sum = hits.reduce((s, t) => s + page.k[t], 0);
+      c.title[i] ??= new Set(page.w[0].split(' '));
+      c.slug[i] ??= new Set(page.w[1].split(' '));
+      c.names[i] ??= (page.n ?? []).map((name) => new Set(tokenize(name)));
+      const named = Math.max(0, ...c.names[i].map((name) => cover(name)));
+      const boost = 1 + TITLE_BOOST * cover(c.title[i]) + SLUG_BOOST * cover(c.slug[i]) + NAME_BOOST * named ** 2;
+      return { page, score: sum * hits.length * boost * weigh(page) };
     })
     .filter((r) => r.score > 0)
-    .toSorted((a, b) => b.score - a.score)
-    .slice(0, MAX_RESULTS)
-    .map((r) => r.d);
-};
+    .toSorted((a, b) => b.score - a.score);
+  const corrected = fixed.reduce((text, [from, to]) => text.replace(from, to), fixed.length > 0 ? query.toLowerCase().trim() : '');
+  return { terms, corrected, results };
+}
+
+// audience: only pages written for it (d.a); no audience means every page.
+export const search = (index, q, audience) =>
+  rank({ index, query: q })
+    .results.map((r) => r.page)
+    .filter((page) => !audience || page.a === audience)
+    .slice(0, MAX_RESULTS);
+
+// The written answer to a common question, or undefined. An answer fires when the query has every
+// word of one of its `needs` and no word outside `needs` and `allows`, so "price book" gets no price list.
+export function answerFor({ answers, query }) {
+  const words = tokenize(query);
+  return answers.find(({ needs, allows }) => {
+    const known = new Set(tokenize([needs, allows].join(' ')));
+    return words.every((w) => known.has(w)) && needs.some((need) => tokenize(need).every((w) => words.includes(w)));
+  });
+}
