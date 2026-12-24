@@ -26,7 +26,7 @@ export const PRODUCT_BUCKETS = [
   [/turbo\s?quote/i, 'TurboQuote', QUOTE_DEV],
 ];
 
-// Runs at build time from patches/@orama+plugin-docusaurus-v3+*.patch.
+// The search chip of a page, from its address. Used by the index build and the search window.
 export function docsBucket(path = '') {
   const page = path.replace(/^\/docs\/?/, '').split('#')[0].replace(/\/$/, '');
   return RULES.find(([pattern]) => pattern.test(page))?.[1] ?? 'Guides';

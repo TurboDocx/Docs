@@ -1,10 +1,8 @@
 ---
-
 title: ConnectWise PSA Integration
-sidebar\_position: 6
+sidebar_position: 6
 description: Generate proposals, contracts, and service reports from ConnectWise PSA. Automate documents from companies, contacts, and opportunities.
 keywords:
-
 - connectwise psa document automation
 - connectwise to proposal
 - connectwise contract generation
@@ -31,7 +29,6 @@ keywords:
 - connectwise ai reports
 - psa ai automation
 - professional service automation
-
 ---
 
 # Automate Documents from ConnectWise PSA Data
