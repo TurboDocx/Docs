@@ -123,7 +123,8 @@
   > * {
     flex-shrink: 0;
   }
-  > h1 {
+  // Coming from search, the title is wrapped in .dx-landed-box.
+  > :is(h1, .dx-landed-box) {
     flex: 1 1 0;
     min-width: 0;
   }
@@ -544,6 +545,10 @@
     text-transform: uppercase;
     color: var(--api-label);
     margin: 0.75rem 0 0.4rem;
+  }
+  // A page with a hand-written sample gets a second one, built from what is typed in Try it.
+  div.openapi-tabs__code-container-inner ~ div.openapi-tabs__code-container-inner::before {
+    content: "Built from the form below";
   }
   .openapi-tabs__code-container:not(.openapi-tabs__code-container-inner)::before {
     content: "Language";

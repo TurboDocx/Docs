@@ -177,14 +177,22 @@
   // The three areas, each with a line saying what it holds.
   .dx-area {
     display: block;
+    position: relative;
     min-height: 64px;
     padding: 10px 36px 10px 12px;
     border-bottom: 1px solid var(--dx-line);
     border-radius: 0;
-    background: var(--ifm-breadcrumb-separator) right 14px center / 10px no-repeat;
     color: var(--dx-ink);
     font-size: 15px;
     font-weight: 600;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 14px 0 auto;
+      width: 10px;
+      background: var(--ifm-breadcrumb-separator) center / contain no-repeat;
+      filter: var(--ifm-breadcrumb-separator-filter);
+    }
     &::after {
       display: block;
       color: var(--dx-mute);
@@ -212,6 +220,7 @@
     }
   }
   .dx-open-app {
+    display: flex;
     justify-content: center;
     min-height: 44px;
   }
