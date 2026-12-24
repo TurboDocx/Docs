@@ -93,7 +93,7 @@ const config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
-        // "Job Book" was renamed to "Document Package" (BE #1529). The guide's
+        // "Job Book" was renamed to "Document Package". The guide's
         // filename drives its URL, so without this every previously-shared or
         // indexed link to the old page would 404.
         redirects: [
