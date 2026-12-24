@@ -58,7 +58,7 @@
     "@tiptap/react": "^2.0.0-beta.202",
     "@tiptap/starter-kit": "^2.0.0-beta.202",
     "autoprefixer": "^10.4.16",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "cheerio": "^1.0.0-rc.12",
     "chroma-js": "^2.4.2",
     "class-variance-authority": "^0.7.0",
@@ -120,8 +120,8 @@
     "@babel/core": "^7.29.6",
     "browserslist": "^4.28.7",
     "fast-uri": "^3.1.9",
-    "postcss-selector-parser@6": "^6.1.5",
-    "postcss-selector-parser@7": "^7.1.6",
+    "postcss-selector-parser@6": "^6.1.6",
+    "postcss-selector-parser@7": "^7.1.8",
     "qs": "^6.16.2",
     "brace-expansion@1": "^1.1.21",
     "brace-expansion@2": "^2.1.7",
@@ -146,7 +146,10 @@
     "tinypool": "^2.1.2",
     "minimatch@9": "^11.0.10",
     "webpack-dev-middleware": "^7.4.6",
-    "websocket-driver": "^0.8.3"
+    "websocket-driver": "^0.8.3",
+    "semver@6": "^6.3.2",
+    "semver@7": "^7.8.6",
+    "parse5@8": "^8.1.1"
   },
   "engines": {
     "node": ">=18.0"
