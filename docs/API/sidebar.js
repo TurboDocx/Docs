@@ -4,7 +4,7 @@
 // The sidebar text is the page title: generated pages set sidebar_label, which wins over a label here.
 const ep = (id, method) => ({ type: "doc", id: `API/${id}`, className: `api-method ${method}` });
 // Every category links to a page listing its items, so each breadcrumb is a working link.
-const index = (slug, description) => ({ type: "generated-index", slug, description });
+const index = (slug, description) => ({ type: "generated-index", image: "/img/og/api-reference.png", slug, description });
 const group = (label, items) => ({
   type: "category",
   label,
