@@ -5,6 +5,7 @@ export const NAMES = {
   '/docs/Advanced-Configuration/Single-Sign-On': ['okta', 'entra id', 'azure ad', 'saml', 'oidc'],
   '/docs': ['login', 'log in', 'sign in to turbodocx', 'sign up', 'forgot password', 'reset password', 'create an account'],
   '/docs/SDKs': ['api key', 'organization id', 'credentials'],
+  '/docs/API/turbodocx-api-documentation': ['api', 'rest api', 'api reference'],
   '/docs/TurboSign/Conditional-Fields': ['hide a field', 'show a field'],
   '/docs/TurboSign/Setting-up-TurboSign': ['get a document signed', 'turbosign', 'docusign', 'adobe sign', 'send for signature', 'signature', 'signature field'],
   '/docs/TurboSign/Managing-Your-Signatures': ['who signed', 'remind signer', 'cancel document', 'download signed document'],

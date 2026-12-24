@@ -47,15 +47,11 @@ const config = {
       const { DEV_BUCKETS, docsBucket } = await import('./src/utils/docsBucket.mjs');
       const page = params.filePath.split('/docs/').pop().replace(/(\/index)?(\.api|\.info)?\.mdx?$/, '');
       if (!DEV_BUCKETS.includes(docsBucket(`/docs/${page}`))) result.frontMatter.toc_max_heading_level ??= 2;
-      return result;
-    },
-    mermaid: true,
-    parseFrontMatter: async (params) => {
-      const result = await params.defaultParseFrontMatter(params);
       const image = ogImage({ docPath: path.relative('docs', params.filePath).split(path.sep).join('/') });
       if (image && !result.frontMatter.image) result.frontMatter.image = image;
       return result;
     },
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },
