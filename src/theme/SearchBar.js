@@ -20,7 +20,8 @@ export default function SearchBarWrapper(props) {
 
   useEffect(() => {
     // How Orama labels each result: show the page/section as the subtitle
-    // ("TurboQuote PHP SDK") and group under a category header ("Default").
+    // ("TurboQuote PHP SDK") and group under its bucket header ("TurboSign",
+    // "SDKs"...; buckets are set in patches/@orama+plugin-docusaurus-v3+*.patch).
     // Without this the list renders "plain" — just the bold title, no subtitle.
     const RESULT_MAP = { description: 'section', section: 'category' };
 

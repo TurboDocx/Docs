@@ -1,8 +1,22 @@
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-index 4a1b45a..e3ffbef 100644
+index 4a1b45a..14165da 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-@@ -133,7 +133,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -114,6 +114,13 @@ async function createOramaGzip({ oramaInstance, context }) {
+     writeFileSync(indexPath(context.generatedFilesDir, version), gzippedOrama);
+     console.debug('Orama: Gzipped index file created.');
+ }
++// TurboDocx: one docs instance holds guides, API and SDKs, so the stock
++// category (the instance id, "default") made a single facet. Bucket by the
++// top-level docs folder instead; anything else is a user guide.
++const DOCS_BUCKETS = { API: 'API reference', SDKs: 'SDKs', TurboSign: 'TurboSign', TurboQuote: 'TurboQuote', Integrations: 'Integrations' };
++export function docsBucket(path) {
++    return DOCS_BUCKETS[(path || '').split(/[/#]/)[2]] || 'Guides';
++}
+ async function fetchOramaDocs(searchDataConfig, context) {
+     let versions = [];
+     const docsInstances = [];
+@@ -133,7 +140,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                          const currentVersion = loadedVersions.find((v) => v.versionName === version);
                          if (!currentVersion)
                              return;
@@ -11,7 +25,7 @@ index 4a1b45a..e3ffbef 100644
                              siteDir: context.siteDir,
                              version,
                              category: docsInstance,
-@@ -166,7 +166,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -166,7 +173,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                      const loadedInstance = value[instance];
                      if (!loadedInstance)
                          return;
@@ -20,3 +34,33 @@ index 4a1b45a..e3ffbef 100644
                          siteDir: context.siteDir,
                          version: 'current',
                          category: 'pages',
+@@ -184,7 +191,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+                 section: curr.originalTitle,
+                 version: curr.version,
+                 path: curr.path,
+-                category: curr.category
++                category: curr.category === 'blogs' || curr.category === 'pages' ? curr.category : docsBucket(curr.path)
+             });
+         }
+         return acc;
+diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+index 5f3a2ef..536acbf 100644
+--- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
++++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+@@ -8,6 +8,7 @@ import { pluginAnalytics } from '@orama/plugin-analytics';
+ import { CollectionManager } from '@orama/core';
+ import { DOCS_PRESET_SCHEMA } from '../../constants.js';
+ import { createOramaInstance } from '../../utils.js';
++import { tuneSearch } from '@site/src/utils/oramaSearch';
+ function getOramaPlugins(plugins) {
+     const pluginsArray = [];
+     if (plugins === null || plugins === void 0 ? void 0 : plugins.analytics) {
+@@ -84,6 +85,8 @@ export default function useOrama() {
+                 oramaInstance = await getOramaLocalData(indexGzipURL, oramaData.plugins);
+                 searchBoxBasicConfig = { clientInstance: oramaInstance };
+             }
++            if (oramaInstance)
++                tuneSearch(oramaInstance);
+             setSearchBoxConfig({
+                 basic: {
+                     ...searchBoxBasicConfig,
