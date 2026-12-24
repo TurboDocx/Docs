@@ -142,7 +142,7 @@ textarea {
     border-left: 3px solid var(--dx-line2);
     color: var(--dx-ink2);
   }
-  details {
+  details[data-collapsed] {
     margin: 0 0 16px;
     border: 1px solid var(--dx-line2);
     border-radius: 12px;

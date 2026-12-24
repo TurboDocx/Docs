@@ -26,6 +26,54 @@
   }
 }
 
+// Optional parts, folded: <details><summary>Optional: … <small>2 min read</small></summary>
+.markdown details:not([data-collapsed]) {
+  margin: 16px 0;
+  border: 1px solid var(--dx-line2);
+  border-radius: 12px;
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    line-height: 24px;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::before {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin: 0 3px;
+      border: solid var(--dx-mute);
+      border-width: 0 2px 2px 0;
+      content: '';
+      transform: rotate(-45deg);
+    }
+    > small {
+      flex: none;
+      margin-left: auto;
+      color: var(--dx-mute);
+      font-size: 13px;
+      font-weight: 400;
+    }
+  }
+  &[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  > :not(summary) {
+    margin-inline: 16px;
+  }
+  h3 {
+    margin-top: 20px;
+  }
+}
+
 // src/rehype/step-sections.mjs
 .dx-step {
   position: relative;

@@ -207,3 +207,22 @@ main[class*='docMainContainer'] {
     }
   }
 }
+
+// The theme draws only an arrow; the words come from the design.
+.theme-back-to-top-button {
+  width: auto;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--dx-line2);
+  border-radius: 10px;
+  background: var(--dx-surface);
+  color: var(--dx-ink);
+  font: 500 14px/20px var(--ifm-font-family-base);
+  &::after {
+    width: auto;
+    height: auto;
+    background: none;
+    mask: none;
+    content: '\2191\00a0\00a0' 'Back to top';
+  }
+}
