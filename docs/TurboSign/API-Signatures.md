@@ -45,7 +45,7 @@ import QuickstartSkillNudge from '@site/src/components/QuickstartSkillNudge';
 
 # TurboSign API Integration
 
-This comprehensive guide walks you through the TurboSign single-step API integration. Learn how to programmatically upload documents, configure recipients, set up signature fields, and send documents for electronic signatures using a single, streamlined API call.
+Upload a document, add recipients, set up signature fields and send it for electronic signature with a single API call.
 
 <QuickstartSkillNudge command="/turbodocx-sdk turbosign" product="TurboSign" />
 
@@ -75,15 +75,13 @@ TurboSign offers two single-step endpoints to fit different workflows:
 - **Real-time Status Updates**: Track document status throughout the signing process
 - **Webhook Integration**: Receive notifications when signing is complete
 
-:::tip Prefer using an SDK?
+:::note Prefer using an SDK?
 We offer official SDKs that handle authentication, error handling, and type safety for you.
 
 [View all SDKs →](/docs/SDKs)
 :::
 
-## TLDR; Complete Working Example 🚀
-
-Don't want to read all the details? Here's what you need to know:
+## TLDR; Complete Working Example {#tldr-complete-working-example-}
 
 ### Available Field Types
 
@@ -125,9 +123,9 @@ Use this endpoint when you need a preview URL to verify field placement:
 
 | Feature              | prepare-for-review             | prepare-for-signing       |
 | -------------------- | ------------------------------ | ------------------------- |
-| Sends emails?        | ❌ No                          | ✅ Yes                    |
-| Returns preview URL? | ✅ Yes                         | ❌ No                     |
-| Returns recipients?  | ✅ Yes                         | ✅ Yes                    |
+| Sends emails?        | No                            | Yes                      |
+| Returns preview URL? | Yes                           | No                       |
+| Returns recipients?  | Yes                           | Yes                      |
 | Final status         | REVIEW_READY                   | UNDER_REVIEW              |
 | Use when             | Need to verify field placement | Ready to send immediately |
 
@@ -174,7 +172,7 @@ TurboSign offers two single-step endpoints to fit different workflows. Choose th
 
 ### When to Use prepare-for-review
 
-✅ **Use this endpoint when you want to:**
+**Use this endpoint when you want to:**
 
 - Verify field placement before sending to recipients
 - Get a preview URL to review the document in TurboSign's interface
@@ -185,7 +183,7 @@ TurboSign offers two single-step endpoints to fit different workflows. Choose th
 
 ### When to Use prepare-for-signing
 
-✅ **Use this endpoint when you want to:**
+**Use this endpoint when you want to:**
 
 - Send documents immediately without preview step
 - Automate the entire signature process end-to-end
@@ -217,7 +215,7 @@ User-Agent: TurboDocx API Client
 
 ### Request Body (multipart/form-data)
 
-⚠️ **Important**: Recipients and fields must be sent as JSON strings in form-data
+**Important**: Recipients and fields must be sent as JSON strings in form-data
 
 | Field               | Type           | Required      | Description                                |
 | ------------------- | -------------- | ------------- | ------------------------------------------ |
@@ -249,7 +247,7 @@ User-Agent: TurboDocx API Client
 
 A PDF template is sent as it was stored at upload: TurboDocx refuses password-protected PDFs and PDFs with security restrictions, repairs damaged ones where it can, and flattens fillable form fields into the page (see [PDF signature templates](/docs/TurboDocx-Templating/API-Templates#pdf-signature-templates)). The request's `recipients` and `fields` are used as sent. A signature setup saved on the template in the TurboDocx app is applied when a recipient names one of its roles (see [Sending with signer roles](#sending-with-signer-roles)). With or without roles, `applySignatureSetup: true` matches the fields you send to the setup's anchored fields (see [Apply a saved setup to your own fields](#apply-a-saved-setup-to-your-own-fields)), and `fitAnchoredTags: true` places your own single-tag fields the same way (see [Fit your own tag fields](#fit-your-own-tag-fields)).
 
-:::tip Reminders & expiration are optional
+:::note Reminders & expiration are optional
 The eight schedule fields are **per-document overrides**. Omit any of them and that setting is
 inherited from your organization's E-Signature defaults; omit all of them and the document simply
 follows the org policy as it stands at send time. Both reminders and expiration ship **off** by
@@ -281,7 +279,7 @@ before any request is sent.
 
 TurboQuote works differently: quotes have **no `senderEmail` request field** — the sender is
 resolved from the org quote template. See
-[Prepared By & Sender Identity](/docs/TurboQuote/Prepared-By-and-Sender-Identity).
+[Prepared By in the TurboQuote API](/docs/TurboQuote/API-Prepared-By).
 :::
 
 ### Recipients JSON Format
@@ -398,7 +396,7 @@ The key is made from the role name in TurboDocx: lowercase, with spaces and symb
 
 To find the keys, turn on **Dev Mode** in TurboDocx. The template page then shows a **Use via API** panel, and the **Code** button on the send page shows **Send this template by role**. Both give ready-to-paste code with your template ID, organization ID and role keys. You can also call [Get Template Signature Setup](#endpoint-8-get-template-signature-setup).
 
-:::tip Use the key, not the display name
+:::note Use the key, not the display name
 Pass the key (`signer_1`), not the name shown in the app (`Signer 1`). A display name fails with `UnknownSignerRole`, and the error lists the valid keys: `Unknown role "Signer 1". This template's roles are: signer_1, signer_2`.
 :::
 
@@ -692,7 +690,7 @@ Signer roles work the same way here: pass `templateId` (or `deliverableId`) and 
 | recipients | Array         | Array of recipient objects with generated IDs  |
 | message    | String        | Human-readable success message                 |
 
-⚠️ **Note**: This endpoint returns immediately after creating the document. Email sending happens asynchronously in the background. Use webhooks to receive notification when the document is fully signed. Documents sent with an API key don't email a "fully signed" copy to the sender; signers and CC recipients still get their completion emails.
+**Note**: This endpoint returns immediately after creating the document. Email sending happens asynchronously in the background. Use webhooks to receive notification when the document is fully signed. Documents sent with an API key don't email a "fully signed" copy to the sender; signers and CC recipients still get their completion emails.
 
 ### Code Examples
 
@@ -702,7 +700,7 @@ Signer roles work the same way here: pass `templateId` (or `deliverableId`) and 
   label="Prepare for Signing - Code Examples"
 />
 
-:::tip Need to resend emails?
+:::note Need to resend emails?
 If a recipient hasn't received or has lost their signing email, you can resend it using the [Resend Email endpoint](#endpoint-6-resend-email). You'll need the `recipientIds` from the response of this endpoint.
 :::
 
@@ -1057,7 +1055,7 @@ What happened to the signer's last signing email, as reported by the mail provid
 | at     | String \| null | When that outcome happened (ISO 8601) |
 | reason | String \| null | A reason key: `address_not_found`, `mailbox_unavailable`, `previously_bounced`, `spam_report`, `temporary` or `send_failed` |
 
-:::tip A signer whose email bounced
+:::note A signer whose email bounced
 When `status` is `bounced` or `blocked`, the signer never got the email, and a [resend](#endpoint-6-resend-email) or a [reminder](#endpoint-7-send-reminder) to the same address fails again. Correct the address with [Fix Signer Email](#endpoint-11-fix-signer-email). To be told as it happens, subscribe to the `signature.recipient.email_bounced` [webhook](/docs/TurboSign/Webhooks).
 :::
 
@@ -1163,7 +1161,7 @@ User-Agent: TurboDocx API Client
 }
 ```
 
-:::info Where do I get recipient IDs?
+:::note Where do I get recipient IDs?
 Recipient IDs are returned in the response of the **Prepare for Review** ([Endpoint 1](#endpoint-1-prepare-for-review)) and **Prepare for Signing** ([Endpoint 2](#endpoint-2-prepare-for-signing)) endpoints. Save these IDs when creating your signature request.
 :::
 
@@ -2357,11 +2355,11 @@ Uses text anchors in your PDF as placeholders. TurboSign searches for these anch
 
 #### Advantages
 
-✅ Easy to update field positions (just edit the PDF)
-✅ No need to measure exact coordinates
-✅ Works across different page sizes
-✅ More maintainable for non-technical users
-✅ Handles document variations gracefully
+- Easy to update field positions (just edit the PDF)
+- No need to measure exact coordinates
+- Works across different page sizes
+- More maintainable for non-technical users
+- Handles document variations gracefully
 
 #### How it Works
 
@@ -2441,11 +2439,11 @@ Uses exact pixel coordinates to position fields on specific pages. Best for prec
 
 #### Advantages
 
-✅ Pixel-perfect precision
-✅ Works with PDFs that can't be edited
-✅ Programmatically generated positions
-✅ Useful for form-filling scenarios
-✅ Consistent placement across documents
+- Pixel-perfect precision
+- Works with PDFs that can't be edited
+- Programmatically generated positions
+- Useful for form-filling scenarios
+- Consistent placement across documents
 
 #### How it Works
 
@@ -2529,24 +2527,24 @@ Position a signature field at bottom-right of a US Letter page:
 
 **When You Need Field Verification**:
 
-- ✅ Use `prepare-for-review` to get preview URLs
-- ✅ Verify field placement in browser before sending
-- ✅ Manually trigger sending after review
-- ✅ Useful for new document templates or complex field layouts
+- Use `prepare-for-review` to get preview URLs
+- Verify field placement in browser before sending
+- Manually trigger sending after review
+- Useful for new document templates or complex field layouts
 
 **When Field Placement Is Verified**:
 
-- ✅ Use `prepare-for-signing` to send immediately
-- ✅ Implement webhook handlers for completion notifications
-- ✅ Use proper error handling and retry logic
-- ✅ Monitor API rate limits
-- ✅ Log all document IDs for tracking
+- Use `prepare-for-signing` to send immediately
+- Implement webhook handlers for completion notifications
+- Use proper error handling and retry logic
+- Monitor API rate limits
+- Log all document IDs for tracking
 
 **General Tips**:
 
-- ✅ Use deliverableId or templateId to avoid repeated uploads
-- ✅ Test with your own email addresses first
-- ✅ Both endpoints are production-ready
+- Use deliverableId or templateId to avoid repeated uploads
+- Test with your own email addresses first
+- Both endpoints are production-ready
 
 ### Security
 
@@ -2617,7 +2615,7 @@ Position a signature field at bottom-right of a US Letter page:
 
 ### JSON String Formatting
 
-⚠️ **Critical**: Recipients and fields must be valid JSON strings when added to form-data.
+**Critical**: Recipients and fields must be valid JSON strings when added to form-data.
 
 **Correct**:
 
@@ -2632,8 +2630,8 @@ formData.append("recipients", recipients);
 
 ```javascript
 // Don't send object/array directly!
-formData.append("recipients", recipientsArray); // ❌ Wrong
-formData.append("recipients", "[{...}]"); // ❌ Wrong (string literal, not stringified)
+formData.append("recipients", recipientsArray); // Wrong
+formData.append("recipients", "[{...}]"); // Wrong (string literal, not stringified)
 ```
 
 **Python Example**:
@@ -2709,10 +2707,10 @@ For what each identity and passcode code means and how to fix it, see [Embedded 
 
 **Solutions**:
 
-- ✅ Verify JSON.stringify() or equivalent is used for recipients, fields, ccEmails
-- ✅ Check JSON is valid using JSONLint or similar validator
-- ✅ Ensure proper escaping of quotes in JSON strings
-- ✅ Test with minimal example first (1 recipient, 1 field)
+- Verify JSON.stringify() or equivalent is used for recipients, fields, ccEmails
+- Check JSON is valid using JSONLint or similar validator
+- Ensure proper escaping of quotes in JSON strings
+- Test with minimal example first (1 recipient, 1 field)
 
 **Example Error Response**:
 
@@ -2737,10 +2735,10 @@ For what each identity and passcode code means and how to fix it, see [Embedded 
 
 **Solutions**:
 
-- ✅ Provide exactly ONE of: file, deliverableId, templateId, fileId, fileLink
-- ✅ Verify UUIDs are valid format (8-4-4-4-12 characters)
-- ✅ Check file upload isn't corrupted or empty
-- ✅ Ensure fileLink is accessible (not behind auth)
+- Provide exactly ONE of: file, deliverableId, templateId, fileId, fileLink
+- Verify UUIDs are valid format (8-4-4-4-12 characters)
+- Check file upload isn't corrupted or empty
+- Ensure fileLink is accessible (not behind auth)
 
 **Example Error Response**:
 
@@ -2757,10 +2755,10 @@ For what each identity and passcode code means and how to fix it, see [Embedded 
 
 **Solutions**:
 
-- ✅ Verify recipientEmail in fields matches email in recipients array **exactly**
-- ✅ Check for typos in email addresses
-- ✅ Ensure all fields reference valid recipients
-- ✅ Email matching is case-sensitive
+- Verify recipientEmail in fields matches email in recipients array **exactly**
+- Check for typos in email addresses
+- Ensure all fields reference valid recipients
+- Email matching is case-sensitive
 
 **Example**:
 
@@ -2769,8 +2767,8 @@ For what each identity and passcode code means and how to fix it, see [Embedded 
 [{ email: "john.smith@company.com", ... }]
 
 // Fields array - must match exactly
-[{ recipientEmail: "john.smith@company.com", ... }]  // ✅ Correct
-[{ recipientEmail: "John.Smith@company.com", ... }]  // ❌ Wrong (case mismatch)
+[{ recipientEmail: "john.smith@company.com", ... }]  // Correct
+[{ recipientEmail: "John.Smith@company.com", ... }]  // Wrong (case mismatch)
 ```
 
 #### Optional Field Errors
@@ -2801,10 +2799,10 @@ See [Optional Fields](#optional-fields) for the full rules.
 
 **Solutions**:
 
-- ✅ Verify API token is correct and not expired
-- ✅ Check that `x-rapiddocx-org-id` header matches your organization
-- ✅ Ensure Bearer token format: `Bearer YOUR_TOKEN` (with space)
-- ✅ Confirm token has necessary permissions
+- Verify API token is correct and not expired
+- Check that `x-rapiddocx-org-id` header matches your organization
+- Ensure Bearer token format: `Bearer YOUR_TOKEN` (with space)
+- Confirm token has necessary permissions
 
 **Example Correct Headers**:
 
@@ -2819,11 +2817,11 @@ x-rapiddocx-org-id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 **Solutions**:
 
-- ✅ Verify PDF file is not corrupted, password-protected or restricted (re-save a restricted PDF with Print › Save as PDF)
-- ✅ Check file size is under maximum limit (typically 10MB)
-- ✅ Ensure file is actually a PDF (check MIME type)
-- ✅ Verify network connection and try again
-- ✅ For fileLink, ensure URL is accessible
+- Verify PDF file is not corrupted, password-protected or restricted (re-save a restricted PDF with Print › Save as PDF)
+- Check file size is under maximum limit (typically 10MB)
+- Ensure file is actually a PDF (check MIME type)
+- Verify network connection and try again
+- For fileLink, ensure URL is accessible
 
 #### Field Positioning Problems
 
@@ -2831,19 +2829,19 @@ x-rapiddocx-org-id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 **Template-based Solutions**:
 
-- ✅ Verify anchor text exists in the PDF document
-- ✅ Check anchor text matches exactly (case-sensitive by default)
-- ✅ Test with `caseSensitive: false` if having matching issues
-- ✅ Try different placement options (replace, before, after)
-- ✅ Use prepare-for-review to visually verify placement
+- Verify anchor text exists in the PDF document
+- Check anchor text matches exactly (case-sensitive by default)
+- Test with `caseSensitive: false` if having matching issues
+- Try different placement options (replace, before, after)
+- Use prepare-for-review to visually verify placement
 
 **Coordinate-based Solutions**:
 
-- ✅ Verify page dimensions match your PDF's actual size
-- ✅ Check that x,y coordinates are within page boundaries
-- ✅ Ensure coordinates account for any PDF margins or headers
-- ✅ Test with different page numbers if multi-page document
-- ✅ Validate that `x + width ≤ pageWidth` and `y + height ≤ pageHeight`
+- Verify page dimensions match your PDF's actual size
+- Check that x,y coordinates are within page boundaries
+- Ensure coordinates account for any PDF margins or headers
+- Test with different page numbers if multi-page document
+- Validate that `x + width ≤ pageWidth` and `y + height ≤ pageHeight`
 
 #### Webhook Integration Issues
 
@@ -2851,11 +2849,11 @@ x-rapiddocx-org-id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 **Solutions**:
 
-- ✅ Verify webhook URLs are accessible and return 200 OK
-- ✅ Check webhook configuration in organization settings
-- ✅ Review webhook delivery history for error details
-- ✅ Test webhook endpoints with external tools (webhook.site, ngrok)
-- ✅ Implement HMAC signature verification
+- Verify webhook URLs are accessible and return 200 OK
+- Check webhook configuration in organization settings
+- Review webhook delivery history for error details
+- Test webhook endpoints with external tools (webhook.site, ngrok)
+- Implement HMAC signature verification
 
 ### Debugging Tips
 
@@ -2889,9 +2887,9 @@ curl -X POST https://api.turbodocx.com/turbosign/single/prepare-for-review \
 
 ### Webhooks - The Next Logical Step
 
-Now that you've integrated the single-step signing flow, the next step is setting up webhooks to receive real-time notifications when documents are signed. This eliminates the need for polling and provides instant updates about document status changes.
+Set up webhooks to receive real-time notifications when documents are signed, so you don't need to poll for status changes.
 
-📖 **[Learn how to configure Webhooks →](/docs/TurboSign/Webhooks)**
+- **[Learn how to configure Webhooks →](/docs/TurboSign/Webhooks)**
 
 ### Related Documentation
 
@@ -2901,11 +2899,6 @@ Now that you've integrated the single-step signing flow, the next step is settin
 
 ## Support
 
-Need help with your integration?
-
 - **Discord Community**: [Join our Discord server](https://discord.gg/NYKwz4BcpX) for real-time support and discussions
 - **Documentation**: [https://docs.turbodocx.com](https://docs.turbodocx.com)
 
----
-
-Ready to get started? Follow the guide above to integrate TurboSign single-step API into your application and start collecting electronic signatures programmatically with a single API call!

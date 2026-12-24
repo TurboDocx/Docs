@@ -18,123 +18,121 @@ keywords:
 
 # Bulk Importing from a Spreadsheet
 
-Instead of creating catalog and CRM records one at a time, you can import them in bulk from a CSV or XLSX spreadsheet. This is the fastest way to load an existing catalog exported from your CRM, ERP, or a previous tool.
+Load products, companies, contacts, bundles, price books or categories from one CSV or Excel file instead of typing them in one at a time. Every row is checked before anything is created.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you will have:
+- **About 5 minutes**
+- You need: a `.csv` or `.xlsx` file with up to 500 rows
+- For bundles and price books: the products they use, already in your catalog
 
-- 📤 **Uploaded** a CSV or XLSX file to a TurboQuote import dialog
-- 🔗 **Mapped** your spreadsheet columns to TurboQuote fields
-- ✅ **Reviewed** validation results and imported your records
-- 📥 **Downloaded an error report** for any rows that need fixing
+</div>
 
-:::tip Quick Start Promise
-Already have your data in a spreadsheet? You can be importing in under a minute. Start by downloading the template so your columns line up automatically. 🚀
-:::
-
-## How Records Link Together
-
-Related records connect using the names and codes you already use, so you can build your spreadsheet straight from data you already have:
-
-- **Products** point at a category by its **name**. If the category doesn't exist yet, TurboQuote creates it for you.
-- **Bundles** and **price books** point at products by their **SKU**.
-- **Companies** carry their **contacts inline**, on the same rows.
-- **Contacts** are added to the company whose page you opened the importer from, so there is **no company column** to fill in.
+<span id="what-youll-accomplish"></span>
 
 ## What You Can Import
 
-Bulk import is available for each of these record types, from its own list page:
+Each record type has its own **Import** button, on its own page:
 
-| Record type | Where to find it | Button |
-| --- | --- | --- |
-| **Products** | TurboQuote → Products | **Import from Spreadsheet** |
-| **Companies** (with their contacts) | TurboQuote → Companies | **Import from Spreadsheet** |
-| **Contacts** | A company's Contacts page | **Import from Spreadsheet** |
-| **Bundles** | TurboQuote → Bundles | **Import from Spreadsheet** |
-| **Price Books** | TurboQuote → Price Books | **Bulk Create** |
-| **Categories** | TurboQuote → Categories | **Bulk Create** |
+| Record type | Where to find it |
+| --- | --- |
+| **Products** | **TurboQuote** > **Catalog** > **Products** |
+| **Bundles** | **TurboQuote** > **Catalog** > **Bundles** |
+| **Price books** | **TurboQuote** > **Catalog** > **Price books** |
+| **Companies**, with their contacts | **TurboQuote** > **Companies** |
+| **Contacts** | A company's page, under its contacts |
+| **Categories** | **TurboQuote** > **Categories** (admins only) |
 
-The button to open the importer sits next to **New …** on each page.
+If the list is still empty, the button says **Import from a spreadsheet**.
 
-![The Products page with the Import From Spreadsheet button highlighted in the top-right toolbar](/img/turboquote_bulk_import/01_products_import_button.png)
+![The Products page with the import button highlighted in the top right corner](/img/turboquote_bulk_import/01_products_import_button.png)
+
+## How Records Link Together
+
+Records connect through the names and codes you already use:
+
+- **Products** name their category. If it doesn't exist yet, it is created for you.
+- **Bundles** and **price books** point at products by their **SKU**, so import your products first.
+- **Companies** carry their contacts on the same rows.
+- **Contacts** go to the company whose page you are on, so there is no company column to fill in.
 
 ## Step 1: Upload Your File
 
-This walkthrough uses **Products** as the example. Companies, contacts, bundles, price books, and categories follow the same three steps; only the column names differ (see the [Column Reference](#column-reference)). For price books and categories, the button is labeled **Bulk Create** instead of **Import from Spreadsheet**.
+These steps use products as the example. The other record types work the same way, with [different columns](#column-reference).
 
-1. Click **Import from Spreadsheet** (or **Bulk Create**, for price books and categories) to open the import dialog.
-2. (Recommended) Click **Download template** in the top-right of the **Columns** box to get a correctly formatted CSV with the right column headers and an example row.
-3. Drag and drop your **CSV** or **XLSX** file onto the upload area, or click to browse.
+1. In the left menu, under **TurboQuote**, open **Catalog**, then click **Products**.
+2. In the top right corner, click **Import**.
+3. In the **What the file needs** box, click **Download template**. You get a CSV with the right column headers and an example row. Fill it in with your own data.
+4. Drop your file on the upload area, or click it to choose one.
+5. If your Excel file has several sheets, pick the one to use.
+6. Check the preview, then click **Continue**.
 
-The dialog parses your file and shows the row and column counts plus a preview.
+![The upload step with the drop area highlighted, below the box that lists the required and optional columns](/img/turboquote_bulk_import/02_upload_step.png)
 
-- 📦 **Maximum 500 rows** per import. A larger file is rejected before anything is created, with a message like _"Spreadsheet contains 750 rows, which exceeds the maximum of 500. Please reduce the number of rows."_ Split the file into batches and import each one.
-- 📅 Date columns (for example, a price book's valid-from and valid-to) are read in `YYYY-MM-DD` format.
+A file with more than 500 rows is rejected before anything is created. Split it and import each part. Write dates as `YYYY-MM-DD`.
 
-![The Upload step with the drag-and-drop upload area highlighted; above it, the Columns box lists the required and optional fields and the Download Template button](/img/turboquote_bulk_import/02_upload_step.png)
+## Step 2: Match Your Columns {#step-2-map-your-columns}
 
-## Step 2: Map Your Columns
+1. Check which column each field uses. If you started from the template, they are all matched already.
+2. To change one, pick another column, or choose **Don't import** for an optional field.
+3. Click **Continue**.
 
-TurboQuote auto-detects common column names (for example, `product_name` maps to **Product Name**). Header matching ignores case, spaces, and underscores, so `Product Name`, `product_name`, and `PRODUCTNAME` are all recognized. On the **Map Columns** step you can confirm or change each mapping:
+Fields with an asterisk are required. Optional fields you leave out get a default where there is one: for example, the currency becomes USD.
 
-- **Required fields** are marked with an asterisk and must be mapped before you can continue.
-- **Optional fields** can be left unmapped. Sensible defaults are applied (for example, currency defaults to USD).
+Common names are matched for you, whatever the capitals, spaces or underscores. `Product Name`, `product_name` and `PRODUCTNAME` all work.
 
-If you used the downloaded template, every column maps automatically.
-
-![The Map Columns step with the Required Fields group highlighted, each required field auto-mapped to a spreadsheet column](/img/turboquote_bulk_import/03_map_columns.png)
+![The column matching step with the required fields highlighted, each matched to a spreadsheet column](/img/turboquote_bulk_import/03_map_columns.png)
 
 ## Step 3: Review and Import
 
-The **Review & Import** step checks every row **before anything is created**, then sorts your rows into three groups, shown as a colored bar and a summary headline (for example, **"4 of 5 rows will import"**):
+Nothing has been created yet. Your rows are sorted into three groups:
 
-- ✅ **Import as-is.** The row is clean and imports unchanged.
-- ⚠️ **Import with changes.** The row still imports, but a bad **optional** value was cleared. For example, a non-numeric `cost`, an unrecognized `currency`, or an out-of-range minimum order quantity is dropped and the rest of the row is kept (currency falls back to the default, USD).
-- ❌ **Won't import.** A **required** value is missing or invalid, so the whole row is skipped. For example, a product with no name or an invalid billing frequency, or a bundle row missing its unit price.
+- **Import as-is**: the row is fine.
+- **Import with changes**: the row is imported, but a value was cleared or lowered. For example, a cost that isn't a number is removed.
+- **Won't import**: the row is skipped because a required value is missing or wrong. For example, a product has no name.
 
-Expand any group to see the affected rows with their row number and the exact reason.
+1. Open a group to see its row numbers and the reason for each.
+2. Click the import button at the bottom right. It shows how many will be imported, such as **Import 4 rows**.
+3. When the import finishes, click **Done**.
 
-When you're happy with the split, click **Import _N_ rows**. The button shows how many will import. TurboQuote creates any missing categories or price-book types first, then imports the eligible rows.
+![The review step with the three groups of rows and the import button for 4 rows highlighted](/img/turboquote_bulk_import/04_review_import.png)
 
-![The Review and Import step showing the three colored groups (import as-is, import with changes, won't import) and the Import 4 Rows button highlighted](/img/turboquote_bulk_import/04_review_import.png)
+Missing categories are created first, then your records.
 
-:::tip Importing companies with contacts?
-A company can span several rows, one per contact, so it works a little differently. See the [worked example](#example-importing-companies-and-contacts) below.
-:::
+<span id="adjustments-and-error-reports"></span>
 
-### Adjustments and Error Reports
+**Fix what needs fixing.** Two downloads tell you what to clean up. You can get them before or after you import:
 
-After importing, the headline updates to something like **"4 of 5 rows imported"**, keeping the same three groups. Two downloads help you follow up:
+- **Download changes** lists every row imported with changes, and what was changed.
+- **Download errors** lists every row that isn't imported, and why. Fix those rows and upload only them.
 
-- **Download changes.** A report of every row that imported **with changes** (which value was cleared, and why), so you can fill them back in later.
-- **Download errors.** A report of every row that **didn't import**. Fix those rows in your spreadsheet and re-upload just them.
-
-:::tip Why your file rarely fails outright
-A bad **optional** value never blocks a row. TurboQuote clears just that value and keeps the rest. Only a missing or invalid **required** value skips a row. So even a messy export gets most of your data in, and the change and error reports tell you exactly what to clean up.
+:::note
+Most bad optional values are cleared and the row is still imported. These are the exceptions, and they stop the whole record: a bundle's currency or bundle discount, a price book's `discount_percent`, and a company's `company_email`. Leave them blank if you aren't sure.
 :::
 
 ## Example: Importing Companies and Contacts
 
-The companies importer works the same way as the products importer, but with one key difference: a company can span **several rows**, one per contact. You open it from **TurboQuote → Companies** with the **Import From Spreadsheet** button.
+A company can use several rows, one for each contact. Rows with the same company name become one company.
 
-![The Companies page with the Import From Spreadsheet button highlighted in the top-right toolbar](/img/turboquote_bulk_import/05_companies_import_button.png)
+1. In the left menu, under **TurboQuote**, click **Companies**, then **Import**.
 
-On the **Map Columns** step, the fields are split into two groups: **Company Fields** (the company-level columns like name, phone, and city) and **Contact Fields** (the per-contact columns like contact name and email). Rows that share the same company name are grouped into one company, and each row adds one contact.
+   ![The Companies page with the import button highlighted in the top right corner](/img/turboquote_bulk_import/05_companies_import_button.png)
 
-![The Companies Map Columns step with the Company Fields and Contact Fields groups highlighted](/img/turboquote_bulk_import/06_companies_map.png)
+2. Upload your file and match the columns. Company fields, such as phone and city, are listed apart from contact fields, such as name and email.
 
-The **Review & Import** step groups the rows by company before counting, so the headline counts **companies**, not spreadsheet rows. In this example, three spreadsheet rows (two contacts for one company, one for another) become **two companies** — the review reads **"2 of 2 rows will import"** (one per company), and the **Import 2 Companies** button confirms the count before anything is created.
+   ![The column matching step with the company fields and the contact fields highlighted as two groups](/img/turboquote_bulk_import/06_companies_map.png)
 
-![The Companies Review and Import step showing 2 of 2 rows will import and the Import 2 Companies button highlighted](/img/turboquote_bulk_import/07_companies_review.png)
+3. Check the count. It counts companies, not rows. Here, three rows (two contacts at one company, one at another) become two companies, so the button says **Import 2 companies**.
+
+   ![The review step showing that 2 of 2 will import, with the import button for 2 companies highlighted](/img/turboquote_bulk_import/07_companies_review.png)
 
 ## Column Reference
 
-You only need this section if you're building a spreadsheet by hand. If you started from **Download template**, your headers already match and every column maps automatically, so you can skip ahead to [Tips and Limits](#tips-and-limits).
+You only need this if you build a spreadsheet by hand. With **Download template**, your headers already match.
 
-The columns below match what **Download template** produces, so the safest path is always to start from the template. Header names are matched flexibly (case, spaces, and underscores are ignored), and a few common alternates are noted. Anything marked optional can be left out entirely.
+Headers match whatever the capitals, spaces or underscores. You can leave out anything marked optional. For yes or no columns, `true`, `yes` and `1` mean yes. Anything else you type means no.
 
-### Products (TurboQuote → Products)
+### Products {#products-turboquote--products}
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
@@ -148,11 +146,11 @@ The columns below match what **Download template** produces, so the safest path 
 | `cost` | Optional | 50.00 | Number, 0 or greater. Cleared if invalid. |
 | `min_order_qty` | Optional | 1 | Whole number, 1 or greater. Defaults to 1. |
 | `currency` | Optional | USD | One of `USD`, `EUR`, `GBP`, `CAD`, `INR`, `AUD`. Defaults to USD. |
-| `show_in_catalog` | Optional | true | `true` or `false`. Defaults to true. |
+| `show_in_catalog` | Optional | true | Defaults to true. |
 
-### Bundles (TurboQuote → Bundles)
+### Bundles {#bundles-turboquote--bundles}
 
-Bundle-level columns (repeat the same values on every row of the bundle):
+Bundle columns (repeat the same values on every row of the bundle):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
@@ -160,73 +158,74 @@ Bundle-level columns (repeat the same values on every row of the bundle):
 | `category` | **Required** | Bundles | Created automatically if it does not exist. |
 | `description` | Optional | Everything to get started | |
 | `bundle_sku` | Optional | BNDL-01 | |
-| `bundle_discount_type` | Optional | percent | `percent` or `amount`. |
-| `bundle_discount_percent` | Optional | 10 | Used when the type is `percent`. |
-| `bundle_discount_amount` | Optional | 50 | Used when the type is `amount`. |
-| `currency` | Optional | USD | One of `USD`, `EUR`, `GBP`, `CAD`, `INR`, `AUD`. Defaults to USD. |
+| `bundle_discount_type` | Optional | percent | `percent` or `amount`. The bundle fails if invalid. |
+| `bundle_discount_percent` | Optional | 10 | 0 to 100. Used when the type is `percent`. The bundle fails if invalid. |
+| `bundle_discount_amount` | Optional | 50 | Used when the type is `amount`. The bundle fails if invalid. |
+| `currency` | Optional | USD | One of `USD`, `EUR`, `GBP`, `CAD`, `INR`, `AUD`. Defaults to USD. The bundle fails if invalid. |
 | `show_items_to_end_user` | Optional | false | Defaults to false. |
 | `show_in_catalog` | Optional | true | Defaults to true. |
 | `sync_with_products` | Optional | false | Defaults to false. |
 
-Per-item columns (one row per bundle item):
+Item columns (one row for each item in the bundle):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
-| `product_sku` | **Required** | SKU-001 | SKU of an existing product. Also accepts `product`. |
-| `item_unit_price` | **Required** | 99.00 | Number, 0 or greater. |
-| `item_billing_frequency` | **Required** | monthly | One of `monthly`, `quarterly`, `annual`, `one-time`. |
+| `product_sku` | **Required** for an item | SKU-001 | SKU of an existing product. Also accepts `product`. A row without it adds no item. |
+| `item_unit_price` | **Required** for an item | 99.00 | Number, 0 or greater. |
+| `item_billing_frequency` | **Required** for an item | monthly | One of `monthly`, `quarterly`, `annual`, `one-time`. |
 | `item_quantity` | Optional | 1 | Whole number. Defaults to 1. |
 | `item_discount_type` | Optional | percent | `percent` or `amount`. |
-| `item_discount_percent` | Optional | 5 | |
-| `item_discount_amount` | Optional | 10 | |
+| `item_discount_percent` | Optional | 5 | 0 to 100. |
+| `item_discount_amount` | Optional | 10 | Lowered to the unit price if it is higher. |
 | `item_cost` | Optional | 40.00 | |
 
-### Price Books (TurboQuote → Price Books)
+### Price Books {#price-books-turboquote--price-books}
 
-Price-book-level columns (repeat the same values on every row of the price book):
+Price book columns (repeat the same values on every row of the price book):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
 | `price_book_name` | **Required** | Q1 Enterprise | Also accepts `price_book`, `name`. Groups the rows of one price book. |
-| `type` | **Required** | Enterprise | Price book type. Created automatically if it does not exist. |
+| `category` | **Required** | Enterprise | Price book category. Also accepts `type`. Created automatically if it does not exist. |
 | `valid_from` | **Required** | 2026-01-01 | `YYYY-MM-DD`. |
 | `description` | Optional | First quarter rates | |
-| `discount_percent` | Optional | 10 | 0 to 100. Defaults to 0. |
-| `valid_to` | Optional | 2026-12-31 | `YYYY-MM-DD`. Must be after `valid_from`. |
+| `discount_percent` | Optional | 10 | 0 to 100. Defaults to 0. The price book fails if invalid. |
+| `valid_to` | Optional | 2026-12-31 | `YYYY-MM-DD`. Must be in the future and after `valid_from`, or it is cleared. |
 | `is_default` | Optional | false | Defaults to false. |
-| `show_in_quote_builder` | Optional | true | Defaults to true. |
+| `offer_on_quotes` | Optional | true | Also accepts `show_in_quote_builder`. Defaults to true. |
 
-Per-product override columns (one row per product):
+Product override columns (one row for each product):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
-| `product_sku` | **Required** | SKU-001 | SKU of an existing product. Also accepts `product`. |
+| `product_sku` | **Required** for an override | SKU-001 | SKU of an existing product. Also accepts `product`. |
 | `product_discount_type` | Optional | percent | `percent` or `amount`. |
 | `product_discount_percent` | Optional | 15 | |
-| `product_discount_amount` | Optional | 20 | |
+| `product_discount_amount` | Optional | 20 | Lowered to the list price if it is higher. |
 
-### Categories (TurboQuote → Categories)
+### Categories {#categories-turboquote--categories}
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
-| `category_name` | **Required** | Software Licenses | Also accepts `name`, `category`. |
+| `category_name` | **Required** | Software Licenses | Also accepts `name`, `category`. If a name is in the file twice, only the first row is imported. |
 
-The category **type** (Product, Bundle, Price Book, or Industry) comes from which **Bulk Create** button you click on the Categories page, not from a column. Open the importer under the heading you want, and every row is created as that type.
+The type isn't a column. It comes from the tab you are on: **Products**, **Bundles**, **Price books** or **Industries**. Open the right tab before you click **Import**.
 
-### Companies (TurboQuote → Companies)
+### Companies {#companies-turboquote--companies}
 
-Company-level columns (repeat the same values on every row of the company):
+Company columns (repeat the same values on every row of the company):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
 | `company_name` | **Required** | Acme Corp | Also accepts `company`, `name`. Groups the rows of one company. |
+| `company_email` | Optional | info@acme.com | The company fails if invalid. |
 | `phone` | Optional | +1 555-123-4567 | |
 | `city` | Optional | New York | |
 | `state` | Optional | NY | Also accepts `province`. |
 | `country` | Optional | United States | |
-| `industry` | Optional | Technology | Must be an existing industry name. See the note below. |
+| `industry` | Optional | Technology | Must be an existing industry name, or it is cleared. |
 
-Per-contact columns (one row per contact; each company needs at least one):
+Contact columns (one row for each contact; each company needs at least one):
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
@@ -235,7 +234,7 @@ Per-contact columns (one row per contact; each company needs at least one):
 | `contact_phone` | Optional | +1 555-987-6543 | |
 | `contact_title` | Optional | VP of Sales | Also accepts `role`, `position`. |
 
-### Contacts (a company's Contacts page)
+### Contacts {#contacts-a-companys-contacts-page}
 
 | Column | Required? | Example | Notes |
 | --- | --- | --- | --- |
@@ -244,43 +243,34 @@ Per-contact columns (one row per contact; each company needs at least one):
 | `contact_phone` | Optional | +1 555-123-4567 | Also accepts `tel`. |
 | `contact_title` | Optional | VP of Sales | Also accepts `role`, `position`. |
 
-:::note No company column for contacts
-The contact importer opens from one company's Contacts page, and every row is added to **that** company. Do not include a company name or ID column. TurboQuote supplies the company for you.
-:::
+Don't add a company name or ID column. Every row is added to the company whose page you opened.
 
 ## Grouped Records (Companies, Bundles, Price Books)
 
-Some records span **multiple rows** in your spreadsheet:
+These records can use several rows:
 
-- A **company** with several contacts: repeat the company on one row per contact.
-- A **bundle** with several items, or a **price book** with several product overrides: repeat the record on one row per item.
+- **A company** with several contacts: one row for each contact.
+- **A bundle** with several items: one row for each item.
+- **A price book** with several product overrides: one row for each product.
 
-For these, all rows that share the same record name must repeat the same record-level values (company industry, bundle discount, price book type, and so on). **Only the per-item columns may differ between rows.** If two rows disagree on a record-level value, the import flags a conflict so nothing is created with the wrong value.
+Repeat the record's own values, such as the industry or the discount, on each of its rows. Only the contact, item or product columns may differ. If two rows disagree, the import flags a conflict and doesn't create that record.
 
-:::note Categories and types are created for you
-When you import products, bundles, or price books, any category or price-book type that doesn't exist yet is created automatically before the records are imported. Company **industries** are the exception: they must already exist, so use a recognized industry name. You can pre-create industries in bulk from the **Industry Categories** section of the Categories page.
+:::note
+Categories are created for you, but company **industries** are not. Create them first: on the **Categories** page, open the **Industries** tab and click **Import**.
 :::
 
 ## Referencing Products by SKU (Bundles and Price Books)
 
-Bundle items and price-book overrides each point at a product by its **SKU**, the code shown on each product in your catalog. Put that SKU in the `product_sku` column.
+Put the product's **SKU**, as shown in your catalog, in the `product_sku` column.
 
-TurboQuote resolves the reference for you:
-
-- **One match.** That product is used.
-- **Several products share the SKU.** The **earliest-created** one is used, and the row is flagged under **import with changes** so you can confirm it's the right product.
-- **No match.** Just that one item or override is dropped (also logged under **import with changes**); the rest of the bundle or price book still imports.
-
-:::tip
-Import your **products first**, then reference them by SKU in your bundle and price-book sheets. The downloaded template's product column is already named `product_sku`.
-:::
+- **One match**: that product is used.
+- **Several products share the SKU**: the one created first is used. The row is listed under **import with changes** so you can check it.
+- **No match**: only that item or override is left out. The rest of the bundle or price book is still imported.
 
 ## Tips and Limits
 
-- 📦 **500 rows** per import. Split a larger file into batches.
-- 🖼️ **Product images** aren't supported during bulk import. Add them to individual products afterward.
-- 🔖 **Bundles and price books reference products by SKU** in the `product_sku` column. See [Referencing Products by SKU](#referencing-products-by-sku-bundles-and-price-books). Import your products first.
-- 🧾 Start from **Download template** whenever possible. It guarantees your headers match and every column maps automatically.
+- One import takes up to **500 rows**.
+- **Product images** can't be imported. Add them to each product afterward.
 
 ## Related
 
