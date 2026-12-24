@@ -10,6 +10,8 @@ const CODE = /[a-z][A-Z]|(^|\s)\/\w|[_@]|\w\.\w/;
 const EITHER = /\b(install|go)\b|\//;
 // Camel case in a search means code, except in product names.
 const BRANDS = /turbo(sign|quote|docx)|sharepoint|onedrive|hubspot|connectwise/gi;
+// People say "endpoint" for "API"; the guides rarely do, so on its own the word finds the wrong pages.
+const ENDPOINT = /\bendpoints?\b/gi;
 const MAX_SECTIONS = 2;
 
 // { lead, weigh }: the chip a search for just a product should lead with, and what to multiply a
@@ -33,7 +35,8 @@ const matchingSections = ({ page, terms }) =>
     .slice(0, MAX_SECTIONS)
     .map(({ section }) => section);
 
-export function readerSearch({ index, query, literal = false }) {
+export function readerSearch({ index, query: typed, literal = false }) {
+  const query = literal ? typed : typed.replace(ENDPOINT, 'api');
   const { lead, weigh } = preferences(query);
   const { terms, corrected, results } = rank({ index, query, literal, typing: !literal, weigh });
   return {

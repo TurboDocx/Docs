@@ -70,6 +70,7 @@
     { "kind": "product", "q": "turboquote api", "best": "/docs/SDKs/quote.md", "who": "dev", "readerOnly": true },
     { "kind": "short", "q": "python", "best": "/docs/SDKs/python.md", "who": "dev", "readerOnly": true },
     { "kind": "product", "q": "node sdk", "best": "/docs/SDKs/javascript.md", "who": "dev", "readerOnly": true },
+    { "kind": "api", "q": "create quote endpoint", "best": "/docs/SDKs/quote.md", "who": "dev", "readerOnly": true },
     { "kind": "api", "q": "list templates endpoint", "best": "/docs/API/get-templates-and-folders.md", "who": "dev", "readerOnly": true },
     { "kind": "api", "q": "webhook retry", "best": "/docs/TurboSign/Webhooks.md", "also": ["/docs/SDKs/webhooks.md", "/docs/API/replay-webhook-delivery.md"], "who": "dev", "readerOnly": true },
     { "kind": "api", "q": "embedded signing iframe", "best": "/docs/TurboSign/embedded-signing/own-iframe.md", "who": "dev", "readerOnly": true },
