@@ -216,7 +216,7 @@ flowchart LR
 ```
 
 :::note
-Saved answers that apply everywhere in your organization can only be changed by an administrator or a contributor. Saved answers that belong to a folder follow your usual folder permissions.
+Only an administrator or a contributor can create, change or delete saved answers and folders, or move templates between folders. This covers every saved answer, whether it applies everywhere or belongs to one folder. With the **User** role you can still ask the assistant to read saved answers and list folders.
 :::
 
 ### Read a saved answer

@@ -1,8 +1,17 @@
 diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-index 4a1b45a..e3ffbef 100644
+index 4a1b45a..7fce2ca 100644
 --- a/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
 +++ b/node_modules/@orama/plugin-docusaurus-v3/dist/index.js
-@@ -133,7 +133,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -10,6 +10,8 @@ import MarkdownIt from 'markdown-it';
+ import matter from 'gray-matter';
+ import { createOramaInstance, fetchEndpointConfig, loggedOperation } from './utils.js';
+ import { DeployType } from './types.js';
++// TurboDocx: chips by product and audience, instead of one "default" chip for the whole docs instance.
++import { docsBucket } from '../../../../src/utils/docsBucket.mjs';
+ async function generateDocs({ siteDir, version, category, data }) {
+     const { title, permalink, source } = data;
+     const fileContent = readFileSync(source.replace('@site', siteDir), 'utf-8');
+@@ -133,7 +135,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                          const currentVersion = loadedVersions.find((v) => v.versionName === version);
                          if (!currentVersion)
                              return;
@@ -11,7 +20,7 @@ index 4a1b45a..e3ffbef 100644
                              siteDir: context.siteDir,
                              version,
                              category: docsInstance,
-@@ -166,7 +166,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+@@ -166,7 +168,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
                      const loadedInstance = value[instance];
                      if (!loadedInstance)
                          return;
@@ -20,3 +29,33 @@ index 4a1b45a..e3ffbef 100644
                          siteDir: context.siteDir,
                          version: 'current',
                          category: 'pages',
+@@ -184,7 +186,7 @@ async function fetchOramaDocs(searchDataConfig, context) {
+                 section: curr.originalTitle,
+                 version: curr.version,
+                 path: curr.path,
+-                category: curr.category
++                category: curr.category === 'blogs' || curr.category === 'pages' ? curr.category : docsBucket(curr.path)
+             });
+         }
+         return acc;
+diff --git a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+index 5f3a2ef..536acbf 100644
+--- a/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
++++ b/node_modules/@orama/plugin-docusaurus-v3/dist/theme/SearchBar/useOrama.js
+@@ -8,6 +8,7 @@ import { pluginAnalytics } from '@orama/plugin-analytics';
+ import { CollectionManager } from '@orama/core';
+ import { DOCS_PRESET_SCHEMA } from '../../constants.js';
+ import { createOramaInstance } from '../../utils.js';
++import { tuneSearch } from '@site/src/utils/oramaSearch';
+ function getOramaPlugins(plugins) {
+     const pluginsArray = [];
+     if (plugins === null || plugins === void 0 ? void 0 : plugins.analytics) {
+@@ -84,6 +85,8 @@ export default function useOrama() {
+                 oramaInstance = await getOramaLocalData(indexGzipURL, oramaData.plugins);
+                 searchBoxBasicConfig = { clientInstance: oramaInstance };
+             }
++            if (oramaInstance)
++                tuneSearch(oramaInstance);
+             setSearchBoxConfig({
+                 basic: {
+                     ...searchBoxBasicConfig,

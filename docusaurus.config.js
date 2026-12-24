@@ -3,6 +3,8 @@
 
 // One Light / One Dark for every code block, readable at 4.5:1 (see code-themes.js).
 const { lightCodeTheme, darkCodeTheme } = require('./code-themes');
+const path = require('path');
+const { ogImage } = require('./og-images');
 
 // [item, [[], [], []]]
 const apiConfig = require('./dev-docs-openapi.js');
@@ -33,7 +35,9 @@ const config = {
     {
       src: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js',
       crossorigin: 'anonymous',
-    }
+    },
+    // WebMCP tools for in-browser agents (static/webmcp.js); a no-op without WebMCP.
+    { src: '/webmcp.js', type: 'module', async: true },
   ],
   stylesheets: [
     {
@@ -52,6 +56,12 @@ const config = {
   clientModules: [require.resolve('./src/clientModules/openApiAnchor.js')],
   markdown: {
     mermaid: true,
+    parseFrontMatter: async (params) => {
+      const result = await params.defaultParseFrontMatter(params);
+      const image = ogImage({ docPath: path.relative('docs', params.filePath).split(path.sep).join('/') });
+      if (image && !result.frontMatter.image) result.frontMatter.image = image;
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },
@@ -115,7 +125,7 @@ const config = {
         generateLLMsTxt: true,
         // Agent entry points (Docs #291); keep in step with www's llms.txt "Agents and MCP" block.
         rootContent: [
-          'Agents: the TurboDocx MCP server is at https://mcp.turbodocx.com/mcp (streamable HTTP, API key as a Bearer token), see [Connect TurboDocx to Claude and n8n with MCP](https://docs.turbodocx.com/docs/Integrations/Claude-MCP.md). Agent skills: [Agent skills](https://docs.turbodocx.com/docs/SDKs/agent-skills.md) (`npx skills add TurboDocx/quickstart`).',
+          'Agents: the TurboDocx MCP server is at https://mcp.turbodocx.com/mcp (streamable HTTP, sign in with OAuth or send an API key as a Bearer token), see [Connect TurboDocx to Claude and Claude Code](https://docs.turbodocx.com/docs/Integrations/Claude-MCP.md). Agent skills: [Agent skills](https://docs.turbodocx.com/docs/SDKs/agent-skills.md) (`npx skills add TurboDocx/quickstart`).',
           'Machine-readable: OpenAPI spec https://docs.turbodocx.com/openapi.json, API catalog (RFC 9727) https://docs.turbodocx.com/.well-known/api-catalog, MCP server card https://docs.turbodocx.com/.well-known/mcp/server-card.json, agent skills index https://docs.turbodocx.com/.well-known/agent-skills/index.json. Any page is also served as markdown at its URL plus .md, or with Accept: text/markdown.',
         ].join('\n\n'),
         generateLLMsFullTxt: false,
@@ -216,6 +226,16 @@ const config = {
         { name: 'twitter:site', content: '@turbodocx' },
         { property: 'og:site_name', content: 'TurboDocx Documentation' },
         { property: 'og:type', content: 'website' },
+        // Search for Agents (functions/_middleware.js); the twins carry the same values as
+        // an agent: frontmatter block (scripts/agent-markdown.mjs AGENT_FRONTMATTER).
+        {
+          name: 'agent:instructions',
+          content:
+            'Use this search API to find relevant content across docs.turbodocx.com (guides, API reference, SDKs, integrations) with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.',
+        },
+        { name: 'agent:endpoint', content: 'https://docs.turbodocx.com/.well-known/search?q={query}' },
+        { name: 'agent:method', content: 'GET' },
+        { name: 'agent:documentation', content: 'https://docs.turbodocx.com/.well-known/search' },
       ],
       colorMode: {
         defaultMode: 'dark',

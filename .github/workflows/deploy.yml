@@ -53,7 +53,7 @@ jobs:
       - name: Discovery files match www
         run: |
           fails=0
-          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
+          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json openid-configuration; do
             if curl -sf --retry 3 "https://www.turbodocx.com/.well-known/$f" -o www.json; then
               cmp -s "build/.well-known/$f" www.json || { echo "::error::static/.well-known/$f differs from www.turbodocx.com; copy it from the DotCom repo"; fails=$((fails+1)); }
             else
@@ -113,11 +113,18 @@ jobs:
           curl -sI --retry 3 "$BASE_URL/docs/API/Deliverable-API" | grep -qi '^content-type: text/html' || err "browsers no longer get HTML"
           curl -sI --retry 3 "$BASE_URL/docs" | grep -qi '^link:.*rel="api-catalog"' || err "/docs is missing the api-catalog Link header"
           curl -sI --retry 3 "$BASE_URL/.well-known/api-catalog" | grep -qi '^content-type: application/linkset+json' || err "api-catalog content type"
+          curl -sI --retry 3 "$BASE_URL/.well-known/openid-configuration" | grep -qi '^content-type: application/json' || err "openid-configuration content type"
+          curl -s --retry 3 "$BASE_URL/docs" | grep -q '<script[^>]*src="/webmcp.js"' || err "/docs does not load the WebMCP script"
+          curl -sI --retry 3 "$BASE_URL/webmcp.js" | grep -qi '^content-type: .*javascript' || err "webmcp.js content type"
           curl -sf --retry 3 "$BASE_URL/openapi.json" | node -e 'const s=JSON.parse(require("fs").readFileSync(0)); if(!s.openapi) process.exit(1)' || err "openapi.json"
           curl -s --retry 3 "$BASE_URL/robots.txt" | grep -q '^Content-Signal:' || err "robots.txt has no Content-Signal"
-          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json; do
+          for f in api-catalog ai-catalog.json mcp/server-card.json agent-skills/index.json openid-configuration poppy.json; do
             curl -sf --retry 3 "$BASE_URL/.well-known/$f" | node -e 'JSON.parse(require("fs").readFileSync(0))' || err "/.well-known/$f"
           done
+          # Search for Agents: markdown results with the scanner's markers, and the agent:endpoint meta.
+          h=$(curl -s -D - -o search.md --retry 3 "$BASE_URL/.well-known/search?q=webhook%20signature")
+          { echo "$h" | grep -qi '^content-type: text/markdown' && echo "$h" | grep -qi '^accept-query:' && head -1 search.md | grep -qx '# Search results' && grep -q '^1\. \[' search.md; } || err "/.well-known/search is not returning markdown search results"
+          curl -s --retry 3 "$BASE_URL/docs" | grep -q 'name="agent:endpoint"' || err "/docs has no agent:endpoint meta tag"
           echo "$fails failing"
           [ "$fails" -eq 0 ]
 

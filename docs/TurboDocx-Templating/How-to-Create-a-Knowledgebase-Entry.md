@@ -13,6 +13,10 @@ keywords:
 
 Congratulations on starting your first entry in the Knowledgebase. In this guide, we will show you how to create your first entry.
 
+:::note
+Only **Administrators** and **Contributors** can create, edit or delete Knowledgebase entries.
+:::
+
 
 ## Step 1: Navigate to and Create a Knowledgebase Entry
 Let's start by getting to the Knowledgebase and creating a new entry. <br/><br/><br/>

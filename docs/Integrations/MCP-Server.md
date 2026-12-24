@@ -1,17 +1,22 @@
 ---
-title: Connect AI Apps to TurboDocx with MCP
+title: Connect TurboDocx to AI Apps with MCP
 sidebar_label: MCP Server (AI Apps)
 sidebar_position: 1
 slug: /Integrations/mcp-server
-description: Connect Claude Code, Claude Desktop, Cursor, VS Code or any Model Context Protocol client to TurboDocx. Generate documents, send them for signature and build quotes from your AI app with an API key.
+description: Connect Claude, ChatGPT, Microsoft Copilot, Claude Code, Cursor, VS Code, n8n or any Model Context Protocol client to TurboDocx. Generate documents from Word, Google Docs, PowerPoint and Google Slides templates, send them for e-signature and build quotes from your AI app.
 keywords:
   - turbodocx mcp
   - mcp server
   - model context protocol
+  - remote mcp server
+  - mcp oauth
+  - claude mcp
+  - chatgpt mcp
+  - copilot studio mcp
   - claude code mcp
-  - claude desktop mcp
   - cursor mcp
   - vs code mcp
+  - n8n mcp
   - ai agent document generation
   - ai agent e-signature
   - turbosign mcp
@@ -24,22 +29,43 @@ keywords:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Connect AI Apps to TurboDocx with MCP
+# Connect TurboDocx to AI Apps with MCP
 
-TurboDocx runs a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI app such as Claude Code, Claude Desktop or Cursor can work in your TurboDocx organization directly. Once it is connected, you can ask your AI app in plain words to fill a template, send a document for signature, check who still has to sign, or build and send a quote, and it calls TurboDocx for you.
+TurboDocx runs a remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so AI apps such as Claude, ChatGPT, Microsoft Copilot and Cursor can work in your TurboDocx organization directly. Once connected, you can ask your AI app in plain words to fill a template, send a document for e-signature, check who still has to sign, or build and send a quote, and it calls TurboDocx for you.
 
 Your AI app brings its own model. The server gives it your organization's data and actions plus short written procedures for each area. It does not write content for you.
 
+## Which AI app do you use?
+
+Most apps connect by **signing in** with your TurboDocx account: nothing to copy, and the app acts as you. Developer tools and automations connect with an **API key**.
+
+| AI app | How it connects | Setup guide |
+| --- | --- | --- |
+| Claude (web, desktop and mobile) | Sign in or API key | [Connect TurboDocx to Claude](./Claude-MCP.md) |
+| ChatGPT | Sign in | [Connect TurboDocx to ChatGPT](./ChatGPT-MCP.md) |
+| Microsoft Copilot (Copilot Studio) | Sign in or API key | [Connect TurboDocx to Microsoft Copilot](./Microsoft-Copilot-MCP.md) |
+| Claude Code | Sign in or API key | [Connect TurboDocx to Claude Code](./Claude-MCP.md#how-do-i-connect-turbodocx-to-claude-code) |
+| Cursor | API key | [Connect TurboDocx to Cursor](./Cursor-MCP.md) |
+| VS Code (GitHub Copilot) | API key | [Connect TurboDocx to VS Code](./VS-Code-MCP.md) |
+| n8n AI Agent | API key | [Connect TurboDocx to n8n](./n8n-MCP.md) |
+| Any other MCP client | API key | [Connect your AI app](#connect-your-ai-app) below |
+
+:::tip The quickest way: copy the steps from TurboDocx
+In TurboDocx, click **Use in your AI tools** at the top right of the Assistant home. Pick your app, and the panel shows its steps with the server URL and every other value ready to copy. Administrators can create an API key right in the panel.
+
+![The Use in your AI tools button at the top right of the TurboDocx Assistant home](/img/ai_tools_panel/01_button.png)
+:::
+
 ## What you need
 
-- A TurboDocx account in the organization you want to connect.
-- A TurboDocx **API key** for that organization. To create one, open TurboDocx, click your avatar, then **Settings**, then **API keys** (under **Developers**). The key works with the role it was given (administrator, contributor, user or viewer), so pick the role that matches what the AI app should be allowed to do. A viewer key can read but cannot send or change anything.
-- An MCP client that supports the **Streamable HTTP** transport and lets you set a request header.
+- A TurboDocx account in the organization you want to connect. Apps that sign in need nothing else.
+- For an API key instead: a TurboDocx **API key** for that organization. To create one, open TurboDocx, click your avatar, then **Settings**, then **API keys** (under **Developers**). The key works with the role it was given (administrator, contributor, user or viewer), so pick the role that matches what the AI app should be allowed to do. A viewer key can read but cannot send or change anything.
+- An MCP client that supports the **Streamable HTTP** transport. With an API key, the client must also let you set a request header.
 
 ## Server address
 
 ```
-https://api.turbodocx.com/mcp
+https://mcp.turbodocx.com/mcp
 ```
 
 The server speaks JSON-RPC 2.0 over Streamable HTTP with `POST` requests. It is stateless: it does not issue an `Mcp-Session-Id`, so every request carries its own `Authorization` header. If you open the address in a browser (a `GET`), you are redirected to the TurboDocx website. That is expected and doesn't mean the server is down.
@@ -48,7 +74,7 @@ The server speaks JSON-RPC 2.0 over Streamable HTTP with `POST` requests. It is 
 
 The server accepts a Bearer token in the `Authorization` header. It does not read cookies.
 
-### API key (recommended)
+### API key
 
 ```http
 Authorization: Bearer <YOUR_TURBODOCX_API_KEY>
@@ -60,25 +86,26 @@ Authorization: Bearer <YOUR_TURBODOCX_API_KEY>
 
 The server also publishes OAuth 2.0 Protected Resource Metadata ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)), so MCP clients can find out where to sign in:
 
-- Any `401` response includes `WWW-Authenticate: Bearer resource_metadata="<metadata URL>"`.
+- Any `401` response includes `WWW-Authenticate: Bearer resource_metadata="<metadata URL>", scope="openid profile email offline_access"`.
 - The metadata document is public JSON:
 
 ```bash
-curl https://api.turbodocx.com/mcp/.well-known/oauth-protected-resource
+curl https://mcp.turbodocx.com/mcp/.well-known/oauth-protected-resource
 ```
 
 ```json
 {
   "resource": "https://mcp.turbodocx.com/mcp",
   "authorization_servers": ["<TurboDocx sign-in server>"],
-  "bearer_methods_supported": ["header"]
+  "bearer_methods_supported": ["header"],
+  "scopes_supported": ["openid", "profile", "email", "offline_access"]
 }
 ```
 
 A client that signs in this way sends the resulting access token as `Authorization: Bearer <access token>`. Unlike an API key, a signed-in user token doesn't pick an organization by itself: the request must also carry `x-rapiddocx-org-id: <YOUR_ORGANIZATION_ID>`, and the user must be an active member of that organization. You can copy your organization ID from **Settings**, then **Features and integrations**.
 
-:::caution Clients that can only sign in
-Some apps (for example, web-based connectors in ChatGPT or claude.ai) can sign in with OAuth but can't add a custom header. Without `x-rapiddocx-org-id`, the server rejects their requests with `401`. For now, use an API key in a client that lets you set headers, such as the ones below.
+:::tip Apps that sign in on their own
+Apps that register themselves and sign in (for example, custom connectors in claude.ai or ChatGPT) don't send `x-rapiddocx-org-id`. Their first request answers with a link to approve the app instead of acting. Open it, check the app's name and the address it signs in from, pick the organization and click **Approve**; from then on the app works as you in that organization, and you can revoke it under **Connected apps** in your profile menu. See [Connect TurboDocx to Claude](./Claude-MCP.md#how-do-i-connect-by-signing-in-instead-of-using-an-api-key).
 :::
 
 ## Connect your AI app
@@ -93,7 +120,7 @@ Add the server from your terminal:
 ```bash
 export TURBODOCX_API_KEY="<YOUR_TURBODOCX_API_KEY>"
 
-claude mcp add --transport http turbodocx https://api.turbodocx.com/mcp \
+claude mcp add --transport http turbodocx https://mcp.turbodocx.com/mcp \
   --header "Authorization: Bearer $TURBODOCX_API_KEY"
 ```
 
@@ -104,7 +131,7 @@ Or commit a project `.mcp.json` that reads the key from the environment, so the 
   "mcpServers": {
     "turbodocx": {
       "type": "http",
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${TURBODOCX_API_KEY}"
       }
@@ -128,7 +155,7 @@ Claude Desktop's config file starts local servers, so use the [`mcp-remote`](htt
       "args": [
         "-y",
         "mcp-remote",
-        "https://api.turbodocx.com/mcp",
+        "https://mcp.turbodocx.com/mcp",
         "--header",
         "Authorization:${TURBODOCX_AUTH_HEADER}"
       ],
@@ -151,7 +178,7 @@ Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 {
   "mcpServers": {
     "turbodocx": {
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${env:TURBODOCX_API_KEY}"
       }
@@ -178,7 +205,7 @@ Add to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
   "servers": {
     "turbodocx": {
       "type": "http",
-      "url": "https://api.turbodocx.com/mcp",
+      "url": "https://mcp.turbodocx.com/mcp",
       "headers": {
         "Authorization": "Bearer ${input:turbodocx-api-key}"
       }
@@ -190,12 +217,16 @@ Add to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
 </TabItem>
 <TabItem value="generic" label="Any MCP client">
 
-Use these settings in any client that supports remote servers:
+Use these settings in any client that supports remote servers. The **Other apps and agents** tab of the **Use in your AI tools** panel shows the same values ready to copy.
+
+![The Use in your AI tools panel with the Other apps and agents tab selected](/img/ai_tools_panel/11_other_apps.png)
+
+
 
 | Setting   | Value                                         |
 | --------- | --------------------------------------------- |
 | Transport | Streamable HTTP                               |
-| URL       | `https://api.turbodocx.com/mcp`               |
+| URL       | `https://mcp.turbodocx.com/mcp`               |
 | Header    | `Authorization: Bearer <YOUR_TURBODOCX_API_KEY>` |
 
 To connect from your own code, use the official TypeScript SDK (`npm install @modelcontextprotocol/sdk`):
@@ -205,7 +236,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const transport = new StreamableHTTPClientTransport(
-  new URL("https://api.turbodocx.com/mcp"),
+  new URL("https://mcp.turbodocx.com/mcp"),
   { requestInit: { headers: { Authorization: `Bearer ${process.env.TURBODOCX_API_KEY}` } } }
 );
 
@@ -227,7 +258,7 @@ await client.close();
 Requests must accept both JSON and server-sent events, or the server answers `406 Not Acceptable`:
 
 ```bash
-curl -X POST https://api.turbodocx.com/mcp \
+curl -X POST https://mcp.turbodocx.com/mcp \
   -H "Authorization: Bearer $TURBODOCX_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
@@ -247,7 +278,7 @@ Ask your AI app something read-only first, for example "List my TurboDocx templa
 
 When it connects, your AI app receives short instructions that tell it how TurboDocx works, and it can pull the full procedure for an area with the `turbodocx_guide` tool. The server also offers three prompts that start a task with the right procedure: `draft_document`, `prepare_for_signature` and `quote_from_notes`.
 
-Every tool is scoped to the organization of your API key, and the organization is never a tool argument. Tools marked **Read-only** never change anything. Tools marked **Destructive** cancel, archive or remove something. Some actions that aren't marked destructive still have real effects (sending email or spending a credit), so see [Actions that have real effects](#actions-that-have-real-effects).
+Every tool is scoped to the organization of your API key, and the organization is never a tool argument. Tools marked **Read-only** never change anything. Tools marked **Destructive** send email, or cancel, archive or remove something. Some tools that aren't marked destructive still have real effects (such as spending a signature credit), so see [Actions that have real effects](#actions-that-have-real-effects).
 
 ### Getting started
 
@@ -264,11 +295,15 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbosign_get_status` | Read-only. Shows a document's status and who has signed. |
 | `turbosign_get_audit_trail` | Read-only. Returns the document's audit trail. |
 | `turbosign_download_document` | Read-only. Returns a TurboDocx download link for the signed PDF of a completed document, valid for 24 hours. |
+| `turbosign_find_signature_places` | Read-only. Finds where people sign on an uploaded PDF or Word file. |
+| `turbosign_propose_signature_places` | Creates an editable draft of signature places for an uploaded file. |
+| `turbosign_update_signature_places` | Corrects the signature places in a draft. |
 | `turbosign_create_review_link` | Prepares a document for review without emailing anyone. Uses a signature credit. |
 | `turbosign_send_prepared_document` | Destructive. Sends a document you already prepared for review, exactly as prepared. |
-| `turbosign_send_signature` | Sends a document to recipients for signature. Emails them. |
-| `turbosign_resend_email` | Resends the signature request email to recipients who haven't signed yet. |
-| `turbosign_send_reminder` | Sends a reminder to everyone who hasn't signed yet. |
+| `turbosign_send_signature` | Destructive. Sends a document to recipients for signature. Emails them. |
+| `turbosign_resend_email` | Destructive. Resends the signature request email to recipients who haven't signed yet. |
+| `turbosign_change_recipient_email` | Destructive. Fixes a signer's email address and sends them a new signing request when it is their turn. |
+| `turbosign_send_reminder` | Destructive. Sends a reminder to everyone who hasn't signed yet. |
 | `turbosign_void_document` | Destructive. Voids a signature document so it can no longer be signed. |
 
 ### Documents from templates
@@ -292,6 +327,8 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbodocx_templatize_document` | Turns an uploaded Word document into a TurboDocx template. |
 | `turbodocx_edit_document` | Edits an uploaded Word document and saves the result in TurboDocx. |
 | `turbodocx_create_template_from_html` | Creates a template from HTML. |
+| `turbodocx_read_template_html` | Read-only. Returns the HTML of a template made in chat, so its formatting can be changed. |
+| `turbodocx_edit_template_text` | Replaces text in a saved template, as a new version. |
 
 To give the server a file, your AI app calls `turbodocx_request_upload`, uploads the file with a multipart `POST` to the returned `upload_url` (form field `file`, no other credentials needed), then passes the returned `upload_id` to the next tool.
 
@@ -311,9 +348,11 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turbodocx_kb_get_entry` | Read-only. Reads one entry in full by `variable_map_id`, with its options, fill-in fields and `version`. Long entries come back a page at a time (`offset`, `next_offset`). |
 | `turbodocx_kb_create_entry` | Saves sections as new knowledge base entries. An entry can be text, rich text, markdown or an image, or a stack or select of 1 to 10 options. An existing placeholder is skipped, never overwritten. |
 | `turbodocx_kb_update_entry` | Changes one entry: its text (find and replace, or the whole text), name, description or placeholder, its options and default, its fill-in fields, or its type. Needs `expected_version` from `turbodocx_kb_get_entry`. |
-| `turbodocx_kb_delete_entry` | Deletes one whole entry, with its options and fill-in fields. Needs `variable_map_id` and `expected_version`. To remove one option, use `turbodocx_kb_update_entry`. |
+| `turbodocx_kb_delete_entry` | Destructive. Deletes one whole entry, with its options and fill-in fields. Needs `variable_map_id` and `expected_version`. To remove one option, use `turbodocx_kb_update_entry`. |
 | `turbodocx_kb_drift` | Read-only. Shows which templates follow an entry through its placeholder and which hold their own copy of its clause. See [Check knowledge base drift](#check-knowledge-base-drift). |
-| `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the entry's placeholder, so the template follows the entry from now on. Needs an administrator or contributor. |
+| `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the entry's placeholder, so the template follows the entry from now on. |
+
+Creating, changing and deleting entries, and swapping a copy, need the **administrator** or **contributor** role. A **user** can search and read entries.
 
 ### Template folders
 
@@ -322,8 +361,10 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turbodocx_list_folders` | Read-only. Lists your folders with `folder_id`, name, description, `template_count` and `entry_count`, plus the number of templates in no folder. Optional `search`, `limit` and `offset`. |
 | `turbodocx_create_folder` | Creates a folder. `name` is 3 to 255 characters, `description` is optional. A name already in use is allowed and returns a warning. |
 | `turbodocx_update_folder` | Renames a folder or changes its description. Needs `folder_id` and at least one of `name` or `description`. |
-| `turbodocx_delete_folder` | Deletes a folder by `folder_id`. A folder that still holds templates or knowledge base entries is not deleted. |
+| `turbodocx_delete_folder` | Destructive. Deletes a folder by `folder_id`. A folder that still holds templates or knowledge base entries is not deleted. |
 | `turbodocx_move_template` | Moves one template into a folder, or out of every folder with `folder_id` set to `"none"`. A template that is open for editing, or already in that folder, is not moved. |
+
+Every role can list folders. Creating, changing and deleting folders, and moving templates, need the **administrator** or **contributor** role.
 
 Folders and templates are always picked by id, never by name. Call `turbodocx_list_folders` and `turbodocx_list_templates` first.
 
@@ -347,7 +388,7 @@ Some rules your AI app follows:
 - Options of a stack or select are named by `item_id`, never by their text.
 - To change the mode (single, stack, select), the call sends `mode` on its own. Going to a single entry keeps one option, so the AI app asks you which one. A select needs the default option you name.
 - A new `{token}` in a rich text entry needs a default value.
-- Entries that apply everywhere need an administrator or contributor role on your key. Entries cannot move between everywhere and a folder: delete the entry and create it again.
+- Entries cannot move between everywhere and a folder: delete the entry and create it again.
 - Entries created through a Wrike integration cannot be changed or deleted here.
 
 In the TurboDocx app (the AI Assistant), every write shows an approval card first. See [Edit saved answers and folders](../How-to-Use-the-AI-Assistant.md#edit-saved-answers-and-folders). In other AI apps the tool runs when it is called, so your AI app should tell you exactly what will change and wait for your yes. Where your AI app shows TurboDocx cards, it calls `turbodocx_prepare_action` so you get the same card.
@@ -366,9 +407,10 @@ In the TurboDocx app (the AI Assistant), every write shows an approval card firs
 | `turboquote_add_line_items` | Adds line items to an existing draft quote. |
 | `turboquote_update_line_item` | Changes one line item on a draft quote. |
 | `turboquote_remove_line_item` | Destructive. Removes one line item from a draft quote. |
-| `turboquote_send_quote` | Sends the quote for signature. Generates the PDF and emails the recipient. |
-| `turboquote_send_with_deliverable` | Sends the quote together with one of your documents (for example a statement of work) for signature. |
+| `turboquote_send_quote` | Destructive. Sends the quote for signature. Generates the PDF and emails the recipient. |
+| `turboquote_send_with_deliverable` | Destructive. Sends the quote together with one of your documents (for example a statement of work) for signature. |
 | `turboquote_void_quote` | Destructive. Voids a quote, and its signature request if it was already sent. |
+| `turboquote_delete_quote` | Destructive. Deletes a quote the customer never has to act on, such as a draft. |
 
 ### Quote catalog (products, price books, bundles, categories)
 
@@ -506,21 +548,26 @@ You can run the same check and swap from the in-app [AI Assistant](../How-to-Use
 
 ## Actions that have real effects
 
-Requests made through MCP run as soon as the tool is called. **There's no confirmation step on TurboDocx's side, and you can't undo an action from the AI app.** Sending emails a real person, preparing a document for review spends a signature credit, and voiding cancels a live document or quote.
+Sending emails a real person, preparing a document for review spends a signature credit, and voiding cancels a live document or quote. You can't undo these from the AI app.
+
+What happens first depends on the app:
+
+- **Apps that support TurboDocx cards (such as ChatGPT).** The AI app is asked to show you a confirmation card before it sends or voids anything. When the card appears, approve or reject the action there.
+- **Other apps.** The AI app acts on your plain request, and the app may ask you first.
 
 | Effect | Tools |
 | --- | --- |
-| Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_send_reminder`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
+| Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_change_recipient_email`, `turbosign_send_reminder`, `turbosign_void_document`, `turboquote_send_quote`, `turboquote_send_with_deliverable`, `turboquote_void_quote` (if the quote was out for signature) |
 | Spends a signature credit | `turbosign_create_review_link`, `turbosign_send_signature`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
-| Changes or removes saved content | `turbodocx_kb_update_entry`, `turbodocx_kb_delete_entry` (deleting cannot be undone), `turbodocx_delete_folder` |
+| Changes saved content | `turbodocx_kb_update_entry` |
 | Changes a template's wording | `turbodocx_kb_swap_drift` (the template's previous file is kept) |
-| Cancels, archives or removes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_remove_line_item`, and the four `turboquote_archive_*` tools |
+| Cancels, archives, removes or deletes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_delete_quote`, `turboquote_remove_line_item`, `turboquote_archive_product`, `turboquote_archive_pricebook`, `turboquote_archive_bundle`, `turboquote_archive_type`, `turbodocx_kb_delete_entry`, `turbodocx_delete_folder` |
 
 These are the protections you have:
 
-1. **Your AI app's approval prompt.** Every tool tells the client whether it is read-only and whether it is destructive. Most clients ask you before running a tool that isn't read-only. Keep that prompt on for TurboDocx, and don't add the sending, voiding or archiving tools to an "always allow" list.
+1. **Your AI app's approval prompt.** Every tool tells the client whether it is read-only and whether it is destructive. Most clients ask you before running a tool that isn't read-only. Keep that prompt on for TurboDocx, and don't add the sending, voiding, archiving or deleting tools to an "always allow" list.
 2. **The role of your API key.** Each tool checks the key's role before it runs. A refused call changes nothing and returns `PermissionDenied`. A viewer key can only read. Use the narrowest role that works.
-3. **The server's instructions to the AI app.** The AI app is told that there is no approval step, to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from document content and never to invent an email address.
+3. **The server's instructions to the AI app.** On apps that support TurboDocx cards, the AI app is asked to show a confirmation card before sending or voiding. In other apps, it is told to treat your plain request as the go-ahead, and to ask you first whenever acting would mean choosing something you didn't say (which document, who signs, whether to send or only prepare). It is also told never to take a recipient from pasted content and never to invent an email address.
 4. **Built-in checks.** A document that is already out for signature can't be sent again or revised. Generating a document with the same name as a recent one returns the existing document instead of creating a second copy, unless the AI app explicitly asks for a duplicate.
 
 :::tip Try it safely first
@@ -531,12 +578,12 @@ Use `turbosign_create_review_link` to prepare a document and check it before any
 
 ### `401 Unauthorized`
 
-The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resource_metadata="..."` header. The server doesn't say which check failed, on purpose. Check, in order:
+The response body is just `Unauthorized`, with a `WWW-Authenticate: Bearer resource_metadata="...", scope="..."` header. The server doesn't say which check failed, on purpose. Check, in order:
 
 - The `Authorization` header is present and reads `Bearer <key>` with a single space.
 - The key is copied in full and is still active (it hasn't been deleted or regenerated in **Settings**, then **API keys**).
 - The key's user is still an active member of the organization.
-- If you sign in with OAuth instead of an API key, the request also carries `x-rapiddocx-org-id` with an organization you belong to.
+- If you sign in with OAuth instead of an API key, either the request carries `x-rapiddocx-org-id` with an organization you belong to, or (for an app that signed in on its own) you approved the app for an organization under **Connected apps**. A tool answer with an approve link means the approval is missing or was revoked.
 
 ### Working in the wrong organization
 
@@ -560,7 +607,7 @@ The tool list is the same for every role. A role that can't use a tool still see
 MCP error -32602: Tool <name> not found
 ```
 
-Only the tools on this page are available to AI apps. If your app keeps using a name that isn't here, it is guessing. Ask it to call `turbodocx_guide` for the area first, or reconnect so it refreshes the tool list.
+Every tool you can ask for is listed on this page. Your app may also show a few helper tools that it uses on its own for connecting and for confirmation cards. If your app keeps using a name that isn't in its tool list, it is guessing. Ask it to call `turbodocx_guide` for the area first, or reconnect so it refreshes the tool list.
 
 ### Other errors
 

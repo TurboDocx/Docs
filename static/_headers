@@ -8,6 +8,10 @@
 /docs/*
   Link: </llms.txt>; rel="describedby", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"
 
+# OAuth/OIDC discovery: a byte-identical copy of the identity provider's document (no extension).
+/.well-known/openid-configuration
+  Content-Type: application/json
+
 # RFC 9727: the catalog has no extension, so Pages needs the linkset type spelled out.
 /.well-known/api-catalog
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"

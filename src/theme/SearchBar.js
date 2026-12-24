@@ -20,7 +20,8 @@ export default function SearchBarWrapper(props) {
 
   useEffect(() => {
     // How Orama labels each result: show the page/section as the subtitle
-    // ("TurboQuote PHP SDK") and group under a category header ("Default").
+    // ("TurboQuote PHP SDK") and group under its bucket header ("TurboSign",
+    // "TurboSign API & SDK"...; see src/utils/docsBucket.mjs).
     // Without this the list renders "plain" — just the bold title, no subtitle.
     const RESULT_MAP = { description: 'section', section: 'category' };
 
@@ -80,6 +81,8 @@ export default function SearchBarWrapper(props) {
           style.textContent = `
             orama-sliding-panel, .slide-container { display: none !important; }
             .powered-by, .logo-link { display: none !important; }
+            /* One long row cut the last chips off, and a mouse can't scroll it. Phones swipe it. */
+            @media (min-width: 769px) { .facets-list { flex-wrap: wrap !important; row-gap: 8px; } }
           `;
           searchBox.shadowRoot.appendChild(style);
         }
