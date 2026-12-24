@@ -11,64 +11,64 @@ keywords:
   - content management
 ---
 
-Congratulations on starting your first entry in the Knowledgebase. In this guide, we will show you how to create your first entry.
+Save content you use again and again, such as your company name, a rate or a standard scope section, as a Knowledgebase entry. TurboDocx then fills it into any template that has a variable with the same name.
 
+<div className="dx-meta">
 
-## Step 1: Navigate to and Create a Knowledgebase Entry
-Let's start by getting to the Knowledgebase and creating a new entry. <br/><br/><br/>
+- **About 3 minutes**
+- You need: the content you want to reuse
+- The name of the variable it should fill, such as `{Scope}`
 
-1. On the left side of the screen click on the tab "Knowledgebases".
-![Knowledgebases tab in TurboDocx left navigation sidebar](/img/how_to_create_knowledgebases/step_1.png)
+</div>
 
-2. Next, click the blue "New" button on the top left of the page.
+## Step 1: Start a New Entry {#step-1-navigate-to-and-create-a-knowledgebase-entry}
 
-![New button on the Knowledgebases page to create an entry](/img/how_to_create_knowledgebases/step_2a.png)
+1. In the left menu, under **Documents**, click **Knowledgebases**.
 
-<br/><br/><br/>
+![The left menu with Knowledgebases highlighted](/img/how_to_create_knowledgebases/step_1.png)
+
+2. At the top of the page, click **New**.
+
+![The Knowledgebases page with the New button highlighted](/img/how_to_create_knowledgebases/step_2a.png)
+
+3. If a **New Variable** window opens, click **Create New Variable**.
+
+The form opens on the right side of the screen.
 
 ## Step 2: Enter the Information
 
-After clicking "New", a new window should pop-up on the right side of your screen. Here is where you will input all of the relevant information. <br/><br/><br/>
+1. In **Name**, type a name that tells other people what the entry contains.
+2. In **Default Value**, type the content. For formatted text, an image or a date, click the three dots in the box and choose an option. See [Variable Entries](./Additional-Information.md#variable-entries) for what each one does.
+3. Open **Advanced Settings**.
+4. In **Placeholder**, type the variable name your templates use, such as `Scope`. TurboDocx adds the `{brackets}` for you.
+5. To help others find and understand the entry, add **Tags** and a **Description**. Both are optional.
+6. Click **Submit**.
 
-1. First, name your entry. We would suggest something that will help to indicate to other users what the Knowledgebase entry will include.
-<br/><br/>
-2. Next, create a placeholder. Don't worry the brackets are automatically used for you.
-<br/><br/>
-3. In the "Default Value" box, enter the info you want to use for this Knowledgebase entry. For plain text, type directly into the box. If you need formatting, images, or dates, click the "More Options" button for those choices. 
-- For additional info on how to use these tools, see the "Additional Information" tab under "Variable Entry".
-- You can also add subvariables in your entries. For more information on how, see the "Additional Information" tab under "Subvariables"
+![The entry form with the Name and Placeholder boxes and the three dots in the Default Value box highlighted](/img/how_to_create_knowledgebases/step_8.png)
 
-![Knowledgebase entry form with name, placeholder, and default value fields](/img/how_to_create_knowledgebases/step_8.png)
+:::note The placeholder is what fills your templates
+When it is the same as a variable in a template, TurboDocx puts this entry in that variable for you. You can still change it in each document.
 
-4. Lastly, press the "Submit" button on the bottom right of the page.
-<br/><br/>
-
-:::tip
-
-
-- Although "Tags" and "Add Description" are optional, this can help others find and understand the purpose of the entry quickly and easily.
-- If the "Placeholder" is the same as a variable used in the Template TurboDocx will automatically place the Knowledgebases entry in that variable slot. Of course, you will still be able to change it.
-
-
+It can't contain spaces. Use only letters, numbers, hyphens and underscores, and start and end with a letter or number. Each placeholder can be used once in your organization's Knowledgebase.
 :::
 
+An entry can also contain variables of its own, such as `{CustomerName}` inside a standard paragraph. See [Subvariables](./Additional-Information.md#subvariables).
 
-<br/><br/><br/>
+## Step 3: Find and Manage Your Entries {#step-3-search}
 
+After you click **Submit**, you are back on the **Knowledgebases** page, and your entry is in the list. To find it later, type in **Search**. TurboDocx looks in the name, tags and content.
 
-## Step 3: Search
+![The Knowledgebases page with the list of entries and the search box highlighted](/img/how_to_create_knowledgebases/step_2b.png)
 
+From here you can also:
 
-Once you've clicked the "Submit" button you should go back to the main Knowledgebases screen.<br/><br/><br/>
+- **Change an entry.** Click the three dots at the end of its row, then **Edit**.
+- **Delete entries you no longer need.** Tick them, then click **Delete**.
+- **Organize your tags.** Click **Manage Tags**.
 
+<span id="finished"></span>
 
-From here you can add new entries, delete outdated or uneeded entries, manage your tags, or search for a specific entry. Note: When searching TurboDocx will look for the keyword in the name, tags and content!
+## What's Next
 
-
-![Knowledgebases main screen with search bar, tag management, and entry list](/img/how_to_create_knowledgebases/step_2b.png)
-
-<br/><br/><br/>
-
-## Finished
-
-Congratulations on creating your first Knowledgebases entry. 
+- [Create a template](./How-to-Create-a-Template.md): add a variable with the same name as your placeholder.
+- [Create a deliverable](./How-to-Create-a-Deliverable.md): generate a document that uses your entry.

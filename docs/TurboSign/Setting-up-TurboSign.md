@@ -52,6 +52,9 @@ Upload a document, add the people who need to sign, place their fields and send 
 
 </div>
 
+<span id="what-youll-accomplish"></span>
+<span id="before-you-begin"></span>
+
 ## Step 1: Open TurboSign
 
 In the left menu, under **TurboSign**, click **Signatures**. The list shows every document you have sent and its status.
@@ -65,6 +68,10 @@ In the top right corner, click **New Signature**.
 ![The Signatures list with the New Signature button highlighted in the top right corner](/img/turbosign/ClickNewSignature.png)
 
 ## Step 3: Choose the Document {#step-3-upload-or-select-a-document}
+
+<span id="option-a-upload-a-new-document"></span>
+<span id="option-b-select-an-existing-deliverable"></span>
+<span id="option-c-start-from-a-template"></span>
 
 Pick one of three sources, then click **Continue**:
 
@@ -80,6 +87,9 @@ Word and PowerPoint files are converted to PDF for signing. Finish your edits fi
 
 ## Step 4: Name the Document {#step-4-add-document-details}
 
+<span id="document-name-required"></span>
+<span id="description-optional"></span>
+
 1. In **Document Name**, type a name your signers will recognize, such as "Service Agreement, Project Alpha".
 2. To change the name signers see as the sender, click the pencil next to **Sender Name**.
 3. In **Description**, tell signers what they are signing. It appears in the email they get.
@@ -87,6 +97,10 @@ Word and PowerPoint files are converted to PDF for signing. Finish your edits fi
 ![The Document Details form with Document Name, Sender Name and Description](/img/turbosign/DocumentNameAndDescription.png)
 
 ## Step 5: Add Recipients
+
+<span id="adding-recipients"></span>
+<span id="including-yourself"></span>
+<span id="setting-signing-order"></span>
 
 Under **Add Recipients**, click **Add Recipient** for each person, up to 15.
 
@@ -125,6 +139,10 @@ When everyone is listed, click **Continue**.
 
 ## Step 6: Place the Fields {#step-7-place-signature-fields}
 
+<span id="available-field-types"></span>
+<span id="how-to-place-fields"></span>
+<span id="assigning-fields-to-recipients"></span>
+
 1. On the right, under **Select a recipient to assign fields**, choose a signer.
 2. Drag a field, such as **Signature** or **Date**, onto the page where it belongs.
 3. To resize a field, drag its bottom right corner.
@@ -152,6 +170,15 @@ To change a field, click it. Its settings open on the right.
 <summary>Optional: fill in what you already know <small>3 min read</small></summary>
 
 ### Setting default values {#step-75-setting-default-values-optional}
+
+<span id="what-are-default-values"></span>
+<span id="how-to-set-default-values"></span>
+<span id="setting-default-values-per-recipient"></span>
+<span id="option-1-the-default-values-accordion"></span>
+<span id="option-2-directly-on-the-field"></span>
+<span id="giving-one-field-its-own-value"></span>
+<span id="practical-examples"></span>
+<span id="best-practices-for-default-values"></span>
 
 A default value is filled in when the signer opens the document. They can keep it or change it.
 
@@ -238,6 +265,11 @@ To show a field only when it applies, see [Conditional Fields](./Conditional-Fie
 
 ## Step 7: Review
 
+<span id="tips-for-success"></span>
+<span id="for-faster-signatures"></span>
+<span id="for-professional-results"></span>
+<span id="for-peace-of-mind"></span>
+
 Check the spelling of each name and email, and that every field sits where you want it. To see what your signers see, send the document to yourself first.
 
 <details>
@@ -262,6 +294,10 @@ In the top right corner, click **Send Document**.
 
 ## What Happens Next
 
+<span id="congratulations-"></span>
+<span id="what-to-expect"></span>
+<span id="whats-next"></span>
+
 1. TurboSign emails signers a secure link to the document, usually within minutes.
 2. You follow who has signed in the **Signatures** list.
 3. When the last person signs, everyone gets a copy of the signed document, including you.
@@ -281,3 +317,19 @@ Check their address and email status in the **Signatures** list, then [resend th
 ### What if I made a mistake in the document? {#i-made-a-mistake-in-the-document}
 
 Void it and send a new one. You can't edit a document after it is sent.
+
+### Why does TurboSign say "We can't use this PDF"? {#we-cant-use-this-pdf}
+
+TurboSign checks a PDF when you upload it. The reason stays under the upload area until you choose another file:
+
+- **It has security restrictions.** It opens without a password, but its owner restricted editing, so fields can't be added. Open it, choose **Print**, then **Save as PDF**, and upload the new copy.
+- **It's password-protected.** Remove the password and upload it again.
+- **It has formatting issues.** It couldn't be read or repaired. Export it again from the program that made it, or contact support.
+
+### What does "We couldn't send this document" mean? {#we-couldnt-send-this-document}
+
+Nothing was sent. Your fields are still on the page, so don't refresh: try again. If it keeps failing, give support the **Reference** code in the message.
+
+### What does "We couldn't confirm this document was sent" mean? {#we-couldnt-confirm-this-document-was-sent}
+
+The document may already be on its way: TurboSign's answer didn't reach your browser, for example because the connection dropped. Before you try again, open the **Signatures** list in another tab. If the document is there, it was sent. Don't refresh the page with your fields.

@@ -10,134 +10,155 @@ keywords:
   - knowledgebase
   - generate documents
 ---
-  
-Now that you have a Template and entries in your Knowledgebase, let's put it all together and create your first document or what we call a Deliverable. 
 
-## Step 1: Getting to and Selecting your Deliverable
+Pick a template, fill in its variables and generate a finished document. We call that document a deliverable. You can then download it, save it to your cloud storage or send it for signature.
 
-Let's get you to your Templates and select the template for your first Deliverable.  <br/><br/>
+<div className="dx-meta">
 
-1. On the left hand side click on the Templates tab.<br/><br/>
-2. Next select the template you want to use. If you have folders set up or pages of templates that makes it hard to find the template you want don't forget the search feature!
-![This is the image for A with the text: Login and then clicked](/img/how_to_create_a_deliverable/step_1.png)
+- **About 5 minutes**
+- You need: [a template](./How-to-Create-a-Template.md)
+- Helpful: [Knowledgebase entries](./How-to-Create-a-Knowledgebase-Entry.md) for content you reuse
 
-3. With your template open it should look like the image below. Here you can check to make sure all your variables are present and also have a preview of the template to make sure you have the right document. If everything looks correct, you can go ahead and click "Create Deliverable
+</div>
 
-![This is the image for SPAN with the text: TurboDocx Demo and then clicked](/img/how_to_create_a_deliverable/step_2.png)
+## Step 1: Choose a Template {#step-1-getting-to-and-selecting-your-deliverable}
 
-<br/><br/><br/>
+1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+2. Click the template you want. If you have many templates or folders, use the search box to find it.
 
-## Step 2: Creating your Deliverable
+![The Templates page with Templates in the left menu and one template highlighted](/img/how_to_create_a_deliverable/step_1.png)
 
-After you've clicked "Create Deliverable" you will be brought to a new page where you will be able to enter and edit all your variables.
-There are multiple ways to enter and edit your variables so for Step 2 we will break it down into 3 parts: Simple Text Entries, Advanced Entries, Variable Stack and Disable Variable. <br/><br/>
-For future reference this information can also be found under the "Additional Information" tab under "Variable Entry".
-<br/>
+The template opens with a preview of the document and its variables as fields to fill in. Check that it is the right document and that every variable is there.
 
-### Simple Text Entries
+If you are on the template's details page instead, click **Create Deliverable** in the top right corner to get to the same place.
 
-In this first example we will be using simple text entries. Things such as "CustomerName" or "ProjectName" already have formating in the template so just clicking on the box and typing your entry will be sufficient for us here.
+![The template details page with the Create Deliverable button highlighted in the top right corner](/img/how_to_create_a_deliverable/step_2.png)
 
-![Simple text variable entry fields for CustomerName and ProjectName](/img/how_to_create_a_deliverable/step_6.png)
-<br/>
+## Step 2: Fill In the Variables {#step-2-creating-your-deliverable}
 
-### Advanced Entries
+<span id="simple-text-entries"></span>
 
-What happens if we need a more robust entry? Maybe we want something from our Knowledgebase entries, an image or just add some formatting to the text. We'll go through each option in this section. <br/><br/>
+On the **Template Variables** tab, click a field and type. The text takes its formatting from the template, so for a name or a project title this is all you do.
 
-1. First, what we will do is click the more options or the triple dot button located next to the variable boxes. Here you will see all the options we just discussed and more.
-![more options](/img/how_to_create_a_deliverable/step_10.png)
-2. Next, please select the option you would like to utilize. 
-<br/>
+![The CustomerName and ProjectName fields filled in with plain text](/img/how_to_create_a_deliverable/step_6.png)
 
-  #### Lookup 
-To select something from your Knowledgebase, click Lookup.<br/>
- A popup window will display all your entries. Scroll or search through them. The search feature will look for the keyword in the name, tags, or content. Larger entries have a preview option. Once found, click the blue "Select" button.
-  
-  ![lookup](/img/how_to_create_a_deliverable/step_20.png)
+<span id="advanced-entries"></span>
 
-:::tip
+For anything else, click the three dots in the field and choose an option:
 
-- This is where tags and descriptions when creating the Knowledgebase entry may come in handy.
-- Even after selection, you can edit variables for any necessary changes from the Knowledgebase entry. Simply click the content box for simple text changes. For other variable types, use the pencil and paper icon to edit.
-  
+| Option | Use it to |
+|---|---|
+| **Lookup** | Insert a saved entry from your Knowledgebase or a template folder |
+| **Text Editor** | Add formatted text or a table |
+| **Image** | Add a picture |
+| **Create Variable Stack** | Put several entries in one variable |
+| **Date** | Pick a date from a calendar |
+| **Disable Variable** | Leave the variable out of this document |
+
+![The three dots of the CustomerLogo field highlighted, with its menu of options open](/img/how_to_create_a_deliverable/step_10.png)
+
+**Text Editor**, **Image** and **Create Variable Stack** need the variable to be alone on its own line in the template, or in its own shape on a slide. If one of them is grayed out, click it to see why.
+
+<details>
+<summary>How to insert a Knowledgebase entry <small>1 min read</small></summary>
+
+### Lookup
+
+1. Click the three dots, then **Lookup**. A window lists your saved entries.
+2. Scroll to the entry, or search for a word in its name, tags or content. To check a larger entry first, click its preview.
+3. Click **Select**.
+
+![The list of Knowledgebase entries with the search box, a preview icon and a Select button highlighted](/img/how_to_create_a_deliverable/step_20.png)
+
+You can still change the text for this document. Click the field to edit plain text. For other content, click the pencil and paper icon.
+
+If the entry has variables of its own, fill those in too. See [Subvariables](./Additional-Information.md#subvariables).
+
+</details>
+
+<details>
+<summary>How to add an image <small>1 min read</small></summary>
+
+### Image
+
+1. Click the three dots, then **Image**.
+2. Drop your picture on the window, or click it to choose a file. It must be a JPEG or PNG, up to 5 MB.
+
+![The image upload window open over the variable fields](/img/how_to_create_a_deliverable/step_img.PNG)
+
+</details>
+
+<details>
+<summary>How to add formatted text or a table <small>1 min read</small></summary>
+
+### Text Editor {#rich-text}
+
+1. Click the three dots, then **Text Editor**.
+2. Write your content. The toolbar has text styles, colors, tables and more.
+3. Click **Save**.
+
+![The text editor with a formatted table and the Save button highlighted](/img/how_to_create_a_deliverable/step_24.png)
+
+</details>
+
+<details>
+<summary>How to add a date <small>1 min read</small></summary>
+
+### Date
+
+1. Click the three dots, then **Date**.
+2. Pick the day in the calendar.
+
+![The calendar open on a variable field, next to the menu with the Date option](/img/how_to_create_a_deliverable/date.png)
+
+</details>
+
+<span id="variable-stack-and-disable-variable"></span>
+<span id="variable-stack"></span>
+
+**Put several entries in one variable.** Click the three dots, then **Create Variable Stack**. Click the plus button to add an entry, up to 10, and the minus button to remove one. Each entry can be text, an image or a Knowledgebase entry. Presentations don't have this option.
+
+![A variable stack with two entries, its plus and minus buttons and the Create Variable Stack option highlighted](/img/how_to_create_a_deliverable/step_vs.PNG)
+
+:::note A stack needs its own line in the template
+Like an image, a variable stack must sit alone on its own line (its own paragraph) in the template. A stack placed inside a sentence, such as `Terms: {Terms}`, cannot print as paragraphs, so the document prints its entries as plain lines instead: images are left out and formatting is lost.
+
+When a template has a stack in a sentence, the template details page and the Generate page show a notice, `{Terms} is inside a sentence`. Put the placeholder on its own line in the template to print the entries as paragraphs. A stack that is already alone on its line is not affected.
 :::
 
- <br/><br/>
+<span id="disable-variable"></span>
 
+**Leave a variable out.** Click the three dots, then **Disable Variable**. The variable no longer needs content and is not included in the document. To bring it back, click the round arrow that replaced the three dots.
 
+## Step 3: Generate the Deliverable {#step-3-generate-deliverable}
 
-  #### Image
+1. In the top right corner, click **Generate Deliverable**.
+2. Click **Confirm**.
 
-  For images, click Image. <br/>
-  A pop up will come up where you can click on it to open your file browser and choose an image.
+![The Generate new deliverable window with the Confirm button and the Generate Deliverable button highlighted](/img/how_to_create_a_deliverable/step_29.png)
 
-![Image](/img/how_to_create_a_deliverable/step_img.PNG)
+If the button is grayed out, point at it to see what is missing. Every variable needs content, unless you disabled it.
 
-<br/><br/>
-
-  #### Rich Text
-  For text that you need to format, or if you'd like to add a table you will click on Rich Text.<br/>
-   A new window will pop-up as shown in the image below. Here you will see familiar options such as text formats, colors as well as the ability to add tables among other things. Just click the "Save" button when you're done   
-
-![rich text](/img/how_to_create_a_deliverable/step_24.png)
-
-<br/><br/>
-
-  #### Date
-  For a date, click on Date. <br/>
-  A calendar will pop-up above the variable which you can then use to select the date.
-
-![date](/img/how_to_create_a_deliverable/date.png)
-
-<br/><br/>
-
-### Variable Stack and Disable Variable
-
-Sometimes you will need more than one entry for a given variable and others you will not need a certain variable at all. These two options will allow you to do that. <br/><br/>
-
-  #### Variable Stack
-  If you need multiple variable entries or images for a section of your Deliverable, click Create Variable Stack under more options. <br/>
-  You'll return to the original page with a "+" button under the variable. Add stacks by clicking "+", to remove them click "-".
-
-
-  :::note A stack needs its own line in the template
-  Like an image, a variable stack must sit alone on its own line (its own paragraph) in the template. A stack placed inside a sentence, such as `Terms: {Terms}`, cannot print as paragraphs, so the document prints its entries as plain lines instead: images are left out and formatting is lost. When a template has a stack in a sentence, the template details page and the Generate page show a notice, `{Terms} is inside a sentence`. Put the placeholder on its own line in the template to print the entries as paragraphs. A stack that is already alone on its line is not affected.
-  :::
-
-  ![rich text](/img/how_to_create_a_deliverable/step_vs.PNG)
-
-<br/><br/>
-
-#### Disable Variable
-
-Sometimes a variable is helpful to have in a template but may not be needed in every Deliverable. For instances where the variable is not needed you can click on more options and then Disable Variable. <br/>
-This will remove the requirement to have content in that variable. To undo this just click the button that now replaced the more options button. 
-
-![rich text](/img/how_to_create_a_deliverable/step_10.png)
-
-<br/><br/><br/>
-
-## Step 3: Generate Deliverable
-
-Once you've completed filling out the variables in your Deliverable, click the "Generate Deliverable" button on the bottom right of the page and then "Confirm" on the pop up. 
-
-![This is the image for BUTTON with the text: Generate Deliverable and then clicked](/img/how_to_create_a_deliverable/step_29.png)
-
-:::tip Need it signed too?
-Open the **Signatures** tab next to **Template Variables**, add your signers and place their signature fields. The button then reads **Generate And Sign**: it creates the deliverable and sends it for signature in one go. To reuse those signers and fields next time, save them to the template. See [How to Save a Signature Setup on a Template](/docs/TurboSign/Signature-Setups-on-Templates).
+:::note Need it signed too?
+Open the **Signatures** tab next to **Template Variables**, add your signers and place their signature fields. The button then reads **Generate and Sign**: it creates the deliverable and sends it for signature in one go. To reuse those signers and fields next time, save them to the template. See [How to Save a Signature Setup on a Template](/docs/TurboSign/Signature-Setups-on-Templates).
 :::
 
-<br/><br/>
+## Step 4: Export the Deliverable {#step-4-export-deliverable}
 
-## Step 4: Export Deliverable
+After you confirm, a preview of your deliverable opens. If you sent it for signature, the **Signatures** list opens instead.
 
-Once you've clicked "Confirm" the next screen will be a preview of your deliverable. After you've taken a look you can press the "Export" button on the top right. Select how you would like to export it and you're done!
+1. Check the preview.
+2. In the top right corner, click **Export**.
+3. Choose **Download PDF**, **Download File** for the editable document, or a cloud storage option such as **Save To Google Drive**.
 
-![This is the image for BUTTON with the text: Confirm and then clicked](/img/how_to_create_a_deliverable/step_35.png)
-  
-<br/><br/>
+![The deliverable preview with the Export button highlighted and its menu open](/img/how_to_create_a_deliverable/step_35.png)
 
-## Finished
+To find the document again later, go to **Documents** in the left menu, then **Deliverables**, then **Completed**.
 
-Congratulations on creating your first Deliverable. I hope these tutorials were helpful and we look forward to working with you to create quick and easy documentation automation!
+<span id="finished"></span>
+
+## What's Next
+
+- [Create a Knowledgebase entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you type often, so it fills in by itself.
+- [Get a document signed](/docs/TurboSign/Setting-up-TurboSign): send a finished deliverable for signature.
+- [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.
