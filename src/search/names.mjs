@@ -11,7 +11,6 @@ export const NAMES = {
   '/docs/TurboSign/Email-Deliverability-and-DKIM-DMARC': ['email spam', 'email not received'],
   '/docs/SDKs/quote': ['turboquote api'],
   '/docs/SDKs/javascript': ['node', 'nodejs', 'typescript'],
-  '/docs/SDKs/deliverable': ['generate document from template'],
   '/docs/TurboQuote/Creating-a-New-Quote': ['turboquote', 'cpq', 'proposal'],
   '/docs/TurboQuote/Adding-a-New-Product': ['price book', 'product catalog'],
   '/docs/TurboQuote/Bulk-Importing-from-a-Spreadsheet': ['import products', 'excel', 'csv'],
