@@ -16,6 +16,7 @@ test('app and developer pages of one product get different chips', () => {
     '/docs/TurboSign/Conditional-Fields#with-the-api-and-sdks': 'TurboSign API & SDK',
     '/docs/API/void-document': 'TurboSign API & SDK',
     '/docs/API/generate-deliverable': 'Documents API & SDK',
+    '/docs/API/Deliverable-API#download-source-document': 'Documents API & SDK',
     '/docs/API/turbodocx-api-documentation': 'API & SDK basics',
     '/docs/SDKs/quote#installation': 'TurboQuote API & SDK',
     '/docs/SDKs': 'API & SDK basics',
