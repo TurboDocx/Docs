@@ -1,13 +1,9 @@
 // Checks functions/_middleware.js (Accept: text/markdown negotiation, Docs #291).
 // Run: node --test scripts/middleware.test.mjs
-// The middleware is an ES module in a CommonJS package, so load it through a data URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { buildSearchIndex, tokenize as buildTokenize } from './search-index.mjs';
-
-const src = fs.readFileSync(new URL('../functions/_middleware.js', import.meta.url), 'utf8');
-const { onRequest, wantsMarkdown, twinPath, tokenize, search } = await import(`data:text/javascript,${encodeURIComponent(src)}`);
+import { onRequest, wantsMarkdown, twinPath, tokenize, search } from '../functions/_middleware.js';
 
 const assets = { '/docs.md': '# Docs', '/docs/API/Deliverable-API.md': '# Deliverable API', '/docs/Some%20Page.md': '# Encoded' };
 const env = {
