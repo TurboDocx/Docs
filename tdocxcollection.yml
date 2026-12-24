@@ -233,8 +233,9 @@ paths:
             has no body.
         '403':
           description: >-
-            `isGlobal: true` and the key's role is `user` (creating a knowledge-base variable
-            requires administrator or contributor). The response has no body.
+            The key's role is not administrator, contributor, or user. With `isGlobal: true` or a
+            `templateFolderId`, only administrator and contributor are allowed. Response body: the
+            plain text `Forbidden`.
     get:
       tags:
         - Variables
@@ -904,9 +905,9 @@ paths:
             has no body.
         '403':
           description: >-
-            The key's role is not administrator, contributor, or user. For `isGlobal: true` updates
-            (as in the example above), only administrator and contributor are allowed; the `user`
-            role is also rejected with `403`. The response has no body.
+            The key's role is not administrator, contributor, or user. Only administrator and
+            contributor can update a knowledge-base or folder variable, or move a variable into the
+            knowledge base or a folder. Response body: the plain text `Forbidden`.
         '409':
           description: >-
             The variable was deleted or modified by someone else before this update landed. Response
@@ -943,7 +944,10 @@ paths:
             Missing or invalid API key/token, or the organization cannot be resolved. The response
             has no body.
         '403':
-          description: The key's role is not administrator, contributor, or user. The response has no body.
+          description: >-
+            The key's role is not administrator, contributor, or user, or the role is `user` and at
+            least one ID is a knowledge-base or folder variable (administrator and contributor only).
+            Nothing is deleted. Response body: the plain text `Forbidden`.
       requestBody:
         required: true
         content:
@@ -1260,7 +1264,9 @@ paths:
                 templateFolderId:
                   type: string
                   format: uuid
-                  description: Move the template into this folder.
+                  description: >-
+                    Move the template into this folder. A move requires the administrator or
+                    contributor role. Sending the template's current folder changes nothing.
                 tags:
                   type: array
                   description: >-
@@ -1303,7 +1309,14 @@ paths:
             Missing or invalid API key/token, or the organization cannot be resolved. The response
             has no body.
         '403':
-          description: The key's role is not administrator, contributor, or user. The response has no body.
+          description: >-
+            The key's role is not administrator, contributor, or user, or the role is `user` and
+            `templateFolderId` would move the template to another folder (administrator and
+            contributor only). Response body: the plain text `Forbidden`.
+        '404':
+          description: >-
+            `templateFolderId` is not an active folder in your organization. Response body: the plain
+            text `Not Found`.
         '423':
           description: >-
             The template is locked. Response body: `{ "error": "Resource is locked", "message",
