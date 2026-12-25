@@ -20,17 +20,15 @@ keywords:
 
 # Create Presentation Templates for Data-Driven Presentations
 
-Turn your business data into professional presentations automatically. This guide shows you how to create presentation templates that can be populated with data from meetings, CRM systems, project management tools, and other integrations.
+Build a slide deck once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new presentation, from what you type or from meetings, your CRM and your other connected systems.
 
-**Ideal for:**
-- 📞 **Post-meeting summaries** from calls and conferences
-- 🎯 **Client presentations** based on opportunity data and discovery sessions  
-- 📋 **Project status decks** from planning meetings and project systems
-- 📊 **Sales presentations** customized with prospect and opportunity information
-- 🔄 **Recurring reporting formats** with dynamic content from your integrations
-- 📈 **Executive dashboards** with real-time metrics and KPIs
+<div className="dx-meta">
 
-Congratulations on starting your first presentation template. In this guide, we will show you how to create your first presentation template and how to upload it to your TurboDocx account.
+- **About 5 minutes**, once your slides are designed
+- You need: a presentation in PowerPoint (.pptx)
+- A plan that includes slide deck templates
+
+</div>
 
 ## Video Tutorial
 
@@ -46,99 +44,58 @@ Congratulations on starting your first presentation template. In this guide, we 
   ></iframe>
 </div>
 
-## Step 1: Create New Presentation Template
+## Step 1: Prepare Your Slides {#step-1-create-new-presentation-template}
 
-Let's start with creating our first presentation template.
+1. Open your presentation in PowerPoint or a similar app.
+2. Design the parts that stay the same on every deck.
+3. Delete the content that changes from deck to deck. You put variables there in the next step.
 
-1. Open PowerPoint or your preferred presentation application.
+## Step 2: Add Your Variables {#step-2-setting-up-variables-in-slides}
 
-2. Create your slide content, leaving areas where you want dynamic content.
+A variable is a name in `{brackets}` that TurboDocx replaces with your content. On a slide, each one goes in its own invisible rectangle:
 
-3. For each variable area, you'll need to create invisible shapes to hold your variables.
+1. Go to **Insert**, then **Shape**, and choose a rectangle.
+2. Draw it where you want the content to go.
+3. Click inside the shape and type your variable, such as `{WhatWeHeard}`. Use one word, with no spaces and no other text in the shape.
+4. With the shape selected, go to **Shape Format**, then **Align Text**, then **Top**. This keeps the text in the same place on every slide.
+5. Set **Shape Fill** and **Shape Outline** to none, so the box is invisible.
+6. Change the font color to black, or any color that is easy to read on your slide.
+7. Repeat for each variable, then save the presentation.
 
-<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: '600px', height: '400px', backgroundColor: 'var(--ifm-color-emphasis-100)', border: '2px dashed var(--ifm-color-emphasis-300)', borderRadius: '8px', margin: '20px auto', fontSize: '24px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)'}}>
-  Screenshots Coming Soon
-</div>
+<span id="example-slide-setup"></span>
 
-## Step 2: Setting Up Variables in Slides
+For example, a slide with three sections needs three shapes:
 
-For slide deck templates, follow these specific steps to ensure variables work correctly:
+| Section on the slide | Variable |
+|---|---|
+| What we heard | `{WhatWeHeard}` |
+| How we can help | `{HowWeCanHelp}` |
+| Follow-up questions | `{FollowUpQuestions}` |
 
-1. **Delete existing content** from the slide where you want dynamic content
+## Step 3: Upload the Presentation {#step-3-upload-presentation-template}
 
-2. **Insert a shape:**
-   - Go to **Insert → Shape** in the ribbon
-   - Choose a rectangle
-   - Draw the shape where you want the dynamic content to go
+1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+2. In the top right corner, click **New Template**.
 
-3. **Add your variable:**
-   - Click inside the shape
-   - Type your variable name (e.g., `{WhatWeHeard}`)
-   - Remember: all one word, no spaces
+![The Templates page with the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-4. **Align text to top:**
-   - With the shape selected, go to **Shape Format → Align Text → Top**
-   - This keeps everything uniform across slides
+3. Click **Upload Template** and choose your presentation, or drag the file onto the card.
 
-5. **Make the shape invisible:**
-   - Set **Shape Fill** to "No Fill"
-   - Set **Shape Outline** to "No Fill"
-   - This removes the colored box, making it invisible
+![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
 
-6. **Format the text:**
-   - Change the font color to black (or your preferred color)
-   - This makes it easy and clear to see in your final deck
+If the page says **Upgrade to Team Plan to upload Slide Deck Templates**, your plan doesn't include PowerPoint templates.
 
-<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: '600px', height: '400px', backgroundColor: 'var(--ifm-color-emphasis-100)', border: '2px dashed var(--ifm-color-emphasis-300)', borderRadius: '8px', margin: '20px auto', fontSize: '24px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)'}}>
-  Screenshots Coming Soon
-</div>
+## Step 4: Check Your Variables {#step-4-preview-template}
 
-### Example Slide Setup
+When the upload finishes, you see **Template has been created successfully!**. A few seconds later the template opens, ready for your first presentation.
 
-For a slide with sections like:
-- What we heard
-- How we can help  
-- Follow-up questions
+Check that every variable from your slides is listed as a field to fill in. If one is missing, make sure it is in its own rectangle shape with no spaces in the name, then upload the file again.
 
-Create separate invisible shapes for each section with variables like:
-- `{WhatWeHeard}`
-- `{HowWeCanHelp}`
-- `{FollowUpQuestions}`
+You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
 
-Each variable should be in its own invisible rectangle shape, not mixed with other text.
+<span id="finished"></span>
 
-## Step 3: Upload Presentation Template
+## What's Next
 
-Now that we've created our first presentation template, let's upload it to TurboDocx.
-
-1. Login to your TurboDocx account you should land on the Templates tab if not it can be found on the left side. Then, On the top right of your window, click on the "New Template" button.
-
-2. As you can see, there are multiple ways to upload a Document. For this example, we will click on the "Upload Template" area then choose the presentation you just saved in the last step or drag and drop your presentation into the area.
-
-<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: '600px', height: '400px', backgroundColor: 'var(--ifm-color-emphasis-100)', border: '2px dashed var(--ifm-color-emphasis-300)', borderRadius: '8px', margin: '20px auto', fontSize: '24px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)'}}>
-  Screenshots Coming Soon
-</div>
-
-## Step 4: Preview Template
-
-On the next screen, you will see a preview of your template.
-
-1. Check to make sure all the variables you wanted are listed under the variables column.
-- (Optional) - On this page, you can also create default entries for your template that you can change later when you are creating the deliverable.
-
-2. Once you've checked to make sure all your variable are set, go ahead and click the "Create Template" button on the bottom right corner (you may need to scroll)
-
-<div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: '600px', height: '400px', backgroundColor: 'var(--ifm-color-emphasis-100)', border: '2px dashed var(--ifm-color-emphasis-300)', borderRadius: '8px', margin: '20px auto', fontSize: '24px', fontWeight: 'bold', color: 'var(--ifm-color-emphasis-700)'}}>
-  Screenshots Coming Soon
-</div>
-
-:::tip
-
-- Tags can be very useful to help find certain templates, and Knowledgebase entries. Don't forget to utilize them! You can also always come back and add them in the future.
-- If your variables are not showing up, make sure you're using invisible rectangle shapes and that there are no spaces in your variable name.
-
-:::
-
-## Finished
-
-Congratulations on uploading your first presentation template. You should be able to see it on the template tab once you go back to the main page.
+- [Create a deliverable](./How-to-Create-a-Deliverable.md): generate your first presentation from the template. It is also in the **Templates** list.
+- [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.

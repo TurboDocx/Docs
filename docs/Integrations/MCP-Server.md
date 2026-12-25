@@ -1,6 +1,6 @@
 ---
 title: Connect TurboDocx to AI Apps with MCP
-sidebar_label: MCP Server (AI Apps)
+sidebar_label: Connect AI apps with MCP
 sidebar_position: 1
 slug: /Integrations/mcp-server
 description: Connect Claude, ChatGPT, Microsoft Copilot, Claude Code, Cursor, VS Code, n8n or any Model Context Protocol client to TurboDocx. Generate documents from Word, Google Docs, PowerPoint and Google Slides templates, send them for e-signature and build quotes from your AI app.

@@ -1,7 +1,7 @@
 ---
 title: TurboDocx JavaScript / TypeScript SDK
 sidebar_position: 2
-sidebar_label: JavaScript / TypeScript
+sidebar_label: JavaScript and TypeScript
 description: Install and configure the TurboDocx JavaScript / TypeScript SDK, then open the TurboSign, Deliverable, TurboWebhooks or TurboQuote guide.
 keywords:
 - turbodocx javascript

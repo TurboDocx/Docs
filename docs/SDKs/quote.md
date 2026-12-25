@@ -1,7 +1,7 @@
 ---
 title: TurboQuote SDK
 sidebar_position: 16
-sidebar_label: TurboQuote
+sidebar_label: TurboQuote SDK
 description: 'TurboQuote SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: create quotes, add line items, apply price books, send and download PDFs.'
 keywords:
 - turboquote javascript

@@ -9,8 +9,6 @@ const { ogImage } = require('./og-images');
 // [item, [[], [], []]]
 const apiConfig = require('./dev-docs-openapi.js');
 const openApiCongfig = apiConfig.config
-const itemsJson = require("./items.json")
-const footerItems = require("./footerItems.json")
 const logoJson = require('./logo.json')
 
 // Doc files with `unlisted: true` in their frontmatter, relative to docs/.
@@ -32,20 +30,8 @@ const unlistedDocs = (function findUnlisted(dir) {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   scripts: [
-    {
-      src: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js',
-      crossorigin: 'anonymous',
-    },
     // WebMCP tools for in-browser agents (static/webmcp.js); a no-op without WebMCP.
     { src: '/webmcp.js', type: 'module', async: true },
-  ],
-  stylesheets: [
-    {
-      href: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css',
-    },
-    {
-      href: 'https://cdn.tailwindcss.com/3.4.3'
-    },
   ],
   title: 'TurboDocx',
   tagline: 'Turbocharging your Document Workflows',
@@ -55,13 +41,17 @@ const config = {
   onBrokenLinks: 'ignore',
   clientModules: [require.resolve('./src/clientModules/openApiAnchor.js')],
   markdown: {
-    mermaid: true,
+    // "On this page" lists the main steps of a guide; developer pages also list their sub-sections.
     parseFrontMatter: async (params) => {
       const result = await params.defaultParseFrontMatter(params);
+      const { DEV_BUCKETS, docsBucket } = await import('./src/utils/docsBucket.mjs');
+      const page = params.filePath.split('/docs/').pop().replace(/(\/index)?(\.api|\.info)?\.mdx?$/, '');
+      if (!DEV_BUCKETS.includes(docsBucket(`/docs/${page}`))) result.frontMatter.toc_max_heading_level ??= 2;
       const image = ogImage({ docPath: path.relative('docs', params.filePath).split(path.sep).join('/') });
       if (image && !result.frontMatter.image) result.frontMatter.image = image;
       return result;
     },
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },
@@ -100,11 +90,10 @@ const config = {
   organizationName: 'TurboDocx', // Usually your GitHub org/user name.
   projectName: 'docusaurus', // Usually your repo name.
   plugins: ['docusaurus-plugin-sass',
-    "@orama/plugin-docusaurus-v3",
     [
       '@docusaurus/plugin-client-redirects',
       {
-        // "Job Book" was renamed to "Document Package" (BE #1529). The guide's
+        // "Job Book" was renamed to "Document Package". The guide's
         // filename drives its URL, so without this every previously-shared or
         // indexed link to the old page would 404.
         redirects: [
@@ -157,17 +146,7 @@ const config = {
         docsPluginId: "classic",
         config: openApiCongfig
       },
-    ], async function myPlugin(context, options) {
-      return {
-        name: "docusaurus-tailwindcss",
-        configurePostCss(postcssOptions) {
-          // Appends TailwindCSS and AutoPrefixer.
-          postcssOptions.plugins.push(require("tailwindcss"));
-          postcssOptions.plugins.push(require("autoprefixer"));
-          return postcssOptions;
-        },
-      };
-    },
+    ],
   ],
   themes: ["docusaurus-theme-openapi-docs", "@docusaurus/theme-mermaid"],
   // Even if you don't use internalization, you can use this field to set useful
@@ -187,6 +166,7 @@ const config = {
           showLastUpdateTime: true,
           docItemComponent: "@theme/ApiItem",
           sidebarPath: require.resolve('./sidebars.js'),
+          rehypePlugins: [require('./src/rehype/step-sections.mjs').default],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           // editUrl:
@@ -199,7 +179,7 @@ const config = {
           },
         }),
         theme: {
-          customCss: require.resolve('./src/css/custom.scss'),
+          customCss: [...[400, 500, 600].map((weight) => require.resolve(`@fontsource/inter/${weight}.css`)), require.resolve('./src/css/custom.scss')],
         },
         sitemap: {
           // <lastmod> is each page's last commit time (deploy.yml checks out full history);
@@ -238,28 +218,22 @@ const config = {
         { name: 'agent:documentation', content: 'https://docs.turbodocx.com/.well-known/search' },
       ],
       colorMode: {
-        defaultMode: 'dark',
+        defaultMode: 'light',
         disableSwitch: false,
         respectPrefersColorScheme: true,
       },
       navbar: {
-        logo: {
-          alt: 'TurboDocx Logo',
-          src: 'img/TurboDocxLogo.svg',
-          href: "https://www.turbodocx.com/?utm_source=docs-site",
-        },
+        title: 'TurboDocx',
+        logo: { alt: '', src: 'img/mark.png', width: 28, height: 28, href: '/docs' },
         items: [
-          ...itemsJson.items, {
-            type: 'search',
-            position: 'left',
-          }
+          { type: 'docSidebar', sidebarId: 'guides', label: 'Guides', className: 'dx-area dx-area--guides' },
+          { type: 'docSidebar', sidebarId: 'integrations', label: 'Integrations', className: 'dx-area dx-area--integrations' },
+          { type: 'docSidebar', sidebarId: 'developers', label: 'Developers', className: 'dx-area dx-area--developers' },
+          { type: 'search', position: 'left' },
+          { href: 'https://app.turbodocx.com', label: 'Open TurboDocx', position: 'right', className: 'dx-button dx-open-app' },
         ],
       },
-      footer: {
-        style: 'dark',
-        links: [...footerItems.links],
-        copyright: `Powered by TurboDocx`,
-      },
+      docs: { sidebar: { autoCollapseCategories: true } },
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,

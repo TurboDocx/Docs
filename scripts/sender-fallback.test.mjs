@@ -12,6 +12,7 @@ const read = (file) => readFileSync(path.join(docs, file), 'utf8');
 const PAGES = [
   'SDKs/quote.md',
   'TurboQuote/How-to-Set-Your-Quote-Sender-Information.md',
+  'TurboQuote/API-Prepared-By.md',
   'TurboQuote/Prepared-By-and-Sender-Identity.md',
   'TurboSign/API-Bulk-Signatures.md',
   'TurboSign/API-Signatures.md',

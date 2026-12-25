@@ -42,550 +42,295 @@ keywords:
 
 # How to Get a Document Signed with TurboSign
 
-Ready to send your first document for e-signature? You're in the right place! This step-by-step guide will walk you through the entire process of preparing and sending your document using TurboSign.
+Upload a document, add the people who need to sign, place their fields and send it. TurboSign emails each signer a secure link and sends everyone the signed copy at the end.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you'll know how to:
-- 📄 **Upload or select documents** for signature
-- 👥 **Add recipients** and manage signing order
-- ✏️ **Place signature fields** exactly where you need them
-- 📤 **Send documents** for signature with confidence
-- 🔄 **Track the signing process** from start to finish
+- **About 5 minutes**
+- You need: a PDF, Word or PowerPoint file, or a document or template in TurboDocx
+- Each signer's name and email
 
-:::tip Quick Start Promise
-This entire process takes less than 5 minutes once you get the hang of it. We'll have you sending professional signature requests in no time! 🚀
-:::
+</div>
 
-<br/>
-
-## Before You Begin
-
-To use TurboSign effectively, you'll need:
-
-- Access to TurboDocx
-- A document ready for signing (PDF, Word, PowerPoint, an existing TurboDocx deliverable, or a template)
-- Email addresses for all recipients who need to sign
-- About 60 seconds of your time ⏰
-
-:::tip Pro Tip
-Have your document ready and know exactly where signatures are needed before you start. This makes the whole process much smoother!
-:::
-
-<br/>
+<span id="what-youll-accomplish"></span>
+<span id="before-you-begin"></span>
 
 ## Step 1: Open TurboSign
 
-Open **TurboSign** in whichever way fits your account:
+In the left menu, under **TurboSign**, click **Signatures**. The list shows every document you have sent and its status.
 
-- **From the side navigation:** click the **TurboSign** logo in the left side navigation. This works for every account.
-- **From the home page with the assistant:** under the chat box, click **Get it signed**. TurboSign opens in a new tab.
-- **From the home page without the assistant:** click the **Get it Signed** tile.
-
-<br/>
+You can also start from the home page: click **Get it signed**.
 
 ## Step 2: Start a New Signature Request
 
-Now that you're in TurboSign, it's time to create your first signature request.
+In the top right corner, click **New Signature**.
 
-In the **top right corner** of the TurboSign interface, you'll see a **"New Signature"** button. Click it to begin preparing your document for signatures.
+![The Signatures list with the New Signature button highlighted in the top right corner](/img/turbosign/ClickNewSignature.png)
 
-![New Signature button on TurboSign dashboard](/img/turbosign/ClickNewSignature.png)
+## Step 3: Choose the Document {#step-3-upload-or-select-a-document}
 
-<br/>
+<span id="option-a-upload-a-new-document"></span>
+<span id="option-b-select-an-existing-deliverable"></span>
+<span id="option-c-start-from-a-template"></span>
 
-## Step 3: Upload or Select a Document
+Pick one of three sources, then click **Continue**:
 
-Time to choose your document! TurboSign gives you three convenient options:
+- **Upload a new document.** Drop a PDF, Word (.docx) or PowerPoint (.pptx) file on the upload area, or click **browse**. You can add up to 5 files, 25 MB in total, and they are joined into one document.
+- **Select an existing deliverable.** On the **Deliverables** tab, click a document you already created in TurboDocx.
+- **Start from a template.** Click the **Templates** tab and pick one. If the template has a [saved signature setup](./Signature-Setups-on-Templates.md), the request opens with its signers, fields, CC recipients, email message, and reminder and expiration settings already filled in. A PDF template also brings its saved document name.
 
-<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem'}}>
-<div>
+![The Upload a Document page with the upload area highlighted and the Deliverables and Templates tabs below it](/img/turbosign/SelectOrUploadDocument.png)
 
-### Option A: Upload a New Document
-**Upload a new document** from your computer by clicking the upload area or dragging and dropping your file.
-
-**Supported formats:**
-- PDF files (.pdf)
-- Word documents (.docx)
-- PowerPoint presentations (.pptx)
-
-Word and PowerPoint files are converted to PDF for signing.
-
-</div>
-<div>
-
-### Option B: Select an Existing Deliverable
-**Select an existing deliverable** you've already created within TurboDocx. This is perfect if you've already generated a document and want to get it signed.
-
-</div>
-</div>
-
-### Option C: Start from a Template
-
-Under **Or Start with an Existing Document**, click the **Templates** tab and pick a template. If the template has a saved signature setup, the request opens with it already filled in: the signers, their fields, CC recipients, the email message, and reminder and expiration settings. For a PDF template, the document is also named with the saved document name. See [How to Save a Signature Setup on a Template](./Signature-Setups-on-Templates.md).
-
-![Document upload and selection interface](/img/turbosign/SelectOrUploadDocument.png)
-
-<br/>
-
-:::tip Document Tips
-- **PDF files work best** for consistent formatting across all devices
-- **Keep file sizes reasonable** (under 10MB) for faster loading
-- **Make sure your document is final** before uploading - you can't edit content after this step
+:::note
+Word and PowerPoint files are converted to PDF for signing. Finish your edits first: you can't change the text after this step.
 :::
 
-<br/>
+## Step 4: Name the Document {#step-4-add-document-details}
 
-## Step 4: Add Document Details
+<span id="document-name-required"></span>
+<span id="description-optional"></span>
 
-Now let's add some important information about your document.
+1. In **Document Name**, type a name your signers will recognize, such as "Service Agreement, Project Alpha". This is required.
+2. To change the name signers see as the sender, click the pencil next to **Sender Name**.
+3. In **Description**, tell signers what they are signing. It appears in the email they get. This is optional.
 
-Fill in the required information:
-
-### Document Name (Required)
-Give your document a clear, descriptive name. This will help you and your recipients identify the document easily.
-
-**Good examples:**
-- "Q3 Marketing Agreement - ABC Corp"
-- "Employment Contract - John Smith"
-- "Service Agreement - Project Alpha"
-
-### Description (Optional)
-Add a brief description to provide context for your recipients. This appears in the signature request email.
-
-**Good examples:**
-- "Please review and sign this quarterly marketing agreement"
-- "New employee contract for review and signature"
-- "Service agreement for the upcoming project"
-
-![Document details form with name and description fields](/img/turbosign/DocumentNameAndDescription.png)
-
-<br/>
+![The Document Details form with Document Name, Sender Name and Description](/img/turbosign/DocumentNameAndDescription.png)
 
 ## Step 5: Add Recipients
 
-Time to add the people who need to sign your document. This is where you control who signs and in what order.
+<span id="adding-recipients"></span>
+<span id="including-yourself"></span>
+<span id="setting-signing-order"></span>
 
-<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '2rem', marginBottom: '2rem'}}>
-<div>
+Under **Add Recipients**, click **Add Recipient** for each person, up to 15.
 
-### Adding Recipients
+![The Add Recipients list with two signers in order and the Add Recipient button highlighted](/img/turbosign/AddRecipients.png)
 
-**Click "Add Recipient"** to assign others to sign the document. You can add multiple recipients as needed.
+1. In **Recipient Type**, keep **Needs to Sign**, or choose **Receives a Copy** for someone who only gets the signed document.
+2. Type their **Name** and **Email**, then click **Add**. To sign the document yourself, click **Include Me** instead.
+3. Drag the handle on the left of a recipient to change the signing order. The person at the top signs first.
 
-For each recipient, you'll need:
-- **Full name** (as it should appear on the signature)
-- **Email address** (where they'll receive the signature request)
+![The Add Recipient window with a name and email filled in and the Add button highlighted](/img/turbosign/AddRecipientDialog.png)
 
-</div>
-<div>
+<details>
+<summary>Optional: ask a signer for a passcode <small>1 min read</small></summary>
 
-### Including Yourself
+In the **Add Recipient** window, set **Identity verification** to **Email one-time passcode**. The signer then types a code sent to their inbox before the document opens. See [Identity Verification](./identity-verification/index.md).
 
-**Click "Include Me"** if you also need to sign the document. This adds you to the recipient list automatically.
+</details>
 
-</div>
-<div>
+<details>
+<summary>Optional: change reminders or set an expiration date <small>1 min read</small></summary>
 
-### Setting Signing Order
+TurboSign starts with your organization's reminder settings. To change them for this document only, open **Reminders & expiration** under the recipients:
 
-**Drag to change the signing order** if it matters for your document. The signing order determines who gets the document first.
+- **Send reminder emails** turns reminders on or off. Set when the first one goes out, how often it repeats and when to stop. Each signer is reminded only when it is their turn.
+- **Expire signature requests** sets one deadline for the whole document. After it, the signing link stops working for everyone.
 
-**When order matters:**
-- Legal documents that require witness signatures
-- Contracts where one party must sign before the other
-- Documents with approval workflows
+To change what every new request starts with, go to **Settings**, then **E-Signature Settings**, then **Reminders & Expiration**.
 
-**When order doesn't matter:**
-- Simple agreements between equal parties
-- Documents where all parties can sign simultaneously
+![The Reminders and expiration panel with Send reminder emails turned on](/img/turbosign/RemindersAndExpiration.png)
 
-</div>
-</div>
+</details>
 
-![Add recipients interface showing all options](/img/turbosign/AddRecipients.png)
+<span id="step-6-continue-to-field-placement"></span>
 
-**CC Emails (Optional):** You can also add CC email addresses for people who should receive a copy of the document. These individuals will get the final signed copy when everyone has completed signing, but they won't need to sign the document themselves.
+When everyone is listed, click **Continue**.
 
-<br/>
+## Step 6: Place the Fields {#step-7-place-signature-fields}
 
-:::tip Recipient Best Practices
-- **Use professional email addresses** for business documents
-- **Double-check email addresses** - typos mean delayed signatures
-- **Add yourself first** if you need to sign before others
-- **Keep signing order simple** unless legally required
+<span id="available-field-types"></span>
+<span id="how-to-place-fields"></span>
+<span id="assigning-fields-to-recipients"></span>
+
+1. On the right, under **Select a recipient to assign fields**, choose a signer.
+2. Drag a field, such as **Signature** or **Date**, onto the page where it belongs.
+3. To resize a field, drag its bottom right corner.
+4. Choose the next signer and repeat. Every signer needs at least one field.
+
+![The Assign Fields page with the field types highlighted on the right](/img/turbosign/FieldEditorDragAndDrop.png)
+
+You can place these fields:
+
+| Field | What the signer does |
+|---|---|
+| **Signature**, **Initials** | Draws or types them |
+| **Date** | Nothing: it fills with the date they sign |
+| **Full name**, **First Name**, **Last Name**, **Title**, **Company**, **Email Address** | Types their details, or checks what you filled in |
+| **Text** | Types anything else you ask for |
+| **Checkbox** | Ticks it to confirm or agree |
+
+![The document with Signature, Date and Company fields placed under the signature lines](/img/turbosign/DraggingAndDroppingFields.png)
+
+To change a field, click it. Its settings open on the right.
+
+![The settings of a Company field: recipient, alignment, required, lock and duplicate](/img/turbosign/FieldSettings.png)
+
+<details>
+<summary>Optional: fill in what you already know <small>3 min read</small></summary>
+
+### Setting default values {#step-75-setting-default-values-optional}
+
+<span id="what-are-default-values"></span>
+<span id="how-to-set-default-values"></span>
+<span id="setting-default-values-per-recipient"></span>
+<span id="option-1-the-default-values-accordion"></span>
+<span id="option-2-directly-on-the-field"></span>
+<span id="giving-one-field-its-own-value"></span>
+<span id="practical-examples"></span>
+<span id="best-practices-for-default-values"></span>
+
+A default value is filled in when the signer opens the document. They can keep it or change it.
+
+1. Click the field on the document.
+2. Type in the **Default Value for** box on the right. It saves as you type.
+
+![The settings of a Company field with the Default Value for Company box highlighted](/img/turbosign/SetDefaultValueOnField.png)
+
+The value applies to every field of that type for that signer. To fill in several at once, close the field settings and open **Default values for** the signer, below the field types. Both places change the same value.
+
+**Give one field its own value.** Tick **Use a different value for this field**, then type the value. Changing the signer's value no longer changes this field, and it keeps its value if you give it to another signer. Clear the tick to go back. If you open a document or saved setup where a field already had its own value, the box is ticked for you and the value stays as it was.
+
+![The settings of a Company field with Use a different value for this field ticked and its own value typed in](/img/turbosign/field-own-value/01-use-different-value.png)
+
+:::note
+- **Text** fields always have their own value, so their box is called **Default Value for This Field**.
+- **Signature** and **Initials** fields can't have a default value.
+- To stop the signer from changing a value, tick **Make field read-only** under **Lock Field**.
+- Each field has a character limit. A counter appears when you get close to it.
+- Don't put passwords, Social Security numbers or other confidential data in a default value.
 :::
 
-<br/>
+### Setting a date field's value
 
-## Step 6: Continue to Field Placement
+A **Date** field fills in with the day the person signs. If the document needs a specific date, such as a start date:
 
-Almost there! Now we'll move to the most important part - telling TurboSign exactly where signatures and other information should go.
+1. Click the **Date** field on the document.
+2. Under **Date Value**, choose **Use a fixed date**.
+3. Pick the date.
 
-**Click "Continue"** in the bottom right corner to move to the field placement interface. This is where you'll drag and drop signature fields onto your document.
+To go back, choose **Use the signing date**.
 
-![Continue button at bottom right of recipient setup](/img/turbosign/AddRecipients.png)
+![The settings of a Date field with Use a fixed date selected and a date chosen](/img/turbosign/SetDateFieldValue.png)
 
-<br/>
+</details>
 
-## Step 7: Place Signature Fields
+<details>
+<summary>Optional: let a signer skip a field <small>2 min read</small></summary>
 
-Here's where the magic happens! You'll drag and drop the necessary fields onto your document exactly where you want them.
+### Making a field optional
 
-### Available Field Types
+Signers must fill in every field unless you say otherwise. To let them skip one:
 
-The field editor provides several types of fields you can add:
+1. Click the field on the document.
+2. Under **Required**, clear the tick next to **Signer must fill this field**.
 
-**Essential Fields:**
-- **Signature** - The actual signature field
-- **Date** - Date when signed
-- **Initials** - For initialing pages or sections
+![The settings of a field with the Required setting highlighted](/img/turbosign/optional-fields/01-required-setting.png)
 
-**Signer Details:**
-- **Full name**, **First Name**, **Last Name** - The signer's name
-- **Title** and **Company** - The signer's job title and organization
-- **Email Address** - The signer's email
+The signer sees an **Optional** tag on the field, and the counter at the top counts only required fields. If they fill it in and change their mind, they can open it again and click **Clear field**. A field left blank stays empty on the signed PDF.
 
-**Additional Fields:**
-- **Text** - For additional information
-- **Checkbox** - For confirmations or agreements
+![The signing page with an Optional tag on an empty text field](/img/turbosign/optional-fields/02-signer-optional-label.png)
 
-![Field editor with available field types on the left](/img/turbosign/FieldEditorDragAndDrop.png)
-
-### How to Place Fields
-
-1. **Drag the field type** from the left panel
-2. **Drop it onto the document** where you want it to appear
-3. **Resize if needed** by dragging the corner handles
-4. **Assign to the correct recipient** using the dropdown
-
-### Assigning Fields to Recipients
-
-**Each field must be assigned to a recipient.** Make sure you:
-- Assign signature fields to the correct person
-- Place fields in logical locations on the document
-- Ensure all required fields are present
-
-![Document with signature fields placed and recipient assignments](/img/turbosign/DraggingAndDroppingFields.png)
-
-<br/>
-
-:::tip Field Placement Tips
-- **Place signature fields near signature lines** if your document has them
-- **Add date fields near signatures** for legal completeness
-- **Use initials fields** for multi-page documents
-- **Test field sizes** - they should be large enough for signatures but not overwhelming
-- **Group related fields** together for better user experience
+:::note
+- **Signature**, **Initials**, **Date** and **Checkbox** fields have no **Required** setting, and neither do read-only fields.
+- Don't type instructions as an optional field's default value. They are printed on the signed PDF unless the signer clears them.
+- Each signer needs at least one required field they can fill in. If not, you see "Some recipients have no required editable fields" and can't send.
 :::
 
-<br/>
+</details>
 
-### Aligning a Signature Inside Its Field (Optional)
+<details>
+<summary>Optional: line up a signature inside its field <small>1 min read</small></summary>
 
-You can choose where the signer's entry sits inside a field: on the **left**, in the **center**, or on the **right**. This keeps signatures lined up with your document, for example starting right after a "Master's signature" label instead of floating in the middle of the line.
+### Aligning a signature inside its field {#aligning-a-signature-inside-its-field-optional}
 
-1. **Click the field** on the document to select it.
-2. In the panel on the right, find **Alignment** (just under **Recipient**).
-3. **Click Left, Center, or Right.** The field on the document moves its label to show your choice.
+1. Click the field on the document.
+2. Under **Alignment**, click **Left**, **Center** or **Right**.
 
-![The field settings panel with the Alignment options (Left, Center, Right) highlighted](/img/turbosign/field-alignment/01-alignment-control.png)
+![The settings of a field with the Alignment options highlighted](/img/turbosign/field-alignment/01-alignment-control.png)
 
-The signer sees their signature placed the same way, and the signed PDF matches what they saw.
+The signer sees it placed the same way, and so does the signed PDF.
 
-![The signing page with a typed signature sitting against the right edge of its field](/img/turbosign/field-alignment/02-signer-view-right.png)
+![The signing page with a typed signature against the right edge of its field](/img/turbosign/field-alignment/02-signer-view-right.png)
 
-:::note Good to know
-- **Every field type has Alignment except Checkbox.** A checkbox always sits in the middle of its box.
-- **If you don't pick an option,** the field keeps its standard placement.
-- **Once you pick an option, there is no "none" button.** Choose **Center** if you want the entry centered.
-- **If a name is too long for the field,** it starts at the left edge and runs past the box. Make the field wider so it fits.
-- The same **Alignment** options appear when you add signature fields on a template's generate page (the **Signatures** tab).
+:::note
+- A **Checkbox** always sits in the middle of its box.
+- Once you choose an option, you can switch it but not clear it.
+- A name that is too long starts at the left edge and runs past the box. Make the field wider.
+- The same options are on the **Signatures** tab when you generate a document from a template.
 :::
 
-<br/>
+</details>
 
-### Making a Field Optional
+To show a field only when it applies, see [Conditional Fields](./Conditional-Fields.md).
 
-Every field you place is required by default: the signer can't finish until it's filled in. To let the signer skip a field, such as an optional "Notes" box, turn off **Required** for that field.
+## Step 7: Review
 
-1. **Click the field** on the document to select it.
-2. In the panel on the right, find **Required**.
-3. **Uncheck "Signer must fill this field".** The signer can now leave it blank and still finish.
+<span id="tips-for-success"></span>
+<span id="for-faster-signatures"></span>
+<span id="for-professional-results"></span>
+<span id="for-peace-of-mind"></span>
 
-![The field settings panel with the Required setting and its "Signer must fill this field" checkbox highlighted](/img/turbosign/optional-fields/01-required-setting.png)
+Check the spelling of each name and email, and that every field sits where you want it. To see what your signers see, send the document to yourself first.
 
-When the signer opens the document, an empty optional field keeps its usual label and shows a small **Optional** tag on its top-right corner. The "N of M required" counter only counts required fields, so the signer can submit once those are done. If the signer fills in an optional field and changes their mind, they can open it again and click **Clear field**.
+<details>
+<summary>Optional: save this setup to a template <small>1 min read</small></summary>
 
-![The signing page with an empty text field carrying an "Optional" tag on its top-right corner and the counter reading "0 of 1 required"](/img/turbosign/optional-fields/02-signer-optional-label.png)
+### Save this setup to a template {#save-this-setup-to-a-template-optional}
 
-:::note Good to know
-- **Signature, Initials, Date, and Checkbox fields don't have a Required setting.** Signatures and initials are always required. Date and checkbox fields are always filled in on the signing page.
-- **Locked fields don't have a Required setting either.** When you check **Make field read-only** under **Lock Field**, the Required setting disappears: a locked field is pre-filled and the signer can't change it, so it never holds up signing, and signers never see the Optional tag on it.
-- **A blank optional field stays empty** on the signed PDF.
-- **A default value is a real answer, not a hint.** If you type instructions into an optional field's default value, that text ends up on the signed PDF unless the signer clears it. Leave the default value empty if the field should stay blank.
-- **Each recipient needs at least one required field they can fill out**, such as a signature. If a recipient only has optional or read-only fields, the editor shows "Some recipients have no required editable fields" and you can't send until you fix it.
-:::
+If you send this document often, save its signers and fields so the next request starts with them:
 
-<br/>
-
-## Step 7.5: Setting Default Values (Optional)
-
-Want to save your recipients time by pre-filling some information? TurboSign lets you set default values that will automatically appear in fields when recipients open the document. This is especially useful for common information you already know about your signers.
-
-### What Are Default Values?
-
-**Default values** are pre-filled text that appears in fields automatically. Recipients can see this information already filled in and:
-- **Keep it as-is** if it's correct
-- **Edit it** if they need to make changes
-- **Save time** by not typing common information from scratch
-
-:::tip When to Use Default Values
-Perfect for information you already know:
-- Shipping addresses for order forms
-- Client contact details from your records
-- Company information for regular business partners
-- Any information recipients can review and correct if needed
-:::
-
-<br/>
-
-### How to Set Default Values
-
-You can set default values for each recipient to pre-fill common information.
-
-:::note Field Types Without Defaults
-**Signature** and **Initials** fields cannot have default values because they must be drawn or typed by the recipient at signing time.
-
-**Date** fields are a special case: they fill automatically with the date the recipient signs, so they need no default. If you need a specific date instead, you can pin one — see [Setting a Date Field's Value](#setting-a-date-fields-value) below.
-:::
-
-<br/>
-
-### Setting Default Values Per Recipient
-
-Default values are set per recipient and will pre-fill their fields. There are **two places** to set them, and they edit the same value — whichever you use, the other updates to match.
-
-#### Option 1: The Default Values accordion
-
-**Step 1: Find the Default Values Accordion**
-
-Scroll down in the right sidebar until you see the **"Default values for [recipient name] (Optional)"** accordion. Click to expand it.
-
-**Step 2: Enter Default Values**
-
-Fill in any of the available fields:
-- **Full name** - Complete name (e.g., "John Smith")
-- **First Name** - Given name only (e.g., "John")
-- **Last Name** - Family name only (e.g., "Smith")
-- **Email Address** - Contact email (e.g., "john.smith@company.com")
-- **Title** - Job title (e.g., "Senior Manager")
-- **Company** - Organization name (e.g., "Acme Corporation")
-
-**Step 3: Switch Between Recipients**
-
-Use the recipient tabs at the top to set different default values for each signer.
-
-#### Option 2: Directly on the field
-
-If you have already placed a field on the document, you don't need to hunt for the accordion:
-
-1. **Click the field** on the document.
-2. The right panel opens with a **"Default Value for [field type]"** box.
-3. **Type the value.** It saves as you type.
-
-![Company field settings with the Default Value for Company box and its note, Applies to every Company field for Jane Smith, highlighted](/img/turbosign/SetDefaultValueOnField.png)
-
-The panel tells you the scope right underneath the box — *"Applies to every [field type] field for [recipient]"* — because this is the **same** value the accordion holds. Change it here and every field of that type for that recipient changes too.
-
-#### Giving one field its own value
-
-Sometimes one field needs a different value from the rest, for example a second **Company** field for a parent company. To set it for that field only:
-
-1. **Click the field** on the document.
-2. **Tick "Use a different value for this field".**
-3. **Type the value** in the field's **Default Value for …** box. It starts with the recipient's value, and it now changes only this field. The note under the box says so: *Only this field.*
-
-![Company field settings with "Use a different value for this field" ticked and its own value, Acme Holdings Inc., in the Default Value for Company box, highlighted](/img/turbosign/field-own-value/01-use-different-value.png)
-
-That field now keeps its own value: changing the recipient's value no longer changes it, and it keeps its value if you assign it to another recipient. Untick **"Use a different value for this field"** to make the field follow the recipient's value again.
-
-If you open a document or saved setup where a field already had a value different from its recipient's, that field opens with **"Use a different value for this field"** ticked, so its value stays exactly as it was.
-
-:::note Text fields work differently
-A **Text** field's default is its own — each Text field keeps a separate value, since a free-text box usually means something different in each spot. Its panel says **"Default Value for This Field"** rather than naming a recipient.
-:::
-
-### Setting a Date Field's Value
-
-A **Date** field fills in automatically with the date the recipient signs — for most documents that is exactly what you want, and you don't have to do anything.
-
-If the document needs a **specific** date instead (an effective date, a policy start date), you can pin one:
-
-1. **Click the Date field** on the document.
-2. In the right panel, under **Date Value**, choose **"Use a fixed date"**.
-3. **Pick the date.** It starts on today's date so you have something valid to adjust.
-
-![Date field settings with the Date Value section highlighted, "Use a fixed date" selected and a date chosen](/img/turbosign/SetDateFieldValue.png)
-
-Choose **"Use the signing date"** to go back to the automatic behavior. The panel states which mode you're in underneath the control, so there's no guessing.
-
-:::tip Character Limits
-Each field has a maximum character limit. TurboSign will show you a character counter when you're approaching the limit so you don't lose any information.
-:::
-
-<br/>
-
-
-### Practical Examples
-
-**Example: Service Order**
-
-You're sending a service agreement to a client named Sarah Johnson. You already have her information from a previous order:
-
-**Default values for Sarah:**
-- Full name: "Sarah Johnson"
-- Email Address: "sarah.johnson@example.com"
-- Company: "Acme Corporation"
-- Text field for "Service Address": "123 Main Street, Suite 400, San Francisco, CA 94105"
-
-Now when Sarah receives the document, these fields will be pre-filled with this information. She can review and correct anything if needed before signing.
-
-<br/>
-
-### Best Practices for Default Values
-
-**Do:**
-- ✅ **Use accurate information** - Double-check spelling and formatting
-- ✅ **Keep it concise** - Stay within character limits
-- ✅ **Save time on repeat signers** - Great for clients with existing records
-- ✅ **Pre-fill known facts** - Addresses, contact details, company names
-
-**Don't:**
-- ❌ **Don't force information** - Recipients can edit defaults if needed
-- ❌ **Don't use for signatures/initials** - These fields must be completed during signing
-- ❌ **Don't pin a date unless you mean it** - Date fields already fill with the signing date; only set a fixed date when the document needs that exact date
-- ❌ **Don't include sensitive data** - Avoid passwords, SSNs, or confidential information
-- ❌ **Don't overfill** - Only set defaults for information you truly know
-
-:::tip Time-Saving Tip
-If you send the same type of document to the same people regularly, setting default values can cut signing time in half! Recipients can review and submit much faster when common fields are already filled.
-:::
-
-<br/>
-
-## Save This Setup to a Template (Optional)
-
-If you'll send this document again, save the recipients and fields to a template so the next request starts with them in place:
-
-1. Click the **⋮** button next to **Send Document**.
+1. Click **⋮** next to **Send Document**.
 2. Click **Save signature setup to template**.
 
-If the request started from a template, the setup is saved to that template. Otherwise, choose the template to save it to. Only **Administrators** and **Contributors** see this option. See [How to Save a Signature Setup on a Template](./Signature-Setups-on-Templates.md).
+If the request started from a template, the setup is saved there. If not, choose a template. Only **Administrators** and **Contributors** see this option. See [How to Save a Signature Setup on a Template](./Signature-Setups-on-Templates.md).
 
-<br/>
+</details>
 
 ## Step 8: Send the Document
 
-The final step! Once all fields are placed and everything looks perfect, it's time to send your document for signatures.
+In the top right corner, click **Send Document**.
 
-**Click "Send Document"** in the **top right corner** to initiate the signing process.
+![The Assign Fields page with the Send Document button highlighted in the top right corner](/img/turbosign/ClickSendDocument.png)
 
-![Send Document button in top right corner](/img/turbosign/ClickSendDocument.png)
+## What Happens Next
 
-### What Happens Next
+<span id="congratulations-"></span>
+<span id="what-to-expect"></span>
+<span id="whats-next"></span>
 
-After clicking "Send Document":
+1. TurboSign emails signers a secure link to the document, usually within minutes.
+2. You follow who has signed in the **Signatures** list.
+3. When the last person signs, everyone gets a copy of the signed document, including you.
 
-1. **Email notifications** are sent to all recipients
-2. **Recipients receive** a secure link to sign the document
-3. **You track progress** on your TurboSign dashboard as each person signs
-4. **Everyone receives** a copy of the fully signed document, including you as the sender
+To resend an email, fix an address, cancel a request or download the signed copy, see [Managing Your Signatures](./Managing-Your-Signatures.md).
 
-<br/>
+## Troubleshooting {#troubleshooting-common-issues}
 
-## Congratulations! 🎉
+### Why can't I click Send Document? {#the-send-button-is-disabled}
 
-**That's it!** Your document is now on its way to being signed. You've successfully:
+A signer has no field yet. Give each one at least one field. If you see "Some recipients have no required editable fields", give that signer a field they must fill in, or turn **Required** back on for one of theirs.
 
-- ✅ **Uploaded or selected** your document
-- ✅ **Added recipients** and set signing order
-- ✅ **Placed signature fields** exactly where needed
-- ✅ **Sent the document** for signatures
+### What if a signer didn't get the email? {#recipient-says-they-cant-havent-received-the-email}
 
-### What to Expect
+Check their address and email status in the **Signatures** list, then [resend the email](./Managing-Your-Signatures.md). If the request had an expiration date, check that it hasn't passed: an expired link no longer works. If emails often go missing, see [Email Deliverability](./Email-Deliverability-and-DKIM-DMARC.md).
 
-**Timeline:**
-- Recipients usually receive emails within minutes
-- Most people sign within 24-48 hours
-- You'll get an email with the signed document once everyone has signed
+### What if I made a mistake in the document? {#i-made-a-mistake-in-the-document}
 
-**Tracking:**
-- Monitor progress in your TurboSign dashboard
-- Send gentle reminders if needed
-- Download the completed document when all signatures are collected
+Void it and send a new one. You can't edit a document after it is sent.
 
-<br/>
+### Why does TurboSign say "We can't use this PDF"? {#we-cant-use-this-pdf}
 
-## Tips for Success
+TurboSign checks a PDF when you upload it. The reason stays under the upload area until you choose another file:
 
-### For Faster Signatures
-- **Use clear document names** so recipients know what they're signing
-- **Add helpful descriptions** to provide context
-- **Send during business hours** for faster response
-- **Follow up politely** if signatures are delayed
-
-### For Professional Results
-- **Test your document** by sending it to yourself first
-- **Use consistent field sizes** for a clean look
-- **Place fields logically** following document flow
-- **Keep signing order simple** unless legally required
-
-### For Peace of Mind
-- **Double-check email addresses** before sending
-- **Review field placement** carefully
-- **Save templates** for documents you use frequently
-- **Keep records** of all signed documents
-
-<br/>
-
-## Troubleshooting Common Issues
-
-### "The Send Button is Disabled"
-**Solution:** Make sure you've placed at least one signature field for each recipient. The Send button appears only when your document is ready. If you see "Some recipients have no required editable fields", give that recipient at least one required field, or turn **Required** back on for one of their fields (see [Making a Field Optional](#making-a-field-optional)).
-
-### "Recipient Says They Can't Haven't Received the Email"
-**Solution:** Check that you used the correct email address and that the signing link hasn't expired. You can resend the invitation from your dashboard.
-
-### "I Made a Mistake in the Document"
-**Solution:** It's best practice to void the document and send a new version. 
-
-### "We Can't Use This PDF"
-TurboSign checks a PDF when you upload it, before you place any fields. If it can't be used, the reason stays under the upload area until you choose another file:
-- **It has security restrictions.** The PDF opens without a password, but its owner restricted editing, so signature fields can't be added. Open it, choose **Print › Save as PDF**, and upload the new copy.
+- **It has security restrictions.** It opens without a password, but its owner restricted editing, so fields can't be added. Open it, choose **Print**, then **Save as PDF**, and upload the new copy.
 - **It's password-protected.** Remove the password and upload it again.
-- **It has formatting issues.** The PDF couldn't be read or repaired. Export it again from the program that made it, or contact support.
+- **It has formatting issues.** It couldn't be read or repaired. Export it again from the program that made it, or contact support.
 
-### "We Couldn't Send This Document"
-Nothing was sent, and your fields are still on the page, so don't refresh. Try again. The message also shows a **Reference** code: if sending keeps failing, copy it and give it to support, so they can find exactly what went wrong.
+### What does "We couldn't send this document" mean? {#we-couldnt-send-this-document}
 
-### "We Couldn't Confirm This Document Was Sent"
-TurboSign's answer didn't reach your browser (for example, the connection dropped), so the document may already be on its way to your recipients. Before you try again, open your documents list in another tab: if the document is there, it was sent. Your fields are still on the page, so don't refresh.
+Nothing was sent. Your fields are still on the page, so don't refresh: try again. If it keeps failing, give support the **Reference** code in the message.
 
-<br/>
+### What does "We couldn't confirm this document was sent" mean? {#we-couldnt-confirm-this-document-was-sent}
 
-## What's Next?
-
-Now that you know how to send documents for signature, you might want to explore:
-
-- **[Saving a signature setup on a template](./Signature-Setups-on-Templates.md)** for documents you send often
-- **Setting up automated workflows** for recurring signature processes
-- **Integrating TurboSign** with your existing document workflows
-- **Managing completed documents** and signatures
-
-:::tip Final Thoughts
-You've just mastered the art of digital signatures! Every document you send with TurboSign saves time, reduces errors, and provides a professional experience for all parties involved. Welcome to the future of document signing! 🚀
-:::
-
----
-
-*Ready to sign your next document? Go forth and get those signatures! 📝*
+The document may already be on its way: TurboSign's answer didn't reach your browser, for example because the connection dropped. Before you try again, open the **Signatures** list in another tab. If the document is there, it was sent. Don't refresh the page with your fields.

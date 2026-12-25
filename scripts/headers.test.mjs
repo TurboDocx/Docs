@@ -69,3 +69,8 @@ test('HTML pages get no canonical header (their <link rel=canonical> tag owns th
     assert.deepEqual(canonicals(headersFor(path, rules).get('link')), []);
   }
 });
+
+test('only files with a content hash in their name are cached for good', () => {
+  const cached = file.split(/\n(?=\/)/).filter((rule) => rule.includes('immutable')).map((rule) => rule.split('\n')[0]);
+  assert.deepEqual(cached, ['/assets/*']);
+});

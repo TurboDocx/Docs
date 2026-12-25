@@ -1,0 +1,244 @@
+// The docs home (docs/Welcome-to-TurboDocx.md): plain markdown laid out as a hub.
+.docs-doc-id-Welcome-to-TurboDocx {
+  main[class*='docMainContainer'] > .container {
+    max-width: 1120px;
+  }
+  [class*='docItemCol'],
+  [class*='docItemContainer'] > article,
+  .dx-page-end {
+    max-width: none !important;
+  }
+  .markdown {
+    > :is(h2, h3, p, ul, ol, .dx-callout) {
+      max-width: 720px;
+    }
+    > h2 {
+      font-size: 20px;
+      line-height: 28px;
+    }
+    > h1,
+    > header h1 {
+      margin: 32px auto 8px;
+      font-size: 40px;
+      line-height: 52px;
+      text-align: center;
+    }
+    > :is(h1, header) + p {
+      margin: 0 auto 24px;
+      color: var(--dx-ink2);
+      font-size: 18px;
+      line-height: 28px;
+      text-align: center;
+    }
+    // Lists of links that are not bullets
+    :is(.dx-home-links, .dx-home-tools) ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      li {
+        margin: 0;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--dx-line2);
+        border-radius: 999px;
+        color: var(--dx-ink);
+        font-size: 14px;
+        line-height: 20px;
+        text-decoration: none;
+        &:hover {
+          border-color: var(--dx-mute);
+        }
+      }
+    }
+    .dx-home-tools li:last-child a {
+      border-color: transparent;
+      color: var(--dx-pri);
+    }
+  }
+}
+.dx-home-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  min-height: 56px;
+  margin: 0 auto 16px;
+  padding: 0 12px 0 20px;
+  border: 1px solid var(--dx-line2);
+  border-radius: 12px;
+  background: var(--dx-surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dx-ink) 8%, transparent);
+  color: var(--dx-mute);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 24px;
+  text-align: left;
+  &:hover {
+    border-color: var(--dx-pri);
+  }
+  span {
+    flex: 1;
+  }
+}
+.dx-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  > p {
+    margin: 0 !important;
+    color: var(--dx-mute);
+    font-size: 13px;
+  }
+}
+.dx-tile-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--dx-pri-50);
+  color: var(--dx-pri-ink);
+}
+.markdown .dx-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  > div {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--dx-line);
+    border-radius: 12px;
+    > .dx-tile-icon,
+    > p:has(> .dx-tile-icon) {
+      margin: 0 0 10px;
+    }
+    &:hover {
+      border-color: var(--dx-pri);
+      box-shadow: 0 0 0 3px var(--dx-pri-50);
+    }
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 24px;
+    a:not(.hash-link) {
+      color: var(--dx-ink);
+      text-decoration: none;
+      // The whole card opens the page in its title.
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        content: '';
+      }
+      &:hover {
+        color: var(--dx-pri);
+        text-decoration: underline;
+      }
+    }
+  }
+  p {
+    margin: 0 0 6px;
+    color: var(--dx-ink2);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: 0;
+    font-size: 13px;
+    line-height: 24px;
+    a:is(:not([class]), [class='']) {
+      position: relative; // above the card's own link
+      z-index: 1;
+      color: var(--dx-mute);
+      text-decoration: none;
+      &:hover {
+        color: var(--dx-pri);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+.markdown .dx-home-help {
+  overflow: hidden;
+  border: 1px solid var(--dx-line);
+  border-radius: 12px;
+  > div {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    padding: 10px 14px;
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--dx-line);
+    }
+    &:hover {
+      background: var(--dx-subtle);
+    }
+  }
+  p {
+    grid-column: 2;
+    margin: 0;
+    color: var(--dx-mute);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  :is(p:has(> .dx-tile-icon), .dx-tile-icon) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 18px;
+    height: 18px;
+    background: none;
+    color: var(--dx-mute);
+  }
+  a:is(:not([class]), [class='']) {
+    color: var(--dx-ink);
+    font-size: 15px;
+    line-height: 22px;
+    text-decoration: none;
+    // the whole row is the link
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+  }
+}
+@media (max-width: 599px) {
+  .docs-doc-id-Welcome-to-TurboDocx .markdown > :is(h1, header h1),
+  .docs-doc-id-Welcome-to-TurboDocx .markdown > header h1 {
+    margin-top: 8px;
+    font-size: 28px;
+    line-height: 36px;
+    text-align: left;
+  }
+  .docs-doc-id-Welcome-to-TurboDocx .markdown > :is(h1, header) + p {
+    text-align: left;
+  }
+  .dx-home-links {
+    justify-content: flex-start;
+  }
+}
+@media (hover: none) {
+  :is(.dx-home-links, .dx-home-tools) li a {
+    min-height: 44px !important;
+  }
+}

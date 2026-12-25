@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from '@docusaurus/router';
 
-// Fix: clicking an Orama search result that targets a section anchor
+// Fix: clicking a search result that targets a section anchor
 // (e.g. /docs/SDKs/quote-go#bulk-imports) updates the URL correctly, but the
 // page opens scrolled to the TOP instead of the section — on the freshly loaded
 // page the target heading isn't in the DOM yet when the hash scroll is attempted
@@ -18,11 +18,15 @@ import { useLocation } from '@docusaurus/router';
 //   * We stop the moment the position is stable for a few frames, and abort
 //     instantly if the user scrolls — so we never fight a manual scroll.
 //
-// "Correct position" = the heading's top sitting at the sticky-navbar offset that
-// Docusaurus already uses (scroll-padding-top on <html>), which scrollIntoView()
+// "Correct position" = the heading's top sitting at its scroll-margin-top, which scrollIntoView()
 // honors — the same place the right-hand TOC links land.
 function scrollToHashTarget(hash) {
-  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  let id;
+  try {
+    id = decodeURIComponent(hash.replace(/^#/, ''));
+  } catch {
+    return () => {}; // malformed hash (e.g. #%E0): leave the page alone
+  }
   if (!id) return () => {};
 
   let cancelled = false;
@@ -39,12 +43,8 @@ function scrollToHashTarget(hash) {
   window.addEventListener('wheel', stop, { passive: true });
   window.addEventListener('touchmove', stop, { passive: true });
 
-  const desiredOffset = () => {
-    const cs = getComputedStyle(document.documentElement);
-    let n = parseFloat(cs.scrollPaddingTop);
-    if (!Number.isFinite(n)) n = parseFloat(cs.getPropertyValue('--ifm-navbar-height'));
-    return Number.isFinite(n) ? n : 0;
-  };
+  // The heading's own scroll margin already leaves room for the top bar.
+  const desiredOffset = (el) => parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
 
   const TOL = 16;        // px — within this of the offset counts as "already correct"
   const NEED_STABLE = 3; // consecutive in-place checks before we stop watching
@@ -60,7 +60,7 @@ function scrollToHashTarget(hash) {
       if (ticks < MAX_TICKS) timers.push(setTimeout(tick, 75));
       return;
     }
-    const delta = el.getBoundingClientRect().top - desiredOffset();
+    const delta = el.getBoundingClientRect().top - desiredOffset(el);
     if (Math.abs(delta) > TOL) {
       // Off position: page never scrolled to the section, or a layout shift moved
       // it. Re-align (honors the navbar offset). Reset the stability counter.

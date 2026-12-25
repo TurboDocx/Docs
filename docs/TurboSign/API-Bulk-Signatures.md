@@ -61,8 +61,6 @@ Bulk sending allows you to send the **same document to multiple recipients** in 
 
 ## Key Concepts
 
-Understanding these core concepts will help you effectively use the Bulk API.
-
 ### Batches
 
 A **batch** is a container for multiple document send operations. All documents in a batch share the same source file (PDF, template, or deliverable) but can have different recipients and field configurations.
@@ -130,7 +128,7 @@ x-rapiddocx-org-id: YOUR_ORGANIZATION_ID
 User-Agent: TurboDocx API Client
 ```
 
-:::tip Authentication
+:::note Authentication
 These authentication headers are identical to the single-step API. If you're already using the single-step API, you can use the same credentials for bulk operations.
 :::
 
@@ -168,7 +166,7 @@ User-Agent: TurboDocx API Client
 
 ### Request Body (multipart/form-data)
 
-⚠️ **Important**: `documents` must be sent as a JSON string in form-data
+**Important**: `documents` must be sent as a JSON string in form-data
 
 | Field               | Type              | Required      | Description                                                       |
 | ------------------- | ----------------- | ------------- | ----------------------------------------------------------------- |
@@ -267,7 +265,7 @@ The `documents` parameter must be a JSON string containing an array of document 
 | documentName        | String | No       | Override batch-level document name for this job             |
 | documentDescription | String | No       | Override batch-level description for this job               |
 
-:::tip Field Types
+:::note Field Types
 All field types from the single-step API are supported: `signature`, `initial`, `date`, `full_name`, `first_name`, `last_name`, `title`, `company`, `email`, `text`, `checkbox`. See the [single-step API documentation](/docs/TurboSign/API-Signatures) for details.
 :::
 
@@ -276,7 +274,7 @@ Bulk documents use the same field format as the single-step API, so **conditiona
 bulk batches too**. Add a `metadata.fieldKey` to a controlling checkbox and a
 `metadata.conditional` rule (`controllingFieldKey`, `operator`, `action`) to each dependent field
 within the same job's `fields` array. See
-[Conditional (IF/THEN) Fields](/docs/TurboSign/Conditional-Fields) for the full contract, the
+[Conditional Fields API](/docs/TurboSign/API-Conditional-Fields) for the full contract, the
 `show` vs. `unlock` behavior, and the `InvalidConditionalRule` / fail-open rules.
 :::
 
@@ -553,9 +551,9 @@ User-Agent: TurboDocx API Client
 
 - Only pending and processing jobs will be cancelled
 - Already succeeded jobs are not affected
-- Credits are refunded only for cancelled jobs
+- Credits are refunded for the jobs it cancels
 - Cancellation cannot be undone
-  :::
+:::
 
 ---
 
@@ -569,7 +567,7 @@ User-Agent: TurboDocx API Client
 - Medium batches (50-200 jobs): Balanced efficiency
 - Large batches (200-1000 jobs): Maximum efficiency for large-scale operations
 
-:::tip Batch Size Strategy
+:::note Batch Size Strategy
 For first-time use, start with smaller batches (10-20 jobs) to validate your configuration. Once confident, scale up to larger batches.
 :::
 
@@ -596,11 +594,10 @@ if (response.data.code === "BulkValidationFailed") {
 
 **Credits are reserved when batch is created:**
 
-- 1 credit per recipient per job
-- Credits are consumed as jobs succeed
+- 1 credit per job (document), however many recipients it has
 - Credits are refunded for failed or cancelled jobs
 
-**Example**: Batch with 50 jobs, 1 recipient each = 50 credits reserved
+**Example**: Batch with 50 jobs = 50 credits reserved
 
 ### Performance Tips
 
@@ -670,16 +667,14 @@ If you exceed rate limits, you'll receive a `429 Too Many Requests` response. Im
 
 ### Credit Consumption
 
-- **1 credit per recipient**: Each recipient in each job consumes 1 credit
+- **1 credit per job**: Each document uses 1 credit, however many recipients it has
 - **Reserved on creation**: Credits are reserved when batch is created
-- **Consumed on success**: Credits are consumed when job succeeds
 - **Refunded on failure/cancellation**: Credits are refunded for failed or cancelled jobs
 
 **Example Calculations:**
 
 - 100 jobs × 1 recipient = 100 credits
-- 50 jobs × 2 recipients = 100 credits
-- 200 jobs × 1 recipient = 200 credits
+- 50 jobs × 2 recipients = 50 credits
 
 ---
 
@@ -714,7 +709,7 @@ If you exceed rate limits, you'll receive a `429 Too Many Requests` response. Im
 
 **Cause**: Jobs succeeded before cancellation
 
-**Solution**: Credits are only refunded for cancelled jobs. Already succeeded jobs consume credits.
+**Solution**: Credits are refunded for cancelled and failed jobs, not for jobs that succeeded.
 
 ### "DeliverableNotFound" Error
 
@@ -734,13 +729,7 @@ If you exceed rate limits, you'll receive a `429 Too Many Requests` response. Im
 
 ## Next Steps
 
-Now that you understand the Bulk API, you might want to:
-
 - **Set up webhooks**: Get real-time notifications for batch and job status changes. See [Webhooks documentation](/docs/TurboSign/Webhooks)
 - **Explore single-step API**: For individual document sending. See [Single-Step API documentation](/docs/TurboSign/API-Signatures)
 - **Review field types**: Learn about all available signature field types
 - **Integrate with your app**: Build bulk sending into your application workflow
-
----
-
-_Have questions? Contact our support team at support@turbodocx.com_

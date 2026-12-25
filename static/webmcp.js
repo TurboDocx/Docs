@@ -2,7 +2,7 @@
 // Read-only site tools for in-browser AI agents: search, read a page's markdown twin, list
 // pages. Loaded as a module script from docusaurus.config.js `scripts` (modules are deferred: it
 // runs before DOMContentLoaded without waiting for React hydration, so scanners see the tools on load).
-// Copy of the main site's public/webmcp.js (DotCom repo): only the home twin and the descriptions differ.
+// Copy of the main site's public/webmcp.js (DotCom repo): only the home twin, the descriptions and the audience filter differ.
 // A no-op in browsers without WebMCP.
 // Rules: read-only, same-origin GETs only, no tool that signs up or submits a form. Never
 // log, throw or send tool inputs anywhere (PostHog exception autocapture is on): invalid
@@ -94,6 +94,7 @@ const toolsFor = (env) => [
       type: 'object',
       properties: {
         query: { type: 'string', minLength: 1, maxLength: MAX_QUERY, description: 'Keywords or a question, e.g. "e-signature API pricing"' },
+        audience: { type: 'string', enum: ['app', 'developers'], description: 'Optional: only steps in the app (no code), or only API, SDK and webhook pages' },
       },
       required: ['query'],
     },
@@ -102,7 +103,7 @@ const toolsFor = (env) => [
       if (!q) {
         return fail('invalid_query');
       }
-      const out = await readText({ env, path: `/.well-known/search?q=${encodeURIComponent(q)}`, accept: 'text/markdown', signal: options?.signal });
+      const out = await readText({ env, path: `/.well-known/search?q=${encodeURIComponent(q)}${['app', 'developers'].includes(input.audience) ? `&audience=${input.audience}` : ''}`, accept: 'text/markdown', signal: options?.signal });
       return out;
     },
   },

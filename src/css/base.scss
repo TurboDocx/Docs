@@ -1,0 +1,223 @@
+// Reading: one typeface, one scale, links that never rely on colour alone.
+html,
+body {
+  // clip, not hidden: hidden would turn the element into a scroll container and break sticky parts
+  overflow-x: clip;
+}
+body {
+  background: var(--dx-surface);
+}
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+:is(h1, h2, h3, h4) {
+  letter-spacing: -0.02em;
+}
+
+.markdown {
+  --ifm-h1-font-size: 32px;
+  --ifm-leading: 16px;
+  --ifm-list-margin: 16px;
+  --ifm-list-left-padding: 24px;
+  --ifm-list-item-margin: 6px;
+  --ifm-list-paragraph-margin: 8px;
+  color: var(--dx-ink);
+  font-size: 16px;
+  line-height: 26px;
+
+  h1:first-child,
+  header h1,
+  h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  h2 {
+    margin: 44px 0 12px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+  h3 {
+    margin: 32px 0 8px;
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+  }
+  :is(h4, h5, h6) {
+    margin: 24px 0 6px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+  p {
+    margin: 0 0 16px;
+  }
+  hr {
+    height: 1px;
+    margin: 40px 0;
+    background: var(--dx-line);
+  }
+  // A heading already separates sections: rules and spacers in front of one add nothing.
+  hr:has(+ h2),
+  > br {
+    display: none;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  a:is(:not([class]), [class='']),
+  a:is(.contains-link) {
+    color: var(--dx-pri);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    &:hover {
+      color: var(--dx-pri-ink);
+      text-decoration-thickness: 2px;
+    }
+  }
+  .hash-link {
+    text-decoration: none;
+  }
+
+  :not(pre) > code {
+    padding: 1px 5px;
+    border: 1px solid var(--dx-line);
+    border-radius: 4px;
+    background: var(--dx-subtle);
+    color: inherit;
+    font-size: 0.875em;
+    vertical-align: baseline;
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 24px;
+    overflow-x: auto;
+    border: 1px solid var(--dx-line);
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    line-height: 21px;
+    tr {
+      border: 0;
+      background: none;
+    }
+    th,
+    td {
+      padding: 12px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--dx-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--dx-subtle);
+      color: var(--dx-mute);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+  blockquote {
+    margin: 0 0 16px;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--dx-line2);
+    color: var(--dx-ink2);
+  }
+  details[data-collapsed] {
+    margin: 0 0 16px;
+    border: 1px solid var(--dx-line2);
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+}
+
+:where(a, button, summary, [tabindex='0'], input, select, textarea):focus-visible {
+  outline: 2px solid var(--dx-pri);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .markdown {
+    h1:first-child,
+    header h1,
+    h1 {
+      font-size: 26px;
+      line-height: 34px;
+    }
+    h2 {
+      margin-top: 32px;
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+}
+
+// Code blocks
+.theme-code-block {
+  margin: 16px 0 20px;
+  border: 1px solid var(--dx-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+// Callouts: two kinds, a note and a warning (src/theme/Admonition).
+.dx-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--dx-pri-50);
+  color: var(--dx-pri-ink);
+  font-size: 15px;
+  line-height: 24px;
+  > svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  &--warning {
+    background: var(--dx-warn-bg);
+    color: var(--dx-warn);
+  }
+  &-body {
+    flex: 1;
+    min-width: 0;
+    > :last-child {
+      margin-bottom: 0;
+    }
+    p {
+      margin-bottom: 8px;
+    }
+    a:is(:not([class]), [class='']) {
+      color: inherit;
+      &:hover {
+        color: inherit;
+      }
+    }
+  }
+  &-title {
+    font-weight: 600;
+  }
+}

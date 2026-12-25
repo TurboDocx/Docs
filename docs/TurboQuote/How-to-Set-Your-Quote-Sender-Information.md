@@ -15,85 +15,61 @@ keywords:
 
 # How to Set Your Quote Sender Information
 
-Every quote shows a **"Prepared by"** block with a name, phone, and email so your customer knows who sent it. This guide walks you through setting that information once for your whole organization, so it appears consistently on every quote — no matter who creates or sends it.
+Set the name, phone and email your customers see under **"Prepared by"** on every quote. You do it once for the whole organization, and it applies no matter who creates or sends the quote.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you will have:
+- **About 2 minutes**
+- You need: the **Administrator** role
 
-- ⚙️ **Opened your organization's quote template settings**
-- ✍️ **Set a Sender Name, Sender Phone, and Sender Email**
-- 💾 **Saved your changes**
-- 👀 **Confirmed** the new information appears in the "Prepared by" preview
+</div>
 
-:::tip Who can do this
-Quote sender information is an organization-wide setting, so you need an **Administrator** role. Once saved, it applies to every quote — including quotes created through the API, SDKs, or n8n, which have no mailbox of their own and rely entirely on this setting.
-:::
-
-<br/>
+<span id="what-youll-accomplish"></span>
 
 ## Step 1: Open your organization Settings
 
-From anywhere in TurboDocx, open the user menu from your avatar at the bottom of the left sidebar, then select **Settings**.
+1. Click your **avatar** at the bottom of the left menu.
 
-**Instruction:** Click your **User Avatar**, then click **Settings**.
+   ![The home page with the avatar highlighted at the bottom of the left menu](/img/quote-sender-settings/01-user-avatar.png)
 
-![User menu open with the Settings option highlighted](/img/quote-sender-settings/01-user-avatar.png)
+2. Click **Settings**.
 
-![Settings option highlighted in the open user menu](/img/quote-sender-settings/02-settings-menu-item.png)
-
-<br/>
+   ![The avatar menu open with Settings highlighted](/img/quote-sender-settings/02-settings-menu-item.png)
 
 ## Step 2: Open Branding and formatting
 
-The Settings page has a menu down its left side, grouped into sections. Sender information lives on the **Branding and formatting** page, under **Documents**.
+In the settings menu, under **Documents**, click **Branding and formatting**.
 
-**Instruction:** In the left menu, click **Branding and formatting**.
-
-![Settings menu with Branding and formatting under Documents highlighted](/img/quote-sender-settings/03-branding-and-formatting-link.png)
-
-<br/>
+![The settings menu with Branding and formatting highlighted under Documents](/img/quote-sender-settings/03-branding-and-formatting-link.png)
 
 ## Step 3: Switch to the TurboQuote tab
 
-Branding and formatting has two tabs at the top — one for TurboDocx documents, one for TurboQuote. Sender information for quotes lives under the TurboQuote tab.
+At the top of the page, click the **TurboQuote** tab.
 
-**Instruction:** Click the **TurboQuote** tab.
-
-![The TurboQuote tab highlighted on the Branding and formatting page](/img/quote-sender-settings/04-turboquote-settings-tab.png)
-
-<br/>
+![The Branding and formatting page with the TurboQuote tab highlighted](/img/quote-sender-settings/04-turboquote-settings-tab.png)
 
 ## Step 4: Fill in your Sender Information
 
-Scroll down to the **Sender Information** section. This is exactly what appears as "Prepared by" on your quotes, shown live in the **Quote Preview** — beside the form on wide screens, or further down the page on smaller ones.
+Scroll down to **Sender Information** and fill in:
 
-- **Sender Name** — the name your customers see (for example, your own name or a team name).
-- **Sender Phone** — an optional contact number.
-- **Sender Email** — the reply-to address customers use to reach you.
+- **Sender Name**: the name customers see, such as your own or your team's.
+- **Sender Phone**: a contact number. This is optional.
+- **Sender Email**: the address customers' replies go to.
 
-**Instruction:** Enter your **Sender Name**, **Sender Phone**, and **Sender Email**.
+![The Sender Information section with the name, phone and email boxes highlighted](/img/quote-sender-settings/05-sender-information-fields.png)
 
-![Sender Name, Sender Phone, and Sender Email fields highlighted](/img/quote-sender-settings/05-sender-information-fields.png)
-
-:::note API and integration quotes need this too
-A quote created through the API, an SDK, or an n8n workflow has no mailbox of its own — its "Prepared by" **email** can only come from this template. If it's not set, the calls still work, but the quote shows the placeholder "Your Email" and the signature email's reply-to address is `no-reply@turbodocx.com`, so your customer's reply never reaches you. Set it here before you send.
+:::warning
+Set the **Sender Email** before you send quotes from the API, an SDK or n8n. They have no mailbox of their own, so the email can only come from here. Without it, the quote shows the placeholder "Your Email" and customers' replies go to `no-reply@turbodocx.com`, where you never see them.
 :::
-
-<br/>
 
 ## Step 5: Save your changes
 
-The **Save Changes** button for this section becomes active as soon as you make a change.
+1. Under **Sender Information**, click **Save Changes**. The button works once you have changed something.
 
-**Instruction:** Click **Save Changes**.
+   ![The Save Changes button highlighted under Sender Information](/img/quote-sender-settings/06-save-sender-info.png)
 
-![Save Changes button highlighted under Sender Information](/img/quote-sender-settings/06-save-sender-info.png)
+2. Check **Prepared by** in the **Quote Preview**. It is beside the form on wide screens and further down the page on smaller ones.
 
-Once saved, the button greys out again and the **Quote Preview** reflects your new Sender Name, Phone, and Email under "Prepared by."
+   ![The Quote Preview with the new name, phone and email highlighted under Prepared by](/img/quote-sender-settings/07-saved-confirmation.png)
 
-![Sender Information saved, reflected in the Prepared by preview](/img/quote-sender-settings/07-saved-confirmation.png)
-
-:::tip That's it
-Every quote — created in the app, through the API, an SDK, or n8n — now shows this Sender Information as "Prepared by." See [Prepared By & Sender Identity](/docs/TurboQuote/Prepared-By-and-Sender-Identity) for exactly how that resolution works and what happens for API-created quotes.
-:::
+To see how TurboQuote chooses the sender, including for quotes from the API, see [Prepared By & Sender Identity](/docs/TurboQuote/Prepared-By-and-Sender-Identity).

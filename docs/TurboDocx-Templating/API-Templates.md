@@ -34,13 +34,13 @@ import ScriptLoader from '@site/src/components/ScriptLoader';
 
 # Template Generation API Integration
 
-This comprehensive guide walks you through the Template Generation API integration process. Learn how to programmatically upload new templates or select existing ones, then generate beautiful documents with variable substitution using our RESTful API.
+Upload a new template or select an existing one, then generate documents with variable substitution through the REST API.
 
 ![Template Generation API Integration Overview](/img/template-generation-api/banner.gif)
 
 ## Overview
 
-The Template Generation API offers **two flexible paths** to document creation, because we believe in choice (and because forcing everyone down one path would be like making everyone eat vanilla ice cream forever):
+The Template Generation API offers **two flexible paths** to document creation:
 
 ### **Path A: Upload New Template**
 
@@ -65,9 +65,7 @@ The Template Generation API offers **two flexible paths** to document creation, 
 - **Template Library**: Full CRUD operations with search, filtering, and organization
 - **Real-time Processing**: Track document generation status throughout the process
 
-## TLDR; Complete Working Examples 🚀
-
-Don't want to read the novel? Here's the executive summary:
+## TLDR; Complete Working Examples {#tldr-complete-working-examples-}
 
 ### Available Variable Types
 
@@ -140,11 +138,9 @@ Here's what a complex variable payload looks like:
 }
 ```
 
-Now let's dive into the template wizardry...
-
 ## Prerequisites
 
-Before you begin your journey into template automation nirvana, ensure you have:
+Before you start, make sure you have:
 
 - **API Access Token**: Bearer token for authentication
 - **Organization ID**: Your organization identifier
@@ -177,7 +173,7 @@ User-Agent: TurboDocx API Client
 
 ## Path A: Upload New Template
 
-Start fresh by uploading a new template document. This path is perfect when you've crafted a beautiful new template and want to jump straight into document generation.
+Upload a new template document, then generate from it.
 
 ### Endpoint
 
@@ -285,7 +281,7 @@ User-Agent: TurboDocx API Client
 
 ## Path B: Select Existing Template
 
-Browse your template library to find the perfect starting point. This path lets you leverage templates you've already created and organized.
+Find a template you've already created and generate from it.
 
 ### Step 1: Browse Templates
 
@@ -336,7 +332,7 @@ User-Agent: TurboDocx API Client
         "isActive": 1,
         "type": "template",
         "createdBy": "9d829e80-1135-4a97-93ea-cc2a1eecc9da",
-        "email": "kahlerasse@gmail.com",
+        "email": "alex@example.com",
         "templateFolderId": null,
         "deliverableCount": 4,
         "fileSize": 24942,
@@ -353,7 +349,7 @@ User-Agent: TurboDocx API Client
         "isActive": 1,
         "type": "folder",
         "createdBy": "9d829e80-1135-4a97-93ea-cc2a1eecc9da",
-        "email": "kahlerasse@gmail.com",
+        "email": "alex@example.com",
         "templateFolderId": null,
         "deliverableCount": 0,
         "fileSize": null,
@@ -494,7 +490,7 @@ GET https://api.turbodocx.com/template/{templateId}/previewpdflink
 
 ## Final Step: Generate Deliverable
 
-Both paths converge here - time to fill those variables and create your masterpiece! This is where the magic happens and placeholders become real content.
+Both paths end here: fill the variables and generate the document.
 
 ### Step 1: Generate Deliverable
 
@@ -917,10 +913,8 @@ You can also upload a **.pdf** to `POST /template/upload-and-create`. A PDF temp
 
 ### Advanced Features to Explore
 
-Now that you've mastered the basics, consider exploring these advanced capabilities:
-
-📖 **[AI-Powered Content Generation →](/docs/TurboDocx-Templating/ai-variable-generation)**
-📖 **[Webhook Integration for Status Updates →](/docs/TurboSign/Webhooks)**
+- **[AI-Powered Content Generation →](/docs/TurboDocx-Templating/ai-variable-generation)**
+- **[Webhook Integration for Status Updates →](/docs/TurboSign/Webhooks)**
 
 ### Related Documentation
 
@@ -929,12 +923,6 @@ Now that you've mastered the basics, consider exploring these advanced capabilit
 
 ## Support
 
-Need help with your template integration? We've got you covered:
-
-- **Discord Community**: [Join our Discord server](https://discord.gg/NYKwz4BcpX) for real-time support and template wizardry discussions
+- **Discord Community**: [Join our Discord server](https://discord.gg/NYKwz4BcpX) for real-time support
 - **Documentation**: [https://docs.turbodocx.com](https://docs.turbodocx.com)
 - **Template Gallery**: Browse example templates for inspiration
-
----
-
-Ready to become a template automation wizard? Choose your path (upload new or select existing) and start generating beautiful documents programmatically! 🎯
