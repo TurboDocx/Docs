@@ -127,7 +127,7 @@ TurboSign starts with your organization's reminder settings. To change them for 
 - **Send reminder emails** turns reminders on or off. Set when the first one goes out, how often it repeats and when to stop. Each signer is reminded only when it is their turn.
 - **Expire signature requests** sets one deadline for the whole document. After it, the signing link stops working for everyone.
 
-To change what every new request starts with, go to **Settings**, then **E-Signature Settings**, then **Reminders & Expiration**.
+To change what every new request starts with, go to **Settings** > **Features and integrations** > **Signatures** card > **Configure E-Signature** > **Reminders & Expiration**.
 
 ![The Reminders and expiration panel with Send reminder emails turned on](/img/turbosign/RemindersAndExpiration.png)
 
