@@ -465,6 +465,8 @@ First check that your Salesforce org has records of that type (accounts, opportu
 
 Make the prompt more specific, in simple words. Say what type of text you want (email, proposal, report), and select more specific records.
 
+Still stuck? Take a screenshot of any error message, note the step you are on, and contact TurboDocx support.
+
 ## Security and Privacy
 
 <span id="how-your-data-is-protected"></span>

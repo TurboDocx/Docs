@@ -21,9 +21,9 @@ When a quote is created by an **API key**, whether directly via the API, through
 [SDKs](../SDKs/index.md), or from an n8n workflow, there is an important difference: **an API key
 has no mailbox of its own.**
 
-- The **"Prepared by" name** for an API-created quote resolves to the **name of the API key**
-  (e.g. "Acme Billing Integration"), so it is meaningful and never a generic placeholder such as
-  "API Service User".
+- The **"Prepared by" name** is the sender name on your **quote template**. If the template has none,
+  it is the **name of the API key** (e.g. "Acme Billing Integration"), never a generic placeholder
+  such as "API Service User".
 - The **"Prepared by" email** can only come from your **quote template**, because the API key has
   no email address to fall back to.
 
@@ -39,8 +39,8 @@ generic sender:
 
 | Where | What the customer sees |
 | :--- | :--- |
-| "Prepared by" on the quote PDF | The name of your API key, and the placeholder "Your Email" |
-| Signature request email | The name of your API key, with `no-reply@turbodocx.com` as the reply-to address, so replies do not reach you |
+| "Prepared by" on the quote PDF | The template's sender name, or the name of your API key if it has none, and the placeholder "Your Email" |
+| Signature request email | The same name, with `no-reply@turbodocx.com` as the reply-to address, so replies do not reach you |
 
 This applies to all four operations that use the sender:
 

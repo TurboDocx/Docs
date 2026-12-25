@@ -44,4 +44,4 @@ for the step-by-step walkthrough.
 
 <span id="reading-the-resolved-identity-in-code"></span>
 
-An API key has no mailbox, so set a sender email on your quote template first. Without one, customers see the name of your API key, and replies go to `no-reply@turbodocx.com`. See [Prepared By in the TurboQuote API](./API-Prepared-By.md) for what customers see and how to read the sender in code.
+An API key has no mailbox, so set a sender name and email on your quote template first. Without a name, customers see the name of your API key. Without an email, replies go to `no-reply@turbodocx.com`. See [Prepared By in the TurboQuote API](./API-Prepared-By.md) for what customers see and how to read the sender in code.

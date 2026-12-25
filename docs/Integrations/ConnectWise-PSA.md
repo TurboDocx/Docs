@@ -207,6 +207,8 @@ Check that the region or tenant endpoint is correct, then click **Test Connectio
 
 The API member's role is missing a permission. Compare it with the table in [Step 1](#step-1-create-a-security-role-and-api-member).
 
+Still stuck? Take a screenshot of any error message, note the step you are on, and contact TurboDocx support.
+
 ## Security and Privacy
 
 - **Access:** TurboDocx only reads your data. It can't change anything in ConnectWise.
