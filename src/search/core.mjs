@@ -59,7 +59,7 @@ const BRAND = 'turbodocx';
 // Inside a code name it stays ("x-turbodocx-signature").
 const BRAND_WORD = /(^|\s)turbodocx(?=\s|$)/gi;
 const withoutBrand = (query) => {
-  const rest = query.replace(BRAND_WORD, ' ');
+  const rest = query.replaceAll(BRAND_WORD, ' ');
   return tokenize(rest).length > 0 ? rest : query;
 };
 const MAX_FIXES = 3;
