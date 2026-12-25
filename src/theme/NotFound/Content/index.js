@@ -12,7 +12,7 @@ import { mailTo } from '@site/src/utils/contact.mjs';
 const SHOWN = 5;
 // "/docs/TurboSign/bulk-send.html" -> "TurboSign bulk send"
 const wordsOf = (pathname) =>
-  pathname.replace(/^\/docs\//, '').replace(/\.\w+$/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  pathname.replace(/^\/docs\//, '').replace(/\.\w+$/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 200);
 
 export default function NotFoundContent() {
   const { siteConfig } = useDocusaurusContext();

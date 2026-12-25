@@ -21,7 +21,12 @@ import { useLocation } from '@docusaurus/router';
 // "Correct position" = the heading's top sitting at its scroll-margin-top, which scrollIntoView()
 // honors — the same place the right-hand TOC links land.
 function scrollToHashTarget(hash) {
-  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  let id;
+  try {
+    id = decodeURIComponent(hash.replace(/^#/, ''));
+  } catch {
+    return () => {}; // malformed hash (e.g. #%E0): leave the page alone
+  }
   if (!id) return () => {};
 
   let cancelled = false;

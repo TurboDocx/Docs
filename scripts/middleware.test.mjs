@@ -143,6 +143,7 @@ test('search: QUERY bodies, size cap, usage, 400, 405 and HEAD', async () => {
   assert.equal(json.headers.get('Cache-Control'), 'no-store');
   assert.match(await json.text(), /^1\. \[Webhooks\]/m);
   assert.equal((await query('x'.repeat(5000), 'text/plain')).status, 413);
+  assert.equal((await ask('/.well-known/search', 'QUERY', { body: 'webhooks', headers: { 'Content-Type': 'text/plain' } })).status, 413, 'no Content-Length');
   assert.match(await (await ask('/.well-known/search')).text(), /^# Search for agents/);
   assert.equal((await ask('/.well-known/search?q=%20')).status, 400);
   assert.equal((await ask('/.well-known/search?q=x', 'POST')).status, 405);

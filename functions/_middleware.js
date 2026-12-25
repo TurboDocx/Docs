@@ -169,7 +169,7 @@ export async function searchResponse(request, env) {
   if (request.method !== 'QUERY' && !new URL(request.url).searchParams.has('q')) {
     return md(USAGE);
   }
-  if (request.method === 'QUERY' && !(Number(request.headers.get('Content-Length')) <= MAX_BODY)) {
+  if (request.method === 'QUERY' && !(Number(request.headers.get('Content-Length') ?? NaN) <= MAX_BODY)) {
     return md(USAGE, 413);
   }
   const raw = await queryOf(request);
