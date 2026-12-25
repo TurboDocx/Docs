@@ -15,190 +15,103 @@ keywords:
 
 # Creating a New Quote
 
-This guide walks you through the complete process of creating a new professional quote using TurboQuote. You'll learn how to initiate a quote, set up a company with contact information, and finalize the quote for your client.
+Pick who the quote is for, fill in its details and create it. You then add products and prices and send it.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you will have:
+- **About 3 minutes**
+- You need: the customer's company name, and the name and email of the person who will sign
 
-- 🧾 **Created a new quote** from the side navigation or the TurboDocx home screen
-- 🏢 **Added a new company record** with industry classification
-- 👤 **Set up contact details** for the company
-- ✅ **Named and submitted** your completed quote
+</div>
 
-:::tip Quick Start Promise
-Creating your first quote takes just a few minutes. Follow along and you'll have a professional, ready-to-send quote in no time! 🚀
-:::
-
-<br/>
+<span id="what-youll-accomplish"></span>
 
 ## Step 1: Start a New Quote
 
-Open TurboQuote to begin creating and sending a new professional quote, with client details, products, and pricing.
+1. In the left menu, under **TurboQuote**, click **Quotes**.
+2. In the top right corner, click **New quote**.
 
-**Instruction:**
+<span id="step-2-initiate-quote-creation-from-the-turboquote-quotes-list-page"></span>
 
-- In the left side navigation, under **TurboQuote**, click **Quotes**. This works for every account.
-- Or, on the home screen with the assistant, click **Create a quote** under the chat box. It opens in a new tab.
-- Or, on the home screen without the assistant, click the **Create a Quote** card.
+![The Quotes page with the New quote button highlighted](/img/turboquote/step-03.png)
 
-<br/>
+You can also start from the home page. With the assistant, click **Build a quote** under the chat box and tell it who the quote is for. Without it, click the **Create a Quote** card.
 
-## Step 2: Initiate Quote Creation from the TurboQuote Quotes List Page
+![The home page with Build a quote highlighted under the chat box](/img/turboquote/step-02.png)
 
-Access the TurboQuote module directly to begin creating a new quote. This will transition to the quote creation interface where detailed quote information can be provided.
+## Step 2: Choose the Customer {#step-11-select-the-contact-card-for-the-new-quote}
 
-**Instruction:**
+On **Who is this quote for?**, click the contact who will receive and sign the quote. You can search by name, email or company.
 
-- Click the **+ New Quote** button located in the top-right toolbar of the quotes page.
+![The list of contacts with one contact card highlighted](/img/turboquote/step-12.png)
 
-![Initiate quote creation from the quotes list](/img/turboquote/step-02.png)
+If they are listed, go to Step 4. If the company is new, add it in Step 3. For a new person at a company you already have, click **Add new**, then **New contact**.
 
-<br/>
+## Step 3: Add a New Company {#step-3-open-the-add-new-menu-on-the-quote-creation-page}
 
-## Step 3: Open the Add New Menu on the Quote Creation Page
+1. In the top right corner, click **Add new**.
 
-Access options to add new contacts or related items while building the quote. This menu exposes additional creation flows necessary for completing the quote setup.
+   ![The contact list with the Add New button highlighted](/img/turboquote/step-04.png)
 
-**Instruction:**
+   <span id="step-4-select-new-company-from-the-add-new-dropdown"></span>
 
-- Click the purple **Add New** button on the quote page to reveal more creation options.
+2. Click **New company**.
 
-![Open the Add New menu](/img/turboquote/step-03.png)
+   ![The Add New menu open with New Company highlighted](/img/turboquote/step-05.png)
 
-<br/>
+   <span id="step-5-focus-the-company-name-field-in-the-create-company-form"></span>
 
-## Step 4: Select New Company from the Add New Dropdown
+3. Type the **Company name**.
 
-Create a new company record to associate with the quote. This ensures the quote is linked to an up-to-date company profile for accurate tracking and communication.
+   ![The new company form with the Company Name box highlighted](/img/turboquote/step-06.png)
 
-**Instruction:**
+   <span id="step-6-open-industry-selection-options-in-create-company-form"></span>
+   <span id="step-7-choose-an-industry-from-the-dropdown"></span>
 
-- Click the **New Company** option in the dropdown menu under the **Add New** button.
+4. If you want, click **Industry** and pick one, or type a name to create it. The company's email, phone, city, state and country are optional too.
 
-![Select New Company from dropdown](/img/turboquote/step-04.png)
+   ![The new company form with the arrow of the Industry box highlighted](/img/turboquote/step-07.png)
 
-<br/>
+   ![The Industry list open with Construction highlighted](/img/turboquote/step-08a.png)
 
-## Step 5: Focus the Company Name Field in the Create Company Form
+   <span id="step-8-edit-the-contact-name-field-in-the-create-company-form"></span>
 
-Begin entering the company's name, which is the primary identifier for the new company record.
+5. Under **Contact 1**, type the person's **Name**.
 
-**Instruction:**
+   ![The contact's Name box highlighted under Contact 1](/img/turboquote/step-08b.png)
 
-- Click on the **Company Name** text input field at the top of the Create Company form to activate text entry.
+   <span id="step-9-enter-the-contact-email-address"></span>
 
-![Focus the Company Name field](/img/turboquote/step-05.png)
+6. Type their **Email**. Quotes are sent to it.
 
-<br/>
+   ![The contact's Email box highlighted under Contact 1](/img/turboquote/step-10.png)
 
-## Step 6: Open Industry Selection Options in Create Company Form
+   <span id="step-10-submit-the-create-company-form"></span>
 
-Access the interface to select an industry or create a new one, specifying the business category associated with the company.
+7. Click **Create company**.
 
-**Instruction:**
+   ![The filled-in company form with the Create Company button highlighted](/img/turboquote/step-11.png)
 
-- Click the icon button at the right side of the **Select or create industry...** field within the Create Company form.
+The new contact is chosen for you and **Quote details** opens.
 
-![Open industry selection options](/img/turboquote/step-06.png)
+## Step 4: Fill In the Quote Details {#step-13-name-your-quote}
 
-<br/>
+1. In **Quote name**, type a name your customer will recognize. They see it when you send the quote for signature.
 
-## Step 7: Choose an Industry from the Dropdown
+   ![The Quote Details window with the Quote Name box highlighted](/img/turboquote/step-13b.png)
 
-Define the company's industry by selecting the appropriate preset industry from the dropdown list.
+2. Check the **Currency**. Only products and bundles in this currency can be added.
+3. Under **Quote type**, choose **One-time**, **Fixed term** or **Auto-renewing**.
+4. Set the **Valid until** date. It starts 30 days from today. If you charge tax, turn it on under **Tax**.
 
-**Instruction:**
+The **Quote number** is assigned when you create the quote. To change its format, see [How to Configure Quote Numbering](./How-to-Configure-Quote-Numbering.md).
 
-- Click on the desired industry option (e.g. **Construction (Default)**) in the Industry dropdown list to select it for the company.
+## Step 5: Create the Quote {#step-12-submit-the-completed-quote}
 
-![Choose industry from dropdown](/img/turboquote/step-07.png)
+In the bottom right corner, click **Create quote**.
 
-<br/>
+![The Quote Details window with the Create Quote button highlighted](/img/turboquote/step-13a.png)
 
-## Step 8: Edit the Contact Name Field in the Create Company Form
+<span id="summary"></span>
 
-Focus on the primary contact's name field to enter or modify the contact person's full name.
-
-**Instruction:**
-
-- Click on the **Name** text input field under the **Contact 1** section in the Create Company form to activate the text cursor.
-
-![Focus the contact name field](/img/turboquote/step-08a.png)
-
-![Enter the contact name](/img/turboquote/step-08b.png)
-
-<br/>
-
-## Step 9: Enter the Contact Email Address
-
-Prepare to enter or update the email address for the primary contact, which is essential for communication related to the quote.
-
-**Instruction:**
-
-- Click on the email address text input field under **Contact 1** in the Create Company form to focus it for editing.
-
-![Enter the contact email address](/img/turboquote/step-09.png)
-
-<br/>
-
-## Step 10: Submit the Create Company Form
-
-Complete the creation of the new company record along with its associated contact details by submitting the form.
-
-**Instruction:**
-
-- Click the **Create Company** button located at the bottom-right of the modal to submit the form.
-
-![Submit the Create Company form](/img/turboquote/step-10.png)
-
-<br/>
-
-## Step 11: Select the Contact Card for the New Quote
-
-Associate the newly created contact with the quote by selecting their contact card.
-
-**Instruction:**
-
-- Click on the contact card labeled with the contact's name to select this contact for the quote.
-
-![Select the contact card](/img/turboquote/step-11.png)
-
-<br/>
-
-## Step 12: Submit the Completed Quote
-
-Finalize and create the new quote record by submitting the detailed quote information after linking company and contact.
-
-**Instruction:**
-
-- Click the blue **Create Quote** button at the bottom-right of the Quote Details dialog to submit and create the quote.
-
-![Submit the completed quote](/img/turboquote/step-12.png)
-
-<br/>
-
-## Step 13: Name Your Quote
-
-Name the quote appropriately to identify it clearly for future reference and client communication.
-
-**Instruction:**
-
-- Click on the **Quote Name** text input field at the top of the Quote Details modal to begin typing the quote name.
-
-![Focus the quote name field](/img/turboquote/step-13a.png)
-
-![Enter the quote name](/img/turboquote/step-13b.png)
-
-<br/>
-
-## Summary
-
-You've successfully created a new quote in TurboQuote! Here's a recap of what you accomplished:
-
-1. Initiated a new quote from the TurboDocx home screen or TurboQuote quotes list
-2. Created a new company record with industry classification
-3. Added contact details including name and email
-4. Selected the contact for the quote and submitted the final quote
-
-Your quote is now ready for you to add line items, pricing, and any additional details before sending it to your client.
+Your draft opens, ready for its line items. Next, [add a product](./Adding-a-New-Product.md). When the quote is complete, click **Preview & send**.

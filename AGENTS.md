@@ -31,11 +31,40 @@ When adding new docs or refreshing a guide, use the guidewright skills so screen
 - **`/guidewright-capture`** — drive the live UI, capture screenshots, and draw red boxes on the exact element each step references. Use for new step-by-step guides or when the UI changed and screenshots are stale.
 - **`/guidewright-review`** — walk the path a doc describes in the live product and get prioritized UX feedback. Use before shipping a new or heavily edited guide.
 
+## Adding a page: give it an area
+
+The site has three areas: **Guides** (using the app), **Integrations** and **Developers** (code). Every page sits in exactly one, listed by hand in `sidebars.js`; `scripts/areas.test.mjs` fails when a page is missing, listed twice, or in the wrong area.
+
+1. Add the page to a group in `sidebars.js`. The name in the menu is the page's `sidebar_label`, or the label there.
+2. Search shows a chip for each area and product. The chip comes from the page's address (`src/utils/docsBucket.mjs`); a developer page in a product folder is named `API-…` or gets a rule there.
+3. Keep app steps and code on separate pages that link to each other. Do not mix them.
+4. When a page or heading moves, keep the old address (redirects in `docusaurus.config.js`) and the old anchor (`{#old-id}` on a heading, or `<span id="old-id"></span>`).
+
+### Guide pattern
+
+- Start with one or two sentences on what the reader gets, then `<div className="dx-meta">` with a short list: time, what you need.
+- `## Step 1: Do something` draws a numbered step. Put one action in each numbered line, with the picture right after it. A step with its own `###` headings is shown as plain text instead.
+- Optional parts go in `<details><summary>Optional: … <small>2 min read</small></summary>`.
+- Two callouts only: `:::note` (useful to know) and `:::warning` (cannot be undone, or reaches a real person).
+- Pictures show example values only: no real names, emails, IDs or browser bars.
+
+## How search works
+
+People and AI agents share one engine, `src/search/core.mjs`. The build writes two indexes from the same pages: `agent-search-index.json` (answers `/.well-known/search?q=` in `functions/_middleware.js`) and `search-index.json` (the search window in `src/search/`).
+
+- **A search should find a page by another name:** add the name to `src/search/names.mjs`. The menu label already counts.
+- **A question needs an answer, not a page:** add it to `src/search/answers.mjs`, with the words the page must keep.
+- **Before you change ranking:** add the failing search to `scripts/search-benchmark.json`, build, then run `npm run search:eval`. The right page must come first in 90% or more of searches, for app readers, developers and agents apart.
+- `src/search/core.mjs`, `scripts/search-index.mjs`, `scripts/search-eval.mjs` and `functions/_middleware.js` are shared with the turbodocx.com site. Keep them in step.
+
 ## Common commands
 
 ```bash
 npm start          # Docusaurus dev server
 npm run build      # Build static site
+npm test           # Unit tests (node:test)
+npm run check:md   # Check the build's markdown twins and agent files
+npm run search:eval # Score search against the benchmark (needs a build)
 npm run serve      # Serve production build locally
 npm run clear      # Clear Docusaurus cache
 ```

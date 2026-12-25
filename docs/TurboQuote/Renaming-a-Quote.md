@@ -16,115 +16,69 @@ keywords:
 
 # Renaming a Quote
 
-A quote's name is not just a label in your quotes list. When you send a quote for signature, that
-name is **copied onto the signature document** — it is what your signer sees in the request email
-and on the signed PDF. This guide shows you where to rename a quote, and when you can still do it.
+Change a draft quote's name from the quote itself or from the quotes list. The name matters: your signer sees it in the request email and on the signed PDF.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you will know how to:
+- **About 1 minute**
+- You need: a quote that is still a **draft**
 
-- ✏️ **Rename a quote in place** from the quote page
-- 📋 **Rename a quote from the quotes list**, without opening it
-- 🧾 **Clean up a duplicated quote's name** before it reaches a client
-- ⏱️ **Recognise when it is too late** to rename
+</div>
 
-:::caution Rename before you send
-Renaming is only available while a quote is a **draft**. Once you send a quote, its name is locked
-— the signature request has already gone out under that name. If you spot a wrong name after
-sending, void the request and send a new one.
+<span id="what-youll-accomplish"></span>
+
+:::warning
+Rename before you send. Once a quote is sent, its name is locked, because the signature request has already gone out under that name.
 :::
-
-<br/>
 
 ## Why the name matters
 
-Two ordinary actions produce a name you probably don't want a client to read:
+When you send a quote, its name is copied onto the signature document. A duplicated quote often has a name you don't want a client to read:
 
-| How you got here | The name you end up with |
+| How you got here | The suggested name |
 |---|---|
 | You **duplicated** a quote to reuse its line items | `Copy of Acme Q3 Proposal` |
 | You duplicated the copy again | `Copy of Copy of Acme Q3 Proposal` |
 
-If you send either of those without renaming, `Copy of Acme Q3 Proposal` is the title on the
-signature request your client receives. Renaming takes a couple of seconds and happens before the
-send, so it never reaches them.
-
-:::tip Renewals don't do this
-Renewing an expired quote is different from duplicating one. A renewal is the **same deal
-re-issued**, so it keeps the original quote's name — no `Copy of` prefix, no matter how many times
-you renew it. Only an explicit duplicate adds the prefix.
-:::
-
-<br/>
+Renewing an expired quote is different. A renewal is the same deal issued again, so it keeps the original name however many times you renew it.
 
 ## Option 1: Rename from the quote page
 
-Use this when you already have the quote open — for example, right after duplicating it.
+Use this when the quote is already open.
 
-**Instruction:**
+1. Click the **quote name** at the top of the page.
+2. Type the new name.
+3. Press **Enter**, or click anywhere else, to save. To keep the old name, type it back before you leave the box.
 
-- Open the quote you want to rename.
-- Click the **quote name** in the page header. It turns into an editable text field.
-- Type the new name.
-- Press **Enter**, or click anywhere outside the field, to save.
-
-The name saves immediately — there is no separate Save button. If the save fails, the field stays
-open with your text still in it so you can try again without retyping.
-
-<br/>
+If the save fails, you see a message and the old name comes back. Type the new name again.
 
 ## Option 2: Rename from the quotes list
 
-Use this when you want to fix a name without opening the quote.
+Use this to fix a name without opening the quote.
 
-**Instruction:**
-
-- Go to your **quotes list**.
-- Find the quote you want to rename.
-- Click the **⋮ (three dots)** action menu on that quote's card or row.
-- Choose **Rename**.
-- Type the new name in the dialog and click **Rename**.
-
-<br/>
+1. In the left menu, under **TurboQuote**, click **Quotes**.
+2. On the quote's card or row, click **⋮**.
+3. Click **Rename**.
+4. In **Quote name**, type the new name and click **Rename**.
 
 ## Naming rules
 
-A few rules apply wherever you rename:
-
 | Rule | What happens |
 |---|---|
-| Blank names are not allowed | A name of only spaces is rejected — a quote must have a real name |
+| A quote must have a name | A blank name isn't saved. On the quote page, the old name comes back |
 | Extra spaces are removed | `  Acme Q3  ` is saved as `Acme Q3` |
-| Spaces inside the name are kept | `Acme  Corp` keeps both spaces — only the ends are trimmed |
-| Maximum length is 255 characters | Longer names are rejected; the check runs after trimming |
-
-<br/>
+| Spaces inside the name are kept | `Acme  Corp` keeps both spaces |
+| The longest name is 255 characters | The box stops there |
 
 ## When renaming is unavailable
 
-The **Rename** option is visible but greyed out once a quote leaves draft status — after it has
-been sent, accepted, declined, or voided. This is deliberate: the signature request has already
-been delivered under the current name, and quietly changing the title of a document someone has
-already received would be misleading.
+**Rename** is greyed out once a quote is no longer a draft: after it is sent, accepted, declined or voided. Your client already has the document under its current name.
 
-If you need a different name on a quote you have already sent:
+To use a different name on a quote you have sent, and that isn't signed yet:
 
-1. **Void** the existing signature request.
-2. **Duplicate** the quote.
-3. **Rename** the new draft.
-4. **Send** the renamed draft.
+1. In the quotes list, click **⋮** on the quote, then **Void quote**.
+2. Click **⋮** again, then **Duplicate**.
+3. Type the name you want for the copy.
+4. Send the new draft.
 
-<br/>
-
-## Summary
-
-Here's what to remember:
-
-1. A quote's name becomes the **signature document's name** when you send it
-2. Rename from the **quote page header** or the **⋮ menu** in the quotes list
-3. Duplicates arrive as `Copy of …` — rename them before sending
-4. Renewals keep the original name and never accumulate `Copy of` prefixes
-5. Renaming is **draft-only**; after sending, void and re-send instead
-
-Your quote now carries a name you're happy for a client to read.
+<span id="summary"></span>

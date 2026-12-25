@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { apiJsxToMarkdown } from './api-twin.mjs';
+import { buildReaderIndex, namesFor } from './reader-index.mjs';
 import { buildSearchIndex } from './search-index.mjs';
+import { DEV_BUCKETS, docsBucket } from '../src/utils/docsBucket.mjs';
 
 const SITE = 'https://docs.turbodocx.com';
 // Search for Agents advertisement in every twin's frontmatter; the HTML pages carry the
@@ -23,6 +25,7 @@ export const AGENT_FRONTMATTER = [
   '  method: "GET"',
   `  documentation: "${SITE}/.well-known/search"`,
 ].join('\n');
+const audienceOf = (route) => (DEV_BUCKETS.includes(docsBucket(route)) ? 'developers' : 'app');
 const errors = [];
 const fail = (file, msg) => errors.push({ file, msg });
 
@@ -135,6 +138,10 @@ function rewriteBody(body, page, ctx) {
         .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (m, bang, text, href) =>
           bang ? `![${text}](${href.replace(/^\/(?!\/)/, `${SITE}/`)})` : link(text, href),
         )
+        // Old #anchors kept for the web page, and the reading time of a folded part, mean nothing here.
+        .replace(/^(#{1,6} .*?) *\{#[^}\s]+\}$/gm, '$1')
+        .replace(/<span id="[^"]*"><\/span>/g, '')
+        .replace(/ *<small>[^<]*<\/small>(?=<\/summary>)/g, '')
         .replace(/^# /gm, (h) => (h1Seen++ ? '## ' : h));
     })
     .join('');
@@ -149,10 +156,13 @@ function frontmatter(page, body) {
     url: meta.url || `${SITE}/${page.route}`,
   };
   // JSON strings are valid YAML scalars, so a title with ':' stays safe.
-  return Object.entries(fm)
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}: ${JSON.stringify(v)}`)
-    .join('\n');
+  return [
+    ...Object.entries(fm)
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}: ${JSON.stringify(v)}`),
+    // Who the page is for, so an agent can prefer steps in the app or code.
+    `audience: ${audienceOf(`/${page.route}`)}`,
+  ].join('\n');
 }
 
 const stripFrontmatter = (md) => md.replace(/^---\n[\s\S]*?\n---\n+/, '');
@@ -216,7 +226,7 @@ function run(out, write) {
     }
 
     const md = fs.readFileSync(p.md, 'utf8');
-    if (!/^---\ntitle: .+\n(description: .+\n)?url: .+\n/.test(md)) fail(p.md, 'missing title/description/url frontmatter');
+    if (!/^---\ntitle: .+\n(description: .+\n)?url: .+\naudience: (app|developers)\n/.test(md)) fail(p.md, 'missing title/description/url/audience frontmatter');
     if (!md.startsWith('---\n') || !md.split('\n---\n')[0].includes(`\n${AGENT_FRONTMATTER}`)) fail(p.md, 'missing the agent: (Search for Agents) frontmatter block');
     if (!p.html.includes('name="agent:endpoint"')) fail(p.file, 'missing <meta name="agent:endpoint"> (docusaurus.config.js themeConfig.metadata)');
     if (!/^# \S/m.test(md)) fail(p.md, 'has no "# H1" heading');
@@ -263,22 +273,24 @@ function run(out, write) {
   // Search for Agents index (functions/_middleware.js answers /.well-known/search from it).
   if (write) {
     const indexed = pages.filter((p) => !p.noindex && fs.existsSync(p.md));
-    const index = buildSearchIndex(
-      indexed.map((p) => {
-        const md = fs.readFileSync(p.md, 'utf8');
-        const fm = md.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
-        const field = (k) => {
-          const v = fm.match(new RegExp(`^${k}: (.+)$`, 'm'))?.[1];
-          return v ? JSON.parse(v) : '';
-        };
-        return { title: field('title'), description: field('description'), url: `${SITE}${p.mdUrl}`, body: stripFrontmatter(md) };
-      }),
-    );
+    const contents = indexed.map((p) => {
+      const md = fs.readFileSync(p.md, 'utf8');
+      const fm = md.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+      const field = (k) => {
+        const v = fm.match(new RegExp(`^${k}: (.+)$`, 'm'))?.[1];
+        return v ? JSON.parse(v) : '';
+      };
+      const route = `/${p.route}`;
+      return { route, html: p.html, title: field('title'), description: field('description'), url: `${SITE}${p.mdUrl}`, body: stripFrontmatter(md), names: namesFor({ route, html: p.html, title: field('title') }), audience: audienceOf(route) };
+    });
+    const index = buildSearchIndex(contents);
     if (index.docs.length !== twins) fail('agent-search-index.json', `${index.docs.length} pages indexed, ${twins} twins`);
     for (const d of index.docs) if (!d.t || Object.keys(d.k).length === 0) fail('agent-search-index.json', `${d.u} has no title or terms`);
     fs.writeFileSync(path.join(out, 'agent-search-index.json'), JSON.stringify(index));
+    // The search window's index (src/search). Written after the bundle, so its name cannot carry a hash.
+    fs.writeFileSync(path.join(out, 'search-index.json'), JSON.stringify(buildReaderIndex({ index, pages: contents })));
   }
-  if (!fs.existsSync(path.join(out, 'agent-search-index.json'))) fail('agent-search-index.json', 'missing; postbuild did not write it');
+  for (const f of ['agent-search-index.json', 'search-index.json']) if (!fs.existsSync(path.join(out, f))) fail(f, 'missing; postbuild did not write it');
 
   for (const u of ctx.unresolved) console.log(`::warning::unlinked ${u} (target page is not built, e.g. a draft)`);
   console.log(

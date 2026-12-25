@@ -1,7 +1,7 @@
 ---
 title: Deliverable SDK
 sidebar_position: 8
-sidebar_label: Deliverable
+sidebar_label: Deliverable SDK
 description: 'Deliverable SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: generate, list, update and download documents from templates.'
 keywords:
 - turbodocx deliverable javascript

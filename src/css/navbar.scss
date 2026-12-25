@@ -1,163 +1,227 @@
-[data-theme="dark"] .navbar--fixed-top {
-  position: sticky;
-  color: #F8F9FA;
-  height: 4.375rem;
-  background-color: #0f1419;
-  border-bottom: 1px solid #21262d;
-}
-
-[data-theme="dark"] .navbar__items--right {
-  [class^="toggle"] {
-    .clean-btn {
-      position: relative;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 10px;
-      background-image: url("../../static/buttons/darkslider.png") !important;
-      background-position: center;
-      background-repeat: no-repeat;
-      svg {
-        display: none;
-      }
-      .clean-btn:hover {
-        background-color: transparent !important;
-      }
-    }
-  }
-}
-
-.navbar__items--right {
-  [class^="toggle"] {
-    .clean-btn {
-      position: relative;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 10px;
-      background-image: url("../../static/buttons/slider.png");
-      background-position: center;
-      background-repeat: no-repeat;
-      svg {
-        display: none;
-      }
-
-      .clean-btn:hover {
-        background-color: transparent !important;
-      }
-    }
-  }
-}
-
-[data-theme="dark"] .navbar-sidebar__brand {
-  [class^="toggle"] {
-    position: relative;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    background-image: url("../../static/buttons/darkslider.png") !important;
-    background-position: center;
-    background-repeat: no-repeat;
-    svg {
-      display: none;
-    }
-
-    svg:hover {
-      background-color: red !important;
-    }
-  }
-
-  .clean-btn:hover {
-    background-color: transparent !important;
-  }
-}
-
-.navbar-sidebar__brand {
-  [class^="toggle"] {
-    position: relative;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    background-image: url("../../static/buttons/slider.png") !important;
-    background-position: center;
-    background-repeat: no-repeat;
-    svg {
-      display: none;
-    }
-
-    .clean-btn:hover {
-      background-color: transparent !important;
-    }
-  }
-}
-
-[data-theme="light"] .navbar--fixed-top {
-  position: sticky;
-  color: #212529;
-  top: 0;
-  height: 4.375rem;
-  z-index: var(--ifm-z-index-fixed);
-  background-color: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  // background: radial-gradient(ellipse 200px 100px at 100% 90%, rgba(#FF7070, 20%) 40%, transparent 90%) no-repeat;
-  .navbar__inner {
-    // background: radial-gradient(ellipse 200px 100px at 90% 40%, rgba(#FF7070, 20%) 40%, transparent 90%) no-repeat;
-    // background-color: transparent;
-    // background: radial-gradient(ellipse 315.122px 352.987px at 80% 40%, rgba(#FF7070, var(--ellipis-transparency)) 40%, transparent 90%) no-repeat;
-    // // background-color: black;
-    background-size: 100% 200%;
-    // animation: gradientAnimation 10s ease infinite;
-    overflow: visible;
-    border: none;
-    //  backdrop-filter: blur(25px) saturate(180%);
-    //   -webkit-backdrop-filter: blur(25px) saturate(180%);
-    //   background-color: transparent;
-  }
-}
-
+// The top bar: logo, the three areas, search, the app and the theme.
 .navbar {
-  @media (min-width: 1400px) {
-    padding-left: 3em;
-    padding-right: 3em;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--dx-line);
+  box-shadow: none;
+  &__inner {
+    align-items: stretch;
+    gap: 20px;
   }
-  max-width: 100vw;
-
-  .navbar__inner {
-    display: flex;
+  &__items {
+    flex: 0 1 auto;
+    gap: 0;
+  }
+  // Search sits between the areas and the right side, centred in the free space.
+  &__items:not(.navbar__items--right) {
+    flex: 1;
+    > [class*='navbarSearchContainer'] {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      margin: 0 0 0 20px;
+      padding: 0;
+    }
+  }
+  &__items--right {
+    flex: none;
+    gap: 8px;
+  }
+  &__brand {
+    gap: 10px;
+    margin-right: 20px;
+    font-size: 16px;
+    &:hover {
+      color: var(--dx-ink);
+    }
+  }
+  &__logo {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    img {
+      height: 28px;
+      border-radius: 7px;
+    }
+  }
+  &__title {
+    font-weight: 600;
+    // "TurboDocx Docs": the second word is quieter (docusaurus.config.js, navbar.title)
+    &::after {
+      margin-left: 10px;
+      color: var(--dx-mute);
+      content: 'Docs';
+      font-weight: 500;
+    }
+  }
+  &__items .navbar__link {
+    display: inline-flex;
     align-items: center;
-    height: 100%;
+    align-self: stretch;
+    padding: 0 12px;
+    border-bottom: 2px solid transparent;
+    color: var(--dx-ink2);
+    font-size: 14px;
+    font-weight: 500;
+    &:hover {
+      color: var(--dx-ink);
+    }
+    &--active {
+      border-bottom-color: var(--dx-pri);
+      color: var(--dx-pri-ink);
+    }
   }
-
-  .navbar__link {
-    transition: color 0.2s ease, opacity 0.2s ease;
+  &__items .dx-open-app {
+    align-self: center;
+    padding: 0 12px;
+    border: 1px solid var(--dx-line2);
+    color: var(--dx-ink);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  &__items > [class*='colorModeToggle'] button,
+  &__toggle {
+    border-radius: 8px;
+    color: var(--dx-ink2);
+    &:hover {
+      background: var(--dx-hover);
+      color: var(--dx-ink);
+    }
   }
 }
+// The link that leaves the docs carries its own icon where it matters.
+[class^='iconExternalLink'] {
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+}
 
-@media (max-width: 767px) {
+@media (min-width: 997px) and (max-width: 1240px) {
+  .navbar .dx-trigger {
+    width: 300px;
+  }
+}
+@media (max-width: 996px) {
+  .navbar {
+    padding: 0 8px 0 4px;
+    &__items .navbar__link {
+      display: none; // in the menu instead
+    }
+    &__inner {
+      gap: 4px;
+    }
+    &__toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: auto 0;
+      padding: 0;
+    }
+    &__brand {
+      margin-right: 8px;
+    }
+    &__items:not(.navbar__items--right) > [class*='navbarSearchContainer'] {
+      position: static;
+      justify-content: flex-end;
+      margin: 0;
+    }
+  }
+}
+@media (max-width: 599px) {
   .navbar__title {
-    display: none !important;
+    font-size: 0; // the mark says TurboDocx; the word "Docs" stays
+    &::after {
+      margin: 0;
+      color: var(--dx-ink);
+      font-size: 16px;
+      font-weight: 600;
+    }
   }
 }
 
-.navbar__logo {
-  min-width: 1.84588rem;
-  min-height: 1.6875rem;
-  flex-shrink: 0;
-
-  img {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+// Phone menu
+.navbar-sidebar {
+  background: var(--dx-surface);
+  &__brand {
+    height: 56px;
+    padding: 0 8px 0 16px;
+    border-bottom: 1px solid var(--dx-line);
+    box-shadow: none;
   }
-}
-
-#__docusaurus
-  > nav
-  > div.navbar__inner
-  > div.navbar__items.navbar__items--right
-  > div.toggle_node_modules-\@docusaurus-theme-classic-lib-theme-ColorModeToggle-styles-module.colorModeToggle_node_modules-\@docusaurus-theme-classic-lib-theme-Navbar-Content-styles-module
-  > button
-  > svg.lightToggleIcon_node_modules-\@docusaurus-theme-classic-lib-theme-ColorModeToggle-styles-module {
-  color: black;
+  &__items {
+    height: calc(100% - 56px);
+  }
+  &__item {
+    padding: 8px;
+  }
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+  &__back {
+    top: 0;
+    width: auto;
+    min-height: 44px;
+    margin: 0 0 8px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--dx-subtle);
+    color: var(--dx-ink);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  // The three areas, each with a line saying what it holds.
+  .dx-area {
+    display: block;
+    position: relative;
+    min-height: 64px;
+    padding: 10px 36px 10px 12px;
+    border-bottom: 1px solid var(--dx-line);
+    border-radius: 0;
+    color: var(--dx-ink);
+    font-size: 15px;
+    font-weight: 600;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 14px 0 auto;
+      width: 10px;
+      background: var(--ifm-breadcrumb-separator) center / contain no-repeat;
+      filter: var(--ifm-breadcrumb-separator-filter);
+    }
+    &::after {
+      display: block;
+      color: var(--dx-mute);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 18px;
+    }
+    &--guides::after {
+      content: 'Using TurboDocx in the app, no code';
+    }
+    &--integrations::after {
+      content: 'Salesforce, Wrike, HubSpot and more';
+    }
+    &--developers::after {
+      content: 'Code, API and SDKs';
+    }
+  }
+  // Leaving the docs is the last thing in the menu.
+  &__item > .menu__list {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    > li:has(.dx-open-app) {
+      margin-top: auto;
+    }
+  }
+  .dx-open-app {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+  }
 }

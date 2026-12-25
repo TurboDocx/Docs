@@ -29,259 +29,52 @@ keywords:
 
 # Microsoft Teams Integration
 
-<div style={{
-  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-  borderRadius: '12px',
-  padding: '2rem',
-  margin: '2rem 0',
-  color: 'white',
-  textAlign: 'center'
-}}>
-  <h2 style={{color: 'white', marginBottom: '1rem'}}>🚀 Coming Soon</h2>
-  <p style={{fontSize: '1.1rem', marginBottom: '0', opacity: '0.9'}}>Transform your Microsoft Teams meetings into professional documents and presentations with AI-powered automation.</p>
-</div>
+The Microsoft Teams integration is not available yet. It will turn your Teams meeting transcripts into documents and presentations. This page lists what is planned, and how to get updates or join the beta.
+
+:::note
+Teams is marked **Planned** in the TurboDocx app, so you can't connect it yet.
+:::
 
 ## What's Coming
 
-We're actively developing a comprehensive Microsoft Teams integration that will revolutionize how you handle meeting documentation and follow-ups. Here's what you can expect:
+<span id="-planned-features"></span>
 
-### 🎯 Planned Features
+| Area | Planned features |
+|---|---|
+| **Meeting documentation** | Convert Teams meeting transcripts into formatted documents, generate meeting minutes with action items, create follow-up reports automatically, and extract key decisions and takeaways |
+| **Presentation generation** | Turn discovery calls into client presentations, create pitch decks from meeting discussions, generate training materials from sessions, and build project proposals from requirement gatherings |
+| **AI automation** | Extract content from transcripts, format and structure it, generate documents that fit the context, and trigger workflows automatically |
+| **Connection** | Direct access to Teams cloud recordings, secure OAuth sign-in, real-time transcript processing, and multi-tenant support |
 
-<div style={{
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-  gap: '1.5rem',
-  margin: '2rem 0'
-}}>
+### Document Types You'll Be Able to Create {#-document-types-youll-be-able-to-create}
 
-<div style={{
-  background: 'var(--ifm-color-emphasis-100)',
-  padding: '1.5rem',
-  borderRadius: '8px',
-  border: '1px solid var(--ifm-color-emphasis-300)'
-}}>
-  <h4>📄 Meeting Documentation</h4>
-  <ul>
-    <li>Convert Teams meeting transcripts into formatted documents</li>
-    <li>Generate meeting minutes with action items</li>
-    <li>Create follow-up reports automatically</li>
-    <li>Extract key decisions and takeaways</li>
-  </ul>
-</div>
+- **Business documents:** meeting summaries and action items, project status reports, client consultation notes, team retrospectives
+- **Sales and marketing:** customer discovery presentations, sales proposals, product demo follow-ups, marketing campaign briefs
+- **Training and education:** workshop documentation, training session summaries, educational content, knowledge base articles
+- **HR and operations:** interview documentation, team meeting notes, process documentation, compliance reports
 
-<div style={{
-  background: 'var(--ifm-color-emphasis-100)',
-  padding: '1.5rem',
-  borderRadius: '8px',
-  border: '1px solid var(--ifm-color-emphasis-300)'
-}}>
-  <h4>📊 Presentation Generation</h4>
-  <ul>
-    <li>Turn discovery calls into client presentations</li>
-    <li>Create pitch decks from meeting discussions</li>
-    <li>Generate training materials from sessions</li>
-    <li>Build project proposals from requirement gatherings</li>
-  </ul>
-</div>
-
-<div style={{
-  background: 'var(--ifm-color-emphasis-100)',
-  padding: '1.5rem',
-  borderRadius: '8px',
-  border: '1px solid var(--ifm-color-emphasis-300)'
-}}>
-  <h4>🤖 AI-Powered Automation</h4>
-  <ul>
-    <li>Intelligent content extraction from transcripts</li>
-    <li>Smart formatting and structuring</li>
-    <li>Context-aware document generation</li>
-    <li>Automated workflow triggers</li>
-  </ul>
-</div>
-
-<div style={{
-  background: 'var(--ifm-color-emphasis-100)',
-  padding: '1.5rem',
-  borderRadius: '8px',
-  border: '1px solid var(--ifm-color-emphasis-300)'
-}}>
-  <h4>🔄 Seamless Integration</h4>
-  <ul>
-    <li>Direct access to Teams cloud recordings</li>
-    <li>OAuth-based secure authentication</li>
-    <li>Real-time transcript processing</li>
-    <li>Multi-tenant support</li>
-  </ul>
-</div>
-
-</div>
-
-### 🎨 Document Types You'll Be Able to Create
-
-**📋 Business Documents**
-- Meeting summaries and action items
-- Project status reports
-- Client consultation notes
-- Team retrospective documents
-
-**📈 Sales & Marketing Materials**
-- Customer discovery presentations
-- Sales proposal documents
-- Product demo follow-ups
-- Marketing campaign briefs
-
-**🎓 Training & Education**
-- Workshop documentation
-- Training session summaries
-- Educational content creation
-- Knowledge base articles
-
-**💼 HR & Operations**
-- Interview documentation
-- Team meeting notes
-- Process documentation
-- Compliance reports
-
-
-## Why Teams Integration Matters
-
-<div style={{
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1rem',
-  margin: '2rem 0'
-}}>
-
-<div style={{
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1rem',
-  padding: '1rem',
-  background: 'var(--ifm-color-emphasis-100)',
-  borderRadius: '6px'
-}}>
-  <div style={{fontSize: '2rem'}}>⚡</div>
-  <div>
-    <strong>Accelerate Post-Meeting Workflows</strong><br/>
-    <small>Eliminate manual note-taking and document creation after every Teams meeting</small>
-  </div>
-</div>
-
-<div style={{
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1rem',
-  padding: '1rem',
-  background: 'var(--ifm-color-emphasis-100)',
-  borderRadius: '6px'
-}}>
-  <div style={{fontSize: '2rem'}}>🎯</div>
-  <div>
-    <strong>Improve Meeting ROI</strong><br/>
-    <small>Transform every Teams meeting into actionable, professional deliverables</small>
-  </div>
-</div>
-
-<div style={{
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1rem',
-  padding: '1rem',
-  background: 'var(--ifm-color-emphasis-100)',
-  borderRadius: '6px'
-}}>
-  <div style={{fontSize: '2rem'}}>🤝</div>
-  <div>
-    <strong>Enhance Team Collaboration</strong><br/>
-    <small>Create consistent documentation standards across all Teams meetings</small>
-  </div>
-</div>
-
-<div style={{
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1rem',
-  padding: '1rem',
-  background: 'var(--ifm-color-emphasis-100)',
-  borderRadius: '6px'
-}}>
-  <div style={{fontSize: '2rem'}}>📊</div>
-  <div>
-    <strong>Leverage Your Microsoft Investment</strong><br/>
-    <small>Maximize the value of your Teams platform with intelligent document automation</small>
-  </div>
-</div>
-
-</div>
+<span id="why-teams-integration-matters"></span>
 
 ## Stay Updated
 
-<div style={{
-  background: 'var(--ifm-color-info-contrast-background)',
-  border: '1px solid var(--ifm-color-info-dark)',
-  borderRadius: '8px',
-  padding: '2rem',
-  textAlign: 'center',
-  margin: '2rem 0'
-}}>
+<span id="-get-notified-when-teams-integration-launches"></span>
 
-### 📬 Get Notified When Teams Integration Launches
+Email [team@turbodocx.com](mailto:team@turbodocx.com?subject=Teams%20Integration%20Updates) with the subject "Teams Integration Updates" to:
 
-Want to be among the first to know when Microsoft Teams integration becomes available? We'll keep you updated on our progress and let you know as soon as it's ready for use.
-
-**Contact our team to:**
-- Get early access notifications
-- Provide input on feature priorities
+- Hear when the integration is ready
+- Tell us which features matter most to you
 - Schedule a preview demonstration
-- Discuss your specific Teams integration needs
-
-<div style={{marginTop: '1.5rem'}}>
-  <strong>📧 Email:</strong> <a href="mailto:team@turbodocx.com">{'team@turbodocx.com'}</a><br/>
-  <strong>💬 Subject:</strong> "Teams Integration Updates"
-</div>
-
-</div>
+- Discuss what your team needs from it
 
 ## Technical Preview
 
-<div style={{
-  background: 'var(--ifm-color-emphasis-100)',
-  border: '1px solid var(--ifm-color-emphasis-300)',
-  borderRadius: '8px',
-  padding: '1.5rem',
-  margin: '2rem 0'
-}}>
+<span id="-beta-testing-program"></span>
 
-### 🔬 Beta Testing Program
+We are looking for organizations to test the Teams integration. To join, email [team@turbodocx.com](mailto:team@turbodocx.com?subject=Teams%20Integration%20Beta) with the subject "Teams Integration Beta".
 
-We're looking for organizations to participate in our Teams integration beta testing program. Beta participants will get:
+You need:
 
-- **Early access** to Teams integration features
-- **Direct influence** on feature development
-- **Priority support** during implementation
-- **Reduced pricing** for early adopters
+- Active use of Microsoft Teams with cloud recording
+- Time to test and give feedback
 
-**Requirements for beta participation:**
-- Active Microsoft Teams usage with cloud recording
-- Willingness to provide feedback and testing
-
-<div style={{textAlign: 'center', marginTop: '1rem'}}>
-  <strong>Interested in beta testing?</strong><br/>
-  <a href="mailto:team@turbodocx.com?subject=Teams Integration Beta">Apply for Beta Access</a>
-</div>
-
-</div>
-
----
-
-<div style={{
-  textAlign: 'center',
-  padding: '2rem',
-  background: 'var(--ifm-color-emphasis-100)',
-  borderRadius: '8px',
-  marginTop: '3rem'
-}}>
-  <h3>🚀 The Future of Meeting Documentation</h3>
-  <p style={{fontSize: '1.1rem', marginBottom: '1rem'}}>Microsoft Teams integration will transform how your organization handles meeting follow-ups, documentation, and collaboration workflows.</p>
-  <p style={{marginBottom: '0'}}>Stay tuned for updates on availability and beta program announcements.</p>
-</div>
+Beta participants get early access, a say in how features are built, priority support during implementation, and reduced pricing for early adopters.

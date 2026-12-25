@@ -1,7 +1,7 @@
 ---
 title: Passcodes in Embedded Signing
 slug: /TurboSign/embedded-signing/passcodes
-sidebar_label: Passcodes in embedded signing
+sidebar_label: Passcodes
 sidebar_position: 4
 description: Request an email or SMS one-time passcode for embedded signers from your code, in every TurboDocx SDK language, and verify only your embedded signers by SMS while other signature requests stay passcode-free.
 keywords:

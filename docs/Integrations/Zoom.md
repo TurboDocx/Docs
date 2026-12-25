@@ -28,298 +28,207 @@ keywords:
 
 # Turn Your Zoom Meetings into Professional Documents & Presentations
 
-Transform your meeting recordings into professional documents automatically. TurboDocx's integration eliminates manual note-taking by converting meeting transcripts into polished deliverables, streamlining your post-meeting workflow.
+Connect Zoom to TurboDocx to turn your meeting transcripts into documents and presentations. You create a Zoom app once, enter its credentials in TurboDocx, then pick a transcript whenever you fill in a document.
 
-## What You Can Create
+<div className="dx-meta">
 
-- **📄 Meeting Summaries**: Convert discussions into formatted meeting minutes and action items
-- **📊 Client Presentations**: Turn discovery calls into compelling presentation decks
-- **📋 Project Proposals**: Use requirement gathering sessions to create detailed proposals
-- **📝 Follow-up Reports**: Generate comprehensive meeting reports with key takeaways
-- **💼 Sales Materials**: Transform prospect calls into customized sales presentations
-- **🔄 Automated Workflows**: Connect meeting transcripts directly to your document templates
+- You need: a Zoom account with **cloud recording** and transcription turned on
+- Admin rights to create a Zoom app, or help from your IT team
+- The **Administrator** role in TurboDocx
 
-<br/>
+</div>
 
-## Before You Begin
+<span id="what-you-can-create"></span>
 
-To use the Zoom integration, you'll need:
+You can use a transcript in meeting minutes and action items, client presentations, project proposals, follow-up reports and sales materials.
 
-- A Zoom account with **cloud recording** enabled
-- Administrative access to create a Zoom app (or assistance from your IT team)
-- Meeting recordings stored in Zoom's cloud (local recordings are not accessible)
+<span id="before-you-begin"></span>
 
-:::tip
-If you're not sure whether you have cloud recording enabled, check with your Zoom administrator or look for the "Cloud" option when you start recording a meeting.
+:::note
+TurboDocx can only read recordings stored in Zoom's cloud, not local ones. Not sure if you have cloud recording? Look for the "Cloud" option when you start recording a meeting, or ask your Zoom administrator.
 :::
 
-<br/>
+## Step 1: Create a Zoom App {#step-1-creating-your-zoom-app}
 
-## Step 1: Creating Your Zoom App
+<span id="navigate-to-the-zoom-marketplace"></span>
 
-The first step is to create a Zoom app that will allow TurboDocx to access your meeting transcripts. Don't worry - this is a one-time setup process that we'll walk you through step by step. <br/>
+**Sign in to the Zoom Marketplace.**
 
-### Navigate to the Zoom Marketplace
+1. Go to [marketplace.zoom.us](https://marketplace.zoom.us) and click **Sign In** in the top right corner.
 
-1. Open your web browser and go to [https://marketplace.zoom.us](https://marketplace.zoom.us)
+   ![The Zoom App Marketplace with the Sign in link highlighted](/img/zoom_integration/step1.png)
 
-<br/>
+2. Sign in with your Zoom account. Zoom takes you to [marketplace.zoom.us/user/build](https://marketplace.zoom.us/user/build).
 
-2. Click **"Sign In"** in the top right corner
+<span id="create-a-new-app"></span>
 
-![Zoom Marketplace Sign In](/img/zoom_integration/step1.png)
+**Create the app.**
 
-<br/>
+1. In the top right corner, open the **Develop** list and click **Build App**.
 
-3. Sign in with your Zoom account credentials
-<br/>
+   ![The Develop menu with Build app highlighted](/img/zoom_integration/step2.png)
 
-5. You'll be taken to [https://marketplace.zoom.us/user/build](https://marketplace.zoom.us/user/build)
+2. Choose **General App**. This type has the permissions needed to read your cloud recordings.
 
-<br/>
+   ![The window that asks what kind of app to create, with General App highlighted](/img/zoom_integration/step3.png)
 
-### Create a New App
+3. Click **Create**.
+4. Rename the app to "TurboDocx".
 
-1. In the top right corner, click the dropdown that says **"Develop"**
+   ![The app page with the name TurboDocx typed in the name field](/img/zoom_integration/Step4RenameTurboDocx.png)
 
-2. Select **"Build App"** from the dropdown
+<span id="configure-basic-information"></span>
+<span id="basic-information-tab"></span>
 
-![Step 2: Build App selection](/img/zoom_integration/step2.png)
+**Copy the app credentials.**
 
-<br/>
+1. On the **Basic Information** tab, leave the app as **User Managed**.
 
-3. In the dialog that appears, select **"General App"**
+   ![The Basic Information tab with User-managed selected](/img/zoom_integration/Step5UserManaged.png)
 
-![Step 3: General App selection](/img/zoom_integration/step3.png)
+2. Scroll down to **App Credentials** and copy the **Client ID** and **Client Secret**. You need both in Step 3.
 
-<br/>
+   ![The App Credentials section with the Client ID and Client Secret highlighted](/img/zoom_integration/Step6ClientIdAndSecret.png)
 
-4. Click **"Create"**
-5. **Rename your app to "TurboDocx"**
-
-![Step 4: Rename app to TurboDocx](/img/zoom_integration/Step4RenameTurboDocx.png)
-
-<br/>
-
-:::info Why General App?
-We use a "General App" because it provides the specific permissions needed to access your cloud recordings safely and securely.
+:::warning
+Treat the Client Secret like a password: never share it publicly or send it by email.
 :::
 
-<br/>
+<span id="oauth-information"></span>
 
-### Configure Basic Information
+**Enter the TurboDocx addresses.**
 
-After creating your app, you'll be taken to the app configuration page. Let's set up the basic information first.
+1. On the same tab, scroll down to **OAuth Information**.
+2. In **Redirect URL for OAuth**, enter:
 
-<br/>
+   ```
+   https://api.turbodocx.com/oauth/zoom/callback
+   ```
 
-#### Basic Information Tab
+3. Under **OAuth Allow List**, add:
 
-1. Make sure you're on the **"Basic Information"** tab
-2. **Leave app as User Managed** - Ensure the app type remains set as "User Managed"
+   ```
+   https://app.turbodocx.com
+   ```
 
-![Basic Information User Managed](/img/zoom_integration/Step5UserManaged.png)
+   ![The OAuth Information section with the redirect URL and the allow list entry highlighted](/img/zoom_integration/oauth_allowlist.png)
 
-<br/>
+## Step 2: Add the Recording Scope {#configure-scopes}
 
-3. Scroll down to **"App Credentials"** section
-4. **Note down the Client ID and Client Secret** - You'll need these values when configuring TurboDocx
+The scope lets TurboDocx read your cloud recordings.
 
-![App Credentials Section](/img/zoom_integration/Step6ClientIdAndSecret.png)
+<span id="scopes-tab"></span>
 
-:::tip Keep Your Credentials Safe
-Your Client Secret is like a password - never share it publicly or include it in emails. TurboDocx will store it securely once you enter it.
-:::
+1. In the left menu, click **Scopes**.
 
-<br/>
+   ![The Zoom app page with Scopes highlighted in the left menu](/img/zoom_integration/NavigateToScopesSection.png)
 
-#### OAuth Information
+2. Click **Add Scopes**.
 
-1. Still on the Basic Information tab, scroll down to **"OAuth Information"**
-2. For **"Redirect URL for OAuth"**, enter:
-```
-https://api.turbodocx.com/oauth/zoom/callback
-```
-3. Under **"OAuth Allow List"**, add the following URLs (click "Add" for each one):
+   ![The Scopes page with the Add Scopes button highlighted](/img/zoom_integration/clickaddscopesbutton.png)
 
-```
-https://app.turbodocx.com
-```
+3. Search for:
 
-![OAuth Allow List Configuration](/img/zoom_integration/oauth_allowlist.png)
+   ```
+   List all cloud recordings for a user
+   ```
 
-<br/>
+   Or look for the scope with this value:
 
-### Configure Scopes
+   ```
+   cloud_recording:read:list_user_recordings
+   ```
 
-Now we need to set up the permissions (scopes) that allow TurboDocx to access your cloud recordings.
+   ![The Add Scopes window with the scope name typed in the search box](/img/zoom_integration/TypeListCloudRecordingsForUser.png)
 
-<br/>
+4. Under "View your recordings", tick the scope with the value `cloud_recording:read:list_user_recordings`.
 
-#### Scopes Tab
+   ![The Add Scopes window with the recording scope ticked](/img/zoom_integration/SelectScopeandPressDone.png)
 
-1. In the left bar, click on the **"Scopes"** button and navigate to the add scopes page
+5. Click **Done**.
 
-![Navigate to Scopes Section](/img/zoom_integration/NavigateToScopesSection.png)
-<br/>
+## Step 3: Connect Zoom in TurboDocx {#step-2-configuring-turbodocx}
 
-2. Click **"Add Scopes"** button
+<span id="-how-to-configure-zoom-in-settings"></span>
 
-![Click Add Scopes Button](/img/zoom_integration/clickaddscopesbutton.png)
+1. In TurboDocx, click your **account avatar** at the bottom of the left menu, then click **Settings**.
 
-<br/>
+   ![The account menu with the Settings item highlighted](/img/zoom_integration/GoToSettings.png)
 
-3. In the search dialog that appears, search for:
-```
-List all cloud recordings for a user
-```
-Or look for the scope with this value:
-```
-cloud_recording:read:list_user_recordings
-```
+2. In the menu on the left of the Settings page, click **Features and integrations**.
 
-![Type List Cloud Recordings For User](/img/zoom_integration/TypeListCloudRecordingsForUser.png)
+   ![The Settings menu with Features and integrations highlighted](/img/zoom_integration/GoToFeaturesAndIntegrations.png)
 
-<br/>
+3. On the **Zoom** card, click **Configure Zoom**.
 
-4. **Add the scope** labeled "View your recordings" (with value `cloud_recording:read:list_user_recordings`)
+   ![The Zoom card with the Configure Zoom button highlighted](/img/zoom_integration/ClickConfigureZoom.png)
 
-![Select Scope and Press Done](/img/zoom_integration/SelectScopeandPressDone.png)
+4. Paste the **Client ID** and **Client Secret** from your Zoom app.
+5. Click **Save Configuration**.
 
-<br/>
+   ![The Zoom Configuration window with the Client ID and Client Secret filled in and the Save Configuration button highlighted](/img/zoom_integration/enterclientidsecretandpresssaveconfiguration.png)
 
-5. Click **"Done"** to save the configuration
+<details>
+<summary>Optional: enter the credentials while you fill in a document <small>1 min read</small></summary>
 
-<br/>
+### Set up Zoom from the App Library {#alternative-inline-configuration}
 
-## Step 2: Configuring TurboDocx
+If Zoom isn't set up yet, you can do it the first time you choose it as a source. In the **App Library**, click **Meetings Provider**, then **Zoom**, then **Configure Settings**. Enter the Client ID and Client Secret, and click **Save Configuration**.
 
-### 🔧 How to Configure Zoom in Settings
+</details>
 
-1. Click your **account avatar** at the bottom of the left sidebar, then click **Settings**
+## Step 4: Use a Zoom Transcript {#step-3-using-your-zoom-integration}
 
-![Account menu with the Settings item highlighted](/img/zoom_integration/GoToSettings.png)
+<span id="accessing-meeting-transcripts"></span>
 
-<br/>
+1. While you fill in a document, open the **Source** list under a variable and click **Change Resource**.
 
-2. In the menu on the left of the Settings page, click **Features and integrations**
+   ![The Source list open under a variable with Change Resource highlighted](/img/zoom_integration/ChangeResource.png)
 
-![Settings menu with Features and integrations highlighted](/img/zoom_integration/GoToFeaturesAndIntegrations.png)
+2. Click the **App Library** tab, then **Meetings Provider**.
 
-<br/>
+   ![The App Library with the Meetings Provider category highlighted](/img/zoom_integration/MeetingProviders.png)
 
-3. Scroll down to the **Zoom** card
-4. Click **Configure Zoom**
+3. Click **Zoom**.
+4. The first time, click **Authenticate with Zoom** and sign in. Allow pop-ups if your browser blocks the window.
+5. Pick a meeting from your recent cloud recordings, then click **Continue**.
 
-![Zoom card with the Configure Zoom button highlighted](/img/zoom_integration/ClickConfigureZoom.png)
+   ![The list of Zoom transcripts with the meeting name, ID, start time and a preview](/img/zoom_integration/TranscriptsShown.png)
 
-<br/>
-
-5. A Zoom Configuration pop-up will appear
-6. Take the **Client ID** and **Client Secret** you obtained earlier, paste them into the appropriate fields, and click **Save Configuration** in the bottom right-hand corner
-
-![Enter Client ID Secret and Press Save Configuration](/img/zoom_integration/enterclientidsecretandpresssaveconfiguration.png)
-
-<br/>
-
-### Alternative: Inline Configuration
-
-Alternatively, you can configure Zoom integration directly when you first access transcript providers. When you navigate to the transcript providers section and select Zoom, you'll be prompted to enter your credentials if the integration hasn't been configured yet. Simply enter your Client ID and Client Secret in the configuration dialog that appears and save your settings.
-
-<br/>
-
-## Step 3: Using Your Zoom Integration
-
-Congratulations! Your Zoom integration is now ready to use. Here's how to access your meeting transcripts and use them in your documents.
-
-<br/>
-
-### Accessing Meeting Transcripts
-
-1. Click the source dropdown and click **"Change Source"**
-
-<img src="/img/zoom_integration/ChangeResource.png" alt="Change Resource" style={{width: '50%', display: 'block', margin: '0 auto'}} />
-
-<br/>
-
-2. Go to the **App Library** tab
-3. Click **"Transcript Providers"** 
-
-![Meeting Providers](/img/zoom_integration/MeetingProviders.png)
-
-<br/>
-
-4. Click **"Zoom"** and then you should be able to click the transcript
-5. You'll see a list of your recent cloud recordings with transcripts
-
-![Transcripts Shown](/img/zoom_integration/TranscriptsShown.png)
-
-<br/>
+6. In the variable's **Smart Prompt**, type what you want from the meeting, for example "Look through the call and write a Scope based on what we discussed".
+7. Click **AI Fill**. On the **Generate Variables with AI** page, click **Continue** instead.
 
 ## Troubleshooting
 
-If you're having trouble with your Zoom integration, here are some common issues and their solutions.
-
-<br/>
-
 ### "No Meetings Found"
-- **Cause**: No cloud recordings with transcripts available
-- **Solution**: Ensure your meetings are recorded to the cloud and have transcription enabled
+
+There are no cloud recordings with a transcript. Check that your meetings are recorded to the cloud, not to your computer, and that transcription is turned on.
 
 ### "Authentication Failed"
-- **Cause**: Incorrect credentials or expired authentication
-- **Solution**: 
-  - Double-check your Client ID and Client Secret
-  - Try re-authenticating by clicking "Authenticate with Zoom" again
 
+The credentials are wrong or the sign-in expired. Check the Client ID and Client Secret, then click **Authenticate with Zoom** again.
 
 ### "Permission Denied"
-- **Cause**: Required scope not properly configured
-- **Solution**: Verify that `cloud_recording:read:list_user_recordings` scope is added to your Zoom app
 
-:::tip Getting Help
-If you continue to experience issues:
-- Verify all steps in this guide have been completed
-- Check that your Zoom account has cloud recording enabled
-- Ensure you have meeting recordings stored in Zoom's cloud
-- Contact your TurboDocx support team for assistance
-:::
-
-<br/>
+The scope is missing. Check that `cloud_recording:read:list_user_recordings` is added to your Zoom app. See [Step 2](#configure-scopes).
 
 ## Security and Privacy
 
-Your data security and privacy are important to us. Here's how your information is protected when using the Zoom integration.
+<span id="how-your-data-is-protected"></span>
 
-<br/>
-
-### How Your Data is Protected
-
-- **Secure Authentication**: TurboDocx uses OAuth 2.0, the industry standard for secure API access
-- **Limited Permissions**: The integration only requests access to read your cloud recordings
-- **Encrypted Transmission**: All data transfers are encrypted using industry-standard protocols
-
-<br/>
-
+- **Sign-in:** the connection uses OAuth 2.0.
+- **Access:** TurboDocx only asks to read your cloud recordings.
+- **Transfers:** all data transfers are encrypted.
 
 ## Best Practices
 
-### For Optimal Results
+<span id="for-optimal-results"></span>
+<span id="meeting-recording-tips"></span>
 
-- **Enable Transcription**: Always enable transcription when recording meetings to the cloud
-- **Use Clear Audio**: Ensure good audio quality for more accurate transcripts
-- **Descriptive Meeting Names**: Use clear, descriptive names for your meetings to easily identify them later
-- **Regular Cleanup**: Periodically review and organize your cloud recordings
+- Turn on transcription when you record meetings to the cloud.
+- Start recording at the beginning of the meeting.
+- Use a good microphone in a quiet room, and avoid talking over each other. Clear audio gives a more accurate transcript.
+- Give meetings clear names, so you can find them in the list.
+- Review your recordings from time to time and remove the ones you don't need.
 
-### Meeting Recording Tips
-
-- Start recording at the beginning of important meetings
-- Speak clearly and avoid overlapping conversations
-- Use a good quality microphone when possible
-- Consider recording in a quiet environment
-
-<br/>
-
-## Finished
-
-Congratulations on setting up your Zoom integration! You can now seamlessly import meeting transcripts and use them to create professional documents with TurboDocx.
+<span id="finished"></span>

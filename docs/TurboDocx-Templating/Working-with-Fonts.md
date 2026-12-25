@@ -7,139 +7,132 @@ keywords: [fonts, typography, embedding fonts, docx, pptx, templates]
 
 # Working with Fonts
 
-TurboDocx supports a wide variety of fonts for document generation. This guide covers the fonts available in TurboDocx, how to use them effectively, and how to embed custom fonts in your templates.
+Your documents use the fonts in your template. If a font isn't one TurboDocx includes, embed it in the template so it displays correctly.
+
+First check [the fonts TurboDocx includes](#font-support-in-turbodocx). If yours is there, you have nothing to do.
 
 ## Embedding Fonts in Templates
 
-For documents that require specific fonts not included in TurboDocx's standard collection, you can embed fonts directly in your DOCX or PPTX templates.
+Turn on font embedding in Word or PowerPoint, save the file, then upload it to TurboDocx again. Embedding only the characters you use keeps the file small.
 
 ### For Microsoft Word (DOCX Templates)
 
 #### Windows
-1. Open your template in Microsoft Word
-2. Go to **File → Options 
-![This is the image for clicking file -> options in Microsoft Word.](/img/embedding_fonts/FileOptions.png)
 
-3. Go to the **Save** tab
-4. Under "Preserve fidelity when sharing this document," check:
-   - ✅ **Embed fonts in the file**
-   - ✅ **Embed only the characters used in the document** (recommended for smaller file sizes)
-   - ✅ **Do not embed common system fonts** (optional but recommended)
+1. Open your template in Microsoft Word.
+2. Go to **File**, then **Options**.
 
-![This is the image for clicking file -> options in microsoft Word.](/img/embedding_fonts/SaveandEmbedFontsInFile.png)
+![The File page in Word with Options highlighted at the bottom left](/img/embedding_fonts/FileOptions.png)
 
-5. Click **OK**
-6. Save your document
-7. Upload the updated template to TurboDocx
+3. Click **Save**.
+4. Under **Preserve fidelity when sharing this document**, tick:
+   - **Embed fonts in the file**
+   - **Embed only the characters used in the document** (recommended, for a smaller file)
+   - **Do not embed common system fonts** (optional but recommended)
 
-#### macOS  
-1. Open your template in Microsoft Word
-2. Go to **Word → Preferences → Save**
-3. Under "Preserve fidelity when sharing this document," check:
-   - ✅ **Embed fonts in the file**
-   - ✅ **Embed only the characters used in the document** (recommended)
+![The Save page of Word Options with the three font embedding checkboxes highlighted](/img/embedding_fonts/SaveandEmbedFontsInFile.png)
 
-4. Click **OK** 
-5. Save your document
-6. Upload the updated template to TurboDocx
+5. Click **OK**.
+6. Save your document.
+7. Upload the updated template to TurboDocx.
+
+#### macOS
+
+1. Open your template in Microsoft Word.
+2. Go to **Word**, then **Preferences**, then **Save**.
+3. Under **Preserve fidelity when sharing this document**, tick:
+   - **Embed fonts in the file**
+   - **Embed only the characters used in the document** (recommended)
+4. Click **OK**.
+5. Save your document.
+6. Upload the updated template to TurboDocx.
 
 ### For Microsoft PowerPoint (PPTX Templates)
 
 #### Windows
-1. Open your template in Microsoft PowerPoint
-2. Go to **File → Options**
-![This is the image for clicking file -> options in Microsoft PowerPoint.](/img/embedding_fonts/pptxFileOptions.png)
 
-3. Go to the **Save** Tab
-4. Under "Preserve fidelity when sharing this presentation," check:
-   - ✅ **Embed fonts in the file**
-   - ✅ **Embed only the characters used in the presentation**
+1. Open your template in Microsoft PowerPoint.
+2. Go to **File**, then **Options**.
 
-![This is the image for clicking file -> options in Microsoft PowerPoint.](/img/embedding_fonts/pptxSaveandEmbed.png)
+![The File page in PowerPoint with Options at the bottom left](/img/embedding_fonts/pptxFileOptions.png)
 
-5. Click **OK**
-6. Save your presentation
-7. Upload the updated template to TurboDocx
+3. Click **Save**.
+4. Under **Preserve fidelity when sharing this presentation**, tick **Embed fonts in the file**, then choose **Embed only the characters used in the presentation**.
+
+![The Save page of PowerPoint Options with the font embedding settings highlighted](/img/embedding_fonts/pptxSaveandEmbed.png)
+
+5. Click **OK**.
+6. Save your presentation.
+7. Upload the updated template to TurboDocx.
 
 #### macOS
-1. Open your template in Microsoft PowerPoint  
-2. Go to **PowerPoint → Preferences → Save**
-3. Under "Preserve fidelity when sharing this presentation," check:
-   - ✅ **Embed fonts in the file**
-   - ✅ **Embed only the characters used in the presentation**
 
-<!-- insert screenshot -->
+1. Open your template in Microsoft PowerPoint.
+2. Go to **PowerPoint**, then **Preferences**, then **Save**.
+3. Under **Preserve fidelity when sharing this presentation**, tick:
+   - **Embed fonts in the file**
+   - **Embed only the characters used in the presentation**
+4. Click **OK**.
+5. Save your presentation.
+6. Upload the updated template to TurboDocx.
 
-4. Click **OK**
-5. Save your presentation
-6. Upload the updated template to TurboDocx
-
-:::tip Pro Tip
-Embedding only characters used in the document significantly reduces file size while ensuring your custom fonts display correctly.
-:::
+For more detail, see [Microsoft's guide to embedding fonts](https://support.microsoft.com/en-us/office/benefits-of-embedding-custom-fonts-cb3982aa-ea76-4323-b008-86670f222dbc).
 
 ## Font Support in TurboDocx
 
+You can use the fonts below without embedding them.
+
 ### PDF Generation (TurboSign)
 
-TurboDocx's PDF generator includes many common fonts for high-quality document rendering:
+<span id="sans-serif-fonts"></span>
+<span id="serif-fonts"></span>
+<span id="monospace-fonts"></span>
 
-#### Sans-Serif Fonts
-- **Poppins** - Modern geometric font, ideal for headings and contemporary designs
-- **Lato** - Professional and neutral, excellent for body text and business documents  
-- **Inter** - Screen-optimized font, perfect for digital documents and small text
-- **Roboto** - Clean and readable, Google's system font
-- **Open Sans** - Friendly and approachable, widely used in web and print
-
-#### Serif Fonts
-- **Merriweather** - Elegant and readable, designed for long-form reading
-- **Roboto Slab** - Modern slab serif that pairs well with sans-serif fonts
-- **Playfair Display** - Stylish display font for headers and decorative text
-- **Tinos** - Times New Roman alternative, perfect for traditional documents
-
-#### Monospace Fonts
-- **Courier Prime** - Clean monospace font for code snippets and technical content
+| Font | Type | Good for |
+|---|---|---|
+| **Poppins** | Sans-serif | Headings and modern designs |
+| **Lato** | Sans-serif | Body text and business documents |
+| **Inter** | Sans-serif | Digital documents and small text |
+| **Roboto** | Sans-serif | Clean, readable text |
+| **Open Sans** | Sans-serif | Web and print |
+| **Merriweather** | Serif | Long documents |
+| **Roboto Slab** | Slab serif | Pairing with sans-serif fonts |
+| **Playfair Display** | Serif | Headers and decorative text |
+| **Tinos** | Serif | Traditional documents, as an alternative to Times New Roman |
+| **Courier Prime** | Monospace | Code and technical content |
 
 ### System Fonts
 
-TurboDocx also supports standard system fonts including:
-- Arial, Helvetica (substituted with Roboto)
-- Times New Roman (substituted with Tinos)
-- Georgia (substituted with Merriweather)
-- Calibri (substituted with Carlito)
-- Cambria (substituted with Caladea)
+If your template uses one of these fonts and doesn't embed it, TurboDocx replaces it with an open-source font so it looks the same everywhere:
 
-:::info Font Substitution
-TurboDocx automatically substitutes proprietary fonts with high-quality open-source alternatives to ensure consistent rendering across all platforms if font's are not embedded within your Document Template. 
-:::
- 
+| Font in your template | Replaced with |
+|---|---|
+| Arial, Helvetica | Roboto |
+| Times New Roman | Tinos |
+| Georgia | Merriweather |
+| Calibri | Carlito |
+| Cambria | Caladea |
+
 ## Troubleshooting Font Issues
 
-### Common Problems and Solutions
+<span id="common-problems-and-solutions"></span>
 
-**Font not displaying correctly:**
-1. Ensure the font is properly embedded in your template
-2. Check that you've uploaded the updated template with embedded fonts
-3. Verify the font name matches exactly (including spaces and capitalization)
+### Why doesn't my font display correctly?
 
-**File size too large:**
-- Enable "Embed only characters used in document" option
-- Consider using TurboDocx's built-in fonts instead
-- Remove unnecessary font variants (bold, italic) if not used
+The template you uploaded probably doesn't have the font embedded.
 
-**Font substitution occurring:**
-- Check that the font is properly embedded
-- Ensure the font license allows embedding
-- Verify template was saved after enabling font embedding
+1. Check that embedding is on, and that you saved the template after you turned it on.
+2. Upload the saved template again.
+3. Check that the font name matches exactly, including spaces and capital letters.
 
-### Getting Help
+### Why was my font replaced with another one?
 
-If you encounter font-related issues:
-1. Check that your template uses supported fonts
-2. Verify font embedding settings are correctly configured
-3. Test with TurboDocx's built-in fonts as alternatives
-4. Contact support with specific details about the font and document type
+It isn't embedded, or its license doesn't allow embedding. Check both, then save and upload the template again. If the license doesn't allow it, use a font TurboDocx includes.
 
-:::info Microsoft Support
-For detailed instructions on font embedding in Microsoft Office, refer to [Microsoft's official documentation](https://support.microsoft.com/en-us/office/benefits-of-embedding-custom-fonts-cb3982aa-ea76-4323-b008-86670f222dbc).
-:::
+### Why is my file so large?
+
+Embedded fonts add to its size. Turn on **Embed only the characters used in the document**, and remove bold or italic versions you don't use. You can also switch to a font TurboDocx includes.
+
+<span id="getting-help"></span>
+
+If the font still looks wrong, contact support with the font name and the document type.

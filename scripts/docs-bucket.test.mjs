@@ -13,7 +13,8 @@ test('app and developer pages of one product get different chips', () => {
     '/docs/TurboSign/embedded-signing': 'TurboSign API & SDK',
     '/docs/TurboSign/Webhooks#webhook-events': 'TurboSign API & SDK',
     '/docs/TurboSign/Conditional-Fields#step-4-send': 'TurboSign',
-    '/docs/TurboSign/Conditional-Fields#with-the-api-and-sdks': 'TurboSign API & SDK',
+    '/docs/TurboSign/API-Conditional-Fields#how-it-works': 'TurboSign API & SDK',
+    '/docs/TurboQuote/API-Prepared-By': 'TurboQuote API & SDK',
     '/docs/API/void-document': 'TurboSign API & SDK',
     '/docs/API/generate-deliverable': 'Documents API & SDK',
     '/docs/API/Deliverable-API#download-source-document': 'Documents API & SDK',
@@ -36,18 +37,20 @@ test('no page full of code sits in an app chip', () => {
     const samples = text.match(/^\s*```(bash|curl|js|javascript|jsx|tsx|ts|typescript|python|php|go|java|ruby|json|http)\b/gm);
     const bucket = docsBucket(url);
     // Integrations keeps its own command line and MCP setup pages.
-    if (DEV_BUCKETS.includes(bucket) || bucket === 'Integrations' || !(samples?.length > 2)) return false;
-    return docsBucket(url + '#with-the-api') === bucket; // a page split by section is fine
+    return !DEV_BUCKETS.includes(bucket) && bucket !== 'Integrations' && samples?.length > 2;
   });
   assert.deepEqual(misplaced, [], 'add a rule for these pages in src/utils/docsBucket.mjs');
 });
 
-test('section rules still match the headings they were written for', () => {
-  const developerSections = (page) =>
-    [...readFileSync(`docs/${page}.md`, 'utf8').matchAll(/^#{2,3} (.+)$/gm)]
-      .map(([, heading]) => heading.match(/\{#(.+)\}/)?.[1] ?? heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-'))
-      .filter((slug) => DEV_BUCKETS.includes(docsBucket(`/docs/${page}#${slug}`))).length;
-  assert.equal(developerSections('TurboSign/Conditional-Fields'), 8);
-  assert.equal(developerSections('TurboSign/PDF-Signature-Templates'), 1);
-  assert.equal(developerSections('TurboQuote/Prepared-By-and-Sender-Identity'), 2);
+test('links to code sections that moved to their own page still land, next to a link to it', () => {
+  const moved = {
+    'TurboSign/Conditional-Fields': ['API-Conditional-Fields', ['how-it-works', 'the-metadata-contract', 'worked-example-a-checkbox-reveals-a-text-field', 'worked-example-a-checkbox-unlocks-a-locked-field', 'reveal-a-field-when-a-box-is-cleared', 'validation-and-fail-open-behavior', 'tips', 'how-the-app-maps-to-the-api']],
+    'TurboSign/PDF-Signature-Templates': ['API-PDF-Signature-Templates', ['use-it-from-code']],
+    'TurboQuote/Prepared-By-and-Sender-Identity': ['API-Prepared-By', ['reading-the-resolved-identity-in-code']],
+  };
+  for (const [page, [to, ids]] of Object.entries(moved)) {
+    const text = readFileSync(`docs/${page}.md`, 'utf8');
+    assert.ok(text.includes(`(./${to}.md)`), `${page} links ${to}`);
+    for (const id of ids) assert.ok(text.includes(`id="${id}"`) || text.includes(`{#${id}}`), `${page}#${id}`);
+  }
 });

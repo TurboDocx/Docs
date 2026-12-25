@@ -36,3 +36,7 @@
 
 /docs.md
   Link: </llms.txt>; rel="describedby", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", <https://docs.turbodocx.com/docs>; rel="canonical"
+
+# Scripts, styles, pictures and files Docusaurus writes here carry a hash of their content in the name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
