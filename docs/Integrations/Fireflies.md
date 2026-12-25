@@ -121,6 +121,8 @@ There are no recorded meetings with a transcript. Check that your meetings are r
 
 The API key is wrong or has expired. Copy it from Fireflies again and enter it in the settings.
 
+Still stuck? Take a screenshot of any error message, note the step you are on, and contact TurboDocx support.
+
 ## Security and Privacy
 
 <span id="how-your-data-is-protected"></span>

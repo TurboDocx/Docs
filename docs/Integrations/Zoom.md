@@ -212,6 +212,8 @@ The credentials are wrong or the sign-in expired. Check the Client ID and Client
 
 The scope is missing. Check that `cloud_recording:read:list_user_recordings` is added to your Zoom app. See [Step 2](#configure-scopes).
 
+Still stuck? Take a screenshot of any error message, note the step you are on, and contact TurboDocx support.
+
 ## Security and Privacy
 
 <span id="how-your-data-is-protected"></span>
