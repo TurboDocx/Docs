@@ -1,7 +1,7 @@
 ---
 title: External Identity Verification (IdV) for Embedded Signing
 slug: /TurboSign/external-identity-verification
-sidebar_label: External identity verification
+sidebar_label: External identity checks
 sidebar_position: 3
 description: Verify signers with your identity verification provider, such as Persona, Onfido, Jumio, Veriff or Stripe Identity, then assert the result to TurboSign.
 keywords:

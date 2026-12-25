@@ -1,0 +1,95 @@
+// The TurboDocx app's colours, for both themes. New docs styles use these names, never raw colours.
+:root {
+  --dx-page: #f1f3f5;
+  --dx-surface: #ffffff;
+  --dx-subtle: #f8f9fa;
+  --dx-hover: #f1f3f5;
+  --dx-line: #e9ecef;
+  --dx-line2: #dee2e6;
+  --dx-ink: #212529;
+  --dx-ink2: #495057;
+  --dx-mute: #667085;
+  --dx-pri: #2b579a;
+  --dx-pri-ink: #22467b;
+  --dx-pri-50: #eaeff8;
+  --dx-ok: #237032;
+  --dx-ok-bg: #ebfbee;
+  --dx-warn: #c2410c;
+  --dx-warn-bg: #fff4e6;
+  --dx-dng: #c92a2a;
+  --dx-dng-bg: #fff5f5;
+  --dx-dng-line: #ffe3e3;
+  --dx-scrim: rgba(15, 23, 42, 0.45);
+  --dx-sk1: #eef0f3;
+  --dx-sk2: #f7f8fa;
+  --dx-sh-dlg: 0 24px 64px rgba(15, 23, 42, 0.28);
+  --dx-btn: #2b579a; // primary buttons: white text on it in both themes
+  --dx-btn-hover: #22467b;
+  --dx-on-btn: #ffffff;
+  --dx-viewer: rgba(15, 17, 22, 0.94);
+  --dx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme='dark'] {
+  --dx-page: #0e1116;
+  --dx-surface: #161a21;
+  --dx-subtle: #1b2029;
+  --dx-hover: #222833;
+  --dx-line: #262c36;
+  --dx-line2: #323a46;
+  --dx-ink: #e9ecef;
+  --dx-ink2: #c3c9d2;
+  --dx-mute: #98a1ae;
+  --dx-pri: #8ab0e8;
+  --dx-pri-ink: #a9c4ee;
+  --dx-pri-50: rgba(91, 141, 214, 0.16);
+  --dx-ok: #69db7c;
+  --dx-ok-bg: rgba(105, 219, 124, 0.12);
+  --dx-warn: #ffa94d;
+  --dx-warn-bg: rgba(255, 169, 77, 0.12);
+  --dx-dng: #ff8787;
+  --dx-dng-bg: rgba(250, 82, 82, 0.12);
+  --dx-dng-line: rgba(250, 82, 82, 0.3);
+  --dx-scrim: rgba(0, 0, 0, 0.6);
+  --dx-sk1: #1f242d;
+  --dx-sk2: #2a313d;
+  --dx-sh-dlg: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+// Docusaurus' own variables, on the same colours.
+html:root,
+html[data-theme='dark'] {
+  --ifm-color-primary: var(--dx-pri);
+  --ifm-color-primary-dark: var(--dx-pri-ink);
+  --ifm-color-primary-darker: var(--dx-pri-ink);
+  --ifm-color-primary-darkest: var(--dx-pri-ink);
+  --ifm-color-primary-light: var(--dx-pri);
+  --ifm-color-primary-lighter: var(--dx-pri);
+  --ifm-color-primary-lightest: var(--dx-pri);
+  --ifm-background-color: var(--dx-surface);
+  --ifm-background-surface-color: var(--dx-surface);
+  --ifm-font-color-base: var(--dx-ink);
+  --ifm-heading-color: var(--dx-ink);
+  --ifm-color-emphasis-200: var(--dx-line);
+  --ifm-color-emphasis-300: var(--dx-line2);
+  --ifm-color-emphasis-700: var(--dx-ink2);
+  --ifm-hover-overlay: var(--dx-hover);
+  --ifm-navbar-background-color: var(--dx-surface);
+  --ifm-navbar-height: 64px;
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: var(--dx-subtle);
+  --ifm-toc-border-color: var(--dx-line);
+  --ifm-table-border-color: var(--dx-line);
+  --ifm-table-stripe-background: transparent;
+  --ifm-code-border-radius: 12px;
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-monospace: var(--dx-mono);
+  --ifm-heading-font-weight: 600;
+  --ifm-font-weight-bold: 600;
+  --doc-sidebar-width: 280px;
+}
+@media (max-width: 996px) {
+  html:root,
+  html[data-theme='dark'] {
+    --ifm-navbar-height: 56px;
+  }
+}

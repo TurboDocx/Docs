@@ -14,96 +14,70 @@ keywords:
 
 # How to Configure Quote Numbering
 
-This guide walks you through setting up a custom quote number for your organization. You choose the format (prefix, year, month, and how many digits), pick the starting number, and decide when the count resets. A live preview shows the exact number your next quote will receive.
+Set how your organization's quote numbers look, where they start and when the count resets. The format applies to every new quote. Existing quotes keep their numbers.
 
-## What You'll Accomplish
+<div className="dx-meta">
 
-By the end of this guide, you will have:
+- **About 3 minutes**
+- You need: the **Administrator** role
 
-- ⚙️ **Opened Quote numbering** in your organization Settings
-- 🔤 **Built a quote number format** with a prefix, year, month, and digit padding
-- 🔢 **Set the starting number** and chosen when the count resets
-- 👀 **Previewed** the next quote number live
-- 💾 **Saved** your new numbering scheme
+</div>
 
-:::tip Who can do this
-Quote numbering is an organization-wide setting, so you need an **Administrator** role. Changes apply to every **new** quote created after you save — existing quotes keep their numbers.
-:::
-
-<br/>
+<span id="what-youll-accomplish"></span>
 
 ## Step 1: Open your organization Settings
 
-From anywhere in TurboDocx, open the user menu from your avatar at the bottom of the left sidebar, then select **Settings**.
+Click your **avatar** at the bottom of the left menu, then click **Settings**.
 
-**Instruction:** Click your **User Avatar**, then click **Settings**.
-
-![User menu open with the Settings option highlighted](/img/quote-numbering/01-open-settings.png)
-
-<br/>
+![The avatar menu open with Settings highlighted](/img/quote-numbering/01-open-settings.png)
 
 ## Step 2: Open Quote numbering
 
-The Settings page has a menu down its left side, grouped into sections. The quote number options live on the **Quote numbering** page, under **Quotes**.
+In the settings menu, under **Quotes**, click **Quote numbering**.
 
-**Instruction:** In the left menu, click **Quote numbering**.
-
-![Settings menu with Quote numbering under Quotes highlighted](/img/quote-numbering/02-quote-numbering-link.png)
-
-<br/>
+![The settings menu with Quote numbering highlighted under Quotes](/img/quote-numbering/02-quote-numbering-link.png)
 
 ## Step 3: Build your number format
 
-The **Format** section controls what a quote number looks like. Fill in the parts you want:
+Under **Format**, fill in the parts you want:
 
-- **Prefix** — text that starts every number (for example, `Q`).
-- **Separator** — the character placed between each part (for example, `-`).
-- **Suffix** — optional text added to the end.
-- **Year** — choose **None**, **2-digit** (`26`), or **4-digit** (`2026`).
-- **Month** — turn on **Include month (2-digit)** to add the month (for example, `07`).
-- **Number digits** — how many digits the running count is padded to (for example, **5 digits** shows `00001`).
+| Part | What it does | Example |
+|---|---|---|
+| **Prefix** | Starts every number. Up to 12 characters | `Q` |
+| **Separator** | Goes between the parts. Up to 4 characters | `-` |
+| **Suffix** | Optional text at the end. Up to 12 characters | |
+| **Year** | **None**, **2-digit** or **4-digit** | `26` or `2026` |
+| **Include month (2-digit)** | Adds the month | `07` |
+| **Number digits** | Adds zeros so the count has at least this many digits | **5 digits** gives `00001` |
 
-**Instruction:** Set the **Prefix**, **Separator**, and **Suffix**, then choose your **Year**, **Month**, and **Number digits** options.
-
-![The Format section of Quote Numbering highlighted, showing prefix, separator, suffix, year, month, and number digits](/img/quote-numbering/03-format-section.png)
-
-<br/>
+![The Format section highlighted, with prefix, separator, suffix, year, month and number digits](/img/quote-numbering/03-format-section.png)
 
 ## Step 4: Set the starting number and reset cadence
 
-The **Numbering** section controls the running count.
+Under **Numbering**:
 
-- **Start number** — the first sequence number to use (for example, `1`).
-- **Reset count** — choose **Never** (the count keeps climbing forever), **Yearly** (it restarts at your start number each new year), or **Monthly** (it restarts each new month).
+1. In **Start number**, type the first number to use, such as `1`.
+2. Under **Reset count**, choose when the count goes back to your start number:
+   - **Never**: it keeps going up.
+   - **Yearly**: it restarts each new year.
+   - **Monthly**: it restarts each new month.
 
-**Instruction:** Enter a **Start number**, then choose a **Reset count** of Never, Yearly, or Monthly.
+![The Numbering section highlighted, with the start number and reset count](/img/quote-numbering/04-numbering-section.png)
 
-![The Numbering section with the start number and reset count options highlighted](/img/quote-numbering/04-numbering-section.png)
-
-:::note Match the reset to your format
-If you reset **Monthly**, include the **Month** in your format (Step 3) so numbers stay unique across months — otherwise a fresh `00001` could repeat each month.
+:::note
+Your format must match the reset, or numbers would repeat. **Yearly** needs the year. **Monthly** needs both the year and the month. You can't save until they are there.
 :::
-
-<br/>
 
 ## Step 5: Check the live preview
 
-As you change the format, the **Preview · Next Quote Number** box updates instantly. It shows the exact number your next quote will get, followed by the two after it.
+**Preview · Next Quote Number** shows the number your next quote will get, and the two after it. It changes as you type.
 
-**Instruction:** Read the **Preview** to confirm the next quote number looks the way you want.
-
-![The live preview showing the next quote number QT-2026-00001 highlighted](/img/quote-numbering/05-live-preview.png)
-
-<br/>
+![The preview highlighted, showing the next quote number QT-2026-00001](/img/quote-numbering/05-live-preview.png)
 
 ## Step 6: Save your settings
 
-When the preview looks right, save. The **Save** button becomes active as soon as you make a change.
+Click **Save**. The button works once you have changed something.
 
-**Instruction:** Click **Save**.
+![The Quote numbering page with the Save button highlighted](/img/quote-numbering/06-save.png)
 
-![The Save button highlighted](/img/quote-numbering/06-save.png)
-
-:::tip That's it
-Every new quote your organization creates from now on uses this format and picks up the next number in the sequence automatically.
-:::
+The next quote anyone in your organization creates uses the new format.

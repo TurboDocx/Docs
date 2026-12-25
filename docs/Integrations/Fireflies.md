@@ -31,188 +31,113 @@ keywords:
 
 # Fireflies AI Integration
 
-Transform your meeting recordings into professional documents automatically. TurboDocx's Fireflies integration eliminates manual note-taking by converting meeting transcripts into polished deliverables, streamlining your post-meeting workflow.
+Connect Fireflies to TurboDocx to turn your meeting transcripts into documents and presentations.
 
-## What You Can Create
-
-- **📄 Meeting Summaries**: Convert discussions into formatted meeting minutes and action items
-- **📊 Client Presentations**: Turn discovery calls into compelling presentation decks
-- **📋 Project Proposals**: Use requirement gathering sessions to create detailed proposals
-- **📝 Follow-up Reports**: Generate comprehensive meeting reports with key takeaways
-- **💼 Sales Materials**: Transform prospect calls into customized sales presentations
-- **🔄 Automated Workflows**: Connect meeting transcripts directly to your document templates
-
-<br/>
-
-## Before You Begin
-
-To use the Fireflies integration, you'll need:
-
-- A Fireflies account with recorded meetings and transcripts
-- Administrative access to your Fireflies account to generate API keys
-- Meeting recordings stored in Fireflies with transcription enabled
-
-:::tip
-If you're not sure whether you have transcription enabled, check your Fireflies settings or look for transcript availability in your recorded meetings.
+:::note
+Fireflies is marked **Coming soon** in the TurboDocx app, so you can't connect it yet. The steps below describe the setup for when it is available.
 :::
 
-<br/>
+<div className="dx-meta">
 
-## Step 1: Configuring Fireflies.ai
+- You need: a Fireflies account with recorded meetings and transcription turned on
+- Admin access to your Fireflies account, to create an API key
 
-### Get Your API Key
+</div>
 
-1. Log in to [app.fireflies.ai](https://app.fireflies.ai)
+<span id="before-you-begin"></span>
+<span id="what-you-can-create"></span>
 
-2. Navigate to the **"Integrations"** section in your dashboard
+You can use a transcript in meeting minutes and action items, client presentations, project proposals, follow-up reports and sales materials. Not sure if transcription is on? Check your Fireflies settings, or look for a transcript in one of your recorded meetings.
 
-![Fireflies Integration Section](/img/fireflies_integration/click_on_integration.png)
+## Step 1: Get Your Fireflies API Key {#step-1-configuring-firefliesai}
 
-<br/>
+<span id="get-your-api-key"></span>
 
-3. Click on **"Fireflies API"**
+1. Log in to [app.fireflies.ai](https://app.fireflies.ai).
+2. Go to **Integrations**.
 
-![Fireflies API Integration](/img/fireflies_integration/click_on_fireflies.png)
+   ![The Fireflies left menu with Integrations highlighted](/img/fireflies_integration/click_on_integration.png)
 
-<br/>
+3. Click **Fireflies API**.
 
-4. Click on **"Get API KEY"**
+   ![The Fireflies integrations with the Fireflies API tile highlighted](/img/fireflies_integration/click_on_fireflies.png)
 
-![Get API Key](/img/fireflies_integration/click_on_get_api_key.png)
+4. Click **Get API KEY**.
 
-<br/>
+   ![The Fireflies API page with the Get API Key link highlighted](/img/fireflies_integration/click_on_get_api_key.png)
 
-5. **Copy your API key** - You'll need this value when configuring TurboDocx
+5. Copy your API key. You need it in the next step.
 
-![Copy API Key](/img/fireflies_integration/copy_api_key.png)
+   ![The Fireflies Developer Settings with the API key field highlighted](/img/fireflies_integration/copy_api_key.png)
 
-<br/>
-
-
-:::tip Keep Your API Key Safe
-Your API key is like a password - never share it publicly or include it in emails. TurboDocx will store it securely once you enter it.
+:::warning
+Treat the API key like a password: never share it publicly or send it by email.
 :::
 
-<br/>
+## Step 2: Connect Fireflies in TurboDocx {#step-2-configuring-turbodocx}
 
-## Step 2: Configuring TurboDocx
+<span id="-how-to-configure-fireflies-in-settings"></span>
 
-### 🔧 How to Configure Fireflies in Settings
+1. In TurboDocx, click your **account avatar** at the bottom of the left menu, then click **Settings**.
 
-1. Click your **account avatar** at the bottom of the left sidebar, then click **Settings**
+   ![The account menu with the Settings item highlighted](/img/zoom_integration/GoToSettings.png)
 
-![Account menu with the Settings item highlighted](/img/zoom_integration/GoToSettings.png)
+2. In the menu on the left of the Settings page, click **Features and integrations**.
 
-<br/>
+   ![The Settings menu with Features and integrations highlighted](/img/zoom_integration/GoToFeaturesAndIntegrations.png)
 
-2. In the menu on the left of the Settings page, click **Features and integrations**
+3. On the **Fireflies** card, click **Configure Fireflies**.
 
-![Settings menu with Features and integrations highlighted](/img/zoom_integration/GoToFeaturesAndIntegrations.png)
+   ![The Fireflies card with the Configure Fireflies button highlighted](/img/fireflies_integration/configure_fireflies.png)
 
-<br/>
+4. Paste your key into **API Key** and click **Save Configuration**.
 
-3. Scroll down to the **Fireflies** card
-4. Click **Configure Fireflies**
+   ![The Fireflies configuration window with the API Key field highlighted](/img/fireflies_integration/save_api_key.png)
 
-![Click Configure Fireflies](/img/fireflies_integration/configure_fireflies.png)
+## Step 3: Use a Fireflies Transcript {#step-3-using-your-fireflies-integration}
 
-<br/>
+<span id="accessing-meeting-transcripts"></span>
 
-5. A Fireflies Configuration pop-up will appear
-6. Take the **API Key** you obtained earlier, paste it into the appropriate field, and click **Save Configuration**
+1. While you fill in a document, open the **Source** list under a variable and click **Change Resource**.
 
-![Save API Key](/img/fireflies_integration/save_api_key.png)
+   ![The Source list open under a variable with Change Resource highlighted](/img/zoom_integration/ChangeResource.png)
 
-<br/>
+2. Click the **App Library** tab, then **Meetings Provider**.
 
+   ![The App Library with the Meetings Provider category highlighted](/img/zoom_integration/MeetingProviders.png)
 
-## Step 3: Using Your Fireflies Integration
+3. Click **Fireflies**.
+4. Pick a meeting from your recent recordings.
 
-Congratulations! Your Fireflies integration is now ready to use. Here's how to access your meeting transcripts and use them in your documents.
-
-<br/>
-
-### Accessing Meeting Transcripts
-
-1. Click the source dropdown and click **"Change Source"**
-
-<img src="/img/zoom_integration/ChangeResource.png" alt="Change Resource" style={{width: '50%', display: 'block', margin: '0 auto'}} />
-
-<br/>
-
-2. Go to the **App Library** tab
-3. Click **"Transcript Providers"** 
-
-![Meeting Providers](/img/zoom_integration/MeetingProviders.png)
-
-<br/>
-
-4. Click **"Fireflies"** and then you should be able to click the transcript
-5. You'll see a list of your recent meeting recordings with transcripts
-
-![Transcripts Shown](/img/fireflies_integration/transcripts.png)
-
-<br/>
+   ![The Fireflies transcript list with its search box and date range, and no meetings in it](/img/fireflies_integration/transcripts.png)
 
 ## Troubleshooting
 
-If you're having trouble with your Fireflies integration, here are some common issues and their solutions.
-
-<br/>
-
 ### "No Meetings Found"
-- **Cause**: No recorded meetings with transcripts available
-- **Solution**: Ensure your meetings are recorded in Fireflies and have transcription enabled
+
+There are no recorded meetings with a transcript. Check that your meetings are recorded in Fireflies and that transcription is turned on.
 
 ### "Authentication Failed"
-- **Cause**: Incorrect API key or expired authentication
-- **Solution**: 
-  - Double-check your API key
-  - Try re-authenticating by entering your API key again
 
-:::tip Getting Help
-If you continue to experience issues:
-- Verify all steps in this guide have been completed
-- Check that your Fireflies account has meeting recordings with transcripts
-- Ensure you have the correct API key from your Fireflies account
-- Contact your TurboDocx support team for assistance
-:::
-
-<br/>
+The API key is wrong or has expired. Copy it from Fireflies again and enter it in the settings.
 
 ## Security and Privacy
 
-Your data security and privacy are important to us. Here's how your information is protected when using the Fireflies integration.
+<span id="how-your-data-is-protected"></span>
 
-<br/>
-
-### How Your Data is Protected
-
-- **Secure Authentication**: TurboDocx uses API key authentication for secure access
-- **Read-Only Access**: We only read your data as per your request in the flow - we never modify your Fireflies data
-- **Encrypted Storage**: Your API key is stored encrypted in our secure systems
-- **Encrypted Transmission**: All data transfers are encrypted using industry-standard protocols
-
-<br/>
+- **Sign-in:** the connection uses your Fireflies API key.
+- **Access:** TurboDocx only reads the data you ask for. It never changes your Fireflies data.
+- **Transfers:** all data transfers are encrypted.
 
 ## Best Practices
 
-### For Optimal Results
+<span id="for-optimal-results"></span>
+<span id="meeting-recording-tips"></span>
 
-- **Enable Transcription**: Always enable transcription when recording meetings in Fireflies
-- **Use Clear Audio**: Ensure good audio quality for more accurate transcripts
-- **Descriptive Meeting Names**: Use clear, descriptive names for your meetings to easily identify them later
-- **Regular Cleanup**: Periodically review and organize your meeting recordings
+- Turn on transcription when you record meetings in Fireflies.
+- Start recording at the beginning of the meeting.
+- Use a good microphone in a quiet room, and avoid talking over each other. Clear audio gives a more accurate transcript.
+- Give meetings clear names, so you can find them in the list.
+- Review your recordings from time to time and remove the ones you don't need.
 
-### Meeting Recording Tips
-
-- Start recording at the beginning of important meetings
-- Speak clearly and avoid overlapping conversations
-- Use a good quality microphone when possible
-- Consider recording in a quiet environment
-
-<br/>
-
-## Finished
-
-Congratulations on setting up your Fireflies integration! You can now seamlessly import meeting transcripts and use them to create professional documents with TurboDocx.
+<span id="finished"></span>

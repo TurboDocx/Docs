@@ -1,7 +1,7 @@
 ---
 title: TurboWebhooks SDK
 sidebar_position: 15
-sidebar_label: TurboWebhooks
+sidebar_label: TurboWebhooks SDK
 description: 'TurboWebhooks SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: subscribe to TurboSign events, verify HMAC signatures, replay deliveries.'
 keywords:
 - turbodocx webhooks

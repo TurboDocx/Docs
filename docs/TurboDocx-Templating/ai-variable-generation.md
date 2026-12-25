@@ -29,44 +29,35 @@ import ScriptLoader from '@site/src/components/ScriptLoader';
 
 # AI-Powered Variable Generation API
 
-Transform your document workflows with intelligent, context-aware variable generation. This API leverages advanced AI to automatically create rich, relevant content for your template variables by analyzing uploaded files, understanding context, and generating human-quality text based on your specific prompts.
+Generate the content of a template variable with AI. Send one request with a prompt, and optionally a file or a template ID for context, and get back text or HTML to put in your document.
 
 <!-- ![AI Variable Generation Overview](/img/ai-variable-generation/banner.gif) -->
 
 ## Overview
 
-The AI Variable Generation API represents the cutting edge of document automation, enabling you to:
+<span id="key-capabilities"></span>
 
-- **Generate Intelligent Content**: Create contextually relevant variable content using AI
-- **Process File Attachments**: Extract insights from Excel, Word, PDF, and other document formats
-- **Context-Aware Generation**: Leverage template context for more accurate content creation
-- **Rich Text Support**: Generate formatted content with HTML, markdown, or plain text
-- **Smart Data Extraction**: Automatically parse and understand structured data from spreadsheets
+With this API you can:
 
-### Key Capabilities
-
-🧠 **AI-Powered Content Creation**: Advanced language models generate human-quality content
-📎 **File Attachment Processing**: Upload and analyze documents for context-driven generation
-📊 **Spreadsheet Intelligence**: Select specific sheets and extract relevant data automatically
-🎯 **Context Integration**: Use existing templates to inform and guide content generation
-✨ **Rich Text Generation**: Create formatted content with styling and structure
-🔧 **Customizable Prompts**: Fine-tune AI behavior with specific instructions and hints
+- **Generate content** for a variable from your own instructions.
+- **Attach files**, such as Excel, Word or PDF documents, for the AI to read.
+- **Pick a sheet** in a spreadsheet to take data from.
+- **Pass a template ID** so the content fits the template.
+- **Get formatted output** as HTML, markdown or plain text.
 
 ## How It Works
 
-The AI Variable Generation process follows a simple but powerful workflow:
-
-1. **Upload Context Files** - Attach documents (Excel, Word, PDF) that contain relevant data
-2. **Define Variable Parameters** - Specify the variable name, placeholder, and generation context
-3. **Craft AI Prompts** - Provide specific instructions to guide content generation
-4. **Generate Content** - AI analyzes files and context to create intelligent variable content
-5. **Integrate Results** - Use generated content directly in your template workflows
+1. **Upload Context Files**: Attach documents (Excel, Word, PDF) that contain the data
+2. **Define Variable Parameters**: Specify the variable name, placeholder, and generation context
+3. **Craft AI Prompts**: Provide specific instructions to guide content generation
+4. **Generate Content**: AI reads the files and context and writes the content
+5. **Integrate Results**: Use the generated content in your template
 
 <!-- ![AI Variable Generation Workflow](/img/ai-variable-generation/workflow.png) -->
 
-## TLDR; Quick Example 🚀
+## TLDR; Quick Example {#tldr-quick-example-}
 
-Ready to jump in? Here's a complete working example:
+A complete request:
 
 ```bash
 curl 'https://api.turbodocx.com/ai/generate/variable/one' \
@@ -93,11 +84,9 @@ curl 'https://api.turbodocx.com/ai/generate/variable/one' \
 }
 ```
 
-Now let's dive into the complete implementation guide...
-
 ## Prerequisites
 
-Before you begin generating AI-powered variables, ensure you have:
+You need:
 
 - **API Access Token**: Bearer token for authentication
 - **Organization ID**: Your organization identifier
@@ -115,7 +104,7 @@ Before you begin generating AI-powered variables, ensure you have:
 
 ### Supported File Types
 
-The AI Variable Generation API supports a wide range of file formats:
+You can attach these file formats:
 
 | File Type         | Extensions              | Use Cases                                       |
 | ----------------- | ----------------------- | ----------------------------------------------- |
@@ -268,7 +257,7 @@ curl 'https://api.turbodocx.com/ai/generate/variable/one' \
 
 ### Context-Aware Generation
 
-Leverage existing template context for more accurate content generation:
+Pass a template ID so the content fits that template:
 
 ```bash
 # Using template context
@@ -394,9 +383,9 @@ curl 'https://api.turbodocx.com/ai/generate/variable/one' \
 
 ### Writing Effective AI Hints
 
-The quality of generated content depends heavily on your AI prompts. Follow these best practices:
+The more specific your prompt, the better the content.
 
-#### ✅ Do: Be Specific and Clear
+#### Do: Be Specific and Clear {#-do-be-specific-and-clear}
 
 ```bash
 # Good prompt
@@ -406,7 +395,7 @@ The quality of generated content depends heavily on your AI prompts. Follow thes
 'aiHint=make a timeline'
 ```
 
-#### ✅ Do: Provide Context and Format Requirements
+#### Do: Provide Context and Format Requirements {#-do-provide-context-and-format-requirements}
 
 ```bash
 # Good prompt
@@ -416,7 +405,7 @@ The quality of generated content depends heavily on your AI prompts. Follow thes
 'aiHint=summarize the data'
 ```
 
-#### ✅ Do: Specify Tone and Audience
+#### Do: Specify Tone and Audience {#-do-specify-tone-and-audience}
 
 ```bash
 # Good prompt
@@ -576,7 +565,7 @@ The quality of generated content depends heavily on your AI prompts. Follow thes
 
 ### Template Workflow Integration
 
-Combine AI variable generation with template processing for complete automation:
+Combine AI variable generation with template processing to go from file to finished document:
 
 ```javascript
 // 1. Generate AI content
@@ -605,7 +594,7 @@ const deliverable = await generateDeliverable(templateData);
 
 ### Batch Processing Pattern
 
-Process multiple variables with AI for comprehensive content generation:
+Generate several variables at once:
 
 ```javascript
 const aiVariables = [
@@ -627,24 +616,14 @@ const generatedContent = await Promise.all(
 
 ## Next Steps
 
-### Advanced AI Features to Explore
+<span id="advanced-ai-features-to-explore"></span>
 
-📖 **[Template Generation API →](/docs/TurboDocx-Templating/API-Templates)**
-📖 **[Webhook Integration →](/docs/TurboSign/Webhooks)**
-📖 **[API Authentication →](/docs/API/turbodocx-api-documentation)**
+- [Template Generation API](/docs/TurboDocx-Templating/API-Templates)
+- [Webhook Integration](/docs/TurboSign/Webhooks)
+- [API Authentication](/docs/API/turbodocx-api-documentation)
 
 ### Related Documentation
 
 - [Variable Types and Formatting](/docs/API/Deliverable-API#variable-object-structure)
 
-## Support
-
-Need help with AI-powered variable generation? We're here to help:
-
-- **Discord Community**: [Join our Discord server](https://discord.gg/NYKwz4BcpX) for real-time support
-- **Documentation**: [https://docs.turbodocx.com](https://docs.turbodocx.com)
-- **AI Examples**: Browse our example gallery for inspiration
-
----
-
-Ready to revolutionize your document workflows with AI-powered content generation? Start creating intelligent, context-aware variables that transform how you build documents! 🤖✨
+<span id="support"></span>

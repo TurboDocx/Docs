@@ -1,55 +1,27 @@
 // API reference layout: center column (reference) + sticky right column (samples and Try it).
 // Method colors follow the brand primary for GET and the theme's code palette for the rest.
 :root {
-  --api-get: var(--ifm-color-primary);
-  --api-post: var(--openapi-code-green, #2e8b57);
-  --api-put: var(--openapi-code-blue, #2b6cb0);
-  --api-patch: var(--openapi-code-orange, #c05621);
-  --api-delete: var(--openapi-code-red, #c53030);
-  // Text: slate tones, never pure black. Surfaces: white cards with hairline borders.
-  --api-text: #484c58;
-  --api-text-strong: #32343a;
-  --api-text-muted: #666b79;
-  --api-required: #ad273c;
-  --api-code-text: #32343a;
-  --api-code-bg: #f1f3f6;
+  --api-get: var(--dx-pri);
+  --api-post: var(--dx-ok);
+  --api-put: var(--dx-pri);
+  --api-patch: var(--dx-warn);
+  --api-delete: var(--dx-dng);
+  --api-text: var(--dx-ink2);
+  --api-text-strong: var(--dx-ink);
+  --api-text-muted: var(--dx-mute);
+  --api-required: var(--dx-dng);
+  --api-code-text: var(--dx-ink);
+  --api-code-bg: var(--dx-subtle);
   --code-block-bg: hsl(230, 1%, 98%); // One Light, as in code-themes.js
   --code-block-text: hsl(230, 8%, 24%);
-  --api-card: #ffffff;
-  --api-card-head: #f6f7f9;
-  --api-hairline: rgba(0, 0, 0, 0.1);
-  --api-label: #666b79;
-}
-// Dark mode: soft greys, never pure white.
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --api-text: #b9bdc8;
-    --api-text-strong: #e3e5ea;
-    --api-text-muted: #8f94a1;
-    --api-required: #f08a98;
-    --api-code-text: #e3e5ea;
-    --api-code-bg: #262a33;
-    --code-block-bg: hsl(220, 13%, 18%); // One Dark, as in code-themes.js
-    --code-block-text: hsl(220, 14%, 71%);
-    --api-card: #1b1e24;
-    --api-card-head: #22262e;
-    --api-hairline: rgba(255, 255, 255, 0.1);
-    --api-label: #8f94a1;
-  }
+  --api-card: var(--dx-surface);
+  --api-card-head: var(--dx-subtle);
+  --api-hairline: var(--dx-line2);
+  --api-label: var(--dx-mute);
 }
 [data-theme="dark"] {
-  --api-text: #b9bdc8;
-  --api-text-strong: #e3e5ea;
-  --api-text-muted: #8f94a1;
-  --api-required: #f08a98;
-  --api-code-text: #e3e5ea;
-  --api-code-bg: #262a33;
   --code-block-bg: hsl(220, 13%, 18%); // One Dark, as in code-themes.js
   --code-block-text: hsl(220, 14%, 71%);
-  --api-card: #1b1e24;
-  --api-card-head: #22262e;
-  --api-hairline: rgba(255, 255, 255, 0.1);
-  --api-label: #8f94a1;
 }
 
 // Site-wide rules that predate the API layout (guide pages rely on them).
@@ -64,9 +36,6 @@
 [class*="docs-doc-id-API/"] .theme-doc-markdown,
 [class*="docs-doc-id-API/"] .col--7 {
   max-width: unset;
-}
-[class*="docs-doc-id-API/"] .tracing-beam {
-  display: none;
 }
 
 .openapi-left-panel__container {
@@ -83,18 +52,38 @@
     align-self: flex-start;
   }
 }
+// There the two columns dissolve, so the example request can sit right after the description, before the field list.
 @media (max-width: 996px) {
+  .theme-api-markdown {
+    flex-flow: column nowrap;
+    margin: 0;
+  }
   .openapi-left-panel__container,
   .openapi-right-panel__container {
-    flex: 0 0 100%;
-    max-width: 100%;
+    display: contents;
+    > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+  .openapi-right-panel__container > .openapi-tabs__code-container {
+    order: 1;
+    margin: 0 0 1.5rem;
+  }
+  .openapi-left-panel__container > h2,
+  .openapi-left-panel__container > h2 ~ *,
+  .openapi-left-panel__container > .openapi-tabs__container {
+    order: 2;
+  }
+  .openapi-right-panel__container > :not(.openapi-tabs__code-container) {
+    order: 3;
   }
 }
 
 .openapi-tabs__code-container:not(.openapi-tabs__code-container-inner),
 .openapi-explorer__request-form,
 .openapi-explorer__response-container {
-  background-color: hsl(var(--card)) !important;
+  background-color: var(--dx-surface) !important;
 }
 
 .openapi-explorer__code-block-container .openapi-explorer__code-block {
@@ -134,7 +123,8 @@
   > * {
     flex-shrink: 0;
   }
-  > h1 {
+  // Coming from search, the title is wrapped in .dx-landed-box.
+  > :is(h1, .dx-landed-box) {
     flex: 1 1 0;
     min-width: 0;
   }
@@ -177,12 +167,10 @@
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #fff;
-  &--get { background: var(--api-get); }
-  &--post { background: var(--api-post); }
-  &--put { background: var(--api-put); }
-  &--patch { background: var(--api-patch); }
-  &--delete { background: var(--api-delete); }
+  &--get, &--put { color: var(--dx-pri-ink); background: var(--dx-pri-50); }
+  &--post { color: var(--dx-ok); background: var(--dx-ok-bg); }
+  &--patch { color: var(--dx-warn); background: var(--dx-warn-bg); }
+  &--delete { color: var(--dx-dng); background: var(--dx-dng-bg); }
 }
 
 // Param and body field ids: a link to one lands just under the navbar.
@@ -207,14 +195,13 @@
     text-align: center;
     text-transform: lowercase;
     font-family: var(--ifm-font-family-monospace);
-    color: #fff;
   }
 }
-.menu__list-item.api-method.get > .menu__link::before { content: "get"; background: var(--api-get); }
-.menu__list-item.api-method.post > .menu__link::before { content: "post"; background: var(--api-post); }
-.menu__list-item.api-method.put > .menu__link::before { content: "put"; background: var(--api-put); }
-.menu__list-item.api-method.patch > .menu__link::before { content: "patch"; background: var(--api-patch); }
-.menu__list-item.api-method.delete > .menu__link::before { content: "del"; background: var(--api-delete); }
+.menu__list-item.api-method.get > .menu__link::before { content: "get"; color: var(--dx-pri-ink); background: var(--dx-pri-50); }
+.menu__list-item.api-method.post > .menu__link::before { content: "post"; color: var(--dx-ok); background: var(--dx-ok-bg); }
+.menu__list-item.api-method.put > .menu__link::before { content: "put"; color: var(--dx-pri-ink); background: var(--dx-pri-50); }
+.menu__list-item.api-method.patch > .menu__link::before { content: "patch"; color: var(--dx-warn); background: var(--dx-warn-bg); }
+.menu__list-item.api-method.delete > .menu__link::before { content: "del"; color: var(--dx-dng); background: var(--dx-dng-bg); }
 
 // ---- Readability: softer text on API pages ----
 // Pure black text, heavy headings, tightened tracking and pink inline code made the pages tiring to read.
@@ -276,7 +263,9 @@
     color: var(--api-text-strong);
     font-weight: 600;
   }
+  .openapi-schema__name,
   .openapi-schema__type {
+    opacity: 1;
     color: var(--api-text-muted);
   }
   .openapi-schema__required {
@@ -382,8 +371,8 @@
 }
 @media (max-width: 996px) {
   .openapi-tabs__code-container .openapi-tabs__code-list-container {
-    flex-wrap: wrap;
     gap: 0.25rem;
+    overflow-x: auto;
     .openapi-tabs__code-item {
       flex: 0 0 auto !important;
       min-width: 3.5rem;
@@ -409,7 +398,7 @@
 .api-auth {
   margin: 1rem 0;
 }
-.api-auth__title {
+.api-auth .api-auth__title {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -556,6 +545,10 @@
     text-transform: uppercase;
     color: var(--api-label);
     margin: 0.75rem 0 0.4rem;
+  }
+  // A page with a hand-written sample gets a second one, built from what is typed in Try it.
+  div.openapi-tabs__code-container-inner ~ div.openapi-tabs__code-container-inner::before {
+    content: "Built from the form below";
   }
   .openapi-tabs__code-container:not(.openapi-tabs__code-container-inner)::before {
     content: "Language";
@@ -880,24 +873,22 @@
   }
 }
 
-// Dark mode fills (method pills, Send API Request) are bright, so their text is the page's dark
-// background colour: white on #58a6ff / #ffba00 was 1.7–2.5:1, dark text is 5:1 or more.
-[data-theme="dark"] {
-  .openapi__method-endpoint .badge,
-  .openapi-explorer__request-btn {
-    color: var(--ifm-background-color);
-  }
+// Method tags are the same soft tags as in the menu; the request button is the site's primary button.
+.openapi__method-endpoint .badge {
+  border: 0;
+  background: var(--dx-pri-50);
+  color: var(--dx-pri-ink);
+  &--success { background: var(--dx-ok-bg); color: var(--dx-ok); }
+  &--warning { background: var(--dx-warn-bg); color: var(--dx-warn); }
+  &--danger { background: var(--dx-dng-bg); color: var(--dx-dng); }
 }
-
-// Light mode: the PUT / PATCH pills are pale fills (cyan, yellow), so they take dark text, and the
-// cyan "nullable" label takes the darker info shade (white on yellow was 1.7:1, cyan on white 2:1).
-[data-theme="light"] {
-  .openapi__method-endpoint :is(.badge--info, .badge--warning) {
-    color: #1c1e21;
-  }
-  .openapi-schema__nullable {
-    color: var(--ifm-color-info-contrast-foreground);
-  }
+.openapi-explorer__request-btn {
+  background: var(--dx-btn) !important;
+  color: var(--dx-on-btn) !important;
+  &:hover { background: var(--dx-btn-hover) !important; }
+}
+[data-theme="light"] .openapi-schema__nullable {
+  color: var(--ifm-color-info-contrast-foreground);
 }
 
 [class*="docs-doc-id-API/"] {
@@ -958,20 +949,21 @@
   }
 }
 
-// API overview: "Version: 1.0.0" is a small chip at the end of the title line (it rendered as a
-// full-width white bar above the title).
-.docs-beam-content .theme-doc-version-badge {
-  display: inline-flex;
+// API overview: "Version: 1.0.0" is a small chip at the end of the title line.
+.theme-doc-version-badge {
   float: right;
-  padding: 0.15rem 0.6rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
+  margin: 10px 0 0 16px;
+  padding: 2px 8px;
+  border: 1px solid var(--dx-line2);
   border-radius: 999px;
-  background: transparent;
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.75rem;
+  background: none;
+  color: var(--dx-ink2);
+  font-size: 12px;
   font-weight: 500;
 }
-// (more specific than the first-element margin reset in custom.scss, which it also matches)
-.docs-beam-content .row > .col > .theme-doc-version-badge.badge:first-child {
-  margin: 0.625rem 0 0 1rem !important; // centred on the title's line
+@media (max-width: 599px) {
+  [class*="docs-doc-id-API/"] .markdown .api-title h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
 }

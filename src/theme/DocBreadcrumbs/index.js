@@ -1,51 +1,53 @@
 import React from 'react';
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useDoc, useSidebarBreadcrumbs} from '@docusaurus/plugin-content-docs/client';
-import HomeBreadcrumbItem from '@theme/DocBreadcrumbs/Items/Home';
-import DocBreadcrumbs from '@theme-original/DocBreadcrumbs';
-import styles from '@docusaurus/theme-classic/lib/theme/DocBreadcrumbs/styles.module.css';
+import { ThemeClassNames } from '@docusaurus/theme-common';
+import { useDoc, useDocsSidebar, useSidebarBreadcrumbs } from '@docusaurus/plugin-content-docs/client';
+import StructuredData from '@theme/DocBreadcrumbs/StructuredData';
 
-// Unlisted docs (hidden from the sidebar, e.g. the TurboPartner SDK pages) have no sidebar
-// breadcrumbs, so the theme renders none. Give them the trail of the section they live in.
-const SECTIONS = {
-  SDKs: {label: 'SDKs', href: '/docs/SDKs'},
-  Integrations: {label: 'Integrations', href: '/docs/category/integrations'},
-  TurboSign: {label: 'TurboSign', href: '/docs/category/turbosign'},
-  'TurboDocx-Templating': {label: 'TurboDocx Templating', href: '/docs/category/turbodocx-templating'},
-  TurboQuote: {label: 'TurboQuote', href: '/docs/category/turboquote'},
-  Pipelines: {label: 'Pipelines', href: '/docs/category/pipelines'},
-  'Advanced-Configuration': {label: 'Advanced Configuration', href: '/docs/category/advanced-configuration'},
-  API: {label: 'API', href: '/docs/API'},
+// The trail starts at the area. Unlisted pages (the TurboPartner SDKs, Zapier) are in no menu, so they
+// get the trail of the section they belong to.
+const AREAS = {
+  guides: { label: 'Guides', href: '/docs/How-to-Use-the-AI-Assistant' },
+  integrations: { label: 'Integrations', href: '/docs/category/integrations' },
+  developers: { label: 'Developers', href: '/docs/API' },
+};
+const UNLISTED = {
+  SDKs: [AREAS.developers, { label: 'API & SDK basics', href: '/docs/API' }],
+  Integrations: [AREAS.integrations],
 };
 
-function FallbackBreadcrumbs() {
-  const {metadata, frontMatter} = useDoc();
-  const section = SECTIONS[metadata.id.split('/')[0]];
-  const title = frontMatter.sidebar_label || metadata.title;
+function Trail({ items }) {
   return (
-    <nav
-      className={clsx(ThemeClassNames.docs.docBreadcrumbs, styles.breadcrumbsContainer, 'theme-doc-breadcrumbs--fallback')}
-      aria-label="Breadcrumbs">
+    <nav className={ThemeClassNames.docs.docBreadcrumbs} aria-label="Breadcrumbs">
       <ul className="breadcrumbs">
-        <HomeBreadcrumbItem />
-        {section && (
-          <li className="breadcrumbs__item">
-            <Link className="breadcrumbs__link" href={section.href}>
-              <span>{section.label}</span>
-            </Link>
-          </li>
-        )}
-        <li className="breadcrumbs__item breadcrumbs__item--active">
-          <span className="breadcrumbs__link">{title}</span>
-        </li>
+        {items.map(({ label, href }, i) => {
+          const isLast = i === items.length - 1;
+          return (
+            <li key={`${label}${href}`} className={isLast ? 'breadcrumbs__item breadcrumbs__item--active' : 'breadcrumbs__item'}>
+              {href && !isLast ? <Link className="breadcrumbs__link" href={href}><span>{label}</span></Link> : <span className="breadcrumbs__link">{label}</span>}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
 }
 
-export default function DocBreadcrumbsWrapper(props) {
+function UnlistedTrail() {
+  const { metadata, frontMatter } = useDoc();
+  const section = UNLISTED[metadata.id.split('/')[0]];
+  // The docs home is above the areas: it has no trail.
+  return section ? <Trail items={[...section, { label: frontMatter.sidebar_label || metadata.title }]} /> : null;
+}
+
+export default function DocBreadcrumbs() {
   const breadcrumbs = useSidebarBreadcrumbs();
-  return breadcrumbs ? <DocBreadcrumbs {...props} /> : <FallbackBreadcrumbs />;
+  const sidebar = useDocsSidebar();
+  if (!breadcrumbs) return <UnlistedTrail />;
+  return (
+    <>
+      <StructuredData breadcrumbs={breadcrumbs} />
+      <Trail items={[AREAS[sidebar.name], ...breadcrumbs.map((item) => ({ label: item.label, href: item.type === 'category' && item.linkUnlisted ? undefined : item.href }))]} />
+    </>
+  );
 }
