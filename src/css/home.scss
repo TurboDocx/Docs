@@ -116,6 +116,7 @@
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 16px;
   > div {
+    position: relative;
     padding: 20px;
     border: 1px solid var(--dx-line);
     border-radius: 12px;
@@ -135,6 +136,13 @@
     a:not(.hash-link) {
       color: var(--dx-ink);
       text-decoration: none;
+      // The whole card opens the page in its title.
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        content: '';
+      }
       &:hover {
         color: var(--dx-pri);
         text-decoration: underline;
@@ -157,6 +165,8 @@
     font-size: 13px;
     line-height: 24px;
     a:is(:not([class]), [class='']) {
+      position: relative; // above the card's own link
+      z-index: 1;
       color: var(--dx-mute);
       text-decoration: none;
       &:hover {
