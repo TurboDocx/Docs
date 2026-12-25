@@ -13,7 +13,7 @@ keywords:
 
 # Prepared By in the TurboQuote API
 
-A quote made with an API key shows the key's name as the sender, and has no email unless your quote template sets one. Set a sender email on the template before you create quotes from code. For how the app picks the name, see ["Prepared By" & Sender Identity](./Prepared-By-and-Sender-Identity.md).
+A quote made with an API key shows the sender name and email set on your quote template. Without them, it shows the key's name and no email, so set both on the template before you create quotes from code. For how the app picks the name, see ["Prepared By" & Sender Identity](./Prepared-By-and-Sender-Identity.md).
 
 ## Quotes created through the API, SDKs, or n8n
 

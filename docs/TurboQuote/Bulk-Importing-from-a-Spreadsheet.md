@@ -69,7 +69,7 @@ These steps use products as the example. The other record types work the same wa
 
 ![The upload step with the drop area highlighted, below the box that lists the required and optional columns](/img/turboquote_bulk_import/02_upload_step.png)
 
-A file with more than 500 rows is rejected before anything is created. Split it and import each part. Write dates as `YYYY-MM-DD`.
+A file with more than 500 rows is rejected before anything is created, with a message like "Spreadsheet contains 750 rows, which exceeds the maximum of 500." Split it and import each part. Write dates as `YYYY-MM-DD`.
 
 ## Step 2: Match Your Columns {#step-2-map-your-columns}
 

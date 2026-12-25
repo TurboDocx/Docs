@@ -7,7 +7,7 @@ keywords: [brand identity, colors, typography, fonts, logo, styling, templates, 
 
 # Brand Identity
 
-Upload your logo once and set the colors and text sizes your documents use. TurboDocx applies them when TurboDocx AI creates documents.
+Upload your logo once and set the colors and text sizes your documents use. TurboDocx applies them to the content TurboDocx AI writes.
 
 <div className="dx-meta">
 
@@ -99,7 +99,7 @@ A preset also sets the text sizes in tables.
 
 <span id="-youre-done"></span>
 
-Documents that TurboDocx AI creates now use your colors and sizes. Saved changes can take up to 30 seconds to be processed.
+Content that TurboDocx AI writes from now on uses your colors and sizes. Saved changes can take up to 30 seconds to be processed.
 
 <details>
 <summary>Optional: set each heading and the body text yourself <small>2 min read</small></summary>
@@ -175,7 +175,7 @@ Check that you clicked **Save Changes**, wait 30 seconds, then create a test doc
 
 ### Why doesn't a template use my branding? {#template-application-issues}
 
-Brand settings apply to documents TurboDocx AI creates. A document made from your own Word or PowerPoint template keeps the colors, sizes and fonts of that template, so change them in the file.
+Brand settings style the content TurboDocx AI writes, such as formatted text and tables it fills into a variable. Everything else in your Word or PowerPoint template keeps its own colors, sizes and fonts, so change those in the file.
 
 ### Why is the font different from my brand font? {#getting-help}
 

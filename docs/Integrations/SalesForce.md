@@ -40,7 +40,7 @@ Connect Salesforce to TurboDocx to fill documents, proposals and presentations w
 <div className="dx-meta">
 
 - **About 15 minutes** for Steps 1 to 3
-- You need: a TurboDocx **Pro** or **Enterprise** plan, and the **Administrator** role in TurboDocx
+- You need, for Steps 1 to 3: a TurboDocx **Pro** or **Enterprise** plan, and the **Administrator** role in TurboDocx
 - System Administrator access in Salesforce, with permission to create External Client Apps
 
 </div>

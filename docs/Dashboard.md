@@ -151,7 +151,7 @@ Scroll down for more panels.
 | **Deliverables** | How many documents you generated in the period. |
 | **Time to generate** | How long generating one usually takes. |
 | **Return** | Roughly how much time and money you saved, compared with how long this work took before TurboDocx. Click **How this is calculated** to see the workings, and **Update Usage Metrics** to correct the assumptions it uses. |
-| **Quoting** | Your TurboQuote pipeline: its value, how many quotes are active, how many you won, and your win rate. This panel only appears if your plan includes TurboQuote. |
+| **Quoting** | Your TurboQuote pipeline: the value of your open quotes, how many quotes are active, how many you won, and your win rate. This panel only appears if your plan includes TurboQuote. |
 | **Recent deliverables** | The documents you generated most recently, newest first. Click **View all** to see the rest. |
 
 ## Troubleshooting

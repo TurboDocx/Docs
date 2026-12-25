@@ -1,7 +1,7 @@
 ---
 title: Conditional Fields API
 sidebar_position: 7.5
-description: "Show or unlock TurboSign fields from code: put a conditional rule in a field's metadata, with worked examples, validation rules and SDK samples."
+description: "Show or unlock TurboSign fields from code: put a conditional rule in a field's metadata, with worked examples and validation rules."
 keywords:
   - conditional fields api
   - controllingFieldKey

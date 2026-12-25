@@ -90,9 +90,9 @@ Word and PowerPoint files are converted to PDF for signing. Finish your edits fi
 <span id="document-name-required"></span>
 <span id="description-optional"></span>
 
-1. In **Document Name**, type a name your signers will recognize, such as "Service Agreement, Project Alpha".
+1. In **Document Name**, type a name your signers will recognize, such as "Service Agreement, Project Alpha". This is required.
 2. To change the name signers see as the sender, click the pencil next to **Sender Name**.
-3. In **Description**, tell signers what they are signing. It appears in the email they get.
+3. In **Description**, tell signers what they are signing. It appears in the email they get. This is optional.
 
 ![The Document Details form with Document Name, Sender Name and Description](/img/turbosign/DocumentNameAndDescription.png)
 
@@ -189,7 +189,7 @@ A default value is filled in when the signer opens the document. They can keep i
 
 The value applies to every field of that type for that signer. To fill in several at once, close the field settings and open **Default values for** the signer, below the field types. Both places change the same value.
 
-**Give one field its own value.** Tick **Use a different value for this field**, then type the value. Changing the signer's value no longer changes this field, and it keeps its value if you give it to another signer. Clear the tick to go back.
+**Give one field its own value.** Tick **Use a different value for this field**, then type the value. Changing the signer's value no longer changes this field, and it keeps its value if you give it to another signer. Clear the tick to go back. If you open a document or saved setup where a field already had its own value, the box is ticked for you and the value stays as it was.
 
 ![The settings of a Company field with Use a different value for this field ticked and its own value typed in](/img/turbosign/field-own-value/01-use-different-value.png)
 
