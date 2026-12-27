@@ -143,12 +143,20 @@ When everyone is listed, click **Continue**.
 <span id="how-to-place-fields"></span>
 <span id="assigning-fields-to-recipients"></span>
 
-1. On the right, under **Select a recipient to assign fields**, choose a signer.
-2. Drag a field, such as **Signature** or **Date**, onto the page where it belongs.
-3. To resize a field, drag its bottom right corner.
+You can do this on a computer, a tablet or a phone. Pick a field, then say where it goes.
+
+1. Under **Select a recipient to assign fields**, choose a signer.
+2. Click or tap a field, such as **Signature** or **Date**.
+3. Click or tap the page where it belongs. One click places one field. With a mouse, you can also drag the field onto the page.
 4. Choose the next signer and repeat. Every signer needs at least one field.
 
-![The Assign Fields page with the field types highlighted on the right](/img/turbosign/FieldEditorDragAndDrop.png)
+{/* SCREENSHOT: turbosign/FieldEditorDragAndDrop.png - Assign Fields with Signature picked and the Click where Signature goes bar */}
+
+On a computer the field types are on the right. If you don't see them on a small screen, click **Fields** at the top. On a phone, see [How do I place fields on a phone or tablet?](#place-fields-on-a-phone-or-tablet)
+
+To stop before you place a picked field, click **Cancel** or press **Escape**. To place it without a mouse, click **Place it in the middle of this page**.
+
+The **Page** control at the bottom of the document jumps to a page and shows how many fields each page has. Use **-** and **+** to zoom.
 
 You can place these fields:
 
@@ -160,11 +168,63 @@ You can place these fields:
 | **Text** | Types anything else you ask for |
 | **Checkbox** | Ticks it to confirm or agree |
 
-![The document with Signature, Date and Company fields placed under the signature lines](/img/turbosign/DraggingAndDroppingFields.png)
+To change a field, click or tap it. With a mouse:
 
-To change a field, click it. Its settings open on the right.
+- **Move it:** drag it, or use the arrow keys.
+- **Resize it:** drag any of its four corners.
+- **Delete it:** click **Delete** in its settings, or press the **Delete** key. **Undo** stays at the bottom of the screen for 8 seconds.
 
-![The settings of a Company field: recipient, alignment, required, lock and duplicate](/img/turbosign/FieldSettings.png)
+The field's settings open on the right. On a touch screen, tap **⋯** to open them.
+
+{/* SCREENSHOT: turbosign/FieldSettings.png - Signature, Date and Company fields under the signature lines, one selected with its corners and settings */}
+
+<details>
+<summary>On a phone or tablet: place, move and delete fields <small>1 min read</small></summary>
+
+### How do I place fields on a phone or tablet? {#place-fields-on-a-phone-or-tablet}
+
+On a phone:
+
+1. At the bottom, tap the signer's name to choose who the field is for.
+2. Tap **Field**, then tap a field type.
+3. Tap the page where it goes.
+
+{/* SCREENSHOT: turbosign/PhoneAddField.png - Phone: the signer button and the Field button at the bottom */}
+
+On a tablet, the signers and field types are in a panel on the right. Tap **Fields** at the top to open or close it.
+
+Tap a placed field to change it:
+
+- **Move:** tap **Move**, then tap the new spot, on any page. The arrows move it a little at a time.
+- **Resize:** tap **Resize**, drag a corner, then tap **Done**.
+- **Delete:** tap **Delete**. Tap **Undo** within 8 seconds to get it back.
+- **⋯:** open the field's settings.
+
+Swiping the page only scrolls it, so you can't move a field by accident.
+
+{/* SCREENSHOT: turbosign/PhoneFieldActions.png - Phone: a selected field with arrows, Move, Resize, Delete and the three dots */}
+
+</details>
+
+<details>
+<summary>Optional: change signers or document details while you place fields <small>1 min read</small></summary>
+
+### Can I change signers after setup? {#change-signers-or-details}
+
+Yes, until you send. Open the signer list under **Select a recipient to assign fields**. On a phone, tap the signer's name at the bottom.
+
+- **Add recipient** adds a signer, or someone who gets a copy.
+- The pencil next to a signer edits their name, email or identity verification.
+- The trash can removes them. Their fields are removed too, after you confirm. A document needs at least one signer.
+- **Manage recipients and order** changes who signs first. Click **Save** to keep the new order.
+
+{/* SCREENSHOT: turbosign/ChangeSigners.png - The signer list open, with the pencil, trash can, Add recipient and Manage recipients and order */}
+
+To change the document name, sender name or description, click **⋮**, then **Edit document details**.
+
+Changes to signers and details are saved right away. Your placed fields stay on the page, except those of a signer you remove or turn into a copy recipient. Fields are not saved until you send.
+
+</details>
 
 <details>
 <summary>Optional: fill in what you already know <small>3 min read</small></summary>
@@ -182,8 +242,8 @@ To change a field, click it. Its settings open on the right.
 
 A default value is filled in when the signer opens the document. They can keep it or change it.
 
-1. Click the field on the document.
-2. Type in the **Default Value for** box on the right. It saves as you type.
+1. Click the field on the document. On a touch screen, tap it, then tap **⋯**.
+2. Type in the **Default Value for** box in its settings. It saves as you type.
 
 ![The settings of a Company field with the Default Value for Company box highlighted](/img/turbosign/SetDefaultValueOnField.png)
 
@@ -234,7 +294,7 @@ The signer sees an **Optional** tag on the field, and the counter at the top cou
 :::note
 - **Signature**, **Initials**, **Date** and **Checkbox** fields have no **Required** setting, and neither do read-only fields.
 - Don't type instructions as an optional field's default value. They are printed on the signed PDF unless the signer clears them.
-- Each signer needs at least one required field they can fill in. If not, you see "Some recipients have no required editable fields" and can't send.
+- Each signer needs at least one required field they can fill in. If not, **Send Document** lists them as having nothing to fill in.
 :::
 
 </details>
@@ -289,9 +349,13 @@ If the request started from a template, the setup is saved there. If not, choose
 
 ## Step 8: Send the Document
 
-In the top right corner, click **Send Document**.
+In the top right corner, click **Send Document**. On a phone, tap **Send**, check the names in **Send for signature?**, then tap **Send**.
 
-![The Assign Fields page with the Send Document button highlighted in the top right corner](/img/turbosign/ClickSendDocument.png)
+You can't change the fields once the document is sent.
+
+If something is missing, the button shows a warning sign. Click it to open **Before you send**. It lists each problem with a button that takes you to it, such as **Add a field** or **Fix it**.
+
+{/* SCREENSHOT: turbosign/BeforeYouSend.png - The Before you send list with Add a field highlighted */}
 
 ## What Happens Next
 
@@ -299,17 +363,29 @@ In the top right corner, click **Send Document**.
 <span id="what-to-expect"></span>
 <span id="whats-next"></span>
 
-1. TurboSign emails signers a secure link to the document, usually within minutes.
-2. You follow who has signed in the **Signatures** list.
-3. When the last person signs, everyone gets a copy of the signed document, including you.
+1. The **Signatures** list opens and says who the document was sent to.
+2. TurboSign emails signers a secure link to the document, usually within minutes.
+3. You follow who has signed in the **Signatures** list.
+4. When the last person signs, everyone gets a copy of the signed document, including you.
 
 To resend an email, fix an address, cancel a request or download the signed copy, see [Managing Your Signatures](./Managing-Your-Signatures.md).
 
 ## Troubleshooting {#troubleshooting-common-issues}
 
-### Why can't I click Send Document? {#the-send-button-is-disabled}
+### Why does Send Document show a warning sign? {#the-send-button-is-disabled}
 
-A signer has no field yet. Give each one at least one field. If you see "Some recipients have no required editable fields", give that signer a field they must fill in, or turn **Required** back on for one of theirs.
+Something still stops the send. Click the button to see the list:
+
+| The list says | What to do |
+|---|---|
+| A signer **has no fields** | Click **Add a field** and place one. |
+| A signer **has nothing to fill in** | Give them a field they must fill in, or turn **Required** back on for one of theirs. |
+| A field **is locked but empty** | Click **Fix it**, then type a default value or clear **Make field read-only**. |
+| A date field **needs a real date** | Click **Fix it** and pick the date. |
+
+### What does "No signature requests left" mean? {#no-signature-requests-left}
+
+Your plan has no signature requests left. Click **See plans** to upgrade. Leaving the page removes the fields you placed.
 
 ### What if a signer didn't get the email? {#recipient-says-they-cant-havent-received-the-email}
 
@@ -327,10 +403,10 @@ TurboSign checks a PDF when you upload it. The reason stays under the upload are
 - **It's password-protected.** Remove the password and upload it again.
 - **It has formatting issues.** It couldn't be read or repaired. Export it again from the program that made it, or contact support.
 
-### What does "We couldn't send this document" mean? {#we-couldnt-send-this-document}
+### What does "Not sent. Your fields are still here." mean? {#we-couldnt-send-this-document}
 
-Nothing was sent. Your fields are still on the page, so don't refresh: try again. If it keeps failing, give support the **Reference** code in the message.
+Nothing was sent. Don't refresh the page: read the reason in the message, then click **Try again**. If it keeps failing, give support the **Reference** code, if the message shows one.
 
-### What does "We couldn't confirm this document was sent" mean? {#we-couldnt-confirm-this-document-was-sent}
+### What does "We couldn't confirm it was sent" mean? {#we-couldnt-confirm-this-document-was-sent}
 
-The document may already be on its way: TurboSign's answer didn't reach your browser, for example because the connection dropped. Before you try again, open the **Signatures** list in another tab. If the document is there, it was sent. Don't refresh the page with your fields.
+The answer didn't reach your browser, for example because the connection dropped. Check your connection and click **Try again**. TurboSign checks first, so the document is not sent twice. Don't refresh the page with your fields.

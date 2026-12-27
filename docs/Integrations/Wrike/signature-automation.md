@@ -44,7 +44,7 @@ Before configuring signers, choose **how** the automation delivers the document.
 |---|---|---|
 | **Send for review first** | Posts a Wrike comment linking to the TurboDocx review page. You check the field placement, then click **Send** to deliver the signature emails. | Yes |
 | **Send directly to signers** | Signature emails go out immediately. The Wrike comment confirms the request was sent. | Yes |
-| **Place signature fields manually** | Posts a Wrike comment linking to the TurboDocx **field editor**. You drag the signature fields onto the document, then click **Send**. | **No** |
+| **Place signature fields manually** | Posts a Wrike comment linking to the TurboDocx **field editor**. You place the signature fields on the document, then click **Send**. | **No** |
 
 ### When to use "Place signature fields manually"
 
@@ -61,7 +61,7 @@ In this mode:
 Your existing field mappings are kept if you switch to this mode, so you can switch back without reconfiguring them.
 
 :::tip Every recipient needs at least one field
-In the field editor, **Send** stays disabled until *each* recipient has at least one field assigned to them. If you added three signers, place at least one field for all three — a signer with no fields has nothing to sign, so the editor won't let the document go out.
+In the field editor, the document can't go out until *each* recipient has at least one field. If you added three signers, place at least one field for all three. A signer with no fields has nothing to sign, so **Send Document** lists them for you to fix.
 :::
 
 <br/>

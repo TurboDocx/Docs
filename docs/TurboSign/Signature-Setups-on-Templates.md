@@ -72,16 +72,21 @@ changed. Edit a signer to pick a different method.
 ## Step 3: Place the fields
 
 1. Under **Select a recipient to assign fields**, choose the signer.
-2. Drag a field onto the document: **Signature**, **Date**, **Initials**, **Full name**,
-   **Title**, **Company**, **First Name**, **Last Name**, **Email Address**, **Text** or
-   **Checkbox**.
-3. Drag a placed field to move it, or drag its corner to resize it. TurboDocx remembers the last
-   size you used for each field type, so the next one comes out the same size.
-4. Click a field to open its settings. **Duplicate** makes a copy of it, and **Remove** deletes it.
+2. Click or tap a field: **Signature**, **Date**, **Initials**, **Full name**, **Title**,
+   **Company**, **First Name**, **Last Name**, **Email Address**, **Text** or **Checkbox**.
+3. Click or tap the page where it goes. With a mouse, you can also drag the field onto the page.
+4. With a mouse, drag a placed field to move it, or drag a corner to resize it. TurboDocx remembers
+   the last size you used for each field type, so the next one comes out the same size.
+5. Click a field to open its settings. **Duplicate** makes a copy of it, and **Delete** removes it.
+   **Undo** stays on screen for 8 seconds.
+
+On a phone, switch between **Fill in** (or **Signers**) and **Document** at the top. Moving,
+resizing and deleting work as described in
+[How do I place fields on a phone or tablet?](./Setting-up-TurboSign.md#place-fields-on-a-phone-or-tablet)
 
 ## Step 4: Adjust each field's settings
 
-Click a field to see its settings in the right panel. Which settings appear depends on the field.
+Click a field to see its settings. On a touch screen, tap it, then tap **⋯**. Which settings appear depends on the field.
 
 | Setting | What it does | Fields |
 | --- | --- | --- |

@@ -137,7 +137,7 @@ When a template has a stack in a sentence, the template details page and the Gen
 
 ![The Generate new deliverable window with the Confirm button and the Generate Deliverable button highlighted](/img/how_to_create_a_deliverable/step_29.png)
 
-If the button is grayed out, point at it to see what is missing. Every variable needs content, unless you disabled it.
+Every variable needs content, unless you disabled it. If the button is grayed out, point at it to see what is missing. If you added signers, the button stays clickable and shows a warning sign instead: click it to see a **Before you send** list, with a button to fix each item.
 
 :::note Need it signed too?
 Open the **Signatures** tab next to **Template Variables**, add your signers and place their signature fields. The button then reads **Generate and Sign**: it creates the deliverable and sends it for signature in one go. To reuse those signers and fields next time, save them to the template. See [How to Save a Signature Setup on a Template](/docs/TurboSign/Signature-Setups-on-Templates).

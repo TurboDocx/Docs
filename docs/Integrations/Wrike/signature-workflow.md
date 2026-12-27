@@ -116,7 +116,7 @@ For details on mapping recipient fields, see [How to Setup E-Signature Automatio
 
 </details>
 
-Here's what it looks like once TurboSign places the interactive signature fields on the final document — the anchors from the template become drag-and-drop fields assigned to each recipient:
+Here's what it looks like once TurboSign places the interactive signature fields on the final document. The anchors from the template become signature fields assigned to each recipient:
 
 ![TurboSign signature field placement](/img/wrike-integration/EndToEnd12-ReviewAndSend.jpeg)
 
