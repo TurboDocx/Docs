@@ -298,7 +298,7 @@ Every tool is scoped to the organization of your API key, and the organization i
 | `turbosign_propose_signature_places` | Creates an editable draft of signature places for an uploaded file. |
 | `turbosign_update_signature_places` | Corrects the signature places in a draft. |
 | `turbosign_create_review_link` | Prepares a document for review without emailing anyone. Uses a signature credit. |
-| `turbosign_send_prepared_document` | Destructive. Sends a document you already prepared for review, exactly as prepared. |
+| `turbosign_send_prepared_document` | Destructive. Sends a document you already prepared for review, exactly as prepared. Refused if a signer has no field: place one for them first. |
 | `turbosign_send_signature` | Destructive. Sends a document to recipients for signature. Emails them. |
 | `turbosign_resend_email` | Destructive. Resends the signature request email to recipients who haven't signed yet. |
 | `turbosign_change_recipient_email` | Destructive. Fixes a signer's email address and sends them a new signing request when it is their turn. |
