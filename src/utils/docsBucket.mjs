@@ -6,14 +6,14 @@ const [SIGN_DEV, QUOTE_DEV, DOCS_DEV, BASICS] = DEV_BUCKETS;
 // First match wins, against the page URL without /docs/. scripts/docs-bucket.test.mjs fails when a page full of
 // code lands in an app chip, so a new developer page in a product folder needs a rule here.
 const RULES = [
-  [/^API\/turbodocx-api-documentation$/, BASICS],
+  [/^(API\/(turbodocx-api-documentation|webhook-events)|TurboSign\/Webhooks)$/, BASICS],
   [/^API\/.*(sign|webhook|audit|document-(status|recipients)|-document$|prepare-document)/, SIGN_DEV],
   [/^API(\/|$)/, DOCS_DEV],
   [/^SDKs\/(turbosign|webhooks)$/, SIGN_DEV],
   [/^(SDKs\/quote|TurboQuote\/API-Prepared-By)$/, QUOTE_DEV],
   [/^SDKs\/deliverable$/, DOCS_DEV],
   [/^SDKs(\/|$)/, BASICS],
-  [/^TurboSign\/(API-|Webhooks$|embedded-signing(\/|$)|external-id|identity-verification\/sender-override$)/, SIGN_DEV],
+  [/^TurboSign\/(API-|embedded-signing(\/|$)|external-id|identity-verification\/sender-override$)/, SIGN_DEV],
   [/^TurboDocx-Templating\/(API-Templates|ai-variable-generation)$/, DOCS_DEV],
   [/^TurboSign(\/|$)/, 'TurboSign'],
   [/^TurboQuote(\/|$)/, 'TurboQuote'],

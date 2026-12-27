@@ -1,14 +1,14 @@
 ## Overview
 
-The Notify Webhook endpoint sends a one-off event delivery to every URL configured on your signature webhook. It calls the exact same backend logic as [Test Webhook](/docs/API/test-webhook): both accept the same body and return the same response shape. This endpoint exists for API surface symmetry with the "notify" naming some integrations expect; new integrations should call Test Webhook instead.
+The Notify Webhook endpoint sends a one-off event delivery to every URL of the webhook. It calls the exact same backend logic as [Test Webhook](/docs/API/test-webhook): both accept the same body and return the same response shape. This endpoint exists for API surface symmetry with the "notify" naming some integrations expect; new integrations should call Test Webhook instead.
 
 ## When to use it
 
-Use this endpoint (or Test Webhook) to confirm your receiving endpoint handles a TurboSign event correctly, without waiting for a real document to reach that state.
+Use this endpoint (or Test Webhook) to confirm your receiving endpoint handles an event correctly, without waiting for a real one.
 
 ## Request notes
 
-Both `eventType` and `payload` are optional; omit them to send a default sample payload for a default event type.
+Both `eventType` and `payload` are optional; left out, the webhook's first event is sent with sample data.
 
 ## Related endpoints
 

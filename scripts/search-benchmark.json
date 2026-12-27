@@ -17,6 +17,8 @@
     { "kind": "task", "q": "change how quote numbers are formatted", "best": "/docs/TurboQuote/How-to-Configure-Quote-Numbering.md", "who": "app" },
     { "kind": "task", "q": "two signers on one device", "best": "/docs/TurboSign/embedded-signing/sequential-signers.md", "who": "dev" },
     { "kind": "task", "q": "use my own fonts in templates", "best": "/docs/TurboDocx-Templating/Working-with-Fonts.md", "who": "app" },
+    { "kind": "api", "q": "upgrade webhook payload v1 to v2", "best": "/docs/TurboSign/Webhooks.md", "who": "dev" },
+    { "kind": "api", "q": "list of all webhook events", "best": "/docs/API/webhook-events.md", "also": ["/docs/API/list-webhook-events.md"], "who": "dev" },
     { "kind": "api", "q": "webhook signature verification", "best": "/docs/TurboSign/Webhooks.md", "also": ["/docs/SDKs/webhooks.md"], "who": "dev" },
     { "kind": "api", "q": "api", "best": "/docs/API/turbodocx-api-documentation.md", "also": ["/docs/SDKs.md"], "who": "dev" },
     { "kind": "api", "q": "deliverable api", "best": "/docs/API/Deliverable-API.md", "also": ["/docs/SDKs/deliverable.md"], "who": "dev" },

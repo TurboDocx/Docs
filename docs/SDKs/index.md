@@ -33,7 +33,7 @@ All five modules ship in the **same package** for each language: pick the one th
 | **TurboSign** | Send documents for legally-binding e-signature; track status; download signed PDFs |
 | **Deliverable** | Generate documents from templates with variable injection (DOCX / PPTX / PDF output) |
 | **TurboQuote** | Build sales quotes & proposals (CPQ): line items, a product/bundle catalog, price books |
-| **TurboWebhooks** | Receive real-time signature events instead of polling, and verify inbound deliveries |
+| **TurboWebhooks** | Receive real-time events (signatures, quotes, documents and more) instead of polling, and verify inbound deliveries |
 
 TurboSign, Deliverable, TurboQuote, and TurboWebhooks all use the same `TURBODOCX_API_KEY` + `TURBODOCX_ORG_ID`. See [credential requirements](#which-credentials-does-each-product-need) below.
 
@@ -71,7 +71,7 @@ Subscribe to all 7 TurboSign signature events (`sent`, `viewed`, `recipient_sign
 | **Java**                  | `com.turbodocx:turbodocx-sdk` | `mvn` / `gradle` (see [docs](/docs/SDKs/webhooks?language=java)) | [Docs](/docs/SDKs/webhooks?language=java) [GitHub](https://github.com/TurboDocx/SDK/tree/main/packages/java-sdk) |
 | **Ruby**                  | `turbodocx-sdk` | `gem install turbodocx-sdk` | [Docs](/docs/SDKs/webhooks?language=ruby) [GitHub](https://github.com/TurboDocx/SDK/tree/main/packages/ruby-sdk) |
 
-For the conceptual overview (delivery retries, payload schema, dashboard configuration), see [TurboSign → Webhooks](/docs/TurboSign/Webhooks).
+For the conceptual overview (delivery retries, payload schema, dashboard configuration), see [Webhooks](/docs/TurboSign/Webhooks).
 
 ## Deliverable SDKs
 
@@ -538,7 +538,7 @@ Build quotes and proposals: line items, a product/bundle catalog, price books, c
 
 [Learn more about TurboQuote SDKs →](/docs/SDKs/quote?language=js)
 
-### TurboWebhooks: Signature Events
+### TurboWebhooks: Events {#turbowebhooks-signature-events}
 
 Subscribe a per-org endpoint to TurboSign events and verify inbound deliveries with HMAC-SHA256. **Requires an administrator API key.**
 
@@ -546,7 +546,7 @@ Subscribe a per-org endpoint to TurboSign events and verify inbound deliveries w
 | :--------------------------- | :--------------------------------------------------------------- |
 | `createWebhook()`            | Subscribe the org's `signature` webhook (returns the secret once) |
 | `getWebhook()`               | Get the webhook plus delivery stats                              |
-| `updateWebhook()`            | Update URLs, events, or active state                            |
+| `updateWebhook()`            | Update URLs, events, payload version, or active state           |
 | `testWebhook()`              | Fire a synthetic delivery to all configured URLs                |
 | `regenerateWebhookSecret()`  | Rotate the HMAC secret                                          |
 | `listWebhookDeliveries()` / `replayWebhookDelivery()` | Inspect and retry past deliveries        |

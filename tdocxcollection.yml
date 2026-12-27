@@ -1586,8 +1586,8 @@ paths:
         - Webhooks
       summary: Create Webhook
       description: >-
-        Register a new signature webhook for your org. The SDK always sends name="signature". The
-        returned secret is shown once; store it immediately.
+        Register a webhook for your organization, for events of any TurboDocx product. The SDK always
+        sends name="signature". The returned secret is shown once; store it immediately.
       requestBody:
         content:
           application/json:
@@ -1612,21 +1612,17 @@ paths:
                     - https://example.com/webhooks/turbodocx
                 events:
                   type: array
-                  description: The event types to subscribe to, at least one.
+                  description: The events to subscribe to, at least one. Any name from [Webhook events](/docs/API/webhook-events), spelled as either version.
                   minItems: 1
                   items:
                     type: string
-                    enum:
-                      - signature.document.sent
-                      - signature.document.viewed
-                      - signature.document.signed
-                      - signature.document.recipient_signed
-                      - signature.document.completed
-                      - signature.document.finalization_failed
-                      - signature.document.voided
                   example:
                     - signature.document.completed
                     - signature.document.voided
+                legacyFormat:
+                  type: boolean
+                  description: >-
+                    Payload version. `true` sends v1 (snake_case, the default when left out), `false` sends v2 (camelCase, recommended).
               required:
                 - name
                 - urls
@@ -1652,6 +1648,7 @@ paths:
                     - signature.document.voided
                   secret: whsec_REPLACE_WITH_YOUR_WEBHOOK_SECRET
                   isActive: 1
+                  legacyFormat: true
                   createdBy: f5e6d7c8-9a0b-4c1d-2e3f-4a5b6c7d8e9f
                   createdOn: '2026-05-01T14:22:10.000Z'
                   updatedOn: '2026-05-01T14:22:10.000Z'
@@ -1686,6 +1683,9 @@ paths:
                           - 1
                         description: >-
                           `1` while the item exists, `0` once deleted.
+                      legacyFormat:
+                        type: boolean
+                        description: '`true` sends v1 payloads, `false` sends v2.'
                       createdBy:
                         type: string
                       createdOn:
@@ -1713,7 +1713,7 @@ paths:
           description: The key's role is not administrator. The response has no body.
         '409':
           description: >-
-            A webhook named `signature` already exists in your organization. Response body: `{
+            A webhook with this name already exists in your organization, active or paused. Response body: `{
             "message", "error": "WebhookNameTaken", "data": { "constraint", "orgId", "name" } }`
           content:
             application/json: {}
@@ -1808,14 +1808,192 @@ paths:
         - lang: Go
           label: SDK
           source: "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\tturbodocx \"github.com/TurboDocx/SDK/packages/go-sdk\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := turbodocx.NewWebhooksClientWithConfig(turbodocx.ClientConfig{\n\t\tAPIKey: os.Getenv(\"TURBODOCX_API_KEY\"),\n\t\tOrgID:  os.Getenv(\"TURBODOCX_ORG_ID\"),\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// The SDK always names the webhook \"signature\". Store the secret: it is shown only once.\n\twebhook, err := client.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{\n\t\tURLs:   []string{\"https://example.com/webhooks/turbodocx\"},\n\t\tEvents: []string{\"signature.document.completed\", \"signature.document.voided\"},\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(webhook.ID, webhook.Secret)\n}\n"
+    get:
+      tags:
+        - Webhooks
+      summary: List Webhooks
+      description: List your organization's webhooks, newest first, with the secret masked.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          description: Number of webhooks to return. Default 10.
+          example: '10'
+        - name: offset
+          in: query
+          schema:
+            type: integer
+          description: Number of webhooks to skip.
+          example: '0'
+      responses:
+        '200':
+          description: One page of webhooks, and how many there are in all.
+          content:
+            application/json:
+              example:
+                data:
+                  results:
+                    - id: b7e2c4a1-3f9d-4e6a-8c1b-5d0f7a2e9c34
+                      name: crm-quotes
+                      urls:
+                        - https://example.com/webhooks/turbodocx
+                      events:
+                        - quote.accepted
+                        - quote.declined
+                      isActive: 1
+                      legacyFormat: false
+                      createdOn: '2026-05-01T14:22:10.000Z'
+                      updatedOn: '2026-05-01T14:22:10.000Z'
+                      secretExists: true
+                      maskedSecret: whs***7f8
+                      totalDeliveries: 214
+                      successfulDeliveries: 209
+                      lastDelivery: '2026-05-20T09:12:44.000Z'
+                  totalRecords: 1
+                  limit: 10
+                  offset: 0
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      results:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: string
+                            name:
+                              type: string
+                              description: The name to use in the path of the other webhook endpoints.
+                            urls:
+                              type: array
+                              items:
+                                type: string
+                            events:
+                              type: array
+                              description: Subscribed events, spelled as this webhook's version sends them.
+                              items:
+                                type: string
+                            isActive:
+                              type: integer
+                              enum:
+                                - 0
+                                - 1
+                              description: '`0` while the webhook is paused.'
+                            legacyFormat:
+                              type: boolean
+                              description: '`true` sends v1 payloads, `false` sends v2.'
+                            createdOn:
+                              type: string
+                              format: date-time
+                            updatedOn:
+                              type: string
+                              format: date-time
+                            secretExists:
+                              type: boolean
+                            maskedSecret:
+                              type: string
+                            totalDeliveries:
+                              type: integer
+                            successfulDeliveries:
+                              type: integer
+                            lastDelivery:
+                              type: string
+                              format: date-time
+                              nullable: true
+                      totalRecords:
+                        type: integer
+                      limit:
+                        type: integer
+                      offset:
+                        type: integer
+        '401':
+          description: >-
+            Missing or invalid API key/token, or the organization cannot be resolved. The response
+            has no body.
+        '403':
+          description: The key's role is not administrator. The response has no body.
+  /api/webhooks/events:
+    get:
+      tags:
+        - Webhooks
+      summary: List Webhook Events
+      description: List every event a webhook can subscribe to, grouped by product.
+      responses:
+        '200':
+          description: >-
+            Subscribe only to events whose `availability` is `live`. An event marked `coming` isn't
+            sent yet and is refused.
+          content:
+            application/json:
+              example:
+                data:
+                  products:
+                    - key: turbosign
+                      label: TurboSign
+                      events:
+                        - name: signature.document.recipientSigned
+                          label: Recipient signed
+                          description: One recipient signed, including the last one.
+                          legacyName: signature.document.recipient_signed
+                          adminOnly: false
+                          availability: live
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      products:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            key:
+                              type: string
+                            label:
+                              type: string
+                            events:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  name:
+                                    type: string
+                                    description: The event's name on v2.
+                                  label:
+                                    type: string
+                                  description:
+                                    type: string
+                                  legacyName:
+                                    type: string
+                                    description: The event's name on v1.
+                                  adminOnly:
+                                    type: boolean
+                                  availability:
+                                    type: string
+                                    enum:
+                                      - live
+                                      - coming
+        '401':
+          description: >-
+            Missing or invalid API key/token, or the organization cannot be resolved. The response
+            has no body.
+        '403':
+          description: The key's role is not administrator. The response has no body.
   /api/webhooks/signature:
     get:
       tags:
         - Webhooks
       summary: Get Webhook
       description: >-
-        Retrieve the org's signature webhook including current configuration, delivery statistics,
-        and the list of available event types.
+        Retrieve one webhook by name, with its configuration, delivery statistics and the list of
+        events it can subscribe to. This page shows the webhook named `signature`, the one the SDKs
+        use. Put another webhook's name in the path to read that one.
       responses:
         '200':
           description: >-
@@ -1872,6 +2050,9 @@ paths:
                         type: array
                         items:
                           type: string
+                      legacyFormat:
+                        type: boolean
+                        description: '`true` sends v1 payloads, `false` sends v2.'
                       createdBy:
                         type: string
                       secretExists:
@@ -1891,6 +2072,7 @@ paths:
                     - signature.document.completed
                     - signature.document.voided
                   isActive: 1
+                  legacyFormat: true
                   createdBy: f5e6d7c8-9a0b-4c1d-2e3f-4a5b6c7d8e9f
                   createdOn: '2026-05-01T14:22:10.000Z'
                   updatedOn: '2026-05-01T14:22:10.000Z'
@@ -2014,18 +2196,10 @@ paths:
                     - https://example.com/webhooks/turbodocx
                 events:
                   type: array
-                  description: Replace the subscribed event types, at least one.
+                  description: Replace the subscribed events, at least one. Any name from [Webhook events](/docs/API/webhook-events), spelled as either version.
                   minItems: 1
                   items:
                     type: string
-                    enum:
-                      - signature.document.sent
-                      - signature.document.viewed
-                      - signature.document.signed
-                      - signature.document.recipient_signed
-                      - signature.document.completed
-                      - signature.document.finalization_failed
-                      - signature.document.voided
                   example:
                     - signature.document.completed
                 isActive:
@@ -2035,6 +2209,10 @@ paths:
                   enum:
                     - true
                     - false
+                legacyFormat:
+                  type: boolean
+                  description: >-
+                    Change the payload version for every event and endpoint of this webhook. `true` sends v1 (snake_case), `false` sends v2 (camelCase). Left out, the version doesn't change.
       responses:
         '200':
           description: Success
@@ -2083,6 +2261,7 @@ paths:
                   events:
                     - signature.document.completed
                   isActive: 1
+                  legacyFormat: true
                   createdBy: f5e6d7c8-9a0b-4c1d-2e3f-4a5b6c7d8e9f
                   createdOn: '2026-05-01T14:22:10.000Z'
                   updatedOn: '2026-05-02T09:10:00.000Z'
@@ -2306,15 +2485,7 @@ paths:
               properties:
                 eventType:
                   type: string
-                  enum:
-                    - signature.document.sent
-                    - signature.document.viewed
-                    - signature.document.signed
-                    - signature.document.recipient_signed
-                    - signature.document.completed
-                    - signature.document.finalization_failed
-                    - signature.document.voided
-                  description: The event type to simulate.
+                  description: The event to simulate. Left out, the webhook's first event is used. Any name from [Webhook events](/docs/API/webhook-events), spelled as either version.
                   example: signature.document.completed
                 payload:
                   type: object
@@ -2546,15 +2717,7 @@ paths:
               properties:
                 eventType:
                   type: string
-                  enum:
-                    - signature.document.sent
-                    - signature.document.viewed
-                    - signature.document.signed
-                    - signature.document.recipient_signed
-                    - signature.document.completed
-                    - signature.document.finalization_failed
-                    - signature.document.voided
-                  description: The event type to include in the notification payload.
+                  description: The event to send. Left out, the webhook's first event is used. Any name from [Webhook events](/docs/API/webhook-events), spelled as either version.
                   example: signature.document.completed
                 payload:
                   type: object
@@ -2887,7 +3050,7 @@ paths:
         - Webhooks
       summary: List Webhook Deliveries
       description: >-
-        List historical delivery attempts for the org's signature webhook. Supports pagination and
+        List a webhook's deliveries, newest first. Supports pagination and
         filtering by event type, delivery status, and HTTP response code.
       parameters:
         - name: limit
@@ -2923,6 +3086,13 @@ paths:
             type: integer
           description: Filter by HTTP response status code.
           example: '200'
+        - name: search
+          in: query
+          schema:
+            type: string
+            maxLength: 200
+          description: Find deliveries by event, endpoint, delivery ID, event ID, or document title or ID.
+          example: Master Services Agreement
       responses:
         '200':
           description: >-
@@ -2949,6 +3119,10 @@ paths:
                             eventType:
                               type: string
                               description: The event that was delivered, for example `signature.document.completed`.
+                            eventId:
+                              type: string
+                              nullable: true
+                              description: The event's ID. The same on every retry and resend, so dedupe on it.
                             url:
                               type: string
                               description: The endpoint the delivery went to.
@@ -3115,6 +3289,122 @@ paths:
         - lang: Go
           label: SDK
           source: "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\tturbodocx \"github.com/TurboDocx/SDK/packages/go-sdk\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\n\tclient, err := turbodocx.NewWebhooksClientWithConfig(turbodocx.ClientConfig{\n\t\tAPIKey: os.Getenv(\"TURBODOCX_API_KEY\"),\n\t\tOrgID:  os.Getenv(\"TURBODOCX_ORG_ID\"),\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tresult, err := client.ListWebhookDeliveries(ctx, turbodocx.ListDeliveriesRequest{\n\t\tLimit:       turbodocx.IntPtr(20),\n\t\tOffset:      turbodocx.IntPtr(0),\n\t\tIsDelivered: turbodocx.BoolPtr(false),\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Printf(\"%+v\\n\", result[\"results\"])\n}\n"
+  /api/webhooks/signature/deliveries/{deliveryId}:
+    get:
+      tags:
+        - Webhooks
+      summary: Get Webhook Delivery
+      description: Retrieve one delivery with the payload exactly as it was sent.
+      parameters:
+        - name: deliveryId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: A delivery's `id` from [List Webhook Deliveries](/docs/API/list-webhook-deliveries).
+          example: 0ebddb5e-7c1a-4f2b-9d3e-5a6b7c8d9e0f
+      responses:
+        '200':
+          description: The same fields as in the list, plus `payload`.
+          content:
+            application/json:
+              example:
+                data:
+                  id: 0ebddb5e-7c1a-4f2b-9d3e-5a6b7c8d9e0f
+                  eventType: quote.accepted
+                  eventId: evt_01daa4ba531c42938f861c5a9ce9a5f2
+                  url: https://example.com/webhooks/turbodocx
+                  httpStatus: 200
+                  responseBody: '{"received":true}'
+                  attemptCount: 1
+                  maxAttempts: 3
+                  isDelivered: 1
+                  deliveredAt: '2026-05-20T09:12:44.000Z'
+                  nextRetryAt: null
+                  errorMessage: null
+                  status: delivered
+                  createdOn: '2026-05-20T09:12:43.000Z'
+                  updatedOn: '2026-05-20T09:12:44.000Z'
+                  payload:
+                    event: quote.accepted
+                    eventId: evt_01daa4ba531c42938f861c5a9ce9a5f2
+                    createdAt: '2026-05-20T09:12:43.000Z'
+                    version: '2.0'
+                    data:
+                      quoteNumber: Q-1042
+                      status: accepted
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        description: Delivery ID.
+                      eventType:
+                        type: string
+                      eventId:
+                        type: string
+                        nullable: true
+                        description: The event's ID. The same on every retry and resend, so dedupe on it.
+                      url:
+                        type: string
+                      httpStatus:
+                        type: integer
+                        nullable: true
+                      responseBody:
+                        type: string
+                        nullable: true
+                      attemptCount:
+                        type: integer
+                      maxAttempts:
+                        type: integer
+                      isDelivered:
+                        type: integer
+                        enum:
+                          - 0
+                          - 1
+                      deliveredAt:
+                        type: string
+                        format: date-time
+                        nullable: true
+                      nextRetryAt:
+                        type: string
+                        format: date-time
+                        nullable: true
+                      errorMessage:
+                        type: string
+                        nullable: true
+                      status:
+                        type: string
+                        enum:
+                          - delivered
+                          - retrying
+                          - failed
+                          - pending
+                      createdOn:
+                        type: string
+                        format: date-time
+                      updatedOn:
+                        type: string
+                        format: date-time
+                      payload:
+                        type: object
+                        description: The JSON sent to your endpoint, in the version it was sent with.
+        '401':
+          description: >-
+            Missing or invalid API key/token, or the organization cannot be resolved. The response
+            has no body.
+        '403':
+          description: The key's role is not administrator. The response has no body.
+        '404':
+          description: >-
+            No delivery with that ID exists for this webhook. Response body: `{ "error": "Delivery
+            not found" }`
+          content:
+            application/json: {}
   /api/webhooks/signature/replay:
     post:
       # Try it would call the live API with the reader's key: deletes, sends or re-delivers for real

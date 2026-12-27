@@ -2,7 +2,7 @@
 title: TurboWebhooks SDK
 sidebar_position: 15
 sidebar_label: TurboWebhooks SDK
-description: 'TurboWebhooks SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: subscribe to TurboSign events, verify HMAC signatures, replay deliveries.'
+description: 'TurboWebhooks SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: subscribe to TurboDocx events, verify HMAC signatures, replay deliveries.'
 keywords:
 - turbodocx webhooks
 - turbowebhooks javascript
@@ -543,7 +543,7 @@ TurboWebhooks endpoints require the **administrator** role on the API key. A val
 <Tabs groupId="language" queryString>
 <TabItem value="js" label="JavaScript / TypeScript" attributes={{className: 'tab-lang tab-lang--js'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -552,7 +552,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — `events` requ
 | `signature.document.recipient_signed` | `WebhookEvents.RECIPIENT_SIGNED` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `WebhookEvents.SIGNED` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `WebhookEvents.COMPLETED` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `WebhookEvents.FINALIZATION_FAILED` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `WebhookEvents.FINALIZATION_FAILED` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `WebhookEvents.VOIDED` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -571,7 +571,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="python" label="Python" attributes={{className: 'tab-lang tab-lang--python'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -580,7 +580,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — `events` requ
 | `signature.document.recipient_signed` | `WEBHOOK_EVENT_RECIPIENT_SIGNED` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `WEBHOOK_EVENT_SIGNED` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `WEBHOOK_EVENT_COMPLETED` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `WEBHOOK_EVENT_FINALIZATION_FAILED` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `WEBHOOK_EVENT_FINALIZATION_FAILED` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `WEBHOOK_EVENT_VOIDED` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -599,7 +599,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Enum case | Fires when |
 |---|---|---|
@@ -608,7 +608,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — `events` requ
 | `signature.document.recipient_signed` | `WebhookEvent::RECIPIENT_SIGNED` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `WebhookEvent::SIGNED` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `WebhookEvent::COMPLETED` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `WebhookEvent::FINALIZATION_FAILED` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `WebhookEvent::FINALIZATION_FAILED` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `WebhookEvent::VOIDED` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -627,7 +627,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="go" label="Go" attributes={{className: 'tab-lang tab-lang--go'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `Events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `Events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -636,7 +636,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — `Events` requ
 | `signature.document.recipient_signed` | `turbodocx.WebhookEventRecipientSigned` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `turbodocx.WebhookEventSigned` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `turbodocx.WebhookEventCompleted` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `turbodocx.WebhookEventFinalizationFailed` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `turbodocx.WebhookEventFinalizationFailed` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `turbodocx.WebhookEventVoided` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -655,7 +655,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="java" label="Java" attributes={{className: 'tab-lang tab-lang--java'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — the events list requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. The events list needs at least one.
 
 | Event | Enum constant | Fires when |
 |---|---|---|
@@ -664,7 +664,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — the events li
 | `signature.document.recipient_signed` | `WebhookEvent.RECIPIENT_SIGNED` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `WebhookEvent.SIGNED` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `WebhookEvent.COMPLETED` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `WebhookEvent.FINALIZATION_FAILED` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `WebhookEvent.FINALIZATION_FAILED` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `WebhookEvent.VOIDED` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -683,7 +683,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="ruby" label="Ruby" attributes={{className: 'tab-lang tab-lang--ruby'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -692,7 +692,7 @@ TurboSign dispatches **seven** events. Subscribe to any subset — `events` requ
 | `signature.document.recipient_signed` | `TurboDocxSdk::WebhookEvent::RECIPIENT_SIGNED` | Any individual signer completes their signature — fires **once per signer**, including the last |
 | `signature.document.signed` | `TurboDocxSdk::WebhookEvent::SIGNED` | A signer signs and the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | `TurboDocxSdk::WebhookEvent::COMPLETED` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | `TurboDocxSdk::WebhookEvent::FINALIZATION_FAILED` | The signed PDF fails to finalize (e.g. a KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | `TurboDocxSdk::WebhookEvent::FINALIZATION_FAILED` | The signed PDF fails to finalize (for example, a certificate error); the document is **not** completed |
 | `signature.document.voided` | `TurboDocxSdk::WebhookEvent::VOIDED` | The document is voided or cancelled |
 
 :::danger `signed` does not mean "the document is done"
@@ -739,7 +739,7 @@ await TurboWebhooks.createWebhook({
   ],
 });
 
-// ...or to everything TurboSign emits (spread — WEBHOOK_EVENTS is readonly)
+// ...or to every event that has a constant (spread — WEBHOOK_EVENTS is readonly)
 await TurboWebhooks.createWebhook({
   urls: ['https://your-server.example.com/webhooks/turbodocx'],
   events: [...WEBHOOK_EVENTS],
@@ -786,7 +786,7 @@ await TurboWebhooks.create_webhook(
     ],
 )
 
-# ...or to everything TurboSign emits
+# ...or to every event that has a constant
 await TurboWebhooks.create_webhook(
     urls=["https://your-server.example.com/webhooks/turbodocx"],
     events=list(WEBHOOK_EVENTS),
@@ -823,7 +823,7 @@ TurboWebhooks::createWebhook(
     ],
 );
 
-// ...or to everything TurboSign emits.
+// ...or to every event that has a constant.
 TurboWebhooks::createWebhook(
     urls: ['https://your-server.example.com/webhooks/turbodocx'],
     events: WebhookEvent::all(),   // array<int, string> — all 7 wire strings
@@ -865,7 +865,7 @@ created, err := wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
     ),
 })
 
-// ...or to everything TurboSign emits — spread AllWebhookEvents.
+// ...or to every event that has a constant — spread AllWebhookEvents.
 created, err = wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
     URLs:   []string{"https://your-server.example.com/webhooks/turbodocx"},
     Events: turbodocx.WebhookEventStrings(turbodocx.AllWebhookEvents...),
@@ -874,7 +874,7 @@ created, err = wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
 // Single value: use String() (or a string(...) conversion) — e.g. for TestWebhook.
 result, err := wh.TestWebhook(ctx, turbodocx.TestWebhookRequest{
     EventType: turbodocx.WebhookEventCompleted.String(),
-    Payload:   map[string]interface{}{"documentId": "..."},
+    Payload:   map[string]interface{}{"document_id": "..."},
 })
 ```
 
@@ -906,7 +906,7 @@ JsonObject created = webhooks.createWebhook(
     )
 );
 
-// ...or to everything TurboSign emits.
+// ...or to every event that has a constant.
 JsonObject all = webhooks.createWebhook(
     Arrays.asList("https://your-server.example.com/webhooks/turbodocx"),
     WebhookEvent.allValues()   // List<String> — all 7 wire strings, lifecycle order
@@ -941,7 +941,7 @@ TurboDocxSdk::TurboWebhooks.create_webhook(
   ]
 )
 
-# ...or to everything TurboSign emits — ALL is the frozen list of all 7,
+# ...or to every event that has a constant — ALL is the frozen list of all 7,
 # in lifecycle order.
 TurboDocxSdk::TurboWebhooks.create_webhook(
   urls:   ["https://your-server.example.com/webhooks/turbodocx"],
@@ -956,6 +956,83 @@ Nothing was narrowed. `events` still accepts plain strings (`"signature.document
 </TabItem>
 </Tabs>
 
+### Payload versions and the event list {#payload-versions}
+
+A webhook created with the SDK sends **v1** payloads (`event_id`, `document_id`) unless you ask for **v2** (`eventId`, `documentId`). The examples on this page read v1. Before you switch, change the code that reads the payload: every event changes at once. Signature verification is the same for both. See [Payload versions](/docs/TurboSign/Webhooks#payload-versions).
+
+`createWebhook` takes the same option. This needs the latest version of the SDK.
+
+<Tabs groupId="language" queryString>
+<TabItem value="js" label="JavaScript / TypeScript" attributes={{className: 'tab-lang tab-lang--js'}}>
+
+```typescript
+// Products, each with its events
+const products = await TurboWebhooks.listWebhookEvents();
+
+// Move the webhook to v2 payloads. `true` goes back to v1.
+await TurboWebhooks.updateWebhook({ legacyFormat: false });
+```
+
+</TabItem>
+<TabItem value="python" label="Python" attributes={{className: 'tab-lang tab-lang--python'}}>
+
+```python
+# Products, each with its events
+products = await TurboWebhooks.list_webhook_events()
+
+# Move the webhook to v2 payloads. True goes back to v1.
+await TurboWebhooks.update_webhook(legacy_format=False)
+```
+
+</TabItem>
+<TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
+
+```php
+// Products, each with its events
+$products = TurboWebhooks::listWebhookEvents();
+
+// Move the webhook to v2 payloads. true goes back to v1.
+TurboWebhooks::updateWebhook(legacyFormat: false);
+```
+
+</TabItem>
+<TabItem value="go" label="Go" attributes={{className: 'tab-lang tab-lang--go'}}>
+
+```go
+// Products, each with its events
+products, err := client.ListWebhookEvents(ctx)
+
+// Move the webhook to v2 payloads. true goes back to v1.
+webhook, err := client.UpdateWebhook(ctx, turbodocx.UpdateWebhookRequest{
+	LegacyFormat: turbodocx.BoolPtr(false),
+})
+```
+
+</TabItem>
+<TabItem value="java" label="Java" attributes={{className: 'tab-lang tab-lang--java'}}>
+
+```java
+// Products, each with its events
+JsonArray products = webhooks.listWebhookEvents();
+
+// Move the webhook to v2 payloads. true goes back to v1; null keeps the rest unchanged.
+JsonObject webhook = webhooks.updateWebhook(null, null, null, false);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby" attributes={{className: 'tab-lang tab-lang--ruby'}}>
+
+```ruby
+# Products, each with its events
+products = TurboDocxSdk::TurboWebhooks.list_webhook_events
+
+# Move the webhook to v2 payloads. true goes back to v1.
+TurboDocxSdk::TurboWebhooks.update_webhook(legacy_format: false)
+```
+
+</TabItem>
+</Tabs>
+
 ### Delivered payload shape {#delivered-payload-shape}
 
 Every delivery posts this envelope:
@@ -966,7 +1043,7 @@ Every delivery posts this envelope:
   "event_id": "evt_a1b2c3…",
   "created_at": "2026-01-15T10:30:00.000Z",
   "version": "1.0",
-  "data": { "documentId": "…", "documentName": "…" }
+  "data": { "document_id": "…", "title": "…" }
 }
 ```
 
@@ -2400,7 +2477,7 @@ Fire a synthetic delivery to every URL configured on the webhook. Useful for CI 
 ```typescript
 const result = await TurboWebhooks.testWebhook({
   eventType: 'signature.document.completed',
-  payload: { documentId: '...', documentName: '...' },
+  payload: { document_id: '...', title: '...' },
 });
 
 console.log(`${result.summary.successful}/${result.summary.total} succeeded`);
@@ -2415,7 +2492,7 @@ for (const err of result.summary.errors) {
 ```python
 result = await TurboWebhooks.test_webhook(
     event_type="signature.document.completed",
-    payload={"documentId": "...", "documentName": "..."},
+    payload={"document_id": "...", "title": "..."},
 )
 
 print(f"{result['summary']['successful']}/{result['summary']['total']} succeeded")
@@ -2429,7 +2506,7 @@ for err in result["summary"].get("errors", []):
 ```php
 $result = TurboWebhooks::testWebhook(
     eventType: 'signature.document.completed',
-    payload: ['documentId' => '...', 'documentName' => '...'],
+    payload: ['document_id' => '...', 'title' => '...'],
 );
 
 echo "{$result['summary']['successful']}/{$result['summary']['total']} succeeded\n";
@@ -2446,8 +2523,8 @@ result, err := wh.TestWebhook(ctx, turbodocx.TestWebhookRequest{
     // EventType is a string — convert the typed constant with .String().
     EventType: turbodocx.WebhookEventCompleted.String(),
     Payload: map[string]interface{}{
-        "documentId":   "...",
-        "documentName": "...",
+        "document_id":   "...",
+        "title": "...",
     },
 })
 
@@ -2470,8 +2547,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 Map<String, Object> payload = new LinkedHashMap<>();
-payload.put("documentId",   "...");
-payload.put("documentName", "...");
+payload.put("document_id",   "...");
+payload.put("title", "...");
 
 JsonObject result = webhooks.testWebhook(WebhookEvent.COMPLETED.getValue(), payload);
 
@@ -2491,7 +2568,7 @@ if (summary.has("errors") && summary.get("errors").isJsonArray()) {
 ```ruby
 result = TurboDocxSdk::TurboWebhooks.test_webhook(
   event_type: "signature.document.completed",
-  payload:    { "documentId" => "...", "documentName" => "..." }
+  payload:    { "document_id" => "...", "title" => "..." }
 )
 
 puts "#{result['summary']['successful']}/#{result['summary']['total']} succeeded"
@@ -2515,7 +2592,7 @@ Manually send a notification to all URLs configured on the webhook. Routes throu
 ```typescript
 const result = await TurboWebhooks.notifyWebhook({
   eventType: 'signature.document.completed',
-  payload: { documentId: '...', documentName: '...' },
+  payload: { document_id: '...', title: '...' },
 });
 
 console.log(`${result.summary.successful}/${result.summary.total} succeeded`);
@@ -2532,7 +2609,7 @@ Manually send a notification to every URL configured on the webhook. Routes thro
 ```python
 result = await TurboWebhooks.notify_webhook(
     event_type="signature.document.completed",
-    payload={"documentId": "...", "documentName": "..."},
+    payload={"document_id": "...", "title": "..."},
 )
 
 print(f"{result['summary']['successful']}/{result['summary']['total']} succeeded")
@@ -2548,7 +2625,7 @@ Send a manual notification. Routes through the same backend handler as `testWebh
 ```php
 $result = TurboWebhooks::notifyWebhook(
     eventType: 'signature.document.completed',
-    payload: ['documentId' => '...', 'documentName' => '...'],
+    payload: ['document_id' => '...', 'title' => '...'],
 );
 ```
 
@@ -2564,7 +2641,7 @@ Send a manual notification to every configured URL. Routes through the same back
 ```ruby
 TurboDocxSdk::TurboWebhooks.notify_webhook(
   event_type: "signature.document.voided",
-  payload:    { "documentId" => "..." }
+  payload:    { "document_id" => "..." }
 )
 ```
 
