@@ -104,8 +104,8 @@ Click **Set Up Roles**. TurboDocx opens a **Roles** editor.
    - **A specific person...**: enter their **Name** and **Email**. This person is used every
      time, unless you change them for one send.
 3. Click **+ Add Role** for each other kind of signer. Roles sign in the order shown.
-4. Under **Select a role to assign fields**, pick a role, then drag **Signature**, **Date** and
-   the other fields onto the PDF where that role signs. Click a field to change its settings. See
+4. Under **Select a role to assign fields**, pick a role. Click **Signature**, **Date** or
+   another field, then click the PDF where that role signs. Click a field to change its settings. See
    [Adjust each field's settings](./Signature-Setups-on-Templates.md#step-4-adjust-each-fields-settings).
 
 ![Field palette under Select a role to assign fields, with Signer 1 chosen](/img/pdf_signature_templates/25_field_palette_for_role.png)
@@ -155,8 +155,8 @@ Need one more signer this time, such as a witness who isn't one of the template'
 ![Add Recipient dialog with the Add button highlighted](/img/pdf_signature_templates/23_add_someone_dialog.png)
 
 3. A signer you add appears in the list as **Added**, with a **Remove** button. A panel titled
-   **Select a signer to assign fields** appears below the list. Drag **Signature**, **Date** and
-   the other fields onto the PDF for that person.
+   **Select a signer to assign fields** appears below the list. Click **Signature**, **Date** or
+   another field, then click the PDF where that person signs.
 
 ![Select a signer to assign fields panel for the added signer](/img/pdf_signature_templates/24_place_fields_for_added_signer.png)
 

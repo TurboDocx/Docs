@@ -49,20 +49,21 @@ the signature flow. This example rebuilds the reviewer scenario: a checkbox that
 ### Step 1: Open the field editor
 
 Start a new signature request, upload your document, add your recipient, and continue to the
-**Assign Fields** step. The field palette is on the right; the document is in the middle.
-
-![The TurboSign Assign Fields editor with the field palette on the right](/img/turbosign/conditional-fields/01-field-editor.png)
+**Assign Fields** step. On a computer, the field types are on the right. On a smaller screen, click
+**Fields** at the top, or tap **Field** at the bottom of a phone. See
+[How do I place fields on a phone or tablet?](./Setting-up-TurboSign.md#place-fields-on-a-phone-or-tablet)
 
 ### Step 2: Add the checkbox and the field it controls
 
-From the palette, drag a **Checkbox** field onto the document — this is the controlling box. Then
-drag the field it will control (here, a **Text** field) onto the document.
+Click **Checkbox**, then click the document where it goes. This is the controlling box. Then place
+the field it will control (here, a **Text** field) the same way.
 
-![The field palette with the Checkbox and Text fields highlighted](/img/turbosign/conditional-fields/02-add-fields.png)
+![The Text and Checkbox field types highlighted, with one of each placed on the page](/img/turbosign/conditional-fields/02-add-fields.png)
 
 ### Step 3: Turn on the rule
 
-Click the dependent field (the text box) to open its settings, then open **Only show this field
+Click the dependent field (the text box) to open its settings (on a touch screen, tap it, then tap
+**⋯**), then open **Only show this field
 sometimes** and set the rule:
 
 - **Which checkbox?** — pick the controlling checkbox you just added.

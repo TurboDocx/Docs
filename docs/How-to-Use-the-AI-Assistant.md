@@ -123,15 +123,32 @@ The assistant tells you how many fields the saved template has. Click **Open** t
 The assistant never sends an email, a signature request or a quote on its own, and never voids a document on its own. It gets everything ready and shows you an **approval card**.
 
 1. Read the card. It shows exactly what will happen, the document, and who it goes to.
-2. Click the button that names the action, such as **Send now**, to go ahead. Click **Don't send** to stop.
+2. Click the button that names the action, such as **Send now** or **Send for signature**, to go ahead. Click **Don't send** to stop.
 
-![An approval card asking Send this for signature, with the Send now and Don't send buttons highlighted. Email addresses are blurred.](/img/how_to_use_the_ai_assistant/approval_card.png)
+![An approval card asking Send this for signature, with the Send for signature and Don't send buttons highlighted](/img/how_to_use_the_ai_assistant/approval_card.png)
 
 The card shrinks to one line that records your decision, such as **Sent** or **Not sent**.
 
 ![The approval card after declining, now a single Not sent line](/img/how_to_use_the_ai_assistant/approval_not_sent.png)
 
 Declining does not delete anything. A signature request you decline stays prepared, so you can change it or send it later.
+
+<details>
+<summary>Check and send a prepared document <small>1 min read</small></summary>
+
+### How do I check and send a prepared document? {#check-and-send-a-prepared-document}
+
+A prepared document is ready for signature, but nothing has gone to the signers. Open its preview from the conversation, on a computer or a phone.
+
+![The preview of a prepared document, with Send for signature and Change fields highlighted](/img/how_to_use_the_ai_assistant/prepared_footer.png)
+
+- **Send for signature** asks the assistant to send it. Nothing goes out until you click **Send for signature** on the approval card in the conversation.
+- **Change fields** opens the document in a new tab, where you can move fields or change signers. To keep field changes, click **Send Document** in that tab. Changes to signers are saved right away.
+- If a signer has no field, the preview says so and shows **Add** *name*'s **field** instead. It opens a new tab with that signer chosen. Place the field, then click **Send Document** in that tab. Fields you place are lost if you leave without sending.
+
+See [How to Get a Document Signed](./TurboSign/Setting-up-TurboSign.md#step-7-place-signature-fields) for placing fields.
+
+</details>
 
 ## Manage Your Conversations {#step-7-manage-your-conversations}
 
@@ -189,7 +206,7 @@ The text box is empty, a file is still uploading, or the message is over 8,000 c
 
 ### Why was nothing sent?
 
-The assistant is waiting for your approval. Find the approval card in the conversation and click **Send now**.
+The assistant is waiting for your approval. Find the approval card in the conversation and click its send button, such as **Send now** or **Send for signature**.
 
 ## What's Next
 
