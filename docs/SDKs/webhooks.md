@@ -874,7 +874,7 @@ created, err = wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
 // Single value: use String() (or a string(...) conversion) — e.g. for TestWebhook.
 result, err := wh.TestWebhook(ctx, turbodocx.TestWebhookRequest{
     EventType: turbodocx.WebhookEventCompleted.String(),
-    Payload:   map[string]interface{}{"documentId": "..."},
+    Payload:   map[string]interface{}{"document_id": "..."},
 })
 ```
 
@@ -1043,7 +1043,7 @@ Every delivery posts this envelope:
   "event_id": "evt_a1b2c3…",
   "created_at": "2026-01-15T10:30:00.000Z",
   "version": "1.0",
-  "data": { "documentId": "…", "documentName": "…" }
+  "data": { "document_id": "…", "title": "…" }
 }
 ```
 
@@ -2477,7 +2477,7 @@ Fire a synthetic delivery to every URL configured on the webhook. Useful for CI 
 ```typescript
 const result = await TurboWebhooks.testWebhook({
   eventType: 'signature.document.completed',
-  payload: { documentId: '...', documentName: '...' },
+  payload: { document_id: '...', title: '...' },
 });
 
 console.log(`${result.summary.successful}/${result.summary.total} succeeded`);
@@ -2492,7 +2492,7 @@ for (const err of result.summary.errors) {
 ```python
 result = await TurboWebhooks.test_webhook(
     event_type="signature.document.completed",
-    payload={"documentId": "...", "documentName": "..."},
+    payload={"document_id": "...", "title": "..."},
 )
 
 print(f"{result['summary']['successful']}/{result['summary']['total']} succeeded")
@@ -2506,7 +2506,7 @@ for err in result["summary"].get("errors", []):
 ```php
 $result = TurboWebhooks::testWebhook(
     eventType: 'signature.document.completed',
-    payload: ['documentId' => '...', 'documentName' => '...'],
+    payload: ['document_id' => '...', 'title' => '...'],
 );
 
 echo "{$result['summary']['successful']}/{$result['summary']['total']} succeeded\n";
@@ -2523,8 +2523,8 @@ result, err := wh.TestWebhook(ctx, turbodocx.TestWebhookRequest{
     // EventType is a string — convert the typed constant with .String().
     EventType: turbodocx.WebhookEventCompleted.String(),
     Payload: map[string]interface{}{
-        "documentId":   "...",
-        "documentName": "...",
+        "document_id":   "...",
+        "title": "...",
     },
 })
 
@@ -2547,8 +2547,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 Map<String, Object> payload = new LinkedHashMap<>();
-payload.put("documentId",   "...");
-payload.put("documentName", "...");
+payload.put("document_id",   "...");
+payload.put("title", "...");
 
 JsonObject result = webhooks.testWebhook(WebhookEvent.COMPLETED.getValue(), payload);
 
@@ -2568,7 +2568,7 @@ if (summary.has("errors") && summary.get("errors").isJsonArray()) {
 ```ruby
 result = TurboDocxSdk::TurboWebhooks.test_webhook(
   event_type: "signature.document.completed",
-  payload:    { "documentId" => "...", "documentName" => "..." }
+  payload:    { "document_id" => "...", "title" => "..." }
 )
 
 puts "#{result['summary']['successful']}/#{result['summary']['total']} succeeded"
@@ -2592,7 +2592,7 @@ Manually send a notification to all URLs configured on the webhook. Routes throu
 ```typescript
 const result = await TurboWebhooks.notifyWebhook({
   eventType: 'signature.document.completed',
-  payload: { documentId: '...', documentName: '...' },
+  payload: { document_id: '...', title: '...' },
 });
 
 console.log(`${result.summary.successful}/${result.summary.total} succeeded`);
@@ -2609,7 +2609,7 @@ Manually send a notification to every URL configured on the webhook. Routes thro
 ```python
 result = await TurboWebhooks.notify_webhook(
     event_type="signature.document.completed",
-    payload={"documentId": "...", "documentName": "..."},
+    payload={"document_id": "...", "title": "..."},
 )
 
 print(f"{result['summary']['successful']}/{result['summary']['total']} succeeded")
@@ -2625,7 +2625,7 @@ Send a manual notification. Routes through the same backend handler as `testWebh
 ```php
 $result = TurboWebhooks::notifyWebhook(
     eventType: 'signature.document.completed',
-    payload: ['documentId' => '...', 'documentName' => '...'],
+    payload: ['document_id' => '...', 'title' => '...'],
 );
 ```
 
@@ -2641,7 +2641,7 @@ Send a manual notification to every configured URL. Routes through the same back
 ```ruby
 TurboDocxSdk::TurboWebhooks.notify_webhook(
   event_type: "signature.document.voided",
-  payload:    { "documentId" => "..." }
+  payload:    { "document_id" => "..." }
 )
 ```
 
