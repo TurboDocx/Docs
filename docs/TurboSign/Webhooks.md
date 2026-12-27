@@ -1,139 +1,202 @@
 ---
-title: TurboSign Webhooks
+title: Webhooks
 sidebar_position: 6
-description: "Configure TurboSign webhooks to receive notifications for signature events: sent, viewed, signed, completed, voided, finalization failures, and signer emails that weren't delivered."
+description: "Get TurboDocx events in your own app: signatures, quotes, documents, templates, pipelines and more. Set up a webhook, verify it, choose payload v1 or v2, and handle retries."
 keywords:
+  - turbodocx webhooks
   - webhook configuration
   - signature webhooks
-  - turbosign webhooks
+  - quote webhooks
+  - document generated webhook
   - webhook events
-  - signature lifecycle events
   - document sent webhook
-  - document viewed webhook
   - recipient signed webhook
-  - document signed webhook
   - document completion webhook
-  - document voided webhook
   - finalization failed webhook
+  - webhook payload version
+  - upgrade webhook to v2
   - webhook security
   - webhook signature verification
   - hmac signature
-  - webhook integration
-  - real-time notifications
-  - event notifications
   - webhook endpoints
   - webhook payload
-  - webhook authentication
   - webhook retry logic
-  - webhook delivery history
-  - turbodocx api webhooks
-  - signature document events
-  - webhook best practices
+  - webhook delivery log
   - webhook troubleshooting
   - webhook secret key
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Webhooks
 
-Webhooks enable your application to receive real-time notifications when important events occur in TurboSign. Instead of polling for changes, webhooks push event data to your specified endpoints immediately across the whole signature lifecycle — when a document is sent, viewed, signed by each recipient, completed, voided, or fails to finalize, and when a signer's signing email doesn't reach them.
+A webhook tells your app when something happens in TurboDocx, so you don't have to keep asking. A document is signed, a customer accepts a quote or a pipeline run fails, and TurboDocx sends an HTTPS request with the details to an address you choose.
+
+<div className="dx-meta">
+
+- **Time:** about 5 minutes
+- **You need:** the administrator role, and an HTTPS address that can receive requests
+
+</div>
 
 ![Diagram comparing webhooks, which push new data to your app, with APIs, which your app has to ask for data](/img/webhooks/webhook-schema.png)
 
-## Overview
+You can have as many webhooks as you need, each with its own events, up to 10 addresses, its own signing secret and its own delivery log.
 
-TurboSign webhooks provide a robust and secure way to integrate document signature events into your existing workflows. When configured, webhooks will automatically send HTTP POST requests to your specified URLs whenever subscribed events occur.
+:::note
+**Already have a webhook?** It keeps sending exactly what it sends today. See [Payload versions](#payload-versions) for what v2 changes and how to move when you're ready.
+:::
 
-### Key Features
+## Set up a webhook {#configuration}
 
-- **Real-time Notifications**: Receive instant updates when documents are signed or voided
-- **Multiple URLs**: Configure up to 10 webhook URLs per configuration
-- **Secure Authentication**: HMAC-SHA256 signature verification ensures webhook authenticity
-- **Reliable Delivery**: Automatic retry logic with up to 3 attempts per webhook
-- **Delivery History**: Track and replay webhook deliveries with detailed logs
-- **Event Filtering**: Subscribe only to the events you need
+<span id="setting-up-webhooks"></span>
 
-## Configuration
+### 1. Open Webhooks
 
-### Setting Up Webhooks
+1. Click your avatar at the bottom of the left sidebar, then click **Settings**.
+2. Under **Developers**, click **Webhooks**.
+3. Click **Add webhook**.
 
-Webhooks can be configured from the E-Signature settings on the **Features and integrations** page of your organization Settings.
+![The Webhooks page in Settings, with the Webhooks menu item and the Add webhook button highlighted](/img/webhooks/webhooks-list.png)
 
-1. **Open Settings**
-   - Click your avatar at the bottom of the left sidebar, then click **Settings**
+### 2. Fill in the webhook
 
-![Account menu open with the Settings item highlighted](/img/webhooks/open-settings.png)
+![The Add webhook form with a name, endpoints, the payload version and the list of events](/img/webhooks/add-webhook.png)
 
-2. **Go to Features and integrations**
-   - In the menu on the left of the Settings page, click **Features and integrations**
+- **Name:** anything that tells you what it's for. Use `signature` if a TurboDocx SDK or the n8n trigger manages this webhook: they look for that name.
+- **Endpoints:** up to 10 addresses. Each gets every event you pick.
+  - They must use HTTPS. Plain `http://` is refused, even for testing.
+  - They must be reachable from the internet. `localhost`, `10.x.x.x`, `192.168.x.x` and other private addresses are refused. To test on your own machine, use an HTTPS tunnel such as ngrok or Cloudflare Tunnel.
+- **Payload version:** keep **v2** for new code. Pick **v1** if n8n reads this webhook. See [Payload versions](#payload-versions).
+- **Events:** pick only what you need. [Webhook events](/docs/API/webhook-events) lists them all with example data.
 
-![Settings menu with Features and integrations highlighted](/img/webhooks/features-and-integrations-link.png)
+### 3. Save and copy the secret
 
-3. **Open E-Signature Settings and select Webhooks**
+Save the webhook, then copy the **signing secret**. Your app uses it to [check that a request really came from TurboDocx](#signature-verification).
 
-   - Scroll down to the **Core Features** section, find the **Signatures** card, and click **"Configure E-Signature"**
+![A new webhook with its signing secret shown once, next to the Copy and Regenerate buttons](/img/webhooks/webhook-secret.png)
 
-![Features and integrations page with the Configure E-Signature button on the Signatures card highlighted](/img/webhooks/core-features-section.png)
+:::warning
+The full secret is shown only once. If you lose it, click **Regenerate**. The old secret stops working at once.
+:::
 
-   - In the **E-Signature Settings** dialog that opens, select **Webhooks** in the left menu
+### 4. Send a test event
 
-4. **Add Webhook URLs**
-   - Enter your webhook endpoint URL(s)
-   - You can add up to 10 different URLs
-   - Each URL will receive all subscribed events
-   - Every URL must use HTTPS (plain `http://` is rejected, even for testing). To receive webhooks on your machine, expose your local server through an HTTPS tunnel such as ngrok or Cloudflare Tunnel
-   - Every URL must resolve to a public internet address. TurboDocx refuses URLs that point at private or internal networks, such as `localhost`, `10.x.x.x`, `192.168.x.x` or cloud metadata addresses, and URLs whose host doesn't resolve
+Click **Send a test event** and look at the result in the **Delivery log**. See [Testing webhooks](#testing-webhooks).
 
-![E-Signature Settings Webhooks section showing the Webhook URLs field and the Add Another URL button](/img/webhooks/signature-webhook-config.png)
+## Payload versions
 
-5. **Select Events to Subscribe**
-   - Choose which events should trigger webhooks:
-     - **Document Sent**: Triggered when a document is sent out for signature (after recipients are notified)
-     - **Document Viewed**: Triggered the first time each recipient opens and consents to view the document
-     - **Document Progress (Partial)**: Triggered when a signer completes their part but the document is not yet fully signed
-     - **Recipient Signed**: Triggered for every individual signer (including the final one) — use this for per-person notifications
-     - **Signature Completed**: Triggered when all recipients have signed and the signed PDF is finalized
-     - **Finalization Failed**: Triggered when the signed PDF fails to finalize (e.g. KMS signing error); the document is not marked Completed
-     - **Signature Voided**: Triggered when a document is voided or cancelled
-     - **Email Not Delivered**: Triggered when a signer's signing email bounces, is blocked, or is reported as spam
+Each webhook sends one of two formats. The events and the values are the same. Only the spelling of the names changes.
 
-![Subscribe to Events section with the signature webhook events highlighted](/img/webhooks/signature-webhook-config.png)
+| | v1 | v2 (recommended) |
+| --- | --- | --- |
+| **Who has it** | Every webhook created before versions existed, and webhooks created through the API without choosing | New webhooks added in the app, except one named `signature` |
+| **Field names** | `event_id`, `created_at`, `document_id` | `eventId`, `createdAt`, `documentId` |
+| **Event names** | `signature.document.recipient_signed` | `signature.document.recipientSigned` |
+| **`version`** | `"1.0"` | `"2.0"` |
+| **In the API** | `"legacyFormat": true` | `"legacyFormat": false` |
 
-6. **Save Configuration**
-   - Click "Save Configuration" to activate your webhooks
-   - Your webhook secret key will be displayed (only shown once for new configurations)
-   - **Important**: Copy and securely store your webhook secret - it won't be shown again
+The same event in both:
 
-![E-Signature Settings Webhooks section with the Save Configuration button highlighted](/img/webhooks/dill-signature-webhook-config.png)
-![Webhook secret key displayed after saving the configuration](/img/webhooks/copy-webhook-secret.png)
+<Tabs groupId="payload-version">
+<TabItem value="v1" label="v1" default>
 
-### Managing Webhook Configuration
+```json
+{
+  "event": "signature.document.recipient_signed",
+  "event_id": "evt_4b0d3e2c6f7a8b9c0d1e2f3a4b5c6d7e",
+  "created_at": "2026-12-01T11:40:05.200Z",
+  "version": "1.0",
+  "data": {
+    "document_id": "2dea093d-c38f-4898-b440-43dd9a14cd9d",
+    "recipient_email": "signer@example.com",
+    "is_final_signer": false
+  }
+}
+```
 
-#### Viewing Delivery History
+</TabItem>
+<TabItem value="v2" label="v2">
 
-The Delivery History tab shows all webhook delivery attempts with detailed information:
+```json
+{
+  "event": "signature.document.recipientSigned",
+  "eventId": "evt_4b0d3e2c6f7a8b9c0d1e2f3a4b5c6d7e",
+  "createdAt": "2026-12-01T11:40:05.200Z",
+  "version": "2.0",
+  "data": {
+    "documentId": "2dea093d-c38f-4898-b440-43dd9a14cd9d",
+    "recipientEmail": "signer@example.com",
+    "isFinalSigner": false
+  }
+}
+```
 
-- **Event Type**: The type of event that triggered the webhook
-- **HTTP Status**: Response status code from your endpoint
-- **Attempts**: Number of delivery attempts made
-- **Timestamps**: When each delivery was created and last updated
-- **Actions**: View details or replay any delivery
+</TabItem>
+</Tabs>
 
-![Delivery History tab listing a webhook delivery with its event type, HTTP status, attempts, and the view and replay actions highlighted](/img/webhooks/delivery-history.png)
+**Most event names are the same in both.** Of the first eight signature events, only three change: `recipient_signed`, `finalization_failed` and `email_bounced`. The headers, the signing secret and the way you verify a request don't change.
 
-#### Webhook Secret Management
+### Upgrade from v1 to v2
 
-Your webhook secret is used to verify that webhooks are genuinely from TurboDocx:
+v1 keeps working, and nothing changes until you upgrade. A webhook on v1 shows a notice with an **Upgrade to v2** button.
 
-- **Initial Generation**: A secret is automatically generated when you create a webhook configuration
-- **Security**: The secret is only shown in full immediately after generation or regeneration
-- **Regeneration**: You can regenerate the secret at any time if compromised
-- **Display**: After initial viewing, only a masked version (first 3 + \*\*\* + last 3 characters) is shown
+1. **Update your code first**, so it reads both formats. Check `version`, then read `eventId` or `event_id`, and `documentId` or `document_id`.
+2. In **Settings > Webhooks**, open the webhook and click **Upgrade to v2**.
 
-![Webhook Secret Key field showing the masked secret, with the regenerate button highlighted](/img/webhooks/regenerate-secret.png)
+   ![A webhook on v1, with the Upgrade to v2 button in the notice highlighted](/img/webhooks/payload-version.png)
+
+3. Read what changes, then click **Upgrade to v2** again.
+
+   ![The upgrade confirmation, listing the names that change, with the Upgrade to v2 button highlighted](/img/webhooks/upgrade-to-v2.png)
+
+4. Click **Send a test event** and check that your app reads it.
+
+Every event of this webhook changes at once, for all its endpoints. Something wrong? Click **Switch back to v1**. A delivery that is still being retried, or that you send again, keeps the format it was first sent in.
+
+:::note
+Stay on v1 if the n8n trigger reads this webhook and your node doesn't mention v2 support, or if your code reads snake_case names from a TurboDocx SDK example.
+:::
+
+From code, send `"legacyFormat": false` to [Update Webhook](/docs/API/update-webhook).
+
+## Manage a webhook {#managing-webhook-configuration}
+
+Open a webhook to change its name, endpoints or events. From its page or its menu in the list you can also:
+
+- **Pause** it. Nothing is sent while it's paused, and events from that time aren't sent later.
+- **Regenerate** its secret. <span id="webhook-secret-management"></span>Update your app right away: requests signed with the new secret fail your check until you do.
+- **Delete** it, with its secret and its delivery log.
+
+### Delivery log {#viewing-delivery-history}
+
+The **Delivery log** tab shows what was sent, to which webhook, and how your app answered. Search by event, document, event ID or endpoint.
+
+![The delivery log with a delivery that is being retried and four that were delivered](/img/webhooks/delivery-log.png)
+
+Open a row to see the payload exactly as sent and the last response. Click **Send again** to send the same payload to the same endpoint.
+
+![Delivery details with the payload, the last response and the Send again button highlighted](/img/webhooks/delivery-details.png)
 
 ## Webhook Events
 
-TurboSign emits **eight** subscribable events across the signature lifecycle. Every event shares the same envelope (`event`, `event_id`, `created_at`, `version`, `data`); only the `data` object differs per event.
+TurboDocx has **83 events** across signatures, quotes, documents, templates, the knowledge base, pipelines, integrations, your organization and webhooks themselves. [Webhook events](/docs/API/webhook-events) lists every one with its fields.
+
+Some to start with:
+
+| To know when | Subscribe to (v2 name) |
+| ------------ | ---------------------- |
+| Everyone signed and the PDF is ready | `signature.document.completed` |
+| A signer's email didn't arrive | `signature.recipient.emailBounced`, `signature.recipient.emailFailed` |
+| A customer accepted a quote | `quote.accepted` |
+| A document was generated from a template | `document.generated` |
+| A pipeline run failed | `pipeline.run.failed` |
+| One of your webhooks stopped being delivered | `webhook.deliveryFailed`, on another webhook |
+
+### Signature events in detail
+
+The rest of this section covers the main signature events. **The examples show v1.** On v2 the same fields are in camelCase.
 
 | Event | Fires when |
 | ----- | ---------- |
@@ -142,7 +205,7 @@ TurboSign emits **eight** subscribable events across the signature lifecycle. Ev
 | `signature.document.recipient_signed` | Any individual signer completes their signature (fires once **per signer**) |
 | `signature.document.signed` | A signer signs but the document is **not yet complete** (document-level partial progress) |
 | `signature.document.completed` | All recipients have signed and the signed PDF is finalized |
-| `signature.document.finalization_failed` | The signed PDF fails to finalize (e.g. KMS signing error); the document is **not** completed |
+| `signature.document.finalization_failed` | The signed PDF couldn't be sealed; the document is **not** completed |
 | `signature.document.voided` | The document is voided or cancelled |
 | `signature.recipient.email_bounced` | A signer's signing email bounced, was blocked, or was reported as spam |
 
@@ -300,7 +363,7 @@ Triggered when all required signers have successfully signed a document and the 
 
 ### Signature Document Finalization Failed
 
-Triggered when all signers have signed but the signed PDF fails to finalize (for example, a KMS/certificate signing error). The document is **not** marked Completed — treat this as a failure path that needs attention.
+Triggered when all signers have signed but the signed PDF fails to finalize (for example, a certificate error). The document is **not** marked Completed — treat this as a failure path that needs attention.
 
 **Event Name**: `signature.document.finalization_failed`
 
@@ -324,7 +387,7 @@ Triggered when all signers have signed but the signed PDF fails to finalize (for
 
 ### Signature Document Voided
 
-Triggered when a document is voided or cancelled.
+Triggered when a document is voided or cancelled, including when the quote it belongs to is voided or declined.
 
 **Event Name**: `signature.document.voided`
 
@@ -393,14 +456,14 @@ To fix the address, open the document in TurboSign and use **Fix signer email**.
 
 ### Payload Fields
 
-Every event shares the top-level envelope fields. The `data` fields present depend on the event — the last column lists which events include each field.
+Every event shares the top-level fields. The `data` fields depend on the event: the last column lists which of the signature events above include each one. Names are shown as v1 sends them.
 
 | Field                | Type   | Description                                              | Present on |
 | -------------------- | ------ | -------------------------------------------------------- | ---------- |
 | `event`              | string | The type of event (e.g., `signature.document.completed`) | All |
 | `event_id`           | string | Unique identifier for this event instance                | All |
 | `created_at`         | string | ISO 8601 timestamp when the event occurred               | All |
-| `version`            | string | Webhook payload version (currently "1.0")                | All |
+| `version`            | string | `"1.0"` on v1, `"2.0"` on v2                             | All |
 | `data.document_id`   | string | Unique identifier of the signature document              | All |
 | `data.title`         | string | Document title/name                                      | All |
 | `data.status`        | string | Human-readable status                                    | sent, completed, finalization_failed, voided |
@@ -442,7 +505,7 @@ Each webhook request includes these headers:
 | `X-TurboDocx-Signature`   | HMAC signature for verification (format: `sha256=<hex>`) |
 | `X-TurboDocx-Timestamp`   | Unix timestamp when the webhook was sent                 |
 | `X-TurboDocx-Event`       | The event type that triggered this webhook               |
-| `X-TurboDocx-Delivery-Id` | Unique ID for this delivery attempt. A retry gets a new one, so dedupe on the payload's `event_id` instead. It is not the delivery `id` shown in Delivery History or returned by the API (use that `id` to replay) |
+| `X-TurboDocx-Delivery-Id` | Unique ID for this delivery attempt. A retry gets a new one, so dedupe on the payload's `event_id` (`eventId` on v2) instead. It is not the Delivery ID shown in the delivery log or returned by the API (use that one to replay) |
 
 ### Try it Now
 
@@ -464,8 +527,6 @@ Our SDKs include built-in webhook verification. The snippets below show the mini
 
 Here are examples for each language:
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 <Tabs groupId="language">
 <TabItem value="js" label="JavaScript" default>
@@ -652,7 +713,7 @@ end
 3. **Store secrets securely**: Keep webhook secrets in environment variables or secure vaults
 4. **Implement timestamp validation**: Reject webhooks with timestamps older than 5 minutes
 5. **Use timing-safe comparison**: Prevent timing attacks when comparing signatures
-6. **Handle retries idempotently**: Dedupe on the payload's `event_id`, which stays the same across retries (`X-TurboDocx-Delivery-Id` changes on every attempt). A manual replay resends the same payload, so it keeps the same `event_id` too: if you want a replay to be processed again, clear that event's record first
+6. **Handle retries idempotently**: Dedupe on the payload's `event_id` (`eventId` on v2), which stays the same across retries (`X-TurboDocx-Delivery-Id` changes on every attempt). A manual replay resends the same payload, so it keeps the same `event_id` too: if you want a replay to be processed again, clear that event's record first
 7. **Respond quickly**: Return 200 OK immediately and process webhooks asynchronously
 8. **Log failures**: Keep logs of signature verification failures for security monitoring
 
@@ -672,12 +733,9 @@ end
 When a webhook delivery fails:
 
 1. **Automatic Retries**: The system will automatically retry failed deliveries
-2. **Delivery History**: All attempts are logged in the delivery history
-3. **Manual Replay**: You can manually replay any delivery from the UI
+2. **Delivery log**: Every delivery is listed with its attempts
+3. **Send again**: Open a delivery and click **Send again**
 4. **Error Details**: Response status codes and error messages are captured
-
-<!-- TODO: Add screenshot of delivery details dialog -->
-<!-- Screenshot placeholder: Delivery details showing error message and response -->
 
 ### Best Practices for Your Endpoint
 
@@ -691,15 +749,13 @@ When a webhook delivery fails:
 
 ### Using the Test Feature
 
-You can test your webhook configuration before going live:
+1. Open the webhook in **Settings > Webhooks** and click **Send a test event**. It sends one sample event to every endpoint.
+2. Open the **Delivery log** to see how your app answered.
+3. To test for real, send yourself a document and sign it.
 
-1. **Configure your webhook** with your test endpoint URL
-2. **Save the configuration** to activate it
-3. **Create a test signature document** and complete the signing process
-4. **Check the Delivery History** to verify successful delivery
-5. **Verify your endpoint** received and processed the webhook correctly
+From code, call [Test Webhook](/docs/API/test-webhook) or `testWebhook` in the [TurboWebhooks SDK](/docs/SDKs#turbowebhooks-sdks). You can pass the event you want.
 
-To send a sample event without signing a document, call `testWebhook` from the [TurboWebhooks SDK](/docs/SDKs#turbowebhooks-sdks). It is delivered, signed and retried like a real event, and appears in the Delivery History. Its payload is sample data, not a real document: the IDs are placeholders, `event_id` starts with `evt_test_`, and a few `data` fields differ from real events, so don't look the document up or rely on exact field names from a test event. If your endpoint fails, the call returns only after all 3 attempts, about 6 minutes.
+A test event is signed, delivered and retried like a real one, in the webhook's own payload version, and has the same fields as the real event. The values are samples: the event ID starts with `evt_test_`, and the IDs in `data` don't exist, so don't look them up. The call returns after the first attempt. Retries follow on their own.
 
 ### Development Tools
 
@@ -734,7 +790,7 @@ For local development, consider using:
 - Verify webhook configuration is saved and active
 - Check that you've subscribed to the correct events
 - Ensure your endpoint URL is correct and accessible
-- Review the Delivery History for error messages
+- Review the delivery log for error messages
 
 #### Signature Verification Failing
 
@@ -764,7 +820,7 @@ For local development, consider using:
 
 **Solutions**:
 
-- Implement idempotency using the payload's `event_id` (the same on every retry; `X-TurboDocx-Delivery-Id` is new on each attempt)
+- Implement idempotency using the payload's `event_id`, or `eventId` on v2 (the same on every retry; `X-TurboDocx-Delivery-Id` is new on each attempt)
 - Store processed event IDs temporarily
 - Use database constraints to prevent duplicates
 
@@ -772,7 +828,7 @@ For local development, consider using:
 
 If you encounter issues not covered here:
 
-1. **Check the Delivery History** for detailed error messages
+1. **Check the delivery log** for detailed error messages
 2. **Review your endpoint logs** for processing errors
 3. **Test with a simple endpoint** to isolate issues
 4. **Contact Support** with your webhook configuration details and error messages
@@ -800,6 +856,7 @@ If you encounter issues not covered here:
     "signature.document.voided",
     "signature.recipient.email_bounced"
   ],
+  "legacyFormat": true,
   "secretExists": true,
   "maskedSecret": "whs***f6a",
   "isActive": 1,
@@ -816,7 +873,7 @@ If you encounter issues not covered here:
 }
 ```
 
-Fetching a single webhook also returns `availableEvents`, the list of events you can subscribe to. Boolean flags such as `isActive` and the delivery's `isDelivered` come back as `1` / `0`, so check them as truthy values rather than comparing with `true`.
+`legacyFormat` is `true` on v1 and `false` on v2, and `events` uses that version's names. Fetching a single webhook also returns `availableEvents`, the names of the events you can subscribe to. For labels and descriptions, call [List Webhook Events](/docs/API/list-webhook-events). Flags such as `isActive` and the delivery's `isDelivered` come back as `1` / `0`, so check them as truthy values rather than comparing with `true`.
 
 ### Delivery Object
 
@@ -824,6 +881,7 @@ Fetching a single webhook also returns `availableEvents`, the list of events you
 {
   "id": "0ebddb5e-7c1a-4f2b-9d3e-5a6b7c8d9e0f",
   "eventType": "signature.document.completed",
+  "eventId": "evt_01daa4ba531c42938f861c5a9ce9a5f2",
   "url": "https://api.example.com/webhooks/turbosign",
   "httpStatus": 200,
   "responseBody": "{\"received\":true}",
@@ -839,7 +897,7 @@ Fetching a single webhook also returns `availableEvents`, the list of events you
 }
 ```
 
-`status` is one of `delivered`, `retrying`, `failed` (all attempts used) or `pending`.
+`status` is one of `delivered`, `retrying`, `failed` (all attempts used) or `pending`. [Get Webhook Delivery](/docs/API/get-webhook-delivery) returns one delivery with its `payload`.
 
 
 ---

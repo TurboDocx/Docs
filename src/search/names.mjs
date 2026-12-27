@@ -164,6 +164,22 @@ export const NAMES = {
     'find template id api',
     'filter templates by selectedtags',
   ],
+  '/docs/API/webhook-events': [
+    'webhook event list',
+    'all webhook events',
+    'quote accepted webhook',
+    'document generated webhook',
+    'pipeline failed webhook',
+  ],
+  '/docs/API/list-webhook-events': [
+    'webhook event catalog api',
+  ],
+  '/docs/API/list-webhooks': [
+    'get all webhooks api',
+  ],
+  '/docs/API/get-webhook-delivery': [
+    'webhook delivery payload api',
+  ],
   '/docs/API/get-webhook-stats': [
     'webhook success rate api',
     'webhook response time stats',
@@ -1396,6 +1412,9 @@ export const NAMES = {
   ],
   '/docs/TurboSign/Webhooks': [
     'webhook setup',
+    'webhook payload version',
+    'upgrade webhook to v2',
+    'legacyformat',
     'signature completed webhook',
     'webhook secret',
     'notify my app when signed',

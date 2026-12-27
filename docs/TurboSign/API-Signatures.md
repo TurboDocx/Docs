@@ -2850,8 +2850,8 @@ x-rapiddocx-org-id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 **Solutions**:
 
 - Verify webhook URLs are accessible and return 200 OK
-- Check webhook configuration in organization settings
-- Review webhook delivery history for error details
+- Check the webhook in **Settings > Webhooks**
+- Review the webhook's **Delivery log** for error details
 - Test webhook endpoints with external tools (webhook.site, ngrok)
 - Implement HMAC signature verification
 

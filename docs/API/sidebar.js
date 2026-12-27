@@ -27,7 +27,9 @@ module.exports = {
       ep("get-template-signature-setup", "get"),
     ]),
     group("Webhooks", [
+      ep("list-webhook-events", "get"),
       ep("create-webhook", "post"),
+      ep("list-webhooks", "get"),
       ep("get-webhook", "get"),
       ep("update-webhook", "patch"),
       ep("delete-webhook", "delete"),
@@ -35,6 +37,7 @@ module.exports = {
       ep("notify-webhook", "post"),
       ep("regenerate-webhook-secret", "post"),
       ep("list-webhook-deliveries", "get"),
+      ep("get-webhook-delivery", "get"),
       ep("replay-webhook-delivery", "post"),
       ep("get-webhook-stats", "get"),
     ]),

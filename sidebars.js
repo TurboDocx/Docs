@@ -271,6 +271,8 @@ module.exports = {
       items: [
         page('SDKs/index', 'Quickstart and API key'),
         page('API/turbodocx-api-documentation', 'Introduction'),
+        page('TurboSign/Webhooks', 'Webhooks'),
+        page('API/webhook-events', 'Webhook events'),
         page('SDKs/developer-mode', 'Developer Mode'),
         page('SDKs/agent-skills', 'Install with AI agents'),
         group({
@@ -301,7 +303,6 @@ module.exports = {
         page('TurboSign/API-Bulk-Signatures', 'Bulk signatures API'),
         page('TurboSign/API-PDF-Signature-Templates', 'Send a PDF template'),
         page('TurboSign/API-Conditional-Fields', 'Conditional fields API'),
-        page('TurboSign/Webhooks', 'Webhooks'),
         {
           type: 'category',
           label: 'Embedded signing',
