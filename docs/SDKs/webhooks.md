@@ -2,7 +2,7 @@
 title: TurboWebhooks SDK
 sidebar_position: 15
 sidebar_label: TurboWebhooks SDK
-description: 'TurboWebhooks SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: subscribe to TurboSign events, verify HMAC signatures, replay deliveries.'
+description: 'TurboWebhooks SDK for JavaScript, TypeScript, Python, PHP, Go, Java and Ruby: subscribe to TurboDocx events, verify HMAC signatures, replay deliveries.'
 keywords:
 - turbodocx webhooks
 - turbowebhooks javascript
@@ -543,7 +543,7 @@ TurboWebhooks endpoints require the **administrator** role on the API key. A val
 <Tabs groupId="language" queryString>
 <TabItem value="js" label="JavaScript / TypeScript" attributes={{className: 'tab-lang tab-lang--js'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -571,7 +571,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="python" label="Python" attributes={{className: 'tab-lang tab-lang--python'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -599,7 +599,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Enum case | Fires when |
 |---|---|---|
@@ -627,7 +627,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="go" label="Go" attributes={{className: 'tab-lang tab-lang--go'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `Events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `Events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -655,7 +655,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="java" label="Java" attributes={{className: 'tab-lang tab-lang--java'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — the events list requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. The events list needs at least one.
 
 | Event | Enum constant | Fires when |
 |---|---|---|
@@ -683,7 +683,7 @@ See [TurboSign → Webhooks](/docs/TurboSign/Webhooks) for the full payload sche
 </TabItem>
 <TabItem value="ruby" label="Ruby" attributes={{className: 'tab-lang tab-lang--ruby'}}>
 
-TurboSign dispatches **seven** events. Subscribe to any subset — `events` requires at least one.
+The SDK has a constant for the seven main signature events. For any other event, such as `quote.accepted` or `document.generated`, pass its name from [Webhook events](/docs/API/webhook-events) as a string. `events` needs at least one.
 
 | Event | Constant | Fires when |
 |---|---|---|
@@ -739,7 +739,7 @@ await TurboWebhooks.createWebhook({
   ],
 });
 
-// ...or to everything TurboSign emits (spread — WEBHOOK_EVENTS is readonly)
+// ...or to every event that has a constant (spread — WEBHOOK_EVENTS is readonly)
 await TurboWebhooks.createWebhook({
   urls: ['https://your-server.example.com/webhooks/turbodocx'],
   events: [...WEBHOOK_EVENTS],
@@ -786,7 +786,7 @@ await TurboWebhooks.create_webhook(
     ],
 )
 
-# ...or to everything TurboSign emits
+# ...or to every event that has a constant
 await TurboWebhooks.create_webhook(
     urls=["https://your-server.example.com/webhooks/turbodocx"],
     events=list(WEBHOOK_EVENTS),
@@ -823,7 +823,7 @@ TurboWebhooks::createWebhook(
     ],
 );
 
-// ...or to everything TurboSign emits.
+// ...or to every event that has a constant.
 TurboWebhooks::createWebhook(
     urls: ['https://your-server.example.com/webhooks/turbodocx'],
     events: WebhookEvent::all(),   // array<int, string> — all 7 wire strings
@@ -865,7 +865,7 @@ created, err := wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
     ),
 })
 
-// ...or to everything TurboSign emits — spread AllWebhookEvents.
+// ...or to every event that has a constant — spread AllWebhookEvents.
 created, err = wh.CreateWebhook(ctx, turbodocx.CreateWebhookRequest{
     URLs:   []string{"https://your-server.example.com/webhooks/turbodocx"},
     Events: turbodocx.WebhookEventStrings(turbodocx.AllWebhookEvents...),
@@ -906,7 +906,7 @@ JsonObject created = webhooks.createWebhook(
     )
 );
 
-// ...or to everything TurboSign emits.
+// ...or to every event that has a constant.
 JsonObject all = webhooks.createWebhook(
     Arrays.asList("https://your-server.example.com/webhooks/turbodocx"),
     WebhookEvent.allValues()   // List<String> — all 7 wire strings, lifecycle order
@@ -941,7 +941,7 @@ TurboDocxSdk::TurboWebhooks.create_webhook(
   ]
 )
 
-# ...or to everything TurboSign emits — ALL is the frozen list of all 7,
+# ...or to every event that has a constant — ALL is the frozen list of all 7,
 # in lifecycle order.
 TurboDocxSdk::TurboWebhooks.create_webhook(
   urls:   ["https://your-server.example.com/webhooks/turbodocx"],
@@ -952,6 +952,83 @@ TurboDocxSdk::TurboWebhooks.create_webhook(
 :::note Raw strings still work
 Nothing was narrowed. `events` still accepts plain strings (`"signature.document.completed"`), so existing code keeps running and the backend can add new events without an SDK release. The constants exist for discoverability. `get_webhook` also returns `availableEvents` — the list the backend advertises at runtime.
 :::
+
+</TabItem>
+</Tabs>
+
+### Payload versions and the event list {#payload-versions}
+
+A webhook created with the SDK sends **v1** payloads (`event_id`, `document_id`) unless you ask for **v2** (`eventId`, `documentId`). The examples on this page read v1. Before you switch, change the code that reads the payload: every event changes at once. Signature verification is the same for both. See [Payload versions](/docs/TurboSign/Webhooks#payload-versions).
+
+`createWebhook` takes the same option. This needs the latest version of the SDK.
+
+<Tabs groupId="language" queryString>
+<TabItem value="js" label="JavaScript / TypeScript" attributes={{className: 'tab-lang tab-lang--js'}}>
+
+```typescript
+// Products, each with its events
+const products = await TurboWebhooks.listWebhookEvents();
+
+// Move the webhook to v2 payloads. `true` goes back to v1.
+await TurboWebhooks.updateWebhook({ legacyFormat: false });
+```
+
+</TabItem>
+<TabItem value="python" label="Python" attributes={{className: 'tab-lang tab-lang--python'}}>
+
+```python
+# Products, each with its events
+products = await TurboWebhooks.list_webhook_events()
+
+# Move the webhook to v2 payloads. True goes back to v1.
+await TurboWebhooks.update_webhook(legacy_format=False)
+```
+
+</TabItem>
+<TabItem value="php" label="PHP" attributes={{className: 'tab-lang tab-lang--php'}}>
+
+```php
+// Products, each with its events
+$products = TurboWebhooks::listWebhookEvents();
+
+// Move the webhook to v2 payloads. true goes back to v1.
+TurboWebhooks::updateWebhook(legacyFormat: false);
+```
+
+</TabItem>
+<TabItem value="go" label="Go" attributes={{className: 'tab-lang tab-lang--go'}}>
+
+```go
+// Products, each with its events
+products, err := client.ListWebhookEvents(ctx)
+
+// Move the webhook to v2 payloads. true goes back to v1.
+webhook, err := client.UpdateWebhook(ctx, turbodocx.UpdateWebhookRequest{
+	LegacyFormat: turbodocx.BoolPtr(false),
+})
+```
+
+</TabItem>
+<TabItem value="java" label="Java" attributes={{className: 'tab-lang tab-lang--java'}}>
+
+```java
+// Products, each with its events
+JsonArray products = webhooks.listWebhookEvents();
+
+// Move the webhook to v2 payloads. true goes back to v1; null keeps the rest unchanged.
+JsonObject webhook = webhooks.updateWebhook(null, null, null, false);
+```
+
+</TabItem>
+<TabItem value="ruby" label="Ruby" attributes={{className: 'tab-lang tab-lang--ruby'}}>
+
+```ruby
+# Products, each with its events
+products = TurboDocxSdk::TurboWebhooks.list_webhook_events
+
+# Move the webhook to v2 payloads. true goes back to v1.
+TurboDocxSdk::TurboWebhooks.update_webhook(legacy_format: false)
+```
 
 </TabItem>
 </Tabs>
