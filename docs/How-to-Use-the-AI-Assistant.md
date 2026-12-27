@@ -125,9 +125,7 @@ The assistant never sends an email, a signature request or a quote on its own, a
 1. Read the card. It shows exactly what will happen, the document, and who it goes to.
 2. Click the button that names the action, such as **Send now** or **Send for signature**, to go ahead. Click **Don't send** to stop.
 
-{/* SCREENSHOT: how_to_use_the_ai_assistant/approval_card.png - Replace: approval card with Send for signature; update the alt text */}
-
-![An approval card asking Send this for signature, with the Send now and Don't send buttons highlighted. Email addresses are blurred.](/img/how_to_use_the_ai_assistant/approval_card.png)
+![An approval card asking Send this for signature, with the Send for signature and Don't send buttons highlighted](/img/how_to_use_the_ai_assistant/approval_card.png)
 
 The card shrinks to one line that records your decision, such as **Sent** or **Not sent**.
 
@@ -142,7 +140,7 @@ Declining does not delete anything. A signature request you decline stays prepar
 
 A prepared document is ready for signature, but nothing has gone to the signers. Open its preview from the conversation, on a computer or a phone.
 
-{/* SCREENSHOT: how_to_use_the_ai_assistant/prepared_footer.png - The preview of a prepared document with Send for signature and Change fields */}
+![The preview of a prepared document, with Send for signature and Change fields highlighted](/img/how_to_use_the_ai_assistant/prepared_footer.png)
 
 - **Send for signature** asks the assistant to send it. Nothing goes out until you click **Send for signature** on the approval card in the conversation.
 - **Change fields** opens the document in a new tab, where you can move fields or change signers. To keep field changes, click **Send Document** in that tab. Changes to signers are saved right away.

@@ -150,7 +150,7 @@ You can do this on a computer, a tablet or a phone. Pick a field, then say where
 3. Click or tap the page where it belongs. One click places one field. With a mouse, you can also drag the field onto the page.
 4. Choose the next signer and repeat. Every signer needs at least one field.
 
-{/* SCREENSHOT: turbosign/FieldEditorDragAndDrop.png - Assign Fields with Signature picked and the Click where Signature goes bar */}
+![Assign Fields with Signature picked. A bar at the bottom says Click where Signature goes](/img/turbosign/FieldEditorDragAndDrop.png)
 
 On a computer the field types are on the right. If you don't see them on a small screen, click **Fields** at the top. On a phone, see [How do I place fields on a phone or tablet?](#place-fields-on-a-phone-or-tablet)
 
@@ -176,7 +176,7 @@ To change a field, click or tap it. With a mouse:
 
 The field's settings open on the right. On a touch screen, tap **⋯** to open them.
 
-{/* SCREENSHOT: turbosign/FieldSettings.png - Signature, Date and Company fields under the signature lines, one selected with its corners and settings */}
+![Three placed fields. The Company field is selected, and its settings are open on the right](/img/turbosign/FieldSettings.png)
 
 <details>
 <summary>On a phone or tablet: place, move and delete fields <small>1 min read</small></summary>
@@ -189,7 +189,7 @@ On a phone:
 2. Tap **Field**, then tap a field type.
 3. Tap the page where it goes.
 
-{/* SCREENSHOT: turbosign/PhoneAddField.png - Phone: the signer button and the Field button at the bottom */}
+<img src="/img/turbosign/PhoneAddField.png" alt="Assign Fields on a phone, with the signer button and the Field button at the bottom highlighted" width="320" />
 
 On a tablet, the signers and field types are in a panel on the right. Tap **Fields** at the top to open or close it.
 
@@ -202,7 +202,7 @@ Tap a placed field to change it:
 
 Swiping the page only scrolls it, so you can't move a field by accident.
 
-{/* SCREENSHOT: turbosign/PhoneFieldActions.png - Phone: a selected field with arrows, Move, Resize, Delete and the three dots */}
+<img src="/img/turbosign/PhoneFieldActions.png" alt="A selected field on a phone, with arrows, Move, Resize, Delete and the three dots at the bottom" width="320" />
 
 </details>
 
@@ -214,11 +214,11 @@ Swiping the page only scrolls it, so you can't move a field by accident.
 Yes, until you send. Open the signer list under **Select a recipient to assign fields**. On a phone, tap the signer's name at the bottom.
 
 - **Add recipient** adds a signer, or someone who gets a copy.
-- The pencil next to a signer edits their name, email or identity verification.
-- The trash can removes them. Their fields are removed too, after you confirm. A document needs at least one signer.
+- The pencil next to a signer edits their name, email or identity verification. With a mouse, hover over the signer to see it.
+- The trash can, beside the pencil, removes them. Their fields are removed too, after you confirm. A document needs at least one signer.
 - **Manage recipients and order** changes who signs first. Click **Save** to keep the new order.
 
-{/* SCREENSHOT: turbosign/ChangeSigners.png - The signer list open, with the pencil, trash can, Add recipient and Manage recipients and order */}
+![The open signer list, with the pencil, trash can, Add recipient, and Manage recipients and order highlighted](/img/turbosign/ChangeSigners.png)
 
 To change the document name, sender name or description, click **⋮**, then **Edit document details**.
 
@@ -355,7 +355,7 @@ You can't change the fields once the document is sent.
 
 If something is missing, the button shows a warning sign. Click it to open **Before you send**. It lists each problem with a button that takes you to it, such as **Add a field** or **Fix it**.
 
-{/* SCREENSHOT: turbosign/BeforeYouSend.png - The Before you send list with Add a field highlighted */}
+![Before you send: Alex Rivera has 3 fields, Jordan Lee has no fields, and Add a field is highlighted](/img/turbosign/BeforeYouSend.png)
 
 ## What Happens Next
 

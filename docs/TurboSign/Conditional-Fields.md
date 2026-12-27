@@ -58,7 +58,7 @@ Start a new signature request, upload your document, add your recipient, and con
 Click **Checkbox**, then click the document where it goes. This is the controlling box. Then place
 the field it will control (here, a **Text** field) the same way.
 
-{/* SCREENSHOT: turbosign/conditional-fields/02-add-fields.png - The Checkbox and Text field types highlighted, both placed on the page */}
+![The Text and Checkbox field types highlighted, with one of each placed on the page](/img/turbosign/conditional-fields/02-add-fields.png)
 
 ### Step 3: Turn on the rule
 
@@ -73,8 +73,6 @@ sometimes** and set the rule:
 
 A plain-English summary underneath confirms the rule, for example *"This field stays hidden until
 Checkbox 1 is ticked."*
-
-{/* SCREENSHOT: turbosign/conditional-fields/03-rule-builder.png - Replace: the rule builder */}
 
 ![The "Only show this field sometimes" rule builder with the checkbox, condition, and starting-state controls highlighted](/img/turbosign/conditional-fields/03-rule-builder.png)
 
