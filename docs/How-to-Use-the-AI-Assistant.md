@@ -54,6 +54,16 @@ If the menu shows only icons, click the handle on its right edge to expand it.
 
 Not sure what to ask? Click a suggestion under the text box, such as **What's waiting on a signature?** or **What needs my attention?**
 
+### Ask how something works {#ask-how-something-works}
+
+The assistant also answers questions about using TurboDocx. It reads these help pages, gives you the steps, and links the page it read. For example:
+
+- *How do I send the same contract to 50 people?*
+- *What's the difference between Team and Pro?*
+- *Show me Python to send a PDF for signature.*
+
+If you write code, name your language. The answer is a short example from the [API and SDK guides](./SDKs/index.md), with a **Copy** button. When no help page covers your question, the assistant says so.
+
 <details>
 <summary>Optional: see how the assistant worked <small>1 min read</small></summary>
 

@@ -668,6 +668,8 @@
     { "kind": "task", "q": "variables", "best": "/docs/TurboDocx-Templating/Additional-Information.md", "who": "app", "readerOnly": true },
     { "kind": "task", "q": "documents", "best": "/docs/TurboDocx-Templating/How-to-Create-a-Deliverable.md", "who": "app", "readerOnly": true },
     { "kind": "task", "q": "sign", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "who": "app", "readerOnly": true },
+    { "kind": "wording", "q": "send a pdf for signature", "best": "/docs/TurboSign/Setting-up-TurboSign.md", "also": ["/docs/TurboSign/API-Signatures.md"] },
+    { "kind": "wording", "q": "void a signature request", "best": "/docs/TurboSign/Managing-Your-Signatures.md", "also": ["/docs/API/void-document.md"] },
     { "kind": "none", "q": "chocolate lasagna", "none": true },
     { "kind": "none", "q": "kubernetes", "none": true },
     { "kind": "none", "q": "zzqx", "none": true }

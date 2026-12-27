@@ -127,6 +127,8 @@ test('search: GET returns markdown results the scanner recognizes', async () => 
   assert.equal(res.headers.get('Accept-Query'), 'text/plain, application/json');
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), '*');
   const body = await res.text();
+  // Other software reads this format: `N. [Title](address)`, then the summary indented under it, or a line starting
+  // "No results". Keep it stable, and tell the team before changing it.
   assert.ok(body.startsWith('# Search results\n'));
   assert.match(body, /^1\. \[Webhooks\]\(https:\/\/docs\.turbodocx\.com\/docs\/Webhooks\.md\)$/m);
 });
