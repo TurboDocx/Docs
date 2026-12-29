@@ -79,6 +79,8 @@ This step has two halves.
 | Other SAML 2.0 | Your provider's metadata, as a **Metadata URL** or an uploaded file, or **Enter manually** with the sign-in URL, entity ID and signing certificate. |
 | Other OpenID Connect | **Issuer URL**, **Client ID** and **Client secret**. The issuer must be an https address. |
 
+For **Other SAML 2.0**, your provider needs an HTTP-Redirect sign-in URL. Send each person's email address as the Name ID, and add the attributes `email`, `firstName` and `lastName`, so new people join with their name filled in.
+
 The client secret goes straight to the TurboDocx sign-in service. It is never shown again and never kept in the page. Because secrets and certificates expire, enter the expiry date in **Secret expires**: TurboDocx reminds you 30 and 14 days before it, and shows a notice on the Security and SSO page.
 
 Select **Save and continue**. TurboDocx checks that it can reach your provider before it saves.
