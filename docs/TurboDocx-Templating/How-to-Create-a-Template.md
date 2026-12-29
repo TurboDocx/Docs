@@ -21,6 +21,10 @@ Write a document once, mark the parts that change with `{brackets}`, and upload 
 
 </div>
 
+:::tip Prefer to build it in your browser?
+You can write the document, add variables and publish it as a template without Word. See [Build a Template in the Web Editor](./Build-a-Template-in-the-Web-Editor.md).
+:::
+
 ## Video Tutorial
 
 This video shows how to create your first template and upload it:
