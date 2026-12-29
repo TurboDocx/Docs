@@ -221,15 +221,15 @@ The sync can take 1 to 3 minutes.
 
 **Pick a template and choose HubSpot as the source.**
 
-1. On the **Home** page, click **Create a document** under the chat box. If your **Home** page shows tiles instead, click **Create a Document/Presentation**.
+1. In the left menu, under **Templates**, click **All Templates**.
 
-   ![The TurboDocx Home page with the tile for creating a document highlighted](/img/hubspot-integration/home-page.png)
+   ![The TurboDocx Home page with All Templates highlighted in the left menu](/img/hubspot-integration/home-page.png)
 
 2. Click the template you want to use.
 
    ![The Select Template page with a list of templates](/img/hubspot-integration/template-page.png)
 
-3. On the **Generate Variables with AI** page, open the **Source** list under a variable and click **Change Resource**.
+3. On the page that opens, click the three dots on a variable and turn on **Use AI for variable**. Then open the **Source** list under it and click **Change Resource**.
 
    ![The Source list open under a variable, with Change Resource in the menu](/img/hubspot-integration/change-resource.png)
 

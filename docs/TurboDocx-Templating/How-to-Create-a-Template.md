@@ -68,9 +68,9 @@ If a variable has the same name as an entry in your [content library](./How-to-C
 
 ![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-3. Click **Upload Template** and choose your document, or drag the file onto the card.
+3. Click **Choose a file** and pick your document, or drag the file onto the window.
 
-![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
+![The New template window with the Choose a file button highlighted](/img/pdf_signature_templates/02_upload_template.png)
 
 If you upload a **PDF**, it becomes a signature-only template: it has no variables and opens on **Prepare & Sign**, where you add signers and place signature fields. See [How to Use a PDF as a Signature Template](/docs/TurboSign/PDF-Signature-Templates).
 

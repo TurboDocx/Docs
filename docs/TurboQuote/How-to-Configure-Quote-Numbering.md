@@ -33,9 +33,9 @@ Click your **avatar** at the bottom of the left menu, then click **Settings**.
 
 ## Step 2: Open Quote numbering
 
-In the settings menu, under **Quotes**, click **Quote numbering**.
+In the settings menu, under **TurboQuote**, click **Quote numbering**.
 
-![The settings menu with Quote numbering highlighted under Quotes](/img/quote-numbering/02-quote-numbering-link.png)
+![The settings menu with Quote numbering highlighted under TurboQuote](/img/quote-numbering/02-quote-numbering-link.png)
 
 ## Step 3: Build your number format
 
@@ -47,36 +47,36 @@ Under **Format**, fill in the parts you want:
 | **Separator** | Goes between the parts. Up to 4 characters | `-` |
 | **Suffix** | Optional text at the end. Up to 12 characters | |
 | **Year** | **None**, **2-digit** or **4-digit** | `26` or `2026` |
-| **Include month (2-digit)** | Adds the month | `07` |
+| **Include the month** | Adds the month as two digits | `07` |
 | **Number digits** | Adds zeros so the count has at least this many digits | **5 digits** gives `00001` |
 
 ![The Format section highlighted, with prefix, separator, suffix, year, month and number digits](/img/quote-numbering/03-format-section.png)
 
 ## Step 4: Set the starting number and reset cadence
 
-Under **Numbering**:
+Under **Counting**:
 
 1. In **Start number**, type the first number to use, such as `1`.
-2. Under **Reset count**, choose when the count goes back to your start number:
+2. Under **Start again**, choose when the count goes back to your start number:
    - **Never**: it keeps going up.
-   - **Yearly**: it restarts each new year.
-   - **Monthly**: it restarts each new month.
+   - **Every year**: it restarts each new year.
+   - **Every month**: it restarts each new month.
 
-![The Numbering section highlighted, with the start number and reset count](/img/quote-numbering/04-numbering-section.png)
+![The Counting section highlighted, with the start number and Start again](/img/quote-numbering/04-numbering-section.png)
 
 :::note
-Your format must match the reset, or numbers would repeat. **Yearly** needs the year. **Monthly** needs both the year and the month. You can't save until they are there.
+Your format must match the reset, or numbers would repeat. **Every year** needs the year. **Every month** needs both the year and the month. You can't save until they are there.
 :::
 
 ## Step 5: Check the live preview
 
-**Preview · Next Quote Number** shows the number your next quote will get, and the two after it. It changes as you type.
+**Next number**, at the top of the page, shows the number your next quote will get, and the two after it. It changes as you type.
 
-![The preview highlighted, showing the next quote number QT-2026-00001](/img/quote-numbering/05-live-preview.png)
+![The Next number section highlighted, showing the next quote number QT-2026-00001](/img/quote-numbering/05-live-preview.png)
 
 ## Step 6: Save your settings
 
-Click **Save**. The button works once you have changed something.
+Click **Save** in the bar at the bottom of the page. The bar appears once you have changed something.
 
 ![The Quote numbering page with the Save button highlighted](/img/quote-numbering/06-save.png)
 

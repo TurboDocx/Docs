@@ -23,7 +23,7 @@ Pick a template, fill in its variables and generate a finished document. We call
 
 ## Step 1: Choose a Template {#step-1-getting-to-and-selecting-your-deliverable}
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
 2. Click the template you want. If you have many templates or folders, use the search box to find it.
 
 ![The Templates page with Templates in the left menu and one template highlighted](/img/how_to_create_a_deliverable/step_1.png)

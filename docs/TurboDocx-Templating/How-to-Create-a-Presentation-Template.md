@@ -79,9 +79,9 @@ For example, a slide with three sections needs three shapes:
 
 ![The Templates page with the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-3. Click **Upload Template** and choose your presentation, or drag the file onto the card.
+3. Click **Choose a file** and pick your presentation, or drag the file onto the window.
 
-![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
+![The New template window with the Choose a file button highlighted](/img/pdf_signature_templates/02_upload_template.png)
 
 If the page says **Upgrade to Team Plan to upload Slide Deck Templates**, your plan doesn't include PowerPoint templates.
 
