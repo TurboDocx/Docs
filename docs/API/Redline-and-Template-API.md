@@ -1,14 +1,14 @@
 ---
 title: Redline and Template API
 sidebar_position: 2
-description: Compare a returned, edited copy of a generated document with the original, apply the changes you accept, and find templates whose clauses drifted from your knowledge base, all with an API key.
+description: Compare a returned, edited copy of a generated document with the original, apply the changes you accept, and find templates whose clauses drifted from your content library, all with an API key.
 keywords:
   - redline api
   - compare returned document
   - contract redline
   - tracked changes api
   - apply changes
-  - knowledge base drift
+  - content library drift
   - clause drift
   - turbodocx api
   - bearer token authentication
@@ -17,15 +17,15 @@ keywords:
 
 # Redline and Template API
 
-These endpoints keep your documents, templates and knowledge base in step after a document leaves TurboDocx and comes back changed. They also turn a finished Word document into a reusable template.
+These endpoints keep your documents, templates and content library in step after a document leaves TurboDocx and comes back changed. They also turn a finished Word document into a reusable template.
 
 ## Overview
 
 You generate a contract, send it out, and the other side returns it with edits. With this API you can:
 
 - **Compare the returned copy** with the version TurboDocx generated, and get every change sorted by kind.
-- **Apply the changes you accept.** This saves a new version of the document. You can also copy an accepted change into the template or the knowledge base entry it came from.
-- **Find clause drift.** For one knowledge base entry, list the templates that follow it and the templates that hold an old, pasted copy of its text. Then swap a copy for the entry's field.
+- **Apply the changes you accept.** This saves a new version of the document. You can also copy an accepted change into the template or the content library entry it came from.
+- **Find clause drift.** For one content library entry, list the templates that follow it and the templates that hold an old, pasted copy of its text. Then swap a copy for the entry's field.
 
 To make a template from a finished document, ask the [AI Assistant](../How-to-Use-the-AI-Assistant.md#step-5-turn-a-document-into-a-template) in TurboDocx, or use the `turbodocx_templatize_document` tool from an AI app connected to the [TurboDocx MCP server](../Integrations/MCP-Server.md). There is no REST endpoint for it.
 
@@ -35,7 +35,7 @@ To make a template from a finished document, ask the [AI Assistant](../How-to-Us
 | ------ | -------- | ----------- |
 | `POST` | `/v1/redline/reviews` | Compare a returned copy with the original |
 | `POST` | `/v1/redline/reviews/:reviewId/apply` | Apply the changes you accept |
-| `GET`  | `/v1/knowledge-base/:variableMapId/drift` | Check one knowledge base entry for drift |
+| `GET`  | `/v1/knowledge-base/:variableMapId/drift` | Check one content library entry for drift |
 | `POST` | `/v1/knowledge-base/:variableMapId/drift/swap` | Replace a pasted copy with the entry's field |
 
 ## Prerequisites
@@ -68,7 +68,7 @@ A review and an upload belong to the key that created them. Applying a review, o
 | Upload | administrator, contributor, user, viewer |
 | Suggest fields, create template | administrator, contributor, user |
 
-A role that is not allowed gets `403` with the body `Forbidden`. When you apply a review, copying a change into a template needs administrator or contributor, and so does copying one into any knowledge base entry. A `user` can still apply the change to the document itself.
+A role that is not allowed gets `403` with the body `Forbidden`. When you apply a review, copying a change into a template needs administrator or contributor, and so does copying one into any content library entry. A `user` can still apply the change to the document itself.
 
 ---
 
@@ -174,7 +174,7 @@ Each change has:
 | `returnedText` | String | The paragraph in the returned copy. Absent for a deleted paragraph |
 | `placeholder` | String | For a `value` change: the template field whose value changed |
 | `before`, `after` | String | For a `value` change: the old and new value |
-| `variableMapId` | String | For a `kb_clause` change: the knowledge base entry the clause came from |
+| `variableMapId` | String | For a `kb_clause` change: the content library entry the clause came from |
 | `baselineParagraphId`, `afterParagraphId`, `beforeParagraphId` | String | Where the change sits in the original. Used when the change is applied |
 | `returnedStyle` | String | For a `new_section` change: the paragraph style it had, `""` for none |
 
@@ -184,7 +184,7 @@ Change classes:
 | ------- | ------- | --------------------- |
 | `value` | A value you filled in changed, such as a name, date or amount | This document only. A template write-back is refused, because it would remove the field |
 | `template_wording` | Fixed wording that came from the template changed | The template |
-| `kb_clause` | A clause that came from a knowledge base entry changed | The knowledge base entry |
+| `kb_clause` | A clause that came from a content library entry changed | The content library entry |
 | `new_section` | A paragraph was added | This document only |
 | `deleted_section` | A paragraph was removed | The template |
 
@@ -228,7 +228,7 @@ POST https://api.turbodocx.com/v1/redline/reviews/:reviewId/apply
 | `decisions` | Array | **Yes** | 1 to 200 decisions |
 | `decisions[].changeId` | String | **Yes** | A change's `id`, such as `c1` |
 | `decisions[].accept` | Boolean | **Yes** | `true` to keep the change, `false` to drop it |
-| `decisions[].writeBack` | String | No | Also copy the accepted change into the `template` or the knowledge base entry (`kb`). Leave it out to change this document only |
+| `decisions[].writeBack` | String | No | Also copy the accepted change into the `template` or the content library entry (`kb`). Leave it out to change this document only |
 
 A change you do not list is dropped, the same as `"accept": false`.
 
@@ -293,16 +293,16 @@ A write-back that does not go through never undoes the document change. It is on
 
 | `status` | Meaning |
 | -------- | ------- |
-| `applied` | The template or knowledge base entry now has the change |
-| `not_allowed` | Your role cannot change templates or org-wide knowledge base entries |
-| `not_supported` | This kind of change cannot go there. A `new_section` change cannot be copied into the template, and only a `kb_clause` change can be copied into the knowledge base |
+| `applied` | The template or content library entry now has the change |
+| `not_allowed` | Your role cannot change templates or org-wide content library entries |
+| `not_supported` | This kind of change cannot go there. A `new_section` change cannot be copied into the template, and only a `kb_clause` change can be copied into the content library |
 | `refused` | The change could not be written safely: the target changed since the document was generated, or the change would remove a template field (as a `value` change does). `message` says which case it is |
 
 `refused` messages you can get:
 
 - `The template changed since this document was generated, so this change was not applied to it. It can still be kept on this document only.`
 - `This change would remove a field from the template (FIELD_NAME), so it was not applied. It can still be kept on this document only.`
-- `The knowledge base entry no longer contains this wording word for word, so it was not changed. It can still be kept on this document only.`
+- `The content library entry no longer contains this wording word for word, so it was not changed. It can still be kept on this document only.`
 
 A `kb_clause` change copied back with `"writeBack": "kb"` returns:
 
@@ -335,9 +335,9 @@ A review can be applied once. A second call returns `404 RedlineReviewNotFound`.
 
 ---
 
-## Endpoint 3: Check a Knowledge Base Entry for Drift
+## Endpoint 3: Check a Content Library Entry for Drift {#endpoint-3-check-a-knowledge-base-entry-for-drift}
 
-For one knowledge base entry, list the templates that follow it through its field, and the templates that hold a pasted copy of its text instead. A pasted copy does not update when the entry changes, so it can drift.
+For one content library entry, list the templates that follow it through its field, and the templates that hold a pasted copy of its text instead. A pasted copy does not update when the entry changes, so it can drift.
 
 ### Endpoint
 
@@ -349,7 +349,7 @@ GET https://api.turbodocx.com/v1/knowledge-base/:variableMapId/drift
 
 | Parameter | Type | Required | Description |
 | --------- | ---- | -------- | ----------- |
-| `variableMapId` | String (UUID) | **Yes** | The knowledge base entry. It is the `variableMapId` that [Read Variables](./read-variables-folder.api.mdx) returns with `isGlobal=true` or a `templateFolderId` |
+| `variableMapId` | String (UUID) | **Yes** | The content library entry. It is the `variableMapId` that [Read Variables](./read-variables-folder.api.mdx) returns with `isGlobal=true` or a `templateFolderId` |
 
 An org-wide entry is checked against every template in your organization. A folder entry is checked against the templates in its folder. Only Word templates are read, up to 200 per check.
 
@@ -413,9 +413,9 @@ curl "https://api.turbodocx.com/v1/knowledge-base/VARIABLE_MAP_ID/drift" \
 | ------ | ------ | --------------- |
 | `400` | `ValidationError` | `"variableMapId" must be a valid GUID` (in `data.errors`) |
 | `403` | | `Forbidden` |
-| `404` | `KnowledgeBaseEntryNotFound` | That knowledge base entry was not found. |
+| `404` | `KnowledgeBaseEntryNotFound` | That content library entry was not found. |
 
-A variable that belongs to a single template is not a knowledge base entry and returns `404`.
+A variable that belongs to a single template is not a content library entry and returns `404`.
 
 ---
 
@@ -433,7 +433,7 @@ POST https://api.turbodocx.com/v1/knowledge-base/:variableMapId/drift/swap
 
 | Parameter | Type | Required | Description |
 | --------- | ---- | -------- | ----------- |
-| `variableMapId` | String (UUID) | **Yes** | The knowledge base entry |
+| `variableMapId` | String (UUID) | **Yes** | The content library entry |
 
 ### Request Body (JSON)
 

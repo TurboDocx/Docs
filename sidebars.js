@@ -51,7 +51,7 @@ module.exports = {
         page('TurboDocx-Templating/How-to-Create-a-Deliverable', 'Create a deliverable'),
         page('TurboDocx-Templating/How-to-Review-a-Returned-Copy', 'Review a returned copy'),
         page('TurboDocx-Templating/Additional-Information', 'Variables, tips and tricks'),
-        page('TurboDocx-Templating/How-to-Create-a-Knowledgebase-Entry', 'Knowledge base entries'),
+        page('TurboDocx-Templating/How-to-Create-a-Knowledgebase-Entry', 'Content library entries'),
         page('TurboDocx-Templating/Brand-Identity', 'Brand identity'),
         page('TurboDocx-Templating/Working-with-Fonts', 'Fonts'),
         page('TurboDocx-Templating/Office-Integration', 'Edit in Office'),

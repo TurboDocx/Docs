@@ -1,13 +1,13 @@
 ---
 title: How to Create a Deliverable
 sidebar_position: 6
-description: Create your first TurboDocx deliverable by combining templates with knowledgebase entries to generate professional documents automatically.
+description: Create your first TurboDocx deliverable by combining templates with content library entries to generate professional documents automatically.
 keywords:
   - create deliverable
   - document generation
   - turbodocx deliverable
   - template variables
-  - knowledgebase
+  - content library
   - generate documents
 ---
 
@@ -17,7 +17,7 @@ Pick a template, fill in its variables and generate a finished document. We call
 
 - **About 5 minutes**
 - You need: [a template](./How-to-Create-a-Template.md)
-- Helpful: [Knowledgebase entries](./How-to-Create-a-Knowledgebase-Entry.md) for content you reuse
+- Helpful: [Content library entries](./How-to-Create-a-Knowledgebase-Entry.md) for content you reuse
 
 </div>
 
@@ -48,7 +48,7 @@ For anything else, click the three dots in the field and choose an option:
 
 | Option | Use it to |
 |---|---|
-| **Lookup** | Insert a saved entry from your Knowledgebase or a template folder |
+| **Lookup** | Insert a saved entry from your content library or a template folder |
 | **Text Editor** | Add formatted text or a table |
 | **Image** | Add a picture |
 | **Create Variable Stack** | Put several entries in one variable |
@@ -60,7 +60,7 @@ For anything else, click the three dots in the field and choose an option:
 **Text Editor**, **Image** and **Create Variable Stack** need the variable to be alone on its own line in the template, or in its own shape on a slide. If one of them is grayed out, click it to see why.
 
 <details>
-<summary>How to insert a Knowledgebase entry <small>1 min read</small></summary>
+<summary>How to insert a content library entry <small>1 min read</small></summary>
 
 ### Lookup
 
@@ -68,7 +68,7 @@ For anything else, click the three dots in the field and choose an option:
 2. Scroll to the entry, or search for a word in its name, tags or content. To check a larger entry first, click its preview.
 3. Click **Select**.
 
-![The list of Knowledgebase entries with the search box, a preview icon and a Select button highlighted](/img/how_to_create_a_deliverable/step_20.png)
+![The list of content library entries with the search box, a preview icon and a Select button highlighted](/img/how_to_create_a_deliverable/step_20.png)
 
 You can still change the text for this document. Click the field to edit plain text. For other content, click the pencil and paper icon.
 
@@ -116,7 +116,7 @@ If the entry has variables of its own, fill those in too. See [Subvariables](./A
 <span id="variable-stack-and-disable-variable"></span>
 <span id="variable-stack"></span>
 
-**Put several entries in one variable.** Click the three dots, then **Create Variable Stack**. Click the plus button to add an entry, up to 10, and the minus button to remove one. Each entry can be text, an image or a Knowledgebase entry. Presentations don't have this option.
+**Put several entries in one variable.** Click the three dots, then **Create Variable Stack**. Click the plus button to add an entry, up to 10, and the minus button to remove one. Each entry can be text, an image or a content library entry. Presentations don't have this option.
 
 ![A variable stack with two entries, with its minus and plus buttons highlighted](/img/how_to_create_a_deliverable/step_vs.PNG)
 
@@ -159,6 +159,6 @@ To find the document again later, go to **Documents** in the left menu, then **D
 
 ## What's Next
 
-- [Create a Knowledgebase entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you type often, so it fills in by itself.
+- [Create a content library entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you type often, so it fills in by itself.
 - [Get a document signed](/docs/TurboSign/Setting-up-TurboSign): send a finished deliverable for signature.
 - [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.

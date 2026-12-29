@@ -30,7 +30,7 @@ In this first example we will be using simple text entries. Things such as "Cust
 
 ### Advanced Entries
 
-What happens if we need a more robust entry? Maybe we want something from our Knowledgebase entries, an image or just add some formatting to the text. We'll go through each option in this section. <br/><br/>
+What happens if we need a more robust entry? Maybe we want something from our content library entries, an image or just add some formatting to the text. We'll go through each option in this section. <br/><br/>
 
 1. First, what we will do is click the more options or the triple dot button located next to the variable boxes. Here you will see all the options we just discussed and more.
 ![more options](/img/how_to_create_a_deliverable/step_10.png)
@@ -38,15 +38,15 @@ What happens if we need a more robust entry? Maybe we want something from our Kn
 <br/>
 
   #### Lookup 
-To select something from your Knowledgebase, click Lookup.<br/>
+To select something from your content library, click Lookup.<br/>
  A popup window will display all your entries. Scroll or search through them. The search feature will look for the keyword in the name, tags, or content. Larger entries have a preview option. Once found, click the blue "Select" button.
   
   ![lookup](/img/how_to_create_a_deliverable/step_20.png)
 
 :::tip
 
-- This is where tags and descriptions when creating the Knowledgebase entry may come in handy.
-- Even after selection, you can edit variables for any necessary changes from the Knowledgebase entry. Simply click the content box for simple text changes. For other variable types, use the pencil and paper icon to edit.
+- This is where tags and descriptions when creating the content library entry may come in handy.
+- Even after selection, you can edit variables for any necessary changes from the content library entry. Simply click the content box for simple text changes. For other variable types, use the pencil and paper icon to edit.
   
 :::
 
@@ -106,14 +106,14 @@ This will remove the requirement to have content in that variable. To undo this 
 
 ## Subvariables
 
-In your Knowledgebase you may have entries that you will want to have variables in. For example a entry outlining each parties responsibites with `{CustomerName}` or `{OrganizationName}` as variables. We call these Subvariables. Here we will go over how you can utilize them. 
+In your content library you may have entries that you will want to have variables in. For example a entry outlining each parties responsibites with `{CustomerName}` or `{OrganizationName}` as variables. We call these Subvariables. Here we will go over how you can utilize them. 
 <br/><br/><br/>
 
 
 
 ### Adding Subvariables
 
-1. We will start by creating a new Knowledgebase entry (see How to Create a Knowledgebase Entry if you need a refresher), and we will be selecting "Rich Text" from our more options menu. <br/><br/>
+1. We will start by creating a new content library entry (see How to Create a Content Library Entry if you need a refresher), and we will be selecting "Rich Text" from our more options menu. <br/><br/>
 2. Much like adding a variable in a Template you will fill out your entry utilizing \{brackets\} around the subvariable that you would like to create, in this example we will be using \{CustomerName\} in part of our chart. <br/><br/>
 3. As you can see once the subvariable is created a seperate input box will appear on the left side under `{CustomerName}`. Whatever you input into this box will be placed in the subvariable!
 
@@ -122,7 +122,7 @@ In your Knowledgebase you may have entries that you will want to have variables 
 :::tip
 
  When you are a creating a deliverable and choose an entry with a subvariable click on the pencil and paper icon to see the same window in step 3 and enter your subvariable input.
-![Subvariable input field shown when editing a knowledgebase entry in a deliverable](/img/additional_information/subvdeliv.png)
+![Subvariable input field shown when editing a content library entry in a deliverable](/img/additional_information/subvdeliv.png)
 
 :::
  <br/><br/><br/>

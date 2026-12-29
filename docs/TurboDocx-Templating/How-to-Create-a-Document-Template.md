@@ -33,7 +33,7 @@ keywords:
 
 # Create Document Templates for Automated Proposals, Contracts & Reports
 
-Write a document once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new proposal, statement of work, quote or contract, from what you type, your Knowledgebase or your connected systems.
+Write a document once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new proposal, statement of work, quote or contract, from what you type, your content library or your connected systems.
 
 <div className="dx-meta">
 
@@ -75,7 +75,7 @@ Two rules keep variables working:
 ![The paragraph marker tool in the Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
 
 :::note
-If a variable has the same name as an entry in your Knowledgebase, TurboDocx fills it in from there.
+If a variable has the same name as an entry in your content library, TurboDocx fills it in from there.
 :::
 
 ## Step 2: Upload the Document {#step-2-upload-template-document}
@@ -97,7 +97,7 @@ When the upload finishes, you see **Template has been created successfully!**. A
 
 Check that every variable from your document is listed as a field to fill in. If one is missing, make sure it is in `{brackets}` with no spaces in the name, then upload the file again.
 
-You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
+You can add default values and tags later, on the template's details page. Tags make templates and content library entries easier to find.
 
 <span id="finished"></span>
 

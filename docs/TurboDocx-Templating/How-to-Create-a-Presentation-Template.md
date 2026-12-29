@@ -91,7 +91,7 @@ When the upload finishes, you see **Template has been created successfully!**. A
 
 Check that every variable from your slides is listed as a field to fill in. If one is missing, make sure it is in its own rectangle shape with no spaces in the name, then upload the file again.
 
-You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
+You can add default values and tags later, on the template's details page. Tags make templates and content library entries easier to find.
 
 <span id="finished"></span>
 

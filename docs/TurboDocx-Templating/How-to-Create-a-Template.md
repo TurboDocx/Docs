@@ -58,7 +58,7 @@ Two rules keep variables working:
 In a slide deck, each variable goes in its own shape instead. See [Create Presentation Templates](./How-to-Create-a-Presentation-Template.md).
 
 :::note
-If a variable has the same name as an entry in your [Knowledgebase](./How-to-Create-a-Knowledgebase-Entry.md), TurboDocx fills it in from there.
+If a variable has the same name as an entry in your [content library](./How-to-Create-a-Knowledgebase-Entry.md), TurboDocx fills it in from there.
 :::
 
 ## Step 2: Upload the Document {#step-2-upload-template-document}
@@ -80,12 +80,12 @@ When the upload finishes, you see **Template has been created successfully!**. A
 
 Check that every variable from your document is listed as a field to fill in. If one is missing, make sure it is in `{brackets}` with no spaces in the name, then upload the file again.
 
-You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
+You can add default values and tags later, on the template's details page. Tags make templates and content library entries easier to find.
 
 <span id="finished"></span>
 
 ## What's Next
 
 - [Create a deliverable](./How-to-Create-a-Deliverable.md): generate your first document from the template. It is also in the **Templates** list.
-- [Create a Knowledgebase entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you use again and again, so TurboDocx fills it in for you.
+- [Create a content library entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you use again and again, so TurboDocx fills it in for you.
 - [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.

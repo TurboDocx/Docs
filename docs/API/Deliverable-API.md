@@ -482,8 +482,8 @@ When only one side is wrong, the message has only that sentence, for example `"N
 
 Use strict mode when a blank field would be a real problem, such as a contract sent for signature straight after generation. Leave it off and read `placeholderReport` when you would rather log a warning and keep the document.
 
-:::tip Knowledge base fields count too
-A template field that is linked to a knowledge base entry is listed as `missing` when you do not send its value. Send the entry's text as that field's value, or the field renders empty.
+:::tip Content library fields count too
+A template field that is linked to a content library entry is listed as `missing` when you do not send its value. Send the entry's text as that field's value, or the field renders empty.
 :::
 
 :::info Request Cancellation

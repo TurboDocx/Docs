@@ -38,6 +38,7 @@ export const NAMES = {
     'accept tracked changes api',
     'clause drift api',
     'knowledge base drift endpoint',
+    'content library drift endpoint',
     'documenthasnewerversion error',
     'redline upload size limit',
     'review edited contract api',
@@ -53,6 +54,7 @@ export const NAMES = {
   '/docs/API/create-image-variable-folder': [
     'create variable endpoint',
     'add knowledge base entry api',
+    'add content library entry api',
   ],
   '/docs/API/create-tag': [
     'add tag api',
@@ -77,6 +79,7 @@ export const NAMES = {
   ],
   '/docs/API/delete-variables-by-i-ds': [
     'remove knowledge base entries api',
+    'remove content library entries api',
     'bulk delete variables endpoint',
   ],
   '/docs/API/delete-webhook': [
@@ -200,6 +203,7 @@ export const NAMES = {
   '/docs/API/read-variables-folder': [
     'list variables api',
     'list knowledge base entries api',
+    'list content library entries api',
     'isglobal templatefolderid filter',
   ],
   '/docs/API/regenerate-webhook-secret': [
@@ -253,6 +257,7 @@ export const NAMES = {
   '/docs/API/update-variable-by-id': [
     'edit variable api',
     'update knowledge base entry api',
+    'update content library entry api',
   ],
   '/docs/API/update-webhook': [
     'change webhook url api',

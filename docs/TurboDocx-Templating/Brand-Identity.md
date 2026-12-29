@@ -157,7 +157,7 @@ Check in **Complete Table Preview** that the text is easy to read on each backgr
 
 - Create a document with TurboDocx AI to see your branding in it.
 - [Create a template](./How-to-Create-a-Template.md) that uses your branding.
-- [Add knowledge base entries](./How-to-Create-a-Knowledgebase-Entry.md) to fill your documents automatically.
+- [Add content library entries](./How-to-Create-a-Knowledgebase-Entry.md) to fill your documents automatically.
 
 ## Troubleshooting
 
