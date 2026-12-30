@@ -98,7 +98,7 @@ Whichever you pick, the address must be on a domain you proved.
 TurboDocx trusts the address your provider sends. Before you turn SSO on, check that people can't edit their own value at your provider, for whichever option you pick. This applies to Google Workspace and Microsoft Entra ID too. If they can edit it, take away that permission, or pick the other option where there is one.
 :::
 
-A later change affects new people only, with one exception: if you switch Okta back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
+A later change also affects people who sign in today. Anyone whose new value isn't the address they already use in TurboDocx can't sign in until you switch back. The same goes for Okta with **Email address** when Okta doesn't send the email as verified. Switching back lets them in again at their next sign-in.
 
 :::caution SAML: keep each Name ID unique and unchanging
 With SAML, the Name ID is how TurboDocx recognizes a person each time they sign in, whichever option you pick. Use a value that is unique, is never given to someone else, and that people can't edit themselves.
