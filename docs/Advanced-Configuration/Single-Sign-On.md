@@ -97,6 +97,10 @@ TurboDocx recognizes each person by one address from your provider. **Email addr
 
 Whichever you pick, the address must be on a domain you proved. Choose the username only if people can't change their own username at your provider. A later change affects new people only.
 
+:::caution SAML: keep each Name ID unique and unchanging
+With SAML, the Name ID is how TurboDocx recognizes a person each time they sign in, whichever option you pick. Use a value that is unique, is never given to someone else, and that people can't edit themselves.
+:::
+
 Select **Save and continue**. TurboDocx checks that it can reach your provider before it saves.
 
 ### Step 3: Choose the domains
