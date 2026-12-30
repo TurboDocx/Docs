@@ -227,7 +227,7 @@ The sync can take 1 to 3 minutes.
 
 2. Click the template you want to use.
 
-   ![The Select Template page with a list of templates](/img/hubspot-integration/template-page.png)
+   ![The Templates page with one template highlighted](/img/hubspot-integration/template-page.png)
 
 3. On the page that opens, click the three dots on a variable and turn on **Use AI for variable**. Then open the **Source** list under it and click **Change Resource**.
 

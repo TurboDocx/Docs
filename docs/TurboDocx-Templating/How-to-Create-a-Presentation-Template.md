@@ -75,9 +75,9 @@ For example, a slide with three sections needs three shapes:
 ## Step 3: Upload the Presentation {#step-3-upload-presentation-template}
 
 1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
-2. In the top right corner, click **New Template**.
+2. In the top right corner, click **New template**.
 
-![The Templates page with the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
+![The Templates page with the New template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
 3. Click **Choose a file** and pick your presentation, or drag the file onto the window.
 

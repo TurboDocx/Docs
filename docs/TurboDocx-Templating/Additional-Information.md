@@ -39,7 +39,7 @@ What happens if we need a more robust entry? Maybe we want something from our co
 
   #### Lookup 
 To select something from your content library, click Lookup.<br/>
- A popup window will display all your entries. Scroll or search through them. The search feature will look for the keyword in the name, tags, or content. Larger entries have a preview option. Once found, click the blue "Select" button.
+ A popup window will display all your entries. Scroll or search through them. The search feature will look for the keyword in the name, tags, or content. Formatted text, images and stacks have a preview icon. The **Content Library** and **Folders** tabs narrow the list; a folder opens with one click. Once found, click **Select**.
   
   ![lookup](/img/how_to_create_a_deliverable/step_20.png)
 

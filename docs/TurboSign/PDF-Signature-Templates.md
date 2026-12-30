@@ -27,9 +27,9 @@ PowerPoint templates can save a signature setup too: see
 
 ## Step 1: Upload your PDF
 
-1. Go to **Templates** in the left sidebar, then click **New Template** in the top right.
+1. Go to **Templates** in the left sidebar, then click **New template** in the top right.
 
-![Templates page with the New Template button highlighted](/img/pdf_signature_templates/01_new_template.png)
+![Templates page with the New template button highlighted](/img/pdf_signature_templates/01_new_template.png)
 
 2. Click **Choose a file** and pick your PDF (or drag and drop it onto the window).
 

@@ -81,9 +81,9 @@ If a variable has the same name as an entry in your content library, TurboDocx f
 ## Step 2: Upload the Document {#step-2-upload-template-document}
 
 1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
-2. In the top right corner, click **New Template**.
+2. In the top right corner, click **New template**.
 
-![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
+![The Templates page with Templates in the left menu and the New template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
 3. Click **Choose a file** and pick your document, or drag the file onto the window.
 

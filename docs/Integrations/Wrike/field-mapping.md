@@ -26,15 +26,15 @@ Static field mapping lets you map Wrike custom fields directly to TurboDocx temp
 
 ### Step 1: Select Your Template
 
-Navigate to your templates and select the template you want to configure with Wrike field mappings.
+In the left menu, click **Templates**, then **All Templates**. Find the template you want to configure with Wrike field mappings and click the three dots on its tile.
 
-![Select Template](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
+![A template tile with its three dots menu button highlighted](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
 
 ### Step 2: Open Template Preferences
 
-Click **Edit Template & Preferences** to open the template configuration view.
+In the menu, click **Edit Template & Preferences** to open the template configuration view.
 
-![Edit Template and Preferences](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
+![The template menu with Edit Template & Preferences highlighted](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
 
 ### Step 3: Open Variable Settings
 

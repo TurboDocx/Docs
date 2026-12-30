@@ -24,7 +24,7 @@ Pick a template, fill in its variables and generate a finished document. We call
 ## Step 1: Choose a Template {#step-1-getting-to-and-selecting-your-deliverable}
 
 1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
-2. Click the template you want. If you have many templates or folders, use the search box to find it.
+2. Click the template you want. If you have many templates or folders, use the search box, or its **Filter** and **Sort** menus, to find it.
 
 ![The Templates page with Templates in the left menu and one template highlighted](/img/how_to_create_a_deliverable/step_1.png)
 
@@ -64,9 +64,9 @@ For anything else, click the three dots in the field and choose an option:
 
 ### Lookup
 
-1. Click the three dots, then **Lookup**. A window lists your saved entries.
-2. Scroll to the entry, or search for a word in its name, tags or content. To check a larger entry first, click its preview.
-3. Click **Select**.
+1. Click the three dots, then **Lookup**. A window lists your saved entries. To see only shared entries, click the **Content Library** tab. For entries saved in a template folder, click **Folders**, then the folder.
+2. Scroll to the entry, or search for a word in its name, tags or content. To check a larger entry first, click the eye icon beside it.
+3. Click **Select**. If an entry has an info icon instead, it does not fit in this variable. Click the icon to see why.
 
 ![The list of content library entries with the search box, a preview icon and a Select button highlighted](/img/how_to_create_a_deliverable/step_20.png)
 
