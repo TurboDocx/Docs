@@ -126,6 +126,8 @@ Open **Templates** in the left menu. On your template's card, click the **"..."*
 
 ![The template card menu with Edit Template & Preferences highlighted](/img/wrike_slide_automation/15_template_menu_details.png)
 
+A Wrike icon on the card means the template already has a Wrike automation.
+
 On the **Details** page, on the right, you will see a page-by-page preview of your PowerPoint file. Each page here is one slide. Hidden slides are not shown, and the numbers count only the slides you can see.
 
 Hover over the slide you want to mark, and click the round **+** button in its top-right corner.

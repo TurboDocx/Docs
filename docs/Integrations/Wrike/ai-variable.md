@@ -31,6 +31,8 @@ In the left menu, click **Templates**, then **All Templates**. Find the template
 
 ![A template tile with its three dots menu button highlighted](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
 
+A Wrike icon on the tile means the template already has a Wrike automation.
+
 ### Step 2: Open Template Preferences
 
 In the menu, click **Edit Template & Preferences** to open the template configuration view.
