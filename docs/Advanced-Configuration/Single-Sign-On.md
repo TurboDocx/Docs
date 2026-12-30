@@ -95,7 +95,7 @@ TurboDocx recognizes each person by one address from your provider. **Email addr
 | Other SAML 2.0 | The email attribute, or the Name ID if there is none | **Name ID** |
 | Google Workspace | Always used: Google sends only the email | None |
 
-Whichever you pick, the address must be on a domain you proved. Choose the username only if people can't change their own username at your provider. A later change affects new people only.
+Whichever you pick, the address must be on a domain you proved. Choose the username only if people can't change their own username at your provider. A later change affects new people only, with one exception: if you switch Okta or another OpenID Connect provider back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
 
 :::caution SAML: keep each Name ID unique and unchanging
 With SAML, the Name ID is how TurboDocx recognizes a person each time they sign in, whichever option you pick. Use a value that is unique, is never given to someone else, and that people can't edit themselves.
