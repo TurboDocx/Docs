@@ -95,7 +95,13 @@ TurboDocx recognizes each person by one address from your provider. **Email addr
 | Other SAML 2.0 | The email attribute, or the Name ID if there is none | **Name ID** |
 | Google Workspace | Always used: Google sends only the email | None |
 
-Whichever you pick, the address must be on a domain you proved. Choose the username only if people can't change their own username at your provider. A later change affects new people only, with one exception: if you switch Okta or another OpenID Connect provider back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
+Whichever you pick, the address must be on a domain you proved.
+
+:::caution Only admins should be able to change it
+TurboDocx trusts the address your provider sends. Before you turn SSO on, check that people can't edit their own value at your provider, for whichever option you pick. This applies to Google Workspace and Microsoft Entra ID too. If they can edit it, take away that permission, or pick the other option where there is one.
+:::
+
+A later change affects new people only, with one exception: if you switch Okta or another OpenID Connect provider back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
 
 :::caution SAML: keep each Name ID unique and unchanging
 With SAML, the Name ID is how TurboDocx recognizes a person each time they sign in, whichever option you pick. Use a value that is unique, is never given to someone else, and that people can't edit themselves.
@@ -151,6 +157,7 @@ Your users don't need a special link. Everyone starts at the same TurboDocx sign
 
 This means:
 
+- On a domain that uses SSO, only your provider can sign people in. Someone who gets in another way with an address on that domain is asked to sign out and enter their work email.
 - Only domains you added to SSO are routed to your provider. Someone with a personal address, such as a contractor, signs in the usual way.
 - Your provider can only vouch for addresses on your own proven domains.
 - When SSO is turned on, each person on the domain gets an email. Their existing TurboDocx account is carried over when their email was already confirmed, so their documents and workspaces stay.
