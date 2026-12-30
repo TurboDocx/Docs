@@ -140,6 +140,7 @@ module.exports = {
       description: 'Organization-level setup for TurboDocx.',
       items: [
         page('Advanced-Configuration/Single-Sign-On', 'Single sign-on (SSO)'),
+        page('Advanced-Configuration/Domains', 'Domains'),
         page('Advanced-Configuration/SCIM-Provisioning', 'User provisioning (SCIM)'),
         page('Advanced-Configuration/Configuring-Sharepoint-or-OneDrive', 'SharePoint and OneDrive setup'),
         page('Advanced-Configuration/Advanced-Templating', 'Advanced templating'),
