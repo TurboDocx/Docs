@@ -1,6 +1,6 @@
 ---
 title: Single Sign-On (SSO) Configuration
-description: Set up, manage and turn off single sign-on for your TurboDocx organization yourself, with Microsoft Entra ID, Okta, Google Workspace, SAML 2.0 or any OpenID Connect provider.
+description: Set up, manage and turn off single sign-on for your TurboDocx organization yourself, with Microsoft Entra ID, Okta, Google Workspace or any SAML 2.0 provider.
 keywords:
   - single sign-on
   - sso configuration
@@ -19,7 +19,7 @@ keywords:
 
 With single sign-on, the people in your organization sign in to TurboDocx with your company's own account (for example Microsoft or Google) instead of a separate TurboDocx password. Organization admins set it up, change it and turn it off themselves, from **Settings > Organization > Security and SSO**. No support ticket is needed.
 
-SSO works over SAML 2.0 and OpenID Connect (OIDC), and has guided setup for Microsoft Entra ID (Azure AD), Okta and Google Workspace. It is included in every paid plan: Team, Pro and Enterprise. See [Plan changes](#plan-changes) for what happens if your plan changes.
+SSO has guided setup for Microsoft Entra ID (Azure AD), Okta and Google Workspace, and works with any other provider over SAML 2.0. It is included in every paid plan: Team, Pro and Enterprise. See [Plan changes](#plan-changes) for what happens if your plan changes.
 
 ## How SSO works {#how-sso-works}
 
@@ -52,15 +52,14 @@ Open **Settings > Organization > Security and SSO** and select **Set up SSO**. T
 
 Choose the provider your team already signs in with. Not sure? Ask whoever manages your company email accounts.
 
-![Step 1 of the SSO setup wizard showing five provider choices: Microsoft Entra ID, Okta, Google Workspace, Other SAML 2.0 and Other OpenID Connect](/img/sso/setup-provider.png)
+![Step 1 of the SSO setup wizard showing four provider choices: Microsoft Entra ID, Okta, Google Workspace and Other SAML 2.0](/img/sso/setup-provider.png)
 
 | Choice | Use it for |
 | --- | --- |
 | **Microsoft Entra ID** | Microsoft 365 companies (formerly Azure AD). |
-| **Okta** | Okta, connected over OpenID Connect. |
+| **Okta** | Okta on an okta.com address. If your Okta sign-in page uses your own web address, enter the okta.com one, or choose Other SAML 2.0. |
 | **Google Workspace** | Google Workspace, connected over OpenID Connect. |
 | **Other SAML 2.0** | OneLogin, JumpCloud, PingOne, ADFS and other SAML providers. |
-| **Other OpenID Connect** | Any provider that gives you an issuer URL. |
 
 You can change your choice later. Switching provider clears step 2.
 
@@ -77,7 +76,6 @@ This step has two halves.
 | Okta | **Okta domain**, **Client ID** and **Client secret**. |
 | Google Workspace | **Client ID** and **Client secret**. Set the app's user type to Internal in Google, so only people in your Workspace can sign in. |
 | Other SAML 2.0 | Your provider's metadata, as a **Metadata URL** or an uploaded file, or **Enter manually** with the sign-in URL, entity ID and signing certificate. |
-| Other OpenID Connect | **Issuer URL**, **Client ID** and **Client secret**. The issuer must be an https address. |
 
 For **Other SAML 2.0**, your provider needs an HTTP-Redirect sign-in URL. Send each person's email address as the Name ID, and add the attributes `email`, `firstName` and `lastName`, so new people join with their name filled in.
 
@@ -91,7 +89,6 @@ TurboDocx recognizes each person by one address from your provider. **Email addr
 | --- | --- | --- |
 | Microsoft Entra ID | The email on their Microsoft profile, or the sign-in name if that is empty | **Sign-in name (UPN)** |
 | Okta | The verified email on their Okta profile | **Okta username** |
-| Other OpenID Connect | The `email` claim, sent as verified | **Username**, the `preferred_username` claim |
 | Other SAML 2.0 | The email attribute, or the Name ID if there is none | **Name ID** |
 | Google Workspace | Always used: Google sends only the email | None |
 
@@ -101,7 +98,7 @@ Whichever you pick, the address must be on a domain you proved.
 TurboDocx trusts the address your provider sends. Before you turn SSO on, check that people can't edit their own value at your provider, for whichever option you pick. This applies to Google Workspace and Microsoft Entra ID too. If they can edit it, take away that permission, or pick the other option where there is one.
 :::
 
-A later change affects new people only, with one exception: if you switch Okta or another OpenID Connect provider back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
+A later change affects new people only, with one exception: if you switch Okta back to **Email address**, anyone whose email your provider doesn't send as verified can't sign in, including people who sign in today. Switching back lets them in again at their next sign-in.
 
 :::caution SAML: keep each Name ID unique and unchanging
 With SAML, the Name ID is how TurboDocx recognizes a person each time they sign in, whichever option you pick. Use a value that is unique, is never given to someone else, and that people can't edit themselves.
@@ -143,6 +140,8 @@ The same page has two settings:
 - **Add new people automatically.** When this is on, someone on your domain who signs in with SSO for the first time joins your organization on their own, with the role you pick under **They join as** (Contributor by default). When it is off, you invite people first, and anyone else sees "Ask your admin to invite you". See [Seats](#seats).
 - **Passwords.** **Turn passwords off** makes your provider the only way in for people on the domain, so when IT disables someone, they are out. The page also shows **Keep passwords as a backup**. It isn't available yet.
 
+If some of these people also belong to other TurboDocx workspaces, the page says how many. They use your provider there too, and the admins of those workspaces get an email about it.
+
 Select **Turn on**, read the confirmation, tick the box and confirm. TurboDocx moves each person on the domain to your provider and emails them. Their documents and workspaces stay exactly as they were.
 
 ![The finished wizard showing SSO is on for acme.example, that 2 people got an email, and a Tell your team message to copy](/img/sso/setup-sso-on.png)
@@ -180,7 +179,7 @@ Once SSO is on, **Security and SSO** becomes a management page: your provider an
 
 ### Edit the connection
 
-Select **Edit** next to your provider to change its details, for example a new issuer URL or client ID. Because a wrong value stops everyone on the domain from signing in, TurboDocx asks you to **type the domain to confirm** before **Save changes** becomes available. Case and surrounding spaces don't matter.
+Select **Edit** next to your provider to change its details, for example a new Okta domain or client ID. Because a wrong value stops everyone on the domain from signing in, TurboDocx asks you to **type the domain to confirm** before **Save changes** becomes available. Case and surrounding spaces don't matter.
 
 After a save, the page shows **Untested since your last edit**. Select **Test sign-in** straight away to confirm everyone can still get in.
 
@@ -231,8 +230,8 @@ The page shows the progress ("Moving back to passwords"), then "SSO is off". You
 
 Each person on the domain gets an email titled **Set a password for TurboDocx**. It says their company no longer signs in with the identity provider and has a link to choose a password.
 
-- The link can be opened **5 times within 7 days**. Each opening starts a fresh password step, so a person who is interrupted can come back.
-- After that, the link shows "This link has expired". They can use **Forgot password** on the TurboDocx sign-in page to get a new link.
+- The link opens a page with a **Set a password** button. The button works up to **5 times within 7 days**, so a person who is interrupted can come back.
+- Once they have set a password, or after 7 days, the link shows "This link has expired". They can use **Forgot password** on the TurboDocx sign-in page to get a new link.
 - Their documents, workspaces and role don't change.
 
 If an admin turns SSO off by mistake, turn it back on straight away (see below) and ask people to ignore the email.
@@ -271,12 +270,12 @@ SSO is part of paid plans. Two situations can switch it off for you.
 
 ![The Security and SSO page for an organization whose plan does not include SSO, with an Upgrade button](/img/sso/plan-locked.png)
 
-**A domain stops being verified.** TurboDocx rechecks each domain's DNS record every day. If the record goes missing, your admins get an email and the domain has a **14-day grace period**. During that time sign-in keeps working. Put the record back and nothing else is needed. If the record is still missing after 14 days, the domain is removed from SSO and its people get the **Set a password** email. If it was your last SSO domain, SSO turns off. See [Domains](./Domains.md#when-a-domain-stops-being-verified).
+**A domain stops being verified.** TurboDocx rechecks each domain's DNS record every day. If the record goes missing, your admins get an email and the domain has a **14-day grace period**. During that time sign-in keeps working. Put the record back and nothing else is needed. If the record is still missing after 14 days, the domain is removed from SSO, and people with an email address on it can't sign in, because TurboDocx can no longer confirm that the domain is yours. Their documents and workspaces are kept. To let them back in, add and verify the domain again, then move it to SSO. If it was your last SSO domain, SSO turns off, so turn it back on too. If you no longer own the domain, contact TurboDocx support. See [Domains](./Domains.md#when-a-domain-stops-being-verified).
 
 ## Troubleshooting
 
 **A person signed in through SSO but didn't get linked to their existing TurboDocx account.**
-TurboDocx only links an SSO sign-in to an existing account when your provider reports the person's email as verified. An unverified email creates a new account instead; this is intentional, it stops one person from claiming another person's account by asserting their address. Confirm your provider marks the email attribute as verified.
+TurboDocx only links an SSO sign-in to an existing account when your provider reports the person's email as verified. With an unverified email, TurboDocx refuses the sign-in. This is intentional: it stops one person from claiming another person's account by asserting their address. Confirm your provider marks the email attribute as verified.
 
 **The test fails with "you signed in to a different tenant" or "the account isn't assigned".**
 You signed in with an account from another directory, or the account isn't assigned to the TurboDocx app at your provider. Assign the app to your own account and test again.
@@ -299,7 +298,7 @@ Check **Security and SSO** for a notice about an expired secret or certificate, 
 ## FAQ
 
 **Which protocols does TurboDocx support?**
-SAML 2.0 and OpenID Connect (OIDC).
+SAML 2.0 for any provider, and OpenID Connect (OIDC) for Microsoft Entra ID, Okta and Google Workspace.
 
 **Does SSO replace TurboDocx passwords?**
 For people on the domains you added, yes: they sign in through your provider and the password page is skipped. If your provider stops working, an admin who isn't on the SSO domain can turn SSO off.

@@ -63,7 +63,7 @@ Select **Remove domain...** on the domain's page. A domain that SSO uses must fi
 
 ## When a domain stops being verified {#when-a-domain-stops-being-verified}
 
-TurboDocx rechecks the record every day. If it goes missing, your admins get an email. If the domain is used for SSO, a **14-day grace period** starts: sign-in keeps working and you can simply put the record back. If it is still missing after 14 days, the domain is removed from SSO and its people get an email to set a password. If it was your last SSO domain, SSO turns off.
+TurboDocx rechecks the record every day. If it goes missing, your admins get an email. If the domain is used for SSO, a **14-day grace period** starts: sign-in keeps working and you can simply put the record back. If it is still missing after 14 days, the domain is removed from SSO, and people with an email address on it can't sign in until you add and verify it again and move it back to SSO. Their documents and workspaces are kept. If it was your last SSO domain, SSO turns off too.
 
 ## Troubleshooting
 
