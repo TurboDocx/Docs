@@ -81,7 +81,21 @@ This step has two halves.
 
 For **Other SAML 2.0**, your provider needs an HTTP-Redirect sign-in URL. Send each person's email address as the Name ID, and add the attributes `email`, `firstName` and `lastName`, so new people join with their name filled in.
 
-The client secret goes straight to the TurboDocx sign-in service. It is never shown again and never kept in the page. Because secrets and certificates expire, enter the expiry date in **Secret expires**: TurboDocx reminds you 30 and 14 days before it, and shows a notice on the Security and SSO page.
+The client secret goes straight to the TurboDocx sign-in service. It is never shown again and never kept in the page. Because secrets and certificates expire, enter the expiry date in **Secret expires**: TurboDocx emails your admins 30, 14, 7 and 1 days before it and again if it expires, and shows a notice on the Security and SSO page.
+
+#### Match people by {#match-people-by}
+
+TurboDocx recognizes each person by one address from your provider. **Email address** is right for most companies. Choose the other option only if people's sign-in name, not their email, is the address they use in TurboDocx.
+
+| Provider | Email address | The other choice |
+| --- | --- | --- |
+| Microsoft Entra ID | The email on their Microsoft profile, or the sign-in name if that is empty | **Sign-in name (UPN)** |
+| Okta | The verified email on their Okta profile | **Okta username** |
+| Other OpenID Connect | The `email` claim, sent as verified | **Username**, the `preferred_username` claim |
+| Other SAML 2.0 | The email attribute, or the Name ID if there is none | **Name ID** |
+| Google Workspace | Always used: Google sends only the email | None |
+
+Whichever you pick, the address must be on a domain you proved. Choose the username only if people can't change their own username at your provider. A later change affects new people only.
 
 Select **Save and continue**. TurboDocx checks that it can reach your provider before it saves.
 

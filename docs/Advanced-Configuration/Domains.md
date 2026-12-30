@@ -37,7 +37,7 @@ flowchart LR
 
    ![The page for acme.example with the TXT record's host, type and value, a Copy button for each, and the status Waiting for DNS](/img/sso/domain-dns-record.png)
 
-4. At the place your domain's DNS is managed, create that record. Paste each part into its own box. Some DNS hosts add the domain to the host name for you; if yours shows it already, enter only the first part, `_turbodocx-verification`.
+4. At the place your domain's DNS is managed, create that record. Paste each part into its own box. Most DNS hosts add your domain to the end of the host name for you, so the page shows the host without it. If yours wants the full name, enter the one shown under the record.
 5. Select **Check now**. While TurboDocx can't see the record yet the status is **Waiting for DNS**, with the time of the last check. TurboDocx also keeps checking on its own every few minutes. DNS changes can take a while to spread.
 6. When the record is found the status becomes **Verified**, with the date.
 
