@@ -73,7 +73,7 @@ If this is your first batch, try it with 5 to 10 rows.
 
 ## Step 1: Open the Bulk Send Wizard
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
 2. On the template you want to send, click **•••**, then **Edit Template & Preferences**.
 3. At the top, click **Bulk Send**.
 
@@ -210,9 +210,9 @@ The wizard closes and the documents are created and sent in the background.
 
 <span id="how-to-get-there"></span>
 
-In the left menu, under **TurboSign**, click **Signatures**. Then click **Bulk Batches** at the top.
+In the left menu, under **TurboSign**, click **Bulk Sends**.
 
-![The Signatures page with the Bulk Batches button highlighted](/img/turbosign/bulk/bulk-batches-nav.jpeg)
+![The left menu with Bulk Sends highlighted under TurboSign](/img/turbosign/bulk/bulk-batches-nav.jpeg)
 
 <span id="batch-dashboard"></span>
 

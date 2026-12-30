@@ -63,7 +63,7 @@ If a variable has the same name as an entry in your [content library](./How-to-C
 
 ## Step 2: Upload the Document {#step-2-upload-template-document}
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
 2. In the top right corner, click **New Template**.
 
 ![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
