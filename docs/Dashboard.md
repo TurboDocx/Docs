@@ -43,7 +43,7 @@ In the left menu, click **Dashboard**. It is right below **Home**.
 
 If you don't see it, the menu is showing your conversations with the [AI Assistant](./How-to-Use-the-AI-Assistant.md). Click **Browse** at the top of the menu first.
 
-![The Browse and Chat switch at the top of the left menu highlighted](/img/dashboard/browse_switch.png)
+![The left menu showing conversations, with Browse highlighted at the top](/img/dashboard/browse_switch.png)
 
 The Dashboard only ever shows your own organization's documents, so your numbers, names and places differ from these pictures.
 

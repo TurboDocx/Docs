@@ -46,7 +46,7 @@ The form opens on the right side of the screen.
 5. To help others find and understand the entry, add **Tags** and a **Description**. Both are optional.
 6. Click **Submit**.
 
-![The entry form with the Name and Placeholder boxes and the three dots in the Default Value box highlighted](/img/how_to_create_knowledgebases/step_8.png)
+![The entry form with the Name and Placeholder boxes, the three dots in the Default Value box and the Submit button highlighted](/img/how_to_create_knowledgebases/step_8.png)
 
 :::note The placeholder is what fills your templates
 When it is the same as a variable in a template, TurboDocx puts this entry in that variable for you. You can still change it in each document.
