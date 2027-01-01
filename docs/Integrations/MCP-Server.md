@@ -341,17 +341,19 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 
 ### Content library {#knowledge-base}
 
-The content library holds your organization's approved, reusable content. It was called the knowledge base, and the tool names still start with `turbodocx_kb_`.
+The content library holds your organization's approved, reusable content. It was called the knowledge base, and your AI app understands either name.
 
 | Tool | What it does |
 | --- | --- |
-| `turbodocx_kb_list` | Read-only. Searches or lists your organization's approved, reusable content. |
-| `turbodocx_kb_get_entry` | Read-only. Reads one entry in full. |
-| `turbodocx_kb_create_entry` | Saves sections as new content library entries. |
-| `turbodocx_kb_update_entry` | Changes one entry, such as its text, name or options. |
-| `turbodocx_kb_delete_entry` | Destructive. Deletes one whole entry. It can't be undone in the app. |
-| `turbodocx_kb_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
-| `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the content library entry, so it follows the entry. |
+| `turbodocx_content_library_list` | Read-only. Searches or lists your organization's approved, reusable content. |
+| `turbodocx_content_library_get_entry` | Read-only. Reads one entry in full. |
+| `turbodocx_content_library_create_entry` | Saves sections as new content library entries. |
+| `turbodocx_content_library_update_entry` | Changes one entry, such as its text, name or options. |
+| `turbodocx_content_library_delete_entry` | Destructive. Deletes one whole entry. It can't be undone in the app. |
+| `turbodocx_content_library_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
+| `turbodocx_content_library_swap_drift` | Replaces a template's own copy of a clause with the content library entry, so it follows the entry. |
+
+These tools replace the ones that start with `turbodocx_kb_`, such as `turbodocx_kb_list`. The older names still work for now, with the same inputs, and your AI app shows them as deprecated. If you saved an older name in a prompt, a script or an "always allow" list, change it to the new one.
 
 Creating, changing and deleting entries, and swapping a copy, need the **administrator** or **contributor** role. A **user** can search and read entries.
 
@@ -439,7 +441,7 @@ What happens first depends on the app:
 | --- | --- |
 | Emails someone | `turbosign_send_signature`, `turbosign_send_prepared_document`, `turbosign_resend_email`, `turbosign_change_recipient_email`, `turbosign_send_reminder`, `turbosign_void_document`, `turboquote_send_quote`, `turboquote_send_with_deliverable`, `turboquote_void_quote` (if the quote was out for signature) |
 | Spends a signature credit | `turbosign_create_review_link`, `turbosign_send_signature`, `turboquote_send_quote`, `turboquote_send_with_deliverable` |
-| Cancels, archives, removes or deletes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_delete_quote`, `turboquote_remove_line_item`, `turboquote_archive_product`, `turboquote_archive_pricebook`, `turboquote_archive_bundle`, `turboquote_archive_type`, `turbodocx_kb_delete_entry`, `turbodocx_delete_folder` |
+| Cancels, archives, removes or deletes | `turbosign_void_document`, `turboquote_void_quote`, `turboquote_delete_quote`, `turboquote_remove_line_item`, `turboquote_archive_product`, `turboquote_archive_pricebook`, `turboquote_archive_bundle`, `turboquote_archive_type`, `turbodocx_content_library_delete_entry`, `turbodocx_delete_folder` |
 
 These are the protections you have:
 
