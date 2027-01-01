@@ -341,7 +341,7 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 
 ### Content library {#knowledge-base}
 
-The content library holds your organization's approved, reusable content. It was called the knowledge base, and your AI app understands either name.
+The content library holds your organization's approved, reusable content. It was called the knowledge base, and the tool names still start with `turbodocx_kb_`.
 
 | Tool | What it does |
 | --- | --- |
