@@ -1,6 +1,6 @@
 ## Overview
 
-The Delete Variables (by IDs) endpoint removes one or more variables from your knowledge base or a template folder in a single call, along with their versions, tags, and (for image variables) their stored files.
+The Delete Variables (by IDs) endpoint removes one or more variables from your content library or a template folder in a single call, along with their versions, tags, and (for image variables) their stored files.
 
 ## When to use it
 

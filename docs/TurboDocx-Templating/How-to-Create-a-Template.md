@@ -58,19 +58,19 @@ Two rules keep variables working:
 In a slide deck, each variable goes in its own shape instead. See [Create Presentation Templates](./How-to-Create-a-Presentation-Template.md).
 
 :::note
-If a variable has the same name as an entry in your [Knowledgebase](./How-to-Create-a-Knowledgebase-Entry.md), TurboDocx fills it in from there.
+If a variable has the same name as an entry in your [content library](./How-to-Create-a-Knowledgebase-Entry.md), TurboDocx fills it in from there.
 :::
 
 ## Step 2: Upload the Document {#step-2-upload-template-document}
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
-2. In the top right corner, click **New Template**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
+2. In the top right corner, click **New template**.
 
-![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
+![The Templates page with Templates in the left menu and the New template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-3. Click **Upload Template** and choose your document, or drag the file onto the card.
+3. Click **Choose a file** and pick your document, or drag the file onto the window.
 
-![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
+![The New template window with the Choose a file button highlighted](/img/pdf_signature_templates/02_upload_template.png)
 
 If you upload a **PDF**, it becomes a signature-only template: it has no variables and opens on **Prepare & Sign**, where you add signers and place signature fields. See [How to Use a PDF as a Signature Template](/docs/TurboSign/PDF-Signature-Templates).
 
@@ -80,12 +80,12 @@ When the upload finishes, you see **Template has been created successfully!**. A
 
 Check that every variable from your document is listed as a field to fill in. If one is missing, make sure it is in `{brackets}` with no spaces in the name, then upload the file again.
 
-You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
+You can add default values and tags later, on the template's details page. Tags make templates and content library entries easier to find.
 
 <span id="finished"></span>
 
 ## What's Next
 
 - [Create a deliverable](./How-to-Create-a-Deliverable.md): generate your first document from the template. It is also in the **Templates** list.
-- [Create a Knowledgebase entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you use again and again, so TurboDocx fills it in for you.
+- [Create a content library entry](./How-to-Create-a-Knowledgebase-Entry.md): save content you use again and again, so TurboDocx fills it in for you.
 - [Template Troubleshooting](./Template-Troubleshooting.md): fix variables or images that don't come out right.

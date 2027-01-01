@@ -1,17 +1,18 @@
 ---
-title: How to Create a Knowledgebase Entry
+title: How to Create a Content Library Entry
 sidebar_position: 5
-description: Step-by-step guide to creating knowledgebase entries in TurboDocx. Store reusable content variables for document generation workflows.
+description: Step-by-step guide to creating content library entries in TurboDocx. Store reusable content variables for document generation workflows.
 keywords:
-  - knowledgebase entry
+  - content library entry
   - reusable content
-  - turbodocx knowledgebase
+  - turbodocx content library
+  - knowledgebase entry
   - variable storage
   - document workflow
   - content management
 ---
 
-Save content you use again and again, such as your company name, a rate or a standard scope section, as a Knowledgebase entry. TurboDocx then fills it into any template that has a variable with the same name.
+Save content you use again and again, such as your company name, a rate or a standard scope section, as a content library entry. TurboDocx then fills it into any template that has a variable with the same name. The Content Library used to be called Knowledgebases.
 
 <div className="dx-meta">
 
@@ -24,13 +25,13 @@ Save content you use again and again, such as your company name, a rate or a sta
 
 ## Step 1: Start a New Entry {#step-1-navigate-to-and-create-a-knowledgebase-entry}
 
-1. In the left menu, under **Documents**, click **Knowledgebases**.
+1. In the left menu, under **Documents**, click **Content Library**.
 
-![The left menu with Knowledgebases highlighted](/img/how_to_create_knowledgebases/step_1.png)
+![The left menu with Content Library highlighted](/img/how_to_create_knowledgebases/step_1.png)
 
 2. At the top of the page, click **New**.
 
-![The Knowledgebases page with the New button highlighted](/img/how_to_create_knowledgebases/step_2a.png)
+![The Content Library page with the New button highlighted](/img/how_to_create_knowledgebases/step_2a.png)
 
 3. If a **New Variable** window opens, click **Create New Variable**.
 
@@ -45,21 +46,21 @@ The form opens on the right side of the screen.
 5. To help others find and understand the entry, add **Tags** and a **Description**. Both are optional.
 6. Click **Submit**.
 
-![The entry form with the Name and Placeholder boxes and the three dots in the Default Value box highlighted](/img/how_to_create_knowledgebases/step_8.png)
+![The entry form with the Name and Placeholder boxes, the three dots in the Default Value box and the Submit button highlighted](/img/how_to_create_knowledgebases/step_8.png)
 
 :::note The placeholder is what fills your templates
 When it is the same as a variable in a template, TurboDocx puts this entry in that variable for you. You can still change it in each document.
 
-It can't contain spaces. Use only letters, numbers, hyphens and underscores, and start and end with a letter or number. Each placeholder can be used once in your organization's Knowledgebase.
+It can't contain spaces. Use only letters, numbers, hyphens and underscores, and start and end with a letter or number. Each placeholder can be used once in your organization's content library.
 :::
 
 An entry can also contain variables of its own, such as `{CustomerName}` inside a standard paragraph. See [Subvariables](./Additional-Information.md#subvariables).
 
 ## Step 3: Find and Manage Your Entries {#step-3-search}
 
-After you click **Submit**, you are back on the **Knowledgebases** page, and your entry is in the list. To find it later, type in **Search**. TurboDocx looks in the name, tags and content.
+After you click **Submit**, you are back on the **Content Library** page, and your entry is in the list. To find it later, type in **Search**. TurboDocx looks in the name, tags and content.
 
-![The Knowledgebases page with the list of entries and the search box highlighted](/img/how_to_create_knowledgebases/step_2b.png)
+![The Content Library page with the list of entries and the search box highlighted](/img/how_to_create_knowledgebases/step_2b.png)
 
 From here you can also:
 

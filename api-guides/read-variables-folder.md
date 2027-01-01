@@ -1,6 +1,6 @@
 ## Overview
 
-The Read Variables (Folder) endpoint lists reusable variables scoped to your organization's global knowledge base or to a specific template folder. These are standalone variables you manage independently of any one template, for reuse across many templates (for example a company address or a standard clause).
+The Read Variables (Folder) endpoint lists reusable variables scoped to your organization's global content library or to a specific template folder. These are standalone variables you manage independently of any one template, for reuse across many templates (for example a company address or a standard clause).
 
 ## When to use it
 
@@ -8,7 +8,7 @@ Use this endpoint to build a variable library browser, or to look up a variable'
 
 ## Request notes
 
-Optionally pass `isGlobal=true` (your org-wide knowledge base) or `templateFolderId=<folder id>` (a specific folder) to scope the list; at most one may be set, and passing both is rejected. Omit both to list across your accessible scope. `limit` defaults to `10` (1 to 100), `offset` to `0`, and `query` filters by name.
+Optionally pass `isGlobal=true` (your org-wide content library) or `templateFolderId=<folder id>` (a specific folder) to scope the list; at most one may be set, and passing both is rejected. Omit both to list across your accessible scope. `limit` defaults to `10` (1 to 100), `offset` to `0`, and `query` filters by name.
 
 ## Related endpoints
 

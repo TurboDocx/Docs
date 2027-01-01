@@ -339,17 +339,19 @@ To give the server a file, your AI app calls `turbodocx_request_upload`, uploads
 | `turbodocx_apply_redline` | Applies the changes you accepted from a returned copy. |
 | `turbodocx_write_review` | Writes a review into a copy of a document as Word comments and tracked changes. |
 
-### Knowledge base
+### Content library {#knowledge-base}
+
+The content library holds your organization's approved, reusable content. It was called the knowledge base, and the tool names still start with `turbodocx_kb_`.
 
 | Tool | What it does |
 | --- | --- |
 | `turbodocx_kb_list` | Read-only. Searches or lists your organization's approved, reusable content. |
 | `turbodocx_kb_get_entry` | Read-only. Reads one entry in full. |
-| `turbodocx_kb_create_entry` | Saves sections as new knowledge base entries. |
+| `turbodocx_kb_create_entry` | Saves sections as new content library entries. |
 | `turbodocx_kb_update_entry` | Changes one entry, such as its text, name or options. |
 | `turbodocx_kb_delete_entry` | Destructive. Deletes one whole entry. It can't be undone in the app. |
 | `turbodocx_kb_drift` | Read-only. Shows which templates use an entry and which keep their own copy of its clause. |
-| `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the knowledge base entry, so it follows the entry. |
+| `turbodocx_kb_swap_drift` | Replaces a template's own copy of a clause with the content library entry, so it follows the entry. |
 
 Creating, changing and deleting entries, and swapping a copy, need the **administrator** or **contributor** role. A **user** can search and read entries.
 
@@ -360,7 +362,7 @@ Creating, changing and deleting entries, and swapping a copy, need the **adminis
 | `turbodocx_list_folders` | Read-only. Lists your template folders. |
 | `turbodocx_create_folder` | Creates a folder. |
 | `turbodocx_update_folder` | Renames a folder or changes its description. |
-| `turbodocx_delete_folder` | Destructive. Deletes a folder. A folder that still holds templates or knowledge base entries is not deleted. |
+| `turbodocx_delete_folder` | Destructive. Deletes a folder. A folder that still holds templates or content library entries is not deleted. |
 | `turbodocx_move_template` | Moves a template into a folder, or out of every folder. |
 
 Every role can list folders. Creating, changing and deleting folders, and moving templates, need the **administrator** or **contributor** role.

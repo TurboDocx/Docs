@@ -51,13 +51,13 @@ If they are listed, go to Step 4. If the company is new, add it in Step 3. For a
 
 1. In the top right corner, click **Add new**.
 
-   ![The contact list with the Add New button highlighted](/img/turboquote/step-04.png)
+   ![The contact list with the Add new button highlighted](/img/turboquote/step-04.png)
 
    <span id="step-4-select-new-company-from-the-add-new-dropdown"></span>
 
 2. Click **New company**.
 
-   ![The Add New menu open with New Company highlighted](/img/turboquote/step-05.png)
+   ![The Add new menu open with New company highlighted](/img/turboquote/step-05.png)
 
    <span id="step-5-focus-the-company-name-field-in-the-create-company-form"></span>
 

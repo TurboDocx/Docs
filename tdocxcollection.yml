@@ -92,7 +92,7 @@ paths:
         - Variables
       summary: Create Image Variable (Folder)
       description: >-
-        Create a reusable image, text, or HTML variable in a template folder or your knowledge base.
+        Create a reusable image, text, or HTML variable in a template folder or your content library.
         Includes example request, response, and error handling.
       requestBody:
         content:
@@ -140,7 +140,7 @@ paths:
                   type: boolean
                   description: >-
                     Used in other parts of the API, this specifies if this variable can be used in
-                    Rich Text Injection. For knowledgebase/folders, it is best practice to leave
+                    Rich Text Injection. For content library/folders, it is best practice to leave
                     this set to true
                   enum:
                     - true
@@ -148,7 +148,7 @@ paths:
                 isGlobal:
                   type: boolean
                   description: >-
-                    Set to `true` to add the variable to the knowledge base (administrator or
+                    Set to `true` to add the variable to the content library (administrator or
                     contributor keys only; a `user` key gets `403`). Send either `isGlobal` or
                     `templateFolderId`.
                   enum:
@@ -157,7 +157,7 @@ paths:
                 templateFolderId:
                   type: string
                   format: uuid
-                  description: Add the variable to this template folder instead of the knowledge base.
+                  description: Add the variable to this template folder instead of the content library.
               required:
                 - text
                 - mimeType
@@ -206,7 +206,7 @@ paths:
                                   - 0
                                   - 1
                                 description: >-
-                                  `1` for a knowledge-base variable, `0` otherwise.
+                                  `1` for a content library variable, `0` otherwise.
                               templateFolderId:
                                 type: string
                               allowRichTextInjection:
@@ -241,12 +241,12 @@ paths:
         - Variables
       summary: Read Variables (Folder)
       description: >-
-        List the variables in your knowledge base or a template folder, with search, tags, and
+        List the variables in your content library or a template folder, with search, tags, and
         pagination. Includes example request and response.
       parameters:
         - name: isGlobal
           in: query
-          description: Set to `true` to list the knowledge base. Send either `isGlobal` or `templateFolderId`.
+          description: Set to `true` to list the content library. Send either `isGlobal` or `templateFolderId`.
           schema:
             type: boolean
             enum:
@@ -255,7 +255,7 @@ paths:
           example: 'true'
         - name: templateFolderId
           in: query
-          description: List the variables of this template folder instead of the knowledge base.
+          description: List the variables of this template folder instead of the content library.
           schema:
             type: string
             format: uuid
@@ -350,7 +350,7 @@ paths:
                                 - 0
                                 - 1
                               description: >-
-                                `1` for a knowledge-base variable, `0` otherwise.
+                                `1` for a content library variable, `0` otherwise.
                             templateFolderId:
                               nullable: true
                             allowRichTextInjection:
@@ -780,7 +780,7 @@ paths:
         - Variables
       summary: Update Variable (by ID)
       description: >-
-        Update a knowledge-base or folder variable's name, content, or tags by ID. Includes example
+        Update a content library or folder variable's name, content, or tags by ID. Includes example
         request, response, and error handling.
       requestBody:
         content:
@@ -806,7 +806,7 @@ paths:
                   type: string
                   description: >-
                     The placeholder that inserts the variable into documents, for example
-                    `{CompanyAddress}`. It must stay unique in the knowledge base or folder.
+                    `{CompanyAddress}`. It must stay unique in the content library or folder.
                 text:
                   type: string
                   description: >-
@@ -822,7 +822,7 @@ paths:
                 allowRichTextInjection:
                   type: boolean
                   description: >-
-                    Whether the variable can be used for rich text injection. For knowledge base and
+                    Whether the variable can be used for rich text injection. For content library and
                     folder variables, leave this set to `true`.
                   enum:
                     - true
@@ -841,7 +841,7 @@ paths:
                 isGlobal:
                   type: boolean
                   description: >-
-                    Set to `true` for a knowledge base variable. Send either `isGlobal` or
+                    Set to `true` for a content library variable. Send either `isGlobal` or
                     `templateFolderId`, not both.
                   enum:
                     - true
@@ -906,8 +906,8 @@ paths:
         '403':
           description: >-
             The key's role is not administrator, contributor, or user. Only administrator and
-            contributor can update a knowledge-base or folder variable, or move a variable into the
-            knowledge base or a folder. Response body: the plain text `Forbidden`.
+            contributor can update a content library or folder variable, or move a variable into the
+            content library or a folder. Response body: the plain text `Forbidden`.
         '409':
           description: >-
             The variable was deleted or modified by someone else before this update landed. Response
@@ -920,7 +920,7 @@ paths:
         - Variables
       summary: Delete Variables (by IDs)
       description: >-
-        Delete one or more knowledge-base or folder variables in a single call, by variableMapId.
+        Delete one or more content library or folder variables in a single call, by variableMapId.
         Includes example request, response, and errors.
       responses:
         '200':
@@ -946,7 +946,7 @@ paths:
         '403':
           description: >-
             The key's role is not administrator, contributor, or user, or the role is `user` and at
-            least one ID is a knowledge-base or folder variable (administrator and contributor only).
+            least one ID is a content library or folder variable (administrator and contributor only).
             Nothing is deleted. Response body: the plain text `Forbidden`.
       requestBody:
         required: true

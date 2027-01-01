@@ -33,7 +33,7 @@ keywords:
 
 # Create Document Templates for Automated Proposals, Contracts & Reports
 
-Write a document once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new proposal, statement of work, quote or contract, from what you type, your Knowledgebase or your connected systems.
+Write a document once, mark the parts that change with `{brackets}`, and upload it. TurboDocx then fills in those parts for each new proposal, statement of work, quote or contract, from what you type, your content library or your connected systems.
 
 <div className="dx-meta">
 
@@ -75,19 +75,19 @@ Two rules keep variables working:
 ![The paragraph marker tool in the Word and Google Docs toolbars](/img/how_to_create_a_template/paragraphtool.png)
 
 :::note
-If a variable has the same name as an entry in your Knowledgebase, TurboDocx fills it in from there.
+If a variable has the same name as an entry in your content library, TurboDocx fills it in from there.
 :::
 
 ## Step 2: Upload the Document {#step-2-upload-template-document}
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
-2. In the top right corner, click **New Template**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
+2. In the top right corner, click **New template**.
 
-![The Templates page with Templates in the left menu and the New Template button highlighted](/img/how_to_create_a_template/newtemp.png)
+![The Templates page with Templates in the left menu and the New template button highlighted](/img/how_to_create_a_template/newtemp.png)
 
-3. Click **Upload Template** and choose your document, or drag the file onto the card.
+3. Click **Choose a file** and pick your document, or drag the file onto the window.
 
-![The Create Template page with the Upload Template card highlighted](/img/how_to_create_a_template/step_1.png)
+![The New template window with the Choose a file button highlighted](/img/pdf_signature_templates/02_upload_template.png)
 
 You can also upload a **PDF**, but only to collect signatures: it has no variables and opens on **Prepare & Sign**, where you add signers and place signature fields. See [How to Use a PDF as a Signature Template](/docs/TurboSign/PDF-Signature-Templates).
 
@@ -97,7 +97,7 @@ When the upload finishes, you see **Template has been created successfully!**. A
 
 Check that every variable from your document is listed as a field to fill in. If one is missing, make sure it is in `{brackets}` with no spaces in the name, then upload the file again.
 
-You can add default values and tags later, on the template's details page. Tags make templates and Knowledgebase entries easier to find.
+You can add default values and tags later, on the template's details page. Tags make templates and content library entries easier to find.
 
 <span id="finished"></span>
 

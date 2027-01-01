@@ -27,13 +27,13 @@ PowerPoint templates can save a signature setup too: see
 
 ## Step 1: Upload your PDF
 
-1. Go to **Templates** in the left sidebar, then click **New Template** in the top right.
+1. Go to **Templates** in the left sidebar, then click **New template** in the top right.
 
-![Templates page with the New Template button highlighted](/img/pdf_signature_templates/01_new_template.png)
+![Templates page with the New template button highlighted](/img/pdf_signature_templates/01_new_template.png)
 
-2. Click **Upload Template** and choose your PDF (or drag and drop it onto the card).
+2. Click **Choose a file** and pick your PDF (or drag and drop it onto the window).
 
-![Create Template page with the Upload Template card highlighted](/img/pdf_signature_templates/02_upload_template.png)
+![The New template window with the Choose a file button highlighted](/img/pdf_signature_templates/02_upload_template.png)
 
 TurboDocx creates the template and asks **What is this for?** In the **Templates** list, a PDF
 template has a red pen icon.

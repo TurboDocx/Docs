@@ -27,15 +27,17 @@ AI variables let you define a prompt that TurboDocx uses to generate content aut
 
 ### Step 1: Select Your Template
 
-Navigate to your templates and select the template you want to configure with an AI variable.
+In the left menu, click **Templates**, then **All Templates**. Find the template you want to configure with an AI variable and click the three dots on its tile.
 
-![Select Template](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
+![A template tile with its three dots menu button highlighted](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
+
+A Wrike icon on the tile means the template already has a Wrike automation.
 
 ### Step 2: Open Template Preferences
 
-Click **Edit Template & Preferences** to open the template configuration view.
+In the menu, click **Edit Template & Preferences** to open the template configuration view.
 
-![Edit Template and Preferences](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
+![The template menu with Edit Template & Preferences highlighted](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
 
 ### Step 3: Open Variable Settings
 

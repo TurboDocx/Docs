@@ -38,7 +38,7 @@ Each record type has its own **Import** button, on its own page:
 | --- | --- |
 | **Products** | **TurboQuote** > **Catalog** > **Products** |
 | **Bundles** | **TurboQuote** > **Catalog** > **Bundles** |
-| **Price books** | **TurboQuote** > **Catalog** > **Price books** |
+| **Price books** | **TurboQuote** > **Catalog** > **Price Books** |
 | **Companies**, with their contacts | **TurboQuote** > **Companies** |
 | **Contacts** | A company's page, under its contacts |
 | **Categories** | **TurboQuote** > **Categories** (admins only) |

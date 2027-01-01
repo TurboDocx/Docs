@@ -199,18 +199,18 @@ Template** on the generate page, or open the template's menu in the **Templates*
 
 The page shows:
 
-- **Signers:** in signing order, with each signer's verification method and number of fields.
-- **Fields:** one card per field, grouped by signer, showing what the field looks like, its page,
-  and its settings: **Required** or **Optional**, **Read-only**, **Multi-line**, **Aligned left**
+- **Signers:** in signing order, with each signer's number of fields, and verification method if your organization uses one.
+- **Fields:** one row per field, listed signer by signer, showing the field type, the signer, its
+  page, its size and its settings: **Required** or **Optional**, **Read-only**, **Multi-line**, **Aligned left**
   or **Aligned right**, **Signing date**, **Fixed date** or **Checked by default**, **Own value**
   for a field that uses its own value, and the field's default value.
 - **Email to signers:** the document name (PDF templates), the message, and CC recipients.
 - **Reminders & expiration:** **Organization defaults**, or **Changed for this template** with a
   summary.
 
-![Field cards grouped by signer, with a Company field card tagged Own value and showing its default value highlighted](/img/signature_setups_on_templates/03_field_cards_own_value.png)
+![Table of saved fields, with a Company field tagged Own value and showing its default value highlighted](/img/signature_setups_on_templates/03_field_cards_own_value.png)
 
-The saved fields are drawn on the document preview. Hover over a field card to highlight that
+The saved fields are drawn on the document preview. Hover over a field row to highlight that
 field and scroll the preview to it.
 
 ## Change or remove the setup
@@ -225,12 +225,12 @@ field and scroll the preview to it.
   **⋮ → Delete signature setup from template** on the generate page. Documents you already sent
   aren't affected. New sends start with no signers or fields.
 - **No setup yet?** The template's page shows **No signature setup yet**. Click
-  **Set Up On The Generate Page** to create one.
+  **Set Up Signers** (**Set Up On The Generate Page** for a PDF template) to create one.
 
-![Signature setup view of a Word template with no saved setup, showing No signature setup yet and the Set Up On The Generate Page button highlighted](/img/signature_setups_on_templates/04_no_setup_yet.png)
+![Signature setup view of a Word template with no saved setup, showing No signature setup yet and the Set Up Signers button highlighted](/img/signature_setups_on_templates/04_no_setup_yet.png)
 
-**Edit Setup**, **Edit**, **Delete Setup** and **Set Up On The Generate Page** are shown to
-Administrators and Contributors only.
+**Edit Setup**, **Edit**, **Delete Setup**, **Set Up Signers** and **Set Up On The Generate Page**
+are shown to Administrators and Contributors only.
 
 ## Save a setup from TurboSign
 

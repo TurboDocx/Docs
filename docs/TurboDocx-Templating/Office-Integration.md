@@ -36,7 +36,7 @@ This feature is in beta and works only with Microsoft Office on Windows. On a Ma
 
 ## Step 1: Open the Template in Office {#opening-a-document}
 
-1. In the left menu, under **Documents**, click **Templates**, then **All templates**.
+1. In the left menu, under **Documents**, click **Templates**, then **All Templates**.
 2. Open the menu of your template and click **Edit Template & Preferences**.
 3. On the template's page, click **Edit Template in Word** or **Edit Template in PowerPoint**. On a small screen the button says **Edit Template**.
 

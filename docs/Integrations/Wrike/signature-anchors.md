@@ -25,15 +25,17 @@ Signature anchors are special template variables that tell TurboSign where to pl
 
 ### Step 1: Select Your Template
 
-Navigate to your templates and select the template you want to configure with signature anchors.
+In the left menu, click **Templates**, then **All Templates**. Find the template you want to configure with signature anchors and click the three dots on its tile.
 
-![Select Template](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
+![A template tile with its three dots menu button highlighted](/img/wrike-integration/FieldMap01-SelectTemplate.jpeg)
+
+A Wrike icon on the tile means the template already has a Wrike automation.
 
 ### Step 2: Open Template Preferences
 
-Click **Edit Template & Preferences** to open the template configuration view.
+In the menu, click **Edit Template & Preferences** to open the template configuration view.
 
-![Edit Template and Preferences](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
+![The template menu with Edit Template & Preferences highlighted](/img/wrike-integration/FieldMap02-EditTemplatePreferences.jpeg)
 
 ### Step 3: Edit the Signature Variable
 
